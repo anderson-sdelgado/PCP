@@ -2,6 +2,7 @@ package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
 
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercPassagRepository
 import br.com.usinasantafe.pcp.lib.FlowApp
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -23,7 +24,9 @@ class DeletePassagVisitTercImplTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercPassagRepository.delete",
+                    "-",
                     Exception()
                 )
             )
@@ -33,12 +36,16 @@ class DeletePassagVisitTercImplTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IDeletePassagVisitTerc -> Unknown Error"
+                "IDeletePassagVisitTerc -> IMovEquipVisitTercPassagRepository.delete",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -52,7 +59,7 @@ class DeletePassagVisitTercImplTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase(
                 idVisitTerc = 1,
@@ -60,12 +67,8 @@ class DeletePassagVisitTercImplTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 }

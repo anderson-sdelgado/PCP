@@ -5,6 +5,7 @@ import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRep
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -27,18 +28,24 @@ class GetMovEquipVisitTercInsideListImplTest {
             whenever(
                 movEquipVisitTercRepository.listInside()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercRepository.listInside",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetMovEquipVisitTercInsideList -> Unknown Error"
+                "IGetMovEquipVisitTercInsideList -> IMovEquipVisitTercRepository.listInside",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -68,18 +75,24 @@ class GetMovEquipVisitTercInsideListImplTest {
                     idVisitTerc = 1
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IGetMotoristaVisitTerc",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetMovEquipVisitTercInsideList -> Unknown Error"
+                "IGetMovEquipVisitTercInsideList -> IGetMotoristaVisitTerc",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -119,18 +132,24 @@ class GetMovEquipVisitTercInsideListImplTest {
                     idVisitTerc = 1
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IGetMotoristaVisitTerc",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetMovEquipVisitTercInsideList -> Unknown Error"
+                "IGetMovEquipVisitTercInsideList -> IGetMotoristaVisitTerc",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -182,25 +201,25 @@ class GetMovEquipVisitTercInsideListImplTest {
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val mov = result.getOrNull()!![0]
             assertEquals(
-                mov.veiculo,
-                "GOL"
+                "GOL",
+                mov.veiculo
             )
             assertEquals(
-                mov.placa,
-                "AAA-0000"
+                "AAA-0000",
+                mov.placa
             )
             assertEquals(
-                mov.tipoVisitTerc,
-                "TERCEIRO"
+                "TERCEIRO",
+                mov.tipoVisitTerc
             )
             assertEquals(
-                mov.motorista,
-                "123.456.789-00 - Anderson"
+                "123.456.789-00 - Anderson",
+                mov.motorista
             )
         }
 }

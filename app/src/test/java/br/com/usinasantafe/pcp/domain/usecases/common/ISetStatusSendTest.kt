@@ -2,6 +2,7 @@ package br.com.usinasantafe.pcp.domain.usecases.common
 
 import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
 import br.com.usinasantafe.pcp.lib.StatusSend
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.Mockito.mock
@@ -23,18 +24,24 @@ class ISetStatusSendTest {
                     StatusSend.SEND
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IConfigRepository.setStatusSend",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase(StatusSend.SEND)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetStatusSend -> Unknown Error"
+                "ISetStatusSend -> IConfigRepository.setStatusSend",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -46,16 +53,12 @@ class ISetStatusSendTest {
                     StatusSend.SEND
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase(StatusSend.SEND)
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 

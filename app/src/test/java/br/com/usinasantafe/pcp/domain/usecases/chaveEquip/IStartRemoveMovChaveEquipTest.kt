@@ -6,6 +6,7 @@ import br.com.usinasantafe.pcp.lib.StatusData
 import br.com.usinasantafe.pcp.lib.StatusForeigner
 import br.com.usinasantafe.pcp.lib.StatusSend
 import br.com.usinasantafe.pcp.lib.TypeMovKey
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.Mockito.mock
@@ -26,18 +27,24 @@ class IStartRemoveMovChaveEquipTest {
             whenever(
                 movChaveEquipRepository.getById(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveEquipRepository.getById",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IStartRemoveMovChaveEquip -> Unknown Error"
+                "IStartRemoveMovChaveEquip -> IMovChaveEquipRepository.getById",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -69,18 +76,24 @@ class IStartRemoveMovChaveEquipTest {
             whenever(
                 movChaveEquipRepository.start(entity)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveEquipRepository.start",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IStartRemoveMovChaveEquip -> Unknown Error"
+                "IStartRemoveMovChaveEquip -> IMovChaveEquipRepository.start",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -112,16 +125,12 @@ class IStartRemoveMovChaveEquipTest {
             whenever(
                 movChaveEquipRepository.start(entity)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase(1)
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 

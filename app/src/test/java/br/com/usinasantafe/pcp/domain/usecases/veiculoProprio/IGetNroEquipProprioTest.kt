@@ -2,6 +2,7 @@ package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
 
 import br.com.usinasantafe.pcp.domain.repositories.stable.EquipRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -23,18 +24,24 @@ class IGetNroEquipProprioTest {
         whenever(
             movEquipProprioRepository.getIdEquipById(id = 1)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipProprioRepository.getIdEquipById",
+                "-",
                 Exception()
             )
         )
         val result = usecase(id = 1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetNroEquipProprio -> Unknown Error"
+            "IGetNroEquipProprio -> IMovEquipProprioRepository.getIdEquipById",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -52,18 +59,24 @@ class IGetNroEquipProprioTest {
                 idEquip = 10
             )
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IEquipRepository.getNroById",
+                "-",
                 Exception()
             )
         )
         val result = usecase(id = 1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetNroEquipProprio -> Unknown Error"
+            "IGetNroEquipProprio -> IEquipRepository.getNroById",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -81,12 +94,12 @@ class IGetNroEquipProprioTest {
         )
         val result = usecase(id = 1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            "100"
+            "100",
+            result.getOrNull()!!
         )
     }
 }

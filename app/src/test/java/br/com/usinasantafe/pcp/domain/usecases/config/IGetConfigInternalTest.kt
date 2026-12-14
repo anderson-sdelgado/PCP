@@ -2,7 +2,7 @@ package br.com.usinasantafe.pcp.domain.usecases.config
 
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
 import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
-import br.com.usinasantafe.pcp.presenter.configuration.config.ConfigModel
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -18,19 +18,25 @@ class IGetConfigInternalTest {
         whenever(
             configRepository.hasConfig()
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IConfigRepository.hasConfig",
+                "-",
                 Exception()
             )
         )
         val usecase = IGetConfigInternal(configRepository)
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetConfigInternal -> Unknown Error"
+            "IGetConfigInternal -> IConfigRepository.hasConfig",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -45,12 +51,12 @@ class IGetConfigInternalTest {
         val usecase = IGetConfigInternal(configRepository)
         val result = usecase()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull(),
-            null
+            null,
+            result.getOrNull()
         )
     }
 
@@ -65,19 +71,25 @@ class IGetConfigInternalTest {
         whenever(
             configRepository.getConfig()
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IConfigRepository.getConfig",
+                "-",
                 Exception()
             )
         )
         val usecase = IGetConfigInternal(configRepository)
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetConfigInternal -> Unknown Error"
+            "IGetConfigInternal -> IConfigRepository.getConfig",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -100,13 +112,8 @@ class IGetConfigInternalTest {
         )
         val usecase = IGetConfigInternal(configRepository)
         val result = usecase()
-        assertEquals(
-            result.getOrNull()!!,
-            ConfigModel(
-                number = "16997417840",
-                password = "12345"
-            )
-        )
+        assertEquals("16997417840", result.getOrNull()!!.number)
+        assertEquals("12345", result.getOrNull()!!.password)
     }
 
 }

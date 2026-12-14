@@ -13,6 +13,7 @@ import br.com.usinasantafe.pcp.lib.StatusSend
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
 import br.com.usinasantafe.pcp.lib.token
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -37,18 +38,24 @@ class SendMovVisitTercListImplTest {
             whenever(
                 movEquipVisitTercRepository.listSend()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercRepository.listSend",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISendMovVisitTercList -> Unknown Error"
+                "ISendMovVisitTercList -> IMovEquipVisitTercRepository.listSend",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -85,18 +92,24 @@ class SendMovVisitTercListImplTest {
                     id = 1
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercPassagRepository.list",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISendMovVisitTercList -> Unknown Error"
+                "ISendMovVisitTercList -> IMovEquipVisitTercPassagRepository.list",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -146,18 +159,24 @@ class SendMovVisitTercListImplTest {
             whenever(
                 configRepository.getConfig()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IConfigRepository.getConfig",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISendMovVisitTercList -> Unknown Error"
+                "ISendMovVisitTercList -> IConfigRepository.getConfig",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -230,18 +249,24 @@ class SendMovVisitTercListImplTest {
                     token = token
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercRepository.send",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISendMovVisitTercList -> Unknown Error"
+                "ISendMovVisitTercList -> IMovEquipVisitTercRepository.send",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -318,22 +343,22 @@ class SendMovVisitTercListImplTest {
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val list = result.getOrNull()!!
             assertEquals(
-                list.size,
-                1
+                1,
+                list.size
             )
             val entity = list[0]
             assertEquals(
-                entity.idMovEquipVisitTerc,
-                1
+                1,
+                entity.idMovEquipVisitTerc
             )
             assertEquals(
-                entity.nroMatricVigiaMovEquipVisitTerc,
-                19759
+                19759,
+                entity.nroMatricVigiaMovEquipVisitTerc
             )
         }
 }

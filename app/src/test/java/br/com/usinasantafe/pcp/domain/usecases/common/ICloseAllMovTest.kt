@@ -10,6 +10,7 @@ import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipResidenciaRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -36,18 +37,24 @@ class ICloseAllMovTest {
         whenever(
             movEquipProprioRepository.listOpen()
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipProprioRepository.listOpen",
+                "-",
                 Exception()
             )
         )
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICloseAllMov -> Unknown Error"
+            "ICloseAllMov -> IMovEquipProprioRepository.listOpen",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -70,18 +77,24 @@ class ICloseAllMovTest {
                 1
             )
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipProprioRepository.setClose",
+                "-",
                 Exception()
             )
         )
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICloseAllMov -> Unknown Error"
+            "ICloseAllMov -> IMovEquipProprioRepository.setClose",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -104,23 +117,29 @@ class ICloseAllMovTest {
                 1
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         whenever(
             movEquipVisitTercRepository.listOpen()
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipVisitTercRepository.listOpen",
+                "-",
                 Exception()
             )
         )
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICloseAllMov -> Unknown Error"
+            "ICloseAllMov -> IMovEquipVisitTercRepository.listOpen",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -146,7 +165,7 @@ class ICloseAllMovTest {
                 1
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         whenever(movEquipVisitTercRepository.listOpen()).thenReturn(
             Result.success(
@@ -158,18 +177,24 @@ class ICloseAllMovTest {
         whenever(
             movEquipVisitTercRepository.setClose(1)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipVisitTercRepository.setClose",
+                "-",
                 Exception()
             )
         )
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICloseAllMov -> Unknown Error"
+            "ICloseAllMov -> IMovEquipVisitTercRepository.setClose",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -196,7 +221,7 @@ class ICloseAllMovTest {
                     1
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercRepository.listOpen()
@@ -210,23 +235,29 @@ class ICloseAllMovTest {
             whenever(
                 movEquipVisitTercRepository.setClose(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipResidenciaRepository.listOpen()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipResidenciaRepository.listOpen",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ICloseAllMov -> Unknown Error"
+                "ICloseAllMov -> IMovEquipResidenciaRepository.listOpen",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -256,7 +287,7 @@ class ICloseAllMovTest {
                     1
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercRepository.listOpen()
@@ -270,7 +301,7 @@ class ICloseAllMovTest {
             whenever(
                 movEquipVisitTercRepository.setClose(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(movEquipResidenciaRepository.listOpen()).thenReturn(
                 Result.success(
@@ -282,18 +313,24 @@ class ICloseAllMovTest {
             whenever(
                 movEquipResidenciaRepository.setClose(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipResidenciaRepository.setClose",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ICloseAllMov -> Unknown Error"
+                "ICloseAllMov -> IMovEquipResidenciaRepository.setClose",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -321,7 +358,7 @@ class ICloseAllMovTest {
                     1
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercRepository.listOpen()
@@ -335,7 +372,7 @@ class ICloseAllMovTest {
             whenever(
                 movEquipVisitTercRepository.setClose(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipResidenciaRepository.listOpen()
@@ -349,23 +386,29 @@ class ICloseAllMovTest {
             whenever(
                 movEquipResidenciaRepository.setClose(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movChaveRepository.listOpen()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveRepository.listOpen",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ICloseAllMov -> Unknown Error"
+                "ICloseAllMov -> IMovChaveRepository.listOpen",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -398,7 +441,7 @@ class ICloseAllMovTest {
                     1
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercRepository.listOpen()
@@ -412,7 +455,7 @@ class ICloseAllMovTest {
             whenever(
                 movEquipVisitTercRepository.setClose(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipResidenciaRepository.listOpen()
@@ -426,7 +469,7 @@ class ICloseAllMovTest {
             whenever(
                 movEquipResidenciaRepository.setClose(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movChaveRepository.listOpen()
@@ -440,18 +483,24 @@ class ICloseAllMovTest {
             whenever(
                 movChaveRepository.setClose(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveRepository.setClose",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ICloseAllMov -> Unknown Error"
+                "ICloseAllMov -> IMovChaveRepository.setClose",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -484,7 +533,7 @@ class ICloseAllMovTest {
                     1
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercRepository.listOpen()
@@ -498,7 +547,7 @@ class ICloseAllMovTest {
             whenever(
                 movEquipVisitTercRepository.setClose(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipResidenciaRepository.listOpen()
@@ -512,7 +561,7 @@ class ICloseAllMovTest {
             whenever(
                 movEquipResidenciaRepository.setClose(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movChaveRepository.listOpen()
@@ -526,23 +575,29 @@ class ICloseAllMovTest {
             whenever(
                 movChaveRepository.setClose(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movChaveEquipRepository.listOpen()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveEquipRepository.listOpen",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ICloseAllMov -> Unknown Error"
+                "ICloseAllMov -> IMovChaveEquipRepository.listOpen",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -576,7 +631,7 @@ class ICloseAllMovTest {
                     1
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(movEquipVisitTercRepository.listOpen()).thenReturn(
                 Result.success(
@@ -588,7 +643,7 @@ class ICloseAllMovTest {
             whenever(
                 movEquipVisitTercRepository.setClose(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipResidenciaRepository.listOpen()
@@ -602,7 +657,7 @@ class ICloseAllMovTest {
             whenever(
                 movEquipResidenciaRepository.setClose(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movChaveRepository.listOpen()
@@ -616,7 +671,7 @@ class ICloseAllMovTest {
             whenever(
                 movChaveRepository.setClose(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movChaveEquipRepository.listOpen()
@@ -630,18 +685,24 @@ class ICloseAllMovTest {
             whenever(
                 movChaveEquipRepository.setClose(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveEquipRepository.setClose",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ICloseAllMov -> Unknown Error"
+                "ICloseAllMov -> IMovChaveEquipRepository.setClose",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -675,7 +736,7 @@ class ICloseAllMovTest {
                     1
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(movEquipVisitTercRepository.listOpen()).thenReturn(
                 Result.success(
@@ -687,7 +748,7 @@ class ICloseAllMovTest {
             whenever(
                 movEquipVisitTercRepository.setClose(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipResidenciaRepository.listOpen()
@@ -701,7 +762,7 @@ class ICloseAllMovTest {
             whenever(
                 movEquipResidenciaRepository.setClose(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movChaveRepository.listOpen()
@@ -715,7 +776,7 @@ class ICloseAllMovTest {
             whenever(
                 movChaveRepository.setClose(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movChaveEquipRepository.listOpen()
@@ -729,16 +790,12 @@ class ICloseAllMovTest {
             whenever(
                 movChaveEquipRepository.setClose(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 }

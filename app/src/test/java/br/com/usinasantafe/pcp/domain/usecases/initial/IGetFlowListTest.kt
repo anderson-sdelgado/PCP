@@ -6,6 +6,7 @@ import br.com.usinasantafe.pcp.domain.entities.variable.Config
 import br.com.usinasantafe.pcp.domain.repositories.stable.FluxoRepository
 import br.com.usinasantafe.pcp.domain.repositories.stable.RLocalFluxoRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.Mockito.mock
@@ -29,18 +30,24 @@ class IGetFlowListTest {
             whenever(
                 configRepository.getConfig()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IConfigRepository.getConfig",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetFlowList -> Unknown Error"
+                "IGetFlowList -> IConfigRepository.getConfig",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -59,18 +66,24 @@ class IGetFlowListTest {
             whenever(
                 rLocalFluxoRepository.listByIdLocal(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IRLocalFluxoRepository.listByIdLocal",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetFlowList -> Unknown Error"
+                "IGetFlowList -> IRLocalFluxoRepository.listByIdLocal",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -102,18 +115,24 @@ class IGetFlowListTest {
             whenever(
                 fluxoRepository.getById(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IFluxoRepository.getById",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetFlowList -> Unknown Error"
+                "IGetFlowList -> IFluxoRepository.getById",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -154,17 +173,17 @@ class IGetFlowListTest {
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val list = result.getOrNull()!!
             assertEquals(
-                list.size,
-                1
+                1,
+                list.size
             )
             assertEquals(
-                list[0].descrFluxo,
-                "MOV. EQUIP. PRÓPRIO"
+                "MOV. EQUIP. PRÓPRIO",
+                list[0].descrFluxo
             )
         }
 }

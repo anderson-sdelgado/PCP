@@ -1,4 +1,4 @@
-package br.com.usinasantafe.pcp.utils
+﻿package br.com.usinasantafe.pcp.utils
 
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
 import java.util.Timer
@@ -23,3 +23,4 @@ object AsyncTimer {
         }
     }
 }
+

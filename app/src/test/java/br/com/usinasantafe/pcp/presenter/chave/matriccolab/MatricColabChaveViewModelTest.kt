@@ -1,9 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.chave.matriccolab
+package br.com.usinasantafe.pcp.presenter.view.chave.matriccolab
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.entities.ResultUpdate
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.chave.GetMatricColabMovChave
 import br.com.usinasantafe.pcp.domain.usecases.common.CheckMatricColab
 import br.com.usinasantafe.pcp.domain.usecases.update.UpdateTableColab
@@ -24,6 +23,7 @@ import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
 import kotlin.test.assertEquals
 
+import br.com.usinasantafe.pcp.utils.UiStatusStateUpdate
 @ExperimentalCoroutinesApi
 class MatricColabChaveViewModelTest {
 
@@ -53,14 +53,14 @@ class MatricColabChaveViewModelTest {
     fun `Check add numeric with click in buttons`() =
         runTest {
             val viewModel = getViewModel()
-            viewModel.setTextField("1", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
-            viewModel.setTextField("7", TypeButton.NUMERIC)
-            viewModel.setTextField("5", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("1", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("7", TypeButton.NUMERIC)
+            viewModel.onTextField("5", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
             assertEquals(
-                viewModel.uiState.value.matricColab,
-                "19759"
+                "19759",
+                viewModel.uiState.value.text
             )
         }
 
@@ -68,16 +68,16 @@ class MatricColabChaveViewModelTest {
     fun `Check clean if click in button clear`() =
         runTest {
             val viewModel = getViewModel()
-            viewModel.setTextField("1", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
-            viewModel.setTextField("7", TypeButton.NUMERIC)
-            viewModel.setTextField("5", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
-            viewModel.setTextField("", TypeButton.CLEAN)
-            viewModel.setTextField("", TypeButton.CLEAN)
+            viewModel.onTextField("1", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("7", TypeButton.NUMERIC)
+            viewModel.onTextField("5", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("", TypeButton.CLEAN)
+            viewModel.onTextField("", TypeButton.CLEAN)
             assertEquals(
-                viewModel.uiState.value.matricColab,
-                "197"
+                "197",
+                viewModel.uiState.value.text
             )
         }
 
@@ -85,26 +85,26 @@ class MatricColabChaveViewModelTest {
     fun `Check return failure if click in button ok and matricColab is empty`() =
         runTest {
             val viewModel = getViewModel()
-            viewModel.setTextField(
+            viewModel.onTextField(
                 "",
                 TypeButton.OK
             )
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                true
+                true,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.flagFailure,
-                true
+                true,
+                viewModel.uiState.value.status.flagFailure
             )
             assertEquals(
-                viewModel.uiState.value.errors,
-                Errors.FIELD_EMPTY
+                Errors.FIELD_EMPTY,
+                viewModel.uiState.value.status.errors
             )
         }
 
     @Test
-    fun `Check return failure usecase in setTextField if have error in usecase UpdateColab`() =
+    fun `Check return failure usecase in onChanged if have error in usecase UpdateColab`() =
         runTest {
             whenever(
                 updateTableColab(
@@ -113,17 +113,15 @@ class MatricColabChaveViewModelTest {
                 )
             ).thenReturn(
                 flowOf(
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Limpando a tabela tb_colab",
                         currentProgress = percentage(1f, 4f)
                     ),
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         errors = Errors.UPDATE,
                         flagDialog = true,
                         flagFailure = true,
                         failure = "CleanColab -> java.lang.NullPointerException",
-                        msgProgress = "CleanColab -> java.lang.NullPointerException",
                         currentProgress = 1f,
                     )
                 )
@@ -131,31 +129,20 @@ class MatricColabChaveViewModelTest {
             val viewModel = getViewModel()
             val result = viewModel.updateAllDatabase().toList()
             assertEquals(
-                result.count(), 2
+                2, result.count()
             )
             assertEquals(
-                result[0],
-                MatricColabChaveState(
-                    flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_colab",
-                    currentProgress = percentage(1f, 4f)
-                )
+                MatricColabChaveState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(1f, 4f))),
+                result[0]
             )
             assertEquals(
-                result[1],
-                MatricColabChaveState(
-                    errors = Errors.UPDATE,
-                    flagDialog = true,
-                    flagFailure = true,
-                    failure = "MatricColabChaveViewModel.updateAllDatabase -> CleanColab -> java.lang.NullPointerException",
-                    msgProgress = "MatricColabChaveViewModel.updateAllDatabase -> CleanColab -> java.lang.NullPointerException",
-                    currentProgress = 1f,
-                )
+                MatricColabChaveState(status = UiStatusStateUpdate(errors = Errors.UPDATE, flagDialog = true, flagFailure = true, failure = "MatricColabChaveViewModel.updateAllDatabase -> CleanColab -> java.lang.NullPointerException", currentProgress = 1f)),
+                result[1]
             )
-            viewModel.setTextField("ATUALIZAR DADOS", TypeButton.UPDATE)
+            viewModel.onTextField("ATUALIZAR DADOS", TypeButton.UPDATE)
             assertEquals(
-                viewModel.uiState.value.msgProgress,
-                "MatricColabChaveViewModel.updateAllDatabase -> CleanColab -> java.lang.NullPointerException"
+                "MatricColabChaveViewModel.updateAllDatabase -> CleanColab -> java.lang.NullPointerException",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -169,65 +156,44 @@ class MatricColabChaveViewModelTest {
                 )
             ).thenReturn(
                 flowOf(
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Limpando a tabela tb_colab",
                         currentProgress = percentage(1f, 4f)
                     ),
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Recuperando dados da tabela tb_colab do Web Service",
                         currentProgress = percentage(2f, 4f)
                     ),
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Salvando dados na tabela tb_colab",
                         currentProgress = percentage(3f, 4f)
                     ),
                 )
             )
             val viewModel = getViewModel()
             val result = viewModel.updateAllDatabase().toList()
-            Assert.assertEquals(result.count(), 4)
+            Assert.assertEquals(4, result.count())
             Assert.assertEquals(
-                result[0],
-                MatricColabChaveState(
-                    flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_colab",
-                    currentProgress = percentage(1f, 4f)
-                )
+                MatricColabChaveState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(1f, 4f))),
+                result[0]
             )
             Assert.assertEquals(
-                result[1],
-                MatricColabChaveState(
-                    flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_colab do Web Service",
-                    currentProgress = percentage(2f, 4f),
-                )
+                MatricColabChaveState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(2f, 4f))),
+                result[1]
             )
             Assert.assertEquals(
-                result[2],
-                MatricColabChaveState(
-                    flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_colab",
-                    currentProgress = percentage(3f, 4f),
-                )
+                MatricColabChaveState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(3f, 4f))),
+                result[2]
             )
             Assert.assertEquals(
-                result[3],
-                MatricColabChaveState(
-                    flagDialog = true,
-                    flagProgress = false,
-                    flagFailure = false,
-                    msgProgress = "Atualização de dados realizado com sucesso!",
-                    currentProgress = 1f,
-                )
+                MatricColabChaveState(status = UiStatusStateUpdate(flagDialog = true, flagProgress = false, flagFailure = false, currentProgress = 1f)),
+                result[3]
             )
-            viewModel.setTextField("ATUALIZAR DADOS", TypeButton.UPDATE)
-            Assert.assertEquals(viewModel.uiState.value.flagDialog, true)
+            viewModel.onTextField("ATUALIZAR DADOS", TypeButton.UPDATE)
+            Assert.assertEquals(true, viewModel.uiState.value.status.flagDialog)
             Assert.assertEquals(
-                viewModel.uiState.value.msgProgress,
-                "Atualização de dados realizado com sucesso!"
+                "Atualização de dados realizado com sucesso!",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -244,27 +210,27 @@ class MatricColabChaveViewModelTest {
                 )
             )
             val viewModel = getViewModel()
-            viewModel.setTextField("1", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
-            viewModel.setTextField("7", TypeButton.NUMERIC)
-            viewModel.setTextField("5", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
-            viewModel.setTextField("", TypeButton.OK)
+            viewModel.onTextField("1", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("7", TypeButton.NUMERIC)
+            viewModel.onTextField("5", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("", TypeButton.OK)
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                true
+                true,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.flagFailure,
-                true
+                true,
+                viewModel.uiState.value.status.flagFailure
             )
             assertEquals(
-                viewModel.uiState.value.errors,
-                Errors.EXCEPTION
+                Errors.EXCEPTION,
+                viewModel.uiState.value.status.errors
             )
             assertEquals(
-                viewModel.uiState.value.failure,
-                "MatricColabChaveViewModel.setMatricColab -> CheckMatricColab -> java.lang.Exception"
+                "MatricColabChaveViewModel.setMatricColab -> CheckMatricColab -> java.lang.Exception",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -277,27 +243,27 @@ class MatricColabChaveViewModelTest {
                 Result.success(false)
             )
             val viewModel = getViewModel()
-            viewModel.setTextField("1", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
-            viewModel.setTextField("7", TypeButton.NUMERIC)
-            viewModel.setTextField("5", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
-            viewModel.setTextField("", TypeButton.OK)
+            viewModel.onTextField("1", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("7", TypeButton.NUMERIC)
+            viewModel.onTextField("5", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("", TypeButton.OK)
             assertEquals(
-                viewModel.uiState.value.flagAccess,
-                false
+                false,
+                viewModel.uiState.value.status.flagAccess
             )
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                true
+                true,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.flagFailure,
-                true
+                true,
+                viewModel.uiState.value.status.flagFailure
             )
             assertEquals(
-                viewModel.uiState.value.errors,
-                Errors.INVALID
+                Errors.INVALID,
+                viewModel.uiState.value.status.errors
             )
         }
 
@@ -310,23 +276,23 @@ class MatricColabChaveViewModelTest {
                 Result.success(true)
             )
             val viewModel = getViewModel()
-            viewModel.setTextField("1", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
-            viewModel.setTextField("7", TypeButton.NUMERIC)
-            viewModel.setTextField("5", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
-            viewModel.setTextField("", TypeButton.OK)
+            viewModel.onTextField("1", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("7", TypeButton.NUMERIC)
+            viewModel.onTextField("5", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("", TypeButton.OK)
             assertEquals(
-                viewModel.uiState.value.flagAccess,
-                true
+                true,
+                viewModel.uiState.value.status.flagAccess
             )
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                false
+                false,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.flagFailure,
-                false
+                false,
+                viewModel.uiState.value.status.flagFailure
             )
         }
 
@@ -351,22 +317,22 @@ class MatricColabChaveViewModelTest {
                     )
                 )
             )
-            viewModel.getMatricColab()
+            viewModel.recover()
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                true
+                true,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.flagFailure,
-                true
+                true,
+                viewModel.uiState.value.status.flagFailure
             )
             assertEquals(
-                viewModel.uiState.value.errors,
-                Errors.EXCEPTION
+                Errors.EXCEPTION,
+                viewModel.uiState.value.status.errors
             )
             assertEquals(
-                viewModel.uiState.value.failure,
-                "MatricColabChaveViewModel.getMatricColab -> GetMatricColabMovChave -> java.lang.Exception"
+                "MatricColabChaveViewModel.getMatricColab -> GetMatricColabMovChave -> java.lang.Exception",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -387,14 +353,14 @@ class MatricColabChaveViewModelTest {
                     )
                 )
             )
-            viewModel.getMatricColab()
+            viewModel.recover()
             assertEquals(
-                viewModel.uiState.value.matricColab,
-                "19759"
+                "19759",
+                viewModel.uiState.value.text
             )
             assertEquals(
-                viewModel.uiState.value.checkGetMatricColab,
-                false
+                false,
+                viewModel.uiState.value.status.flagDialog
             )
         }
 }

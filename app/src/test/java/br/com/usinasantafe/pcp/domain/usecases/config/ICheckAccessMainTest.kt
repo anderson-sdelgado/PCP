@@ -2,6 +2,7 @@ package br.com.usinasantafe.pcp.domain.usecases.config
 
 import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
 import br.com.usinasantafe.pcp.lib.FlagUpdate
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -17,19 +18,25 @@ class ICheckAccessMainTest {
         whenever(
             configRepository.hasConfig()
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IConfigRepository.hasConfig",
+                "-",
                 Exception()
             )
         )
         val usecase = ICheckAccessMain(configRepository)
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICheckAccessMain -> Unknown Error"
+            "ICheckAccessMain -> IConfigRepository.hasConfig",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -44,12 +51,12 @@ class ICheckAccessMainTest {
         val usecase = ICheckAccessMain(configRepository)
         val result = usecase()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            false
+            false,
+            result.getOrNull()!!
         )
     }
 
@@ -64,19 +71,25 @@ class ICheckAccessMainTest {
         whenever(
             configRepository.getFlagUpdate()
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IConfigRepository.getFlagUpdate",
+                "-",
                 Exception()
             )
         )
         val usecase = ICheckAccessMain(configRepository)
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICheckAccessMain -> Unknown Error"
+            "ICheckAccessMain -> IConfigRepository.getFlagUpdate",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -98,12 +111,12 @@ class ICheckAccessMainTest {
         val usecase = ICheckAccessMain(configRepository)
         val result = usecase()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            false
+            false,
+            result.getOrNull()!!
         )
     }
 
@@ -123,12 +136,12 @@ class ICheckAccessMainTest {
         val usecase = ICheckAccessMain(configRepository)
         val result = usecase()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 }

@@ -2,6 +2,7 @@ package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
 
 import br.com.usinasantafe.pcp.domain.repositories.stable.EquipRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveEquipRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.Mockito.mock
@@ -23,18 +24,24 @@ class IGetNroEquipMovChaveEquipTest {
             whenever(
                 movChaveEquipRepository.getIdEquipById(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveEquipRepository.getIdEquipById",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetNroEquipMovChaveEquip -> Unknown Error"
+                "IGetNroEquipMovChaveEquip -> IMovChaveEquipRepository.getIdEquipById",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -49,18 +56,24 @@ class IGetNroEquipMovChaveEquipTest {
             whenever(
                 equipRepository.getNroById(100)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IEquipRepository.getNroById",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetNroEquipMovChaveEquip -> Unknown Error"
+                "IGetNroEquipMovChaveEquip -> IEquipRepository.getNroById",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -79,12 +92,12 @@ class IGetNroEquipMovChaveEquipTest {
             )
             val result = usecase(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                "300"
+                "300",
+                result.getOrNull()!!
             )
         }
 }

@@ -1,9 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.chave.chavelist
+package br.com.usinasantafe.pcp.presenter.view.chave.chavelist
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.entities.ResultUpdate
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.chave.GetChaveList
 import br.com.usinasantafe.pcp.domain.usecases.chave.SetIdChaveMovChave
 import br.com.usinasantafe.pcp.domain.usecases.update.UpdateTableChave
@@ -22,6 +21,8 @@ import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
 import kotlin.test.assertEquals
 
+import br.com.usinasantafe.pcp.presenter.model.*
+import br.com.usinasantafe.pcp.utils.UiStatusStateUpdate
 @ExperimentalCoroutinesApi
 class ChaveListGetViewModelTest {
 
@@ -43,8 +44,8 @@ class ChaveListGetViewModelTest {
     ) = ChaveListViewModel(
         savedStateHandle = savedStateHandle,
         getChaveList = getChaveList,
-        updateChave = updateTableChave,
-        updateLocalTrab = updateTableLocalTrab,
+        updateTableChave = updateTableChave,
+        updateTableLocalTrab = updateTableLocalTrab,
         setIdChaveMovChave = setIdChaveMovChave
     )
     private val sizeAll = 7f
@@ -62,14 +63,14 @@ class ChaveListGetViewModelTest {
                 )
             )
             val viewModel = getViewModel()
-            viewModel.recoverList()
+            viewModel.list()
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                true
+                true,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.failure,
-                "ChaveListViewModel.recoverList -> GetChaveList -> java.lang.Exception"
+                "ChaveListViewModel.recoverList -> GetChaveList -> java.lang.Exception",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -89,16 +90,16 @@ class ChaveListGetViewModelTest {
                 )
             )
             val viewModel = getViewModel()
-            viewModel.recoverList()
-            val list = viewModel.uiState.value.chaveList
+            viewModel.list()
+            val list = viewModel.uiState.value.list
             assertEquals(
-                list[0].id,
-                1
+                1,
+                list[0].id
             )
             val model = list[0]
             assertEquals(
-                model.descr,
-                "01 - SALA TI - TI"
+                "01 - SALA TI - TI",
+                model.description
             )
         }
 
@@ -116,20 +117,20 @@ class ChaveListGetViewModelTest {
                 )
             )
             val viewModel = getViewModel()
-            viewModel.recoverList()
+            viewModel.list()
 
             // Filter
             viewModel.onFieldChanged("SALA")
             assertEquals(true, viewModel.uiState.value.flagFilter)
             assertEquals("SALA", viewModel.uiState.value.field)
-            assertEquals(1, viewModel.uiState.value.chaveList.size)
-            assertEquals("01 - SALA TI - TI", viewModel.uiState.value.chaveList[0].descr)
+            assertEquals(1, viewModel.uiState.value.list.size)
+            assertEquals("01 - SALA TI - TI", viewModel.uiState.value.list[0].description)
 
             // Reset / Clear filter
             viewModel.onFieldChanged("")
             assertEquals(false, viewModel.uiState.value.flagFilter)
             assertEquals("", viewModel.uiState.value.field)
-            assertEquals(2, viewModel.uiState.value.chaveList.size)
+            assertEquals(2, viewModel.uiState.value.list.size)
         }
 
     @Test
@@ -142,17 +143,15 @@ class ChaveListGetViewModelTest {
                 )
             ).thenReturn(
                 flowOf(
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Limpando a tabela tb_chave",
                         currentProgress = percentage(1f, sizeAll)
                     ),
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         errors = Errors.UPDATE,
                         flagDialog = true,
                         flagFailure = true,
                         failure = "CleanChave -> java.lang.NullPointerException",
-                        msgProgress = "CleanChave -> java.lang.NullPointerException",
                         currentProgress = 1f,
                     )
                 )
@@ -161,31 +160,20 @@ class ChaveListGetViewModelTest {
             viewModel.updateDatabase()
             val result = viewModel.updateAllDatabase().toList()
             assertEquals(
-                result.count(),
-                2
+                2,
+                result.count()
             )
             assertEquals(
-                result[0],
-                ChaveListState(
-                    flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_chave",
-                    currentProgress = percentage(1f, sizeAll)
-                )
+                ChaveListState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(1f, sizeAll))),
+                result[0]
             )
             assertEquals(
-                result[1],
-                ChaveListState(
-                    errors = Errors.UPDATE,
-                    flagDialog = true,
-                    flagFailure = true,
-                    failure = "ChaveListViewModel.updateAllDatabase -> CleanChave -> java.lang.NullPointerException",
-                    msgProgress = "ChaveListViewModel.updateAllDatabase -> CleanChave -> java.lang.NullPointerException",
-                    currentProgress = 1f,
-                )
+                ChaveListState(status = UiStatusStateUpdate(errors = Errors.UPDATE, flagDialog = true, flagFailure = true, failure = "ChaveListViewModel.updateAllDatabase -> CleanChave -> java.lang.NullPointerException", currentProgress = 1f)),
+                result[1]
             )
             assertEquals(
-                viewModel.uiState.value.msgProgress,
-                "ChaveListViewModel.updateAllDatabase -> CleanChave -> java.lang.NullPointerException"
+                "ChaveListViewModel.updateAllDatabase -> CleanChave -> java.lang.NullPointerException",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -199,19 +187,16 @@ class ChaveListGetViewModelTest {
                 )
             ).thenReturn(
                 flowOf(
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Limpando a tabela tb_chave",
                         currentProgress = percentage(1f, sizeAll)
                     ),
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Recuperando dados da tabela tb_chave do Web Service",
                         currentProgress = percentage(2f, sizeAll)
                     ),
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Salvando dados na tabela tb_chave",
                         currentProgress = percentage(3f, sizeAll)
                     ),
                 )
@@ -223,17 +208,15 @@ class ChaveListGetViewModelTest {
                 )
             ).thenReturn(
                 flowOf(
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Limpando a tabela tb_local_trab",
                         currentProgress = percentage(4f, sizeAll)
                     ),
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         errors = Errors.UPDATE,
                         flagDialog = true,
                         flagFailure = true,
                         failure = "CleanLocalTrab -> java.lang.NullPointerException",
-                        msgProgress = "CleanLocalTrab -> java.lang.NullPointerException",
                         currentProgress = 1f,
                     )
                 )
@@ -242,55 +225,32 @@ class ChaveListGetViewModelTest {
             viewModel.updateDatabase()
             val result = viewModel.updateAllDatabase().toList()
             assertEquals(
-                result.count(),
-                5
+                5,
+                result.count()
             )
             assertEquals(
-                result[0],
-                ChaveListState(
-                    flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_chave",
-                    currentProgress = percentage(1f, 7f)
-                )
+                ChaveListState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(1f, 7f))),
+                result[0]
             )
             assertEquals(
-                result[1],
-                ChaveListState(
-                    flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_chave do Web Service",
-                    currentProgress = percentage(2f, 7f)
-                )
+                ChaveListState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(2f, 7f))),
+                result[1]
             )
             assertEquals(
-                result[2],
-                ChaveListState(
-                    flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_chave",
-                    currentProgress = percentage(3f, 7f)
-                )
+                ChaveListState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(3f, 7f))),
+                result[2]
             )
             assertEquals(
-                result[3],
-                ChaveListState(
-                    flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_local_trab",
-                    currentProgress = percentage(4f, 7f)
-                )
+                ChaveListState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(4f, 7f))),
+                result[3]
             )
             assertEquals(
-                result[4],
-                ChaveListState(
-                    errors = Errors.UPDATE,
-                    flagDialog = true,
-                    flagFailure = true,
-                    failure = "ChaveListViewModel.updateAllDatabase -> CleanLocalTrab -> java.lang.NullPointerException",
-                    msgProgress = "ChaveListViewModel.updateAllDatabase -> CleanLocalTrab -> java.lang.NullPointerException",
-                    currentProgress = 1f,
-                )
+                ChaveListState(status = UiStatusStateUpdate(errors = Errors.UPDATE, flagDialog = true, flagFailure = true, failure = "ChaveListViewModel.updateAllDatabase -> CleanLocalTrab -> java.lang.NullPointerException", currentProgress = 1f)),
+                result[4]
             )
             assertEquals(
-                viewModel.uiState.value.msgProgress,
-                "ChaveListViewModel.updateAllDatabase -> CleanLocalTrab -> java.lang.NullPointerException"
+                "ChaveListViewModel.updateAllDatabase -> CleanLocalTrab -> java.lang.NullPointerException",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -304,19 +264,16 @@ class ChaveListGetViewModelTest {
                 )
             ).thenReturn(
                 flowOf(
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Limpando a tabela tb_chave",
                         currentProgress = percentage(1f, sizeAll)
                     ),
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Recuperando dados da tabela tb_chave do Web Service",
                         currentProgress = percentage(2f, sizeAll)
                     ),
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Salvando dados na tabela tb_chave",
                         currentProgress = percentage(3f, sizeAll)
                     ),
                 )
@@ -328,19 +285,16 @@ class ChaveListGetViewModelTest {
                 )
             ).thenReturn(
                 flowOf(
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Limpando a tabela tb_local_trab",
                         currentProgress = percentage(4f, sizeAll)
                     ),
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Recuperando dados da tabela tb_local_trab do Web Service",
                         currentProgress = percentage(5f, sizeAll)
                     ),
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Salvando dados na tabela tb_local_trab",
                         currentProgress = percentage(6f, sizeAll)
                     ),
                 )
@@ -349,70 +303,40 @@ class ChaveListGetViewModelTest {
             viewModel.updateDatabase()
             val result = viewModel.updateAllDatabase().toList()
             assertEquals(
-                result.count(),
-                7
+                7,
+                result.count()
             )
             assertEquals(
-                result[0],
-                ChaveListState(
-                    flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_chave",
-                    currentProgress = percentage(1f, 7f)
-                )
+                ChaveListState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(1f, 7f))),
+                result[0]
             )
             assertEquals(
-                result[1],
-                ChaveListState(
-                    flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_chave do Web Service",
-                    currentProgress = percentage(2f, 7f)
-                )
+                ChaveListState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(2f, 7f))),
+                result[1]
             )
             assertEquals(
-                result[2],
-                ChaveListState(
-                    flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_chave",
-                    currentProgress = percentage(3f, 7f)
-                )
+                ChaveListState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(3f, 7f))),
+                result[2]
             )
             assertEquals(
-                result[3],
-                ChaveListState(
-                    flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_local_trab",
-                    currentProgress = percentage(4f, sizeAll)
-                )
+                ChaveListState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(4f, sizeAll))),
+                result[3]
             )
             assertEquals(
-                result[4],
-                ChaveListState(
-                    flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_local_trab do Web Service",
-                    currentProgress = percentage(5f, sizeAll)
-                )
+                ChaveListState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(5f, sizeAll))),
+                result[4]
             )
             assertEquals(
-                result[5],
-                ChaveListState(
-                    flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_local_trab",
-                    currentProgress = percentage(6f, sizeAll)
-                )
+                ChaveListState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(6f, sizeAll))),
+                result[5]
             )
             assertEquals(
-                result[6],
-                ChaveListState(
-                    flagDialog = true,
-                    flagProgress = false,
-                    flagFailure = false,
-                    msgProgress = "Atualização de dados realizado com sucesso!",
-                    currentProgress = 1f,
-                )
+                ChaveListState(status = UiStatusStateUpdate(flagDialog = true, flagProgress = false, flagFailure = false, currentProgress = 1f)),
+                result[6]
             )
             assertEquals(
-                viewModel.uiState.value.msgProgress,
-                "Atualização de dados realizado com sucesso!"
+                "Atualização de dados realizado com sucesso!",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -433,14 +357,14 @@ class ChaveListGetViewModelTest {
                 )
             )
             val viewModel = getViewModel()
-            viewModel.setIdChave(1)
+            viewModel.set(1)
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                true
+                true,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.failure,
-                "ChaveListViewModel.setIdChave -> SetIdChaveMov -> java.lang.Exception"
+                "ChaveListViewModel.setIdChave -> SetIdChaveMov -> java.lang.Exception",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -454,13 +378,13 @@ class ChaveListGetViewModelTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val viewModel = getViewModel()
-            viewModel.setIdChave(1)
+            viewModel.set(1)
             assertEquals(
-                viewModel.uiState.value.flagAccess,
-                true
+                true,
+                viewModel.uiState.value.status.flagAccess
             )
         }
 

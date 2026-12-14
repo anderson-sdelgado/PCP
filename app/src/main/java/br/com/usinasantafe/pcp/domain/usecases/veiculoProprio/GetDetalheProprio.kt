@@ -1,6 +1,5 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.stable.ColabRepository
 import br.com.usinasantafe.pcp.domain.repositories.stable.EquipRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioEquipSegRepository
@@ -8,6 +7,8 @@ import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioPassa
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
 import br.com.usinasantafe.pcp.presenter.model.DetalheProprioModel
 import br.com.usinasantafe.pcp.lib.FlowApp
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import java.text.SimpleDateFormat
 import java.util.Locale
 import javax.inject.Inject
@@ -28,95 +29,31 @@ class IGetDetalheProprio @Inject constructor(
 
     override suspend fun invoke(
         id: Int
-    ): Result<DetalheProprioModel> {
-        try {
-            val resultGet = movEquipProprioRepository.getById(id)
-            if (resultGet.isFailure) {
-                val e = resultGet.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetDetalheProprio",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val mov = resultGet.getOrNull()!!
+    ): Result<DetalheProprioModel> =
+        call(getClassAndMethod()) {
+            val mov = movEquipProprioRepository.getById(id).getOrThrow()
             val dthr = SimpleDateFormat(
                 "dd/MM/yyyy HH:mm",
                 Locale("pt", "BR")
             ).format(mov.dthrMovEquipProprio)
             val tipoMov = if (mov.tipoMovEquipProprio!!.ordinal == 0) "ENTRADA" else "SAÍDA"
-            val resultGetDescr = equipRepository.getDescrById(mov.idEquipMovEquipProprio!!)
-            if (resultGetDescr.isFailure) {
-                val e = resultGetDescr.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetDetalheProprio",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val veiculo = resultGetDescr.getOrNull()!!
-            val resultEquipSegList =
-                movEquipProprioEquipSegRepository.list(FlowApp.CHANGE, mov.idMovEquipProprio!!)
-            if (resultEquipSegList.isFailure) {
-                val e = resultEquipSegList.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetDetalheProprio",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val equipSegList = resultEquipSegList.getOrNull()!!
+            val veiculo = equipRepository.getDescrById(mov.idEquipMovEquipProprio!!).getOrThrow()
+            val equipSegList = movEquipProprioEquipSegRepository.list(FlowApp.CHANGE, mov.idMovEquipProprio!!).getOrThrow()
             var veicSeg = ""
             for (equipSeg in equipSegList) {
-                val resultNroEquipSeg = equipRepository.getNroById(equipSeg.idEquip!!)
-                if (resultNroEquipSeg.isFailure) {
-                    val e = resultNroEquipSeg.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "IGetDetalheProprio",
-                        message = e.message,
-                                cause = e.cause
-                            )
-                }
-                val nroEquipSeg = resultNroEquipSeg.getOrNull()!!
+                val nroEquipSeg = equipRepository.getNroById(equipSeg.idEquip!!).getOrThrow()
                 veicSeg += "$nroEquipSeg - "
             }
-            val resultGetNome = colabRepository.getNomeByMatric(mov.matricColabMovEquipProprio!!)
-            if (resultGetNome.isFailure) {
-                val e = resultGetNome.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetDetalheProprio",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val nome = resultGetNome.getOrNull()!!
+            val nome = colabRepository.getNomeByMatric(mov.matricColabMovEquipProprio!!).getOrThrow()
             val motorista = "${mov.matricColabMovEquipProprio!!} - $nome"
-            val resultPassagList =
-                movEquipProprioPassagRepository.list(
-                    FlowApp.CHANGE,
-                    mov.idMovEquipProprio!!
-                )
-            if (resultPassagList.isFailure) {
-                val e = resultPassagList.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetDetalheProprio",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val passagList = resultPassagList.getOrNull()!!
+            val passagList = movEquipProprioPassagRepository.list(
+                FlowApp.CHANGE,
+                mov.idMovEquipProprio!!
+            ).getOrThrow()
             var passageiro = ""
             for (passag in passagList) {
-                val resultGetNomePassag = colabRepository.getNomeByMatric(passag.matricColab!!)
-                if (resultGetNomePassag.isFailure) {
-                    val e = resultGetNomePassag.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "IGetDetalheProprio",
-                        message = e.message,
-                                cause = e.cause
-                            )
-                }
-                passageiro += "${passag.matricColab!!} - ${resultGetNomePassag.getOrNull()!!}; "
+                val nomePassag = colabRepository.getNomeByMatric(passag.matricColab!!).getOrThrow()
+                passageiro += "${passag.matricColab!!} - $nomePassag; "
             }
 
             val destino = "${mov.destinoMovEquipProprio}"
@@ -125,26 +62,17 @@ class IGetDetalheProprio @Inject constructor(
             val notaFiscal = "$descrNotaFiscal"
             val observ =
                 if (mov.observMovEquipProprio.isNullOrEmpty()) "" else mov.observMovEquipProprio
-            return Result.success(
-                DetalheProprioModel(
-                    dthr = dthr,
-                    tipoMov = tipoMov,
-                    veiculo = veiculo,
-                    veiculoSec = veicSeg,
-                    motorista = motorista,
-                    passageiro = passageiro,
-                    destino = destino,
-                    notaFiscal = notaFiscal,
-                    observ = observ
-                )
-            )
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "IGetDetalheProprio",
-                message = "-",
-                cause = e
+            DetalheProprioModel(
+                dthr = dthr,
+                tipoMov = tipoMov,
+                veiculo = veiculo,
+                veiculoSec = veicSeg,
+                motorista = motorista,
+                passageiro = passageiro,
+                destino = destino,
+                notaFiscal = notaFiscal,
+                observ = observ
             )
         }
-    }
 
 }

@@ -45,6 +45,6 @@ interface UpdateTableModule {
 
     @Binds
     @Singleton
-    fun bindUpdateTerceiro(usecase: IUpdateTableVisitante): UpdateTableVisitante
+    fun bindUpdateVisitante(usecase: IUpdateTableVisitante): UpdateTableVisitante
 
 }

@@ -1,7 +1,9 @@
 package br.com.usinasantafe.pcp.domain.usecases.chave
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveRepository
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface GetMatricColabMovChave {
@@ -12,26 +14,9 @@ class IGetMatricColabMovChave @Inject constructor(
     private val movChaveRepository: MovChaveRepository
 ): GetMatricColabMovChave {
 
-    override suspend fun invoke(id: Int): Result<String> {
-        try {
-            val resultGetMatricColab = movChaveRepository.getMatricColabById(id)
-            if (resultGetMatricColab.isFailure) {
-                val e = resultGetMatricColab.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetMatricColabMovChave",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val matricColab = resultGetMatricColab.getOrNull()!!
-            return Result.success(matricColab.toString())
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "IGetMatricColabMovChave",
-                message = "-",
-                cause = e
-            )
+    override suspend fun invoke(id: Int): Result<String> =
+        call(getClassAndMethod()) {
+            movChaveRepository.getMatricColabById(id).getOrThrow().toString()
         }
-    }
 
 }

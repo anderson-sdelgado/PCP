@@ -53,3 +53,5 @@ const val WEB_SAVE_MOV_EQUIP_RESIDENCIA = "save-mov-equip-residencia.php"
 
 const val WEB_SAVE_TOKEN = "find-token.php"
 
+const val REMOVE = "RETIRADA"
+const val RECEIPT = "DEVOLUÇÃO"

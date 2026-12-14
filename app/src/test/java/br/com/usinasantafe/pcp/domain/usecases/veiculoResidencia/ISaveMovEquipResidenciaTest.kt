@@ -5,6 +5,7 @@ import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipResidenciaRepository
 import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -28,7 +29,9 @@ class ISaveMovEquipResidenciaTest {
             whenever(
                 movEquipResidenciaRepository.setOutside(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipResidenciaRepository.setOutside",
+                    "-",
                     Exception()
                 )
             )
@@ -37,12 +40,16 @@ class ISaveMovEquipResidenciaTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovEquipResidencia -> Unknown Error"
+                "ISaveMovEquipResidencia -> IMovEquipResidenciaRepository.setOutside",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -52,12 +59,14 @@ class ISaveMovEquipResidenciaTest {
             whenever(
                 movEquipResidenciaRepository.setOutside(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 configRepository.getConfig()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IConfigRepository.getConfig",
+                    "-",
                     Exception()
                 )
             )
@@ -66,12 +75,16 @@ class ISaveMovEquipResidenciaTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovEquipResidencia -> Unknown Error"
+                "ISaveMovEquipResidencia -> IConfigRepository.getConfig",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -81,7 +94,7 @@ class ISaveMovEquipResidenciaTest {
             whenever(
                 movEquipResidenciaRepository.setOutside(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 configRepository.getConfig()
@@ -96,7 +109,9 @@ class ISaveMovEquipResidenciaTest {
             whenever(
                 movEquipResidenciaRepository.save(19759, 1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipResidenciaRepository.save",
+                    "-",
                     Exception()
                 )
             )
@@ -105,12 +120,16 @@ class ISaveMovEquipResidenciaTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovEquipResidencia -> Unknown Error"
+                "ISaveMovEquipResidencia -> IMovEquipResidenciaRepository.save",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -142,12 +161,8 @@ class ISaveMovEquipResidenciaTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 }

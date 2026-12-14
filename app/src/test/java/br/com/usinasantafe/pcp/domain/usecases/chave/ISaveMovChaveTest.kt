@@ -6,16 +6,17 @@ import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveRepository
 import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
 import br.com.usinasantafe.pcp.lib.TypeMovKey
-import br.com.usinasantafe.pcp.utils.UUIDProvider
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.Mockito.mock
+import org.mockito.kotlin.any
+import org.mockito.kotlin.eq
 import org.mockito.kotlin.whenever
 import kotlin.test.assertEquals
 
 class ISaveMovChaveTest {
 
-    private val uuidProvider = mock<UUIDProvider>()
     private val configRepository = mock<ConfigRepository>()
     private val movChaveRepository = mock<MovChaveRepository>()
     private val startProcessSendData = mock<StartProcessSendData>()
@@ -23,7 +24,6 @@ class ISaveMovChaveTest {
         configRepository = configRepository,
         movChaveRepository = movChaveRepository,
         startProcessSendData = startProcessSendData,
-        uuidProvider = uuidProvider
     )
 
     @Test
@@ -32,7 +32,9 @@ class ISaveMovChaveTest {
             whenever(
                 configRepository.getConfig()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IConfigRepository.getConfig",
+                    "-",
                     Exception()
                 )
             )
@@ -41,12 +43,16 @@ class ISaveMovChaveTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovChave -> Unknown Error"
+                "ISaveMovChave -> IConfigRepository.getConfig",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -54,11 +60,6 @@ class ISaveMovChaveTest {
     fun `Check return failure if have error in MovChaveRepository save - REMOVE`() =
         runTest {
             whenever(
-                uuidProvider.uuid()
-            ).thenReturn(
-                "UUID"
-            )
-            whenever(
                 configRepository.getConfig()
             ).thenReturn(
                 Result.success(
@@ -70,12 +71,14 @@ class ISaveMovChaveTest {
             )
             whenever(
                 movChaveRepository.save(
-                    matricVigia = 19759,
-                    idLocal = 1,
-                    uuid = "UUID"
+                    matricVigia = eq(19759),
+                    idLocal = eq(1),
+                    uuid = any()
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveRepository.save",
+                    "-",
                     Exception()
                 )
             )
@@ -84,23 +87,22 @@ class ISaveMovChaveTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovChave -> Unknown Error"
+                "ISaveMovChave -> IMovChaveRepository.save",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
     @Test
     fun `Check return correct if function execute successfully - REMOVE`() =
         runTest {
-            whenever(
-                uuidProvider.uuid()
-            ).thenReturn(
-                "UUID"
-            )
             whenever(
                 configRepository.getConfig()
             ).thenReturn(
@@ -113,9 +115,9 @@ class ISaveMovChaveTest {
             )
             whenever(
                 movChaveRepository.save(
-                    matricVigia = 19759,
-                    idLocal = 1,
-                    uuid = "UUID"
+                    matricVigia = eq(19759),
+                    idLocal = eq(1),
+                    uuid = any()
                 )
             ).thenReturn(
                 Result.success(1)
@@ -125,12 +127,8 @@ class ISaveMovChaveTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 
@@ -140,7 +138,9 @@ class ISaveMovChaveTest {
             whenever(
                 movChaveRepository.setOutside(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveRepository.setOutside",
+                    "-",
                     Exception()
                 )
             )
@@ -149,12 +149,16 @@ class ISaveMovChaveTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovChave -> Unknown Error"
+                "ISaveMovChave -> IMovChaveRepository.setOutside",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -164,12 +168,14 @@ class ISaveMovChaveTest {
             whenever(
                 movChaveRepository.setOutside(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movChaveRepository.getById(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveRepository.getById",
+                    "-",
                     Exception()
                 )
             )
@@ -178,12 +184,16 @@ class ISaveMovChaveTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovChave -> Unknown Error"
+                "ISaveMovChave -> IMovChaveRepository.getById",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -193,7 +203,7 @@ class ISaveMovChaveTest {
             whenever(
                 movChaveRepository.setOutside(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movChaveRepository.getById(1)
@@ -207,7 +217,9 @@ class ISaveMovChaveTest {
             whenever(
                 configRepository.getConfig()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IConfigRepository.getConfig",
+                    "-",
                     Exception()
                 )
             )
@@ -216,12 +228,16 @@ class ISaveMovChaveTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovChave -> Unknown Error"
+                "ISaveMovChave -> IConfigRepository.getConfig",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -231,7 +247,7 @@ class ISaveMovChaveTest {
             whenever(
                 movChaveRepository.setOutside(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movChaveRepository.getById(1)
@@ -259,7 +275,9 @@ class ISaveMovChaveTest {
                     uuid = "UUID"
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveRepository.save",
+                    "-",
                     Exception()
                 )
             )
@@ -268,12 +286,16 @@ class ISaveMovChaveTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovChave -> Unknown Error"
+                "ISaveMovChave -> IMovChaveRepository.save",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -283,7 +305,7 @@ class ISaveMovChaveTest {
             whenever(
                 movChaveRepository.setOutside(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movChaveRepository.getById(1)
@@ -318,12 +340,8 @@ class ISaveMovChaveTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 

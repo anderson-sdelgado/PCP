@@ -3,7 +3,6 @@ package br.com.usinasantafe.pcp.external.sharedpreferences.datasource
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.test.core.app.ApplicationProvider
-import br.com.usinasantafe.pcp.infra.models.sharedpreferences.MovChaveEquipSharedPreferencesModel
 import br.com.usinasantafe.pcp.lib.TypeMovKey
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
@@ -23,232 +22,112 @@ class IMovChaveEquipSharedPreferencesDatasourceTest {
     fun before() {
         context = ApplicationProvider.getApplicationContext()
         sharedPreferences = context.getSharedPreferences("teste", Context.MODE_PRIVATE)
+        sharedPreferences.edit().clear().apply()
         iMovChaveEquipSharedPreferencesDatasource = IMovChaveEquipSharedPreferencesDatasource(sharedPreferences)
     }
 
     @Test
-    fun `get - Check return failure if not have data`() =
+    fun `get - Check return default data if not have data`() =
         runTest {
             val result = iMovChaveEquipSharedPreferencesDatasource.get()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isSuccess
             )
-            assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveEquipSharedPreferencesDatasource.get"
-            )
-            assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
-            )
-        }
-
-    @Test
-    fun `start and get - Check return correct if function execute successfully`() =
-        runTest {
-            val resultStart = iMovChaveEquipSharedPreferencesDatasource.start()
-            assertEquals(
-                resultStart.isSuccess,
-                true
-            )
-            val resultGet = iMovChaveEquipSharedPreferencesDatasource.get()
-            assertEquals(
-                resultGet.isSuccess,
-                true
-            )
-            val model = resultGet.getOrNull()!!
-            assertEquals(
-                model.tipoMovChaveEquip,
-                TypeMovKey.RECEIPT
-            )
-        }
-
-    @Test
-    fun `setIdEquip - Check return failure if have error in not started`() =
-        runTest {
-            val resultStart = iMovChaveEquipSharedPreferencesDatasource.setIdEquip(1)
-            assertEquals(
-                resultStart.isFailure,
-                true
-            )
-            assertEquals(
-                resultStart.exceptionOrNull()!!.message,
-                "IMovChaveEquipSharedPreferencesDatasource.get"
-            )
-            assertEquals(
-                resultStart.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
-            )
+            assertEquals(TypeMovKey.RECEIPT, result.getOrNull()!!.tipoMovChaveEquip)
         }
 
     @Test
     fun `setIdEquip - Check return correct if function execute successfully`() =
         runTest {
-            val resultStart = iMovChaveEquipSharedPreferencesDatasource.start()
-            assertEquals(
-                resultStart.isSuccess,
-                true
-            )
             val resultSetIdChave = iMovChaveEquipSharedPreferencesDatasource.setIdEquip(1)
             assertEquals(
-                resultSetIdChave.isSuccess,
-                true
+                true,
+                resultSetIdChave.isSuccess
             )
             val resultGet = iMovChaveEquipSharedPreferencesDatasource.get()
             assertEquals(
-                resultGet.isSuccess,
-                true
+                true,
+                resultGet.isSuccess
             )
             val model = resultGet.getOrNull()!!
             assertEquals(
-                model.idEquipMovChaveEquip,
-                1
-            )
-        }
-
-    @Test
-    fun `setMatriColab - Check return failure if have error in not started`() =
-        runTest {
-            val resultStart = iMovChaveEquipSharedPreferencesDatasource.setMatricColab(19759)
-            assertEquals(
-                resultStart.isFailure,
-                true
-            )
-            assertEquals(
-                resultStart.exceptionOrNull()!!.message,
-                "IMovChaveEquipSharedPreferencesDatasource.get"
-            )
-            assertEquals(
-                resultStart.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                1,
+                model.idEquipMovChaveEquip
             )
         }
 
     @Test
     fun `setMatriColab - Check return correct if function execute successfully`() =
         runTest {
-            val resultStart = iMovChaveEquipSharedPreferencesDatasource.start()
-            assertEquals(
-                resultStart.isSuccess,
-                true
-            )
             val resultSetIdChave = iMovChaveEquipSharedPreferencesDatasource.setMatricColab(19759)
             assertEquals(
-                resultSetIdChave.isSuccess,
-                true
+                true,
+                resultSetIdChave.isSuccess
             )
             val resultGet = iMovChaveEquipSharedPreferencesDatasource.get()
             assertEquals(
-                resultGet.isSuccess,
-                true
+                true,
+                resultGet.isSuccess
             )
             val model = resultGet.getOrNull()!!
             assertEquals(
-                model.matricColabMovChaveEquip,
-                19759
-            )
-        }
-
-    @Test
-    fun `setObserv - Check return failure if have error in not started`() =
-        runTest {
-            val resultStart = iMovChaveEquipSharedPreferencesDatasource.setObserv(null)
-            assertEquals(
-                resultStart.isFailure,
-                true
-            )
-            assertEquals(
-                resultStart.exceptionOrNull()!!.message,
-                "IMovChaveEquipSharedPreferencesDatasource.get"
-            )
-            assertEquals(
-                resultStart.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                19759,
+                model.matricColabMovChaveEquip
             )
         }
 
     @Test
     fun `setObserv - Check return correct if function execute successfully`() =
         runTest {
-            val resultStart = iMovChaveEquipSharedPreferencesDatasource.start()
-            assertEquals(
-                resultStart.isSuccess,
-                true
-            )
             val resultSetIdChave = iMovChaveEquipSharedPreferencesDatasource.setObserv("TESTE")
             assertEquals(
-                resultSetIdChave.isSuccess,
-                true
+                true,
+                resultSetIdChave.isSuccess
             )
             val resultGet = iMovChaveEquipSharedPreferencesDatasource.get()
             assertEquals(
-                resultGet.isSuccess,
-                true
+                true,
+                resultGet.isSuccess
             )
             val model = resultGet.getOrNull()!!
             assertEquals(
-                model.observMovChaveEquip,
-                "TESTE"
+                "TESTE",
+                model.observMovChaveEquip
             )
         }
 
     @Test
     fun `clear - Check return correct if function execute successfully`() =
         runTest {
-            val resultStart = iMovChaveEquipSharedPreferencesDatasource.start()
-            assertEquals(
-                resultStart.isSuccess,
-                true
-            )
             val resultSetIdChave = iMovChaveEquipSharedPreferencesDatasource.setObserv("TESTE")
             assertEquals(
-                resultSetIdChave.isSuccess,
-                true
+                true,
+                resultSetIdChave.isSuccess
             )
             val resultGet = iMovChaveEquipSharedPreferencesDatasource.get()
             assertEquals(
-                resultGet.isSuccess,
-                true
+                true,
+                resultGet.isSuccess
             )
             val model = resultGet.getOrNull()!!
             assertEquals(
-                model.observMovChaveEquip,
-                "TESTE"
+                "TESTE",
+                model.observMovChaveEquip
             )
             val resultClear = iMovChaveEquipSharedPreferencesDatasource.clean()
             assertEquals(
-                resultClear.isSuccess,
-                true
+                true,
+                resultClear.isSuccess
             )
             val resultGetAfterClear = iMovChaveEquipSharedPreferencesDatasource.get()
             assertEquals(
-                resultGetAfterClear.isFailure,
-                true
-            )
-        }
-
-    @Test
-    fun `start and get - Check return correct if function execute successfully - REMOVE`() =
-        runTest {
-            val resultStart = iMovChaveEquipSharedPreferencesDatasource.start(
-                MovChaveEquipSharedPreferencesModel(
-                    tipoMovChaveEquip = TypeMovKey.REMOVE
-                )
+                true,
+                resultGetAfterClear.isSuccess
             )
             assertEquals(
-                resultStart.isSuccess,
-                true
-            )
-            val resultGet = iMovChaveEquipSharedPreferencesDatasource.get()
-            assertEquals(
-                resultGet.isSuccess,
-                true
-            )
-            val model = resultGet.getOrNull()!!
-            assertEquals(
-                model.tipoMovChaveEquip,
-                TypeMovKey.REMOVE
+                TypeMovKey.RECEIPT,
+                resultGetAfterClear.getOrNull()!!.tipoMovChaveEquip
             )
         }
 

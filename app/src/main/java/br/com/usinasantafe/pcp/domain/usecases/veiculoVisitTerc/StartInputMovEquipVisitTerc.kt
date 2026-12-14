@@ -1,12 +1,14 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercPassagRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
+import br.com.usinasantafe.pcp.utils.EmptyResult
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface StartInputMovEquipVisitTerc {
-    suspend operator fun invoke(): Result<Boolean>
+    suspend operator fun invoke(): EmptyResult
 }
 
 class IStartInputMovEquipVisitTerc @Inject constructor(
@@ -14,34 +16,10 @@ class IStartInputMovEquipVisitTerc @Inject constructor(
     private val movEquipVisitTercPassagRepository: MovEquipVisitTercPassagRepository,
 ) : StartInputMovEquipVisitTerc {
 
-    override suspend fun invoke(): Result<Boolean> {
-        try {
-            val resultStart = movEquipVisitTercRepository.start()
-            if (resultStart.isFailure) {
-                val e = resultStart.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IStartInputMovEquipVisitTerc",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val resultClear = movEquipVisitTercPassagRepository.clean()
-            if (resultClear.isFailure) {
-                val e = resultClear.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IStartInputMovEquipVisitTerc",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            return Result.success(true)
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "IStartInputMovEquipVisitTerc",
-                message = "-",
-                cause = e
-            )
+    override suspend fun invoke(): EmptyResult =
+        call(getClassAndMethod()) {
+            movEquipVisitTercRepository.start().getOrThrow()
+            movEquipVisitTercPassagRepository.clean().getOrThrow()
         }
-    }
 
 }

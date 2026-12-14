@@ -1,6 +1,7 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
 
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -19,18 +20,24 @@ class IGetNotaFiscalProprioTest {
         whenever(
             movEquipProprioRepository.getNotaFiscalById(id = 1)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipProprioRepository.getNotaFiscalById",
+                "-",
                 Exception()
             )
         )
         val result = usecase(id = 1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetNotaFiscalProprio -> Unknown Error"
+            "IGetNotaFiscalProprio -> IMovEquipProprioRepository.getNotaFiscalById",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -47,12 +54,12 @@ class IGetNotaFiscalProprioTest {
         )
         val result = usecase(id = 1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            "123456"
+            "123456",
+            result.getOrNull()!!
         )
     }
 
@@ -69,12 +76,12 @@ class IGetNotaFiscalProprioTest {
         )
         val result = usecase(id = 1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull(),
-            null
+            null,
+            result.getOrNull()
         )
     }
 

@@ -3,6 +3,7 @@ package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
 import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
 import br.com.usinasantafe.pcp.lib.FlowApp
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -28,7 +29,9 @@ class SetVeiculoVisitTercImplTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercRepository.setVeiculo",
+                    "-",
                     Exception()
                 )
             )
@@ -38,12 +41,16 @@ class SetVeiculoVisitTercImplTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetVeiculoVisitTerc -> Unknown Error"
+                "ISetVeiculoVisitTerc -> IMovEquipVisitTercRepository.setVeiculo",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -57,7 +64,7 @@ class SetVeiculoVisitTercImplTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase(
                 veiculo = "Veiculo",
@@ -65,12 +72,8 @@ class SetVeiculoVisitTercImplTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 }

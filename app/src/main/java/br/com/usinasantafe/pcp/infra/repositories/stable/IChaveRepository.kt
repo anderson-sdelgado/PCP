@@ -25,7 +25,7 @@ class IChaveRepository @Inject constructor(
 
     override suspend fun deleteAll(): EmptyResult =
         call(getClassAndMethod()) {
-            chaveRoomDatasource.deleteAll()
+            chaveRoomDatasource.deleteAll().getOrThrow()
         }
 
     override suspend fun get(id: Int): Result<Chave> =

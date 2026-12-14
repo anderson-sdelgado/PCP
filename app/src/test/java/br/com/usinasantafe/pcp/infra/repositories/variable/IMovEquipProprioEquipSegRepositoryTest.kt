@@ -33,12 +33,12 @@ class IMovEquipProprioEquipSegRepositoryTest {
         )
         val result = repository.clean()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IMovEquipProprioEquipSegRepository.clean -> Unknown Error"
+            "IMovEquipProprioEquipSegRepository.clean",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -47,16 +47,16 @@ class IMovEquipProprioEquipSegRepositoryTest {
         whenever(
             movEquipProprioEquipSegSharedPreferencesDatasource.clean()
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val result = repository.clean()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            Unit,
+            result.getOrNull()!!
         )
     }
 
@@ -74,12 +74,12 @@ class IMovEquipProprioEquipSegRepositoryTest {
             0
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IMovEquipProprioEquipSegRepository.list -> Unknown Error"
+            "IMovEquipProprioEquipSegRepository.list",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -97,12 +97,12 @@ class IMovEquipProprioEquipSegRepositoryTest {
             1
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IMovEquipProprioEquipSegRepository.list -> Unknown Error"
+            "IMovEquipProprioEquipSegRepository.list",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -120,16 +120,16 @@ class IMovEquipProprioEquipSegRepositoryTest {
             0
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.size,
-            1
+            1,
+            result.getOrNull()!!.size
         )
         assertEquals(
-            result.getOrNull()!![0].idEquip,
-            10
+            10,
+            result.getOrNull()!![0].idEquip
         )
     }
 
@@ -153,16 +153,16 @@ class IMovEquipProprioEquipSegRepositoryTest {
             1
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.size,
-            1
+            1,
+            result.getOrNull()!!.size
         )
         assertEquals(
-            result.getOrNull()!![0].idEquip,
-            10
+            10,
+            result.getOrNull()!![0].idEquip
         )
     }
 
@@ -182,12 +182,12 @@ class IMovEquipProprioEquipSegRepositoryTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipProprioEquipSegRepository.delete -> Unknown Error"
+                "IMovEquipProprioEquipSegRepository.delete",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -207,12 +207,12 @@ class IMovEquipProprioEquipSegRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipProprioEquipSegRepository.delete -> Unknown Error"
+                "IMovEquipProprioEquipSegRepository.delete",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -222,7 +222,7 @@ class IMovEquipProprioEquipSegRepositoryTest {
             whenever(
                 movEquipProprioEquipSegSharedPreferencesDatasource.delete(10)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.delete(
                 idEquip = 10,
@@ -230,12 +230,12 @@ class IMovEquipProprioEquipSegRepositoryTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -245,7 +245,7 @@ class IMovEquipProprioEquipSegRepositoryTest {
             whenever(
                 movEquipProprioEquipSegRoomDatasource.delete(10, 1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.delete(
                 idEquip = 10,
@@ -253,12 +253,12 @@ class IMovEquipProprioEquipSegRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -277,12 +277,12 @@ class IMovEquipProprioEquipSegRepositoryTest {
             id = 0
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IMovEquipProprioEquipSegRepository.add -> Unknown Error"
+            "IMovEquipProprioEquipSegRepository.add",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -291,7 +291,7 @@ class IMovEquipProprioEquipSegRepositoryTest {
         whenever(
             movEquipProprioEquipSegSharedPreferencesDatasource.add(10)
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val result = repository.add(
             idEquip = 10,
@@ -299,12 +299,12 @@ class IMovEquipProprioEquipSegRepositoryTest {
             id = 0
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            Unit,
+            result.getOrNull()!!
         )
     }
 
@@ -326,12 +326,12 @@ class IMovEquipProprioEquipSegRepositoryTest {
             id = 1
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IMovEquipProprioEquipSegRepository.add -> Unknown Error"
+            "IMovEquipProprioEquipSegRepository.add",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -340,7 +340,7 @@ class IMovEquipProprioEquipSegRepositoryTest {
         whenever(
             movEquipProprioEquipSegRoomDatasource.add(10, 1)
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val result = repository.add(
             idEquip = 10,
@@ -348,12 +348,12 @@ class IMovEquipProprioEquipSegRepositoryTest {
             id = 1
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            Unit,
+            result.getOrNull()!!
         )
     }
 
@@ -369,12 +369,12 @@ class IMovEquipProprioEquipSegRepositoryTest {
             )
             val result = repository.save(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipProprioEquipSegRepository.save -> Unknown Error"
+                "IMovEquipProprioEquipSegRepository.save",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -404,12 +404,12 @@ class IMovEquipProprioEquipSegRepositoryTest {
             )
             val result = repository.save(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipProprioEquipSegRepository.save -> Unknown Error"
+                "IMovEquipProprioEquipSegRepository.save",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -433,16 +433,16 @@ class IMovEquipProprioEquipSegRepositoryTest {
                     movEquipProprioEquipSegRoomModelList
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.save(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -458,12 +458,12 @@ class IMovEquipProprioEquipSegRepositoryTest {
             )
             val result = repository.delete(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipProprioEquipSegRepository.delete -> Unknown Error"
+                "IMovEquipProprioEquipSegRepository.delete",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -473,16 +473,16 @@ class IMovEquipProprioEquipSegRepositoryTest {
             whenever(
                 movEquipProprioEquipSegRoomDatasource.delete(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.delete(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 }

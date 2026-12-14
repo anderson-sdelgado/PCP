@@ -44,12 +44,12 @@ class ILocalTrabRepositoryTest {
             )
             val result = repository.addAll(entityList)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ILocalTrabRepository.addAll -> Unknown Error"
+                "ILocalTrabRepository.addAll",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -71,16 +71,16 @@ class ILocalTrabRepositoryTest {
             whenever(
                 localTrabRoomDatasource.addAll(roomModelList)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.addAll(entityList)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result,
-                Result.success(true)
+                Result.success(Unit),
+                result
             )
         }
 
@@ -96,12 +96,12 @@ class ILocalTrabRepositoryTest {
             )
             val result = repository.deleteAll()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ILocalTrabRepository.deleteAll -> Unknown Error"
+                "ILocalTrabRepository.deleteAll",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -111,16 +111,16 @@ class ILocalTrabRepositoryTest {
             whenever(
                 localTrabRoomDatasource.deleteAll()
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.deleteAll()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result,
-                Result.success(true)
+                Result.success(Unit),
+                result
             )
         }
 
@@ -136,12 +136,12 @@ class ILocalTrabRepositoryTest {
             )
             val result = repository.listAll("token")
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ILocalTrabRepository.recoverAll -> Unknown Error"
+                "ILocalTrabRepository.listAll",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -169,12 +169,12 @@ class ILocalTrabRepositoryTest {
             )
             val result = repository.listAll("token")
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result,
-                Result.success(entityList)
+                Result.success(entityList),
+                result
             )
         }
 
@@ -190,12 +190,12 @@ class ILocalTrabRepositoryTest {
             )
             val result = repository.getDescrById(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ILocalTrabRepository.getDescr -> Unknown Error"
+                "ILocalTrabRepository.getDescrById",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -209,12 +209,12 @@ class ILocalTrabRepositoryTest {
             )
             val result = repository.getDescrById(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                "TI"
+                "TI",
+                result.getOrNull()!!
             )
         }
 

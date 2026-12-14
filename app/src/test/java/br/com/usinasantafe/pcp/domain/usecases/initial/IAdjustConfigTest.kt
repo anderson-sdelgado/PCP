@@ -3,6 +3,7 @@ package br.com.usinasantafe.pcp.domain.usecases.initial
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
 import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
 import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -23,18 +24,24 @@ class IAdjustConfigTest {
         whenever(
             configRepository.hasConfig()
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IConfigRepository.hasConfig",
+                "-",
                 Exception()
             )
         )
         val result = usecase("1.00")
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IAdjustConfig -> Unknown Error"
+            "IAdjustConfig -> IConfigRepository.hasConfig",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -47,12 +54,8 @@ class IAdjustConfigTest {
         )
         val result = usecase("1.00")
         assertEquals(
-            result.isSuccess,
-            true
-        )
-        assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.isSuccess
         )
     }
 
@@ -66,18 +69,24 @@ class IAdjustConfigTest {
         whenever(
             configRepository.getConfig()
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IConfigRepository.getConfig",
+                "-",
                 Exception()
             )
         )
         val result = usecase("1.00")
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IAdjustConfig -> Unknown Error"
+            "IAdjustConfig -> IConfigRepository.getConfig",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -100,18 +109,24 @@ class IAdjustConfigTest {
         whenever(
             configRepository.clean()
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IConfigRepository.clean",
+                "-",
                 Exception()
             )
         )
         val result = usecase("2.00")
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IAdjustConfig -> Unknown Error"
+            "IAdjustConfig -> IConfigRepository.clean",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -135,16 +150,12 @@ class IAdjustConfigTest {
         whenever(
             configRepository.clean()
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val result = usecase("1.00")
         assertEquals(
-            result.isSuccess,
-            true
-        )
-        assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.isSuccess
         )
     }
 }

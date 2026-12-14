@@ -86,8 +86,7 @@ class IConfigRepository @Inject constructor(
             configSharedPreferencesDatasource.setStatusSend(statusSend).getOrThrow()
         }
 
-    override fun getStatusSend(): Flow<StatusSend> {
+    override fun getStatusSend(): Flow<StatusSend> =
         configSharedPreferencesDatasource.getStatusSend()
-    }
 
 }

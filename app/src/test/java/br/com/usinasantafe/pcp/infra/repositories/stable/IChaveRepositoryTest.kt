@@ -46,12 +46,12 @@ class IChaveRepositoryTest {
             )
             val result = repository.addAll(entityList)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IChaveRepository.addAll -> Unknown Error"
+                "IChaveRepository.addAll",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -75,16 +75,16 @@ class IChaveRepositoryTest {
             whenever(
                 chaveRoomDatasource.addAll(roomModelList)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.addAll(entityList)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result,
-                Result.success(true)
+                Result.success(Unit),
+                result
             )
         }
 
@@ -100,12 +100,12 @@ class IChaveRepositoryTest {
             )
             val result = repository.deleteAll()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IChaveRepository.deleteAll -> Unknown Error"
+                "IChaveRepository.deleteAll",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -115,16 +115,16 @@ class IChaveRepositoryTest {
             whenever(
                 chaveRoomDatasource.deleteAll()
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.deleteAll()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result,
-                Result.success(true)
+                Result.success(Unit),
+                result
             )
         }
 
@@ -140,12 +140,12 @@ class IChaveRepositoryTest {
             )
             val result = repository.listAll("token")
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IChaveRepository.recoverAll -> Unknown Error"
+                "IChaveRepository.listAll",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -175,12 +175,12 @@ class IChaveRepositoryTest {
             )
             val result = repository.listAll("token")
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result,
-                Result.success(entityList)
+                Result.success(entityList),
+                result
             )
         }
 
@@ -196,12 +196,12 @@ class IChaveRepositoryTest {
             )
             val result = repository.get(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IChaveRepository.get -> Unknown Error"
+                "IChaveRepository.get",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -217,12 +217,12 @@ class IChaveRepositoryTest {
             )
             val result = repository.listAll()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IChaveRepository.listAll -> Unknown Error"
+                "IChaveRepository.listAll",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -244,22 +244,22 @@ class IChaveRepositoryTest {
             )
             val result = repository.listAll()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val list = result.getOrNull()!!
             assertEquals(
-                list.size,
-                1
+                1,
+                list.size
             )
             val entity = list[0]
             assertEquals(
-                entity.idChave,
-                1
+                1,
+                entity.idChave
             )
             assertEquals(
-                entity.descrChave,
-                "01 - TI"
+                "01 - TI",
+                entity.descrChave
             )
         }
 }

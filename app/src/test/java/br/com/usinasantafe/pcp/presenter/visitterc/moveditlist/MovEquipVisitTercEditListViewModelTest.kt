@@ -1,10 +1,9 @@
-package br.com.usinasantafe.pcp.presenter.visitterc.moveditlist
+package br.com.usinasantafe.pcp.presenter.view.veiculoVisitTerc.moveditlist
 
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure // <<<--- IMPORT ADICIONADO
+import br.com.usinasantafe.pcp.utils.resultFailure // <<<--- IMPORT ADICIONADO
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.CloseAllMovVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.GetMovEquipVisitTercOpenList
-import br.com.usinasantafe.pcp.presenter.visitterc.model.MovEquipVisitTercModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
@@ -13,6 +12,7 @@ import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
 
+import br.com.usinasantafe.pcp.presenter.model.*
 @ExperimentalCoroutinesApi
 class MovEquipVisitTercEditListViewModelTest {
 
@@ -43,24 +43,24 @@ class MovEquipVisitTercEditListViewModelTest {
         )
         val viewModel = getViewModel()
 
-        viewModel.recoverMovEquipEditList()
+        viewModel.recover()
         val state = viewModel.uiState.value // PADRONIZADO: Pegar o state para asserts
 
-        assertEquals( // actual, expected (boolean)
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // actual, expected (boolean)
+            state.status.flagDialog
         )
         assertEquals( // expected, actual (string multi-linha) - Formato da mensagem padronizado
             "MovEquipVisitTercEditListViewModel.recoverMovEquipEditList -> GetMovEquipVisitTercOpenList -> java.lang.Exception", // PADRONIZADO: Formato da mensagem
-            state.failure
+            state.status.failure
         )
-        assertEquals( // actual, expected (list) - Lista deve estar vazia
-            state.movEquipVisitTercModelList,
-            emptyList<MovEquipVisitTercModel>()
+        assertEquals( emptyList<MovEquipVisitTercModel>(),
+            // actual, expected (list) - Lista deve estar vazia
+            state.list
         )
-        assertEquals( // actual, expected (boolean)
-            state.flagCloseAllMov,
-            false // Ação de fechar não foi chamada/sucedida
+        assertEquals( false, // Ação de fechar não foi chamada/sucedida
+            // actual, expected (boolean)
+            state.flagCloseAllMov
         )
     }
 
@@ -82,20 +82,20 @@ class MovEquipVisitTercEditListViewModelTest {
             Result.success(expectedList)
         )
         val viewModel = getViewModel()
-        viewModel.recoverMovEquipEditList()
+        viewModel.recover()
         val state = viewModel.uiState.value
 
         assertEquals(
             expectedList,
-            state.movEquipVisitTercModelList
+            state.list
         )
         assertEquals(
-            state.flagDialog,
-            false
+            false,
+            state.status.flagDialog
         )
         assertEquals(
-            state.flagCloseAllMov,
-            false
+            false,
+            state.flagCloseAllMov
         )
     }
 
@@ -112,21 +112,21 @@ class MovEquipVisitTercEditListViewModelTest {
         )
         val viewModel = getViewModel()
 
-        viewModel.closeAllMov()
+        viewModel.onCloseAllMov()
         val state = viewModel.uiState.value
 
         assertEquals(
-            state.flagDialog,
-            true
+            true,
+            state.status.flagDialog
         )
         assertEquals(
             "MovEquipVisitTercEditListViewModel.closeAllMov -> CloseAllMovVisitTerc -> java.lang.Exception", // PADRONIZADO: Formato da mensagem
-            state.failure
+            state.status.failure
         )
         // PADRONIZADO: Verificar outros estados relevantes
-        assertEquals( // actual, expected (boolean)
-            state.flagCloseAllMov,
-            false // Ação de fechar falhou
+        assertEquals( false, // Ação de fechar falhou
+            // actual, expected (boolean)
+            state.flagCloseAllMov
         )
         // A lista pode ou não ter sido carregada antes, então não verificamos aqui
     }
@@ -138,24 +138,24 @@ class MovEquipVisitTercEditListViewModelTest {
         whenever(
             closeAllMovVisitTerc()
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         // PADRONIZADO: Usando getViewModel
         val viewModel = getViewModel()
 
         // Act
-        viewModel.closeAllMov()
+        viewModel.onCloseAllMov()
         val state = viewModel.uiState.value // PADRONIZADO: Pegar o state para asserts
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
-        assertEquals( // actual, expected (boolean)
-            state.flagCloseAllMov,
-            true // Ação de fechar sucedeu
+        assertEquals( true, // Ação de fechar sucedeu
+            // actual, expected (boolean)
+            state.flagCloseAllMov
         )
-        assertEquals( // actual, expected (boolean) - Verificação de ausência de erro
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Verificação de ausência de erro
+            state.status.flagDialog
         )
         
         // A lista pode ou não ter sido carregada antes, então não verificamos aqui

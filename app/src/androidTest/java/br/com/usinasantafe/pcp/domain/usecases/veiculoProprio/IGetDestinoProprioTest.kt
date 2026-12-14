@@ -1,7 +1,11 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioRoomModel
 import br.com.usinasantafe.pcp.lib.StatusData
 import br.com.usinasantafe.pcp.lib.StatusSend
@@ -12,25 +16,23 @@ import org.junit.Assert.*
 import org.junit.Before
 
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class IGetDestinoProprioTest: KoinTest {
+@HiltAndroidTest
+class IGetDestinoProprioTest {
 
-    private val getDestinoProprio: GetDestinoProprio by inject()
-    private val movEquipProprioDao: MovEquipProprioDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var getDestinoProprio: GetDestinoProprio
+    @Inject
+    lateinit var movEquipProprioDao: MovEquipProprioDao
+
+    
 
     @Test
     fun check_return_success_if_get_destino_execute_successfully() = runTest {
@@ -52,12 +54,15 @@ class IGetDestinoProprioTest: KoinTest {
         )
         val result = getDestinoProprio(id = 1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            "TESTE DESTINO"
+            "TESTE DESTINO",
+            result.getOrNull()!!
         )
     }
 }
+
+
+

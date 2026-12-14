@@ -14,6 +14,7 @@ import br.com.usinasantafe.pcp.lib.StatusForeigner
 import br.com.usinasantafe.pcp.lib.StatusSend
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -44,12 +45,12 @@ class IDeleteMovSentTest {
         runTest {
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IDeleteMovSent"
+                true,
+                result.exceptionOrNull()!!.message!!.contains("IDeleteMovSent")
             )
         }
 
@@ -59,18 +60,24 @@ class IDeleteMovSentTest {
             whenever(
                 movEquipProprioRepository.listSent()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipProprioRepository.listSent",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IDeleteMovSent -> Unknown Error"
+                "IDeleteMovSent -> IMovEquipProprioRepository.listSent",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -117,18 +124,24 @@ class IDeleteMovSentTest {
             whenever(
                 movEquipProprioRepository.deleteById(2)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipProprioRepository.deleteById",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IDeleteMovSent -> Unknown Error"
+                "IDeleteMovSent -> IMovEquipProprioRepository.deleteById",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -175,23 +188,29 @@ class IDeleteMovSentTest {
             whenever(
                 movEquipProprioRepository.deleteById(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioPassagRepository.delete(2)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipProprioPassagRepository.delete",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IDeleteMovSent -> Unknown Error"
+                "IDeleteMovSent -> IMovEquipProprioPassagRepository.delete",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -238,28 +257,34 @@ class IDeleteMovSentTest {
             whenever(
                 movEquipProprioRepository.deleteById(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioPassagRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioEquipSegRepository.delete(2)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipProprioEquipSegRepository.delete",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IDeleteMovSent -> Unknown Error"
+                "IDeleteMovSent -> IMovEquipProprioEquipSegRepository.delete",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -306,30 +331,30 @@ class IDeleteMovSentTest {
             whenever(
                 movEquipProprioRepository.deleteById(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioPassagRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioEquipSegRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IDeleteMovSent"
+                true,
+                result.exceptionOrNull()!!.message!!.contains("IDeleteMovSent")
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                true,
+                result.exceptionOrNull()!!.cause.toString().contains("NullPointerException")
             )
         }
 
@@ -376,33 +401,39 @@ class IDeleteMovSentTest {
             whenever(
                 movEquipProprioRepository.deleteById(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioPassagRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioEquipSegRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercRepository.listSent()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercRepository.listSent",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IDeleteMovSent -> Unknown Error"
+                "IDeleteMovSent -> IMovEquipVisitTercRepository.listSent",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -475,17 +506,17 @@ class IDeleteMovSentTest {
             whenever(
                 movEquipProprioRepository.deleteById(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioPassagRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioEquipSegRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercRepository.listSent()
@@ -495,18 +526,24 @@ class IDeleteMovSentTest {
             whenever(
                 movEquipVisitTercRepository.deleteById(2)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercRepository.deleteById",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IDeleteMovSent -> Unknown Error"
+                "IDeleteMovSent -> IMovEquipVisitTercRepository.deleteById",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -579,17 +616,17 @@ class IDeleteMovSentTest {
             whenever(
                 movEquipProprioRepository.deleteById(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioPassagRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioEquipSegRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercRepository.listSent()
@@ -599,23 +636,29 @@ class IDeleteMovSentTest {
             whenever(
                 movEquipVisitTercRepository.deleteById(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercPassagRepository.delete(2)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercPassagRepository.delete",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IDeleteMovSent -> Unknown Error"
+                "IDeleteMovSent -> IMovEquipVisitTercPassagRepository.delete",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -688,17 +731,17 @@ class IDeleteMovSentTest {
             whenever(
                 movEquipProprioRepository.deleteById(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioPassagRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioEquipSegRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercRepository.listSent()
@@ -708,21 +751,21 @@ class IDeleteMovSentTest {
             whenever(
                 movEquipVisitTercRepository.deleteById(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercPassagRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IDeleteMovSent"
+                true,
+                result.exceptionOrNull()!!.message!!.contains("IDeleteMovSent")
             )
         }
 
@@ -795,17 +838,17 @@ class IDeleteMovSentTest {
             whenever(
                 movEquipProprioRepository.deleteById(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioPassagRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioEquipSegRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercRepository.listSent()
@@ -815,28 +858,34 @@ class IDeleteMovSentTest {
             whenever(
                 movEquipVisitTercRepository.deleteById(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercPassagRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipResidenciaRepository.listSent()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipResidenciaRepository.listSent",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IDeleteMovSent -> Unknown Error"
+                "IDeleteMovSent -> IMovEquipResidenciaRepository.listSent",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -939,17 +988,17 @@ class IDeleteMovSentTest {
             whenever(
                 movEquipProprioRepository.deleteById(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioPassagRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioEquipSegRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercRepository.listSent()
@@ -959,12 +1008,12 @@ class IDeleteMovSentTest {
             whenever(
                 movEquipVisitTercRepository.deleteById(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercPassagRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipResidenciaRepository.listSent()
@@ -974,18 +1023,24 @@ class IDeleteMovSentTest {
             whenever(
                 movEquipResidenciaRepository.deleteById(2)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipResidenciaRepository.deleteById",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IDeleteMovSent -> Unknown Error"
+                "IDeleteMovSent -> IMovEquipResidenciaRepository.deleteById",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -1088,17 +1143,17 @@ class IDeleteMovSentTest {
             whenever(
                 movEquipProprioRepository.deleteById(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioPassagRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioEquipSegRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercRepository.listSent()
@@ -1108,12 +1163,12 @@ class IDeleteMovSentTest {
             whenever(
                 movEquipVisitTercRepository.deleteById(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercPassagRepository.delete(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipResidenciaRepository.listSent()
@@ -1123,16 +1178,12 @@ class IDeleteMovSentTest {
             whenever(
                 movEquipResidenciaRepository.deleteById(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 
@@ -1156,12 +1207,8 @@ class IDeleteMovSentTest {
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 }

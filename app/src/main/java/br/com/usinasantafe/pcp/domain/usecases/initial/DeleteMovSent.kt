@@ -1,17 +1,20 @@
 package br.com.usinasantafe.pcp.domain.usecases.initial
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioEquipSegRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioPassagRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipResidenciaRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercPassagRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
+import br.com.usinasantafe.pcp.utils.EmptyResult
+import br.com.usinasantafe.pcp.utils.call
 import br.com.usinasantafe.pcp.utils.dateToDelete
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
+import br.com.usinasantafe.pcp.utils.required
 import javax.inject.Inject
 
 interface DeleteMovSent {
-    suspend operator fun invoke(): Result<Boolean>
+    suspend operator fun invoke(): EmptyResult
 }
 
 class IDeleteMovSent @Inject constructor(
@@ -23,116 +26,35 @@ class IDeleteMovSent @Inject constructor(
     private val movEquipResidenciaRepository: MovEquipResidenciaRepository,
 ): DeleteMovSent {
 
-    override suspend fun invoke(): Result<Boolean> {
-        try {
-            val resultMovProprioList = movEquipProprioRepository.listSent()
-            if (resultMovProprioList.isFailure) {
-                val e = resultMovProprioList.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IDeleteMovSent",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val movProprioList = resultMovProprioList.getOrNull()!!
+    override suspend fun invoke(): EmptyResult =
+        call(getClassAndMethod()) {
+            val movProprioList = movEquipProprioRepository.listSent().getOrThrow()
             for(movProprio in movProprioList){
-                if(movProprio.dthrMovEquipProprio <
-                    dateToDelete()){
-                    val resultDelMovProprioPassag =
-                        movEquipProprioPassagRepository.delete(movProprio.idMovEquipProprio!!)
-                    if (resultDelMovProprioPassag.isFailure) {
-                        val e = resultDelMovProprioPassag.exceptionOrNull()!!
-                        return resultFailure(
-                            context = "IDeleteMovSent",
-                            message = e.message,
-                cause = e.cause
-            )
-                    }
-                    val resultDelMovProprioEquipSeg =
-                        movEquipProprioEquipSegRepository.delete(movProprio.idMovEquipProprio!!)
-                    if (resultDelMovProprioEquipSeg.isFailure) {
-                        val e = resultDelMovProprioEquipSeg.exceptionOrNull()!!
-                        return resultFailure(
-                            context = "IDeleteMovSent",
-                            message = e.message,
-                cause = e.cause
-            )
-                    }
-                    val resultDelMovProprio =
-                        movEquipProprioRepository.deleteById(movProprio.idMovEquipProprio!!)
-                    if (resultDelMovProprio.isFailure) {
-                        val e = resultDelMovProprio.exceptionOrNull()!!
-                        return resultFailure(
-                            context = "IDeleteMovSent",
-                            message = e.message,
-                cause = e.cause
-            )
-                    }
+                val dthr = movProprio::dthrMovEquipProprio.required()
+                if(dthr < dateToDelete()){
+                    val idMov = movProprio::idMovEquipProprio.required()
+                    movEquipProprioPassagRepository.delete(idMov).getOrThrow()
+                    movEquipProprioEquipSegRepository.delete(idMov).getOrThrow()
+                    movEquipProprioRepository.deleteById(idMov).getOrThrow()
                 }
             }
-            val resultMovVisitTercList = movEquipVisitTercRepository.listSent()
-            if (resultMovVisitTercList.isFailure) {
-                val e = resultMovVisitTercList.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IDeleteMovSent",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val movVisitTercList = resultMovVisitTercList.getOrNull()!!
+            val movVisitTercList = movEquipVisitTercRepository.listSent().getOrThrow()
             for(movVisitTerc in movVisitTercList){
-                if(movVisitTerc.dthrMovEquipVisitTerc < dateToDelete()){
-                    val resultDelMovVisitTerc = movEquipVisitTercRepository.deleteById(movVisitTerc.idMovEquipVisitTerc!!)
-                    if (resultDelMovVisitTerc.isFailure) {
-                        val e = resultDelMovVisitTerc.exceptionOrNull()!!
-                        return resultFailure(
-                            context = "IDeleteMovSent",
-                            message = e.message,
-                cause = e.cause
-            )
-                    }
-                    val resultDelMovVisitTercPassag = movEquipVisitTercPassagRepository.delete(movVisitTerc.idMovEquipVisitTerc!!)
-                    if (resultDelMovVisitTercPassag.isFailure) {
-                        val e = resultDelMovVisitTercPassag.exceptionOrNull()!!
-                        return resultFailure(
-                            context = "IDeleteMovSent",
-                            message = e.message,
-                cause = e.cause
-            )
-                    }
+                val dthr = movVisitTerc::dthrMovEquipVisitTerc.required()
+                if(dthr < dateToDelete()){
+                    val idMov = movVisitTerc::idMovEquipVisitTerc.required()
+                    movEquipVisitTercRepository.deleteById(idMov).getOrThrow()
+                    movEquipVisitTercPassagRepository.delete(idMov).getOrThrow()
                 }
             }
-            val resultMovResidenciaList = movEquipResidenciaRepository.listSent()
-            if (resultMovResidenciaList.isFailure) {
-                val e = resultMovResidenciaList.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IDeleteMovSent",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val movResidenciaList = resultMovResidenciaList.getOrNull()!!
+            val movResidenciaList = movEquipResidenciaRepository.listSent().getOrThrow()
             for(movResidencia in movResidenciaList){
-                if(movResidencia.dthrMovEquipResidencia < dateToDelete()){
-                    val resultDelMovResidencia = movEquipResidenciaRepository.deleteById(movResidencia.idMovEquipResidencia!!)
-                    if (resultDelMovResidencia.isFailure) {
-                        val e = resultDelMovResidencia.exceptionOrNull()!!
-                        return resultFailure(
-                            context = "IDeleteMovSent",
-                            message = e.message,
-                cause = e.cause
-            )
-                    }
+                val dthr = movResidencia::dthrMovEquipResidencia.required()
+                if(dthr < dateToDelete()){
+                    val idMov = movResidencia::idMovEquipResidencia.required()
+                    movEquipResidenciaRepository.deleteById(idMov).getOrThrow()
                 }
             }
-            return Result.success(true)
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "IDeleteMovSent",
-                message = "-",
-                cause = e
-            )
         }
-    }
 
 }

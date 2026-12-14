@@ -1,9 +1,13 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.stable.EquipDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioEquipSegDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipProprioEquipSegSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipProprioSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.stable.EquipRoomModel
@@ -18,29 +22,31 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class ISetIdEquipProprioTest: KoinTest {
+@HiltAndroidTest
+class ISetIdEquipProprioTest {
 
-    private val usecase: SetIdEquipProprio by inject()
-    private val movEquipProprioSharedPreferencesDatasource: MovEquipProprioSharedPreferencesDatasource by inject()
-    private val movEquipProprioEquipSegSharedPreferencesDatasource: MovEquipProprioEquipSegSharedPreferencesDatasource by inject()
-    private val equipDAO: EquipDao by inject()
-    private val movEquipProprioDao: MovEquipProprioDao by inject()
-    private val movEquipProprioEquipSegDao: MovEquipProprioEquipSegDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("/").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: SetIdEquipProprio
+    @Inject
+    lateinit var movEquipProprioSharedPreferencesDatasource: MovEquipProprioSharedPreferencesDatasource
+    @Inject
+    lateinit var movEquipProprioEquipSegSharedPreferencesDatasource: MovEquipProprioEquipSegSharedPreferencesDatasource
+    @Inject
+    lateinit var equipDAO: EquipDao
+    @Inject
+    lateinit var movEquipProprioDao: MovEquipProprioDao
+    @Inject
+    lateinit var movEquipProprioEquipSegDao: MovEquipProprioEquipSegDao
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data_in_mov_equip_proprio_internal_flowapp_add() = runTest {
@@ -56,8 +62,8 @@ class ISetIdEquipProprioTest: KoinTest {
             exception
         }
         assertEquals(
-            exception,
-            null
+            null,
+            exception
         )
     }
 
@@ -75,8 +81,8 @@ class ISetIdEquipProprioTest: KoinTest {
             exception
         }
         assertEquals(
-            exception,
-            null
+            null,
+            exception
         )
     }
 
@@ -90,16 +96,16 @@ class ISetIdEquipProprioTest: KoinTest {
             id = 0
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ISetIdEquipProprio -> IEquipRepository.getId"
+            "ISetIdEquipProprio -> IEquipRepository.getId",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.Exception: Id is 0"
+            "java.lang.Exception: Id is 0",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -128,16 +134,16 @@ class ISetIdEquipProprioTest: KoinTest {
             id = 1
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ISetIdEquipProprio -> IEquipRepository.getId"
+            "ISetIdEquipProprio -> IEquipRepository.getId",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.Exception: Id is 0"
+            "java.lang.Exception: Id is 0",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -160,17 +166,17 @@ class ISetIdEquipProprioTest: KoinTest {
             id = 0
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
         val resultMov = movEquipProprioSharedPreferencesDatasource.get()
         assertEquals(
-            resultMov.getOrNull()!!.idEquipMovEquipProprio,
-            10
+            10,
+            resultMov.getOrNull()!!.idEquipMovEquipProprio
         )
     }
 
@@ -208,21 +214,21 @@ class ISetIdEquipProprioTest: KoinTest {
             id = 1
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
         val resultMov = movEquipProprioDao.getById(1)
         assertEquals(
-            resultMov.idEquipMovEquipProprio,
-            10
+            10,
+            resultMov.idEquipMovEquipProprio
         )
         assertEquals(
-            resultMov.statusSendMovEquipProprio,
-            StatusSend.SEND
+            StatusSend.SEND,
+            resultMov.statusSendMovEquipProprio
         )
     }
 
@@ -244,17 +250,17 @@ class ISetIdEquipProprioTest: KoinTest {
             id = 0
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
         val resultList = movEquipProprioEquipSegSharedPreferencesDatasource.list()
         assertEquals(
-            resultList.getOrNull()!![0],
-            10
+            10,
+            resultList.getOrNull()!![0]
         )
     }
 
@@ -292,22 +298,25 @@ class ISetIdEquipProprioTest: KoinTest {
             id = 1
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
         val resultList = movEquipProprioEquipSegDao.listById(1)
         assertEquals(
-            resultList[0].idEquip,
-            10
+            10,
+            resultList[0].idEquip
         )
         val resultMov = movEquipProprioDao.getById(1)
         assertEquals(
-            resultMov.statusSendMovEquipProprio,
-            StatusSend.SEND
+            StatusSend.SEND,
+            resultMov.statusSendMovEquipProprio
         )
     }
 }
+
+
+

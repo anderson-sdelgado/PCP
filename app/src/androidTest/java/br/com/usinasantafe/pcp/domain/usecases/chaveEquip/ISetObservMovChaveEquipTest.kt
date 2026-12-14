@@ -1,9 +1,14 @@
-package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
+﻿package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovChaveEquipDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovChaveEquipSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveEquipRoomModel
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.MovChaveEquipSharedPreferencesModel
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.StatusData
 import br.com.usinasantafe.pcp.lib.StatusForeigner
@@ -13,29 +18,27 @@ import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import java.util.Date
 import kotlin.test.assertEquals
 
-class ISetObservMovChaveEquipTest: KoinTest {
+@HiltAndroidTest
+class ISetObservMovChaveEquipTest {
 
-    private val usecase: SetObservMovChaveEquip by inject()
-    private val movChaveEquipSharedPreferencesDatasource:
-            MovChaveEquipSharedPreferencesDatasource by inject()
-    private val movChavEquipeDao: MovChaveEquipDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: SetObservMovChaveEquip
+    @Inject
+    lateinit var movChaveEquipSharedPreferencesDatasource: MovChaveEquipSharedPreferencesDatasource
+    @Inject
+    lateinit var movChavEquipeDao: MovChaveEquipDao
+
+    
 
     @Test
     fun check_return_failure_if_not_have_started_mov_chave_equip_shared_preference_add() =
@@ -46,32 +49,32 @@ class ISetObservMovChaveEquipTest: KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetObservMovChaveEquip -> IMovChaveEquipRepository.setObserv -> IMovChaveEquipSharedPreferencesDatasource.get"
+                "ISetObservMovChaveEquip -> IMovChaveEquipRepository.setObserv -> IMovChaveEquipSharedPreferencesDatasource.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
     @Test
     fun check_return_true_and_data_returned_add() =
         runTest {
-            movChaveEquipSharedPreferencesDatasource.start()
+            movChaveEquipSharedPreferencesDatasource.save(MovChaveEquipSharedPreferencesModel())
             val resultGetBefore = movChaveEquipSharedPreferencesDatasource.get()
             assertEquals(
-                resultGetBefore.isSuccess,
-                true
+                true,
+                resultGetBefore.isSuccess
             )
             val modelBefore = resultGetBefore.getOrNull()
             assertEquals(
-                modelBefore!!.observMovChaveEquip,
-                null
+                null,
+                modelBefore!!.observMovChaveEquip
             )
             val result = usecase(
                 observ = "Teste",
@@ -79,18 +82,18 @@ class ISetObservMovChaveEquipTest: KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val resultGetAfter = movChaveEquipSharedPreferencesDatasource.get()
             assertEquals(
-                resultGetAfter.isSuccess,
-                true
+                true,
+                resultGetAfter.isSuccess
             )
             val movChave = resultGetAfter.getOrNull()!!
             assertEquals(
-                movChave.observMovChaveEquip,
-                "Teste"
+                "Teste",
+                movChave.observMovChaveEquip
             )
         }
 
@@ -103,16 +106,16 @@ class ISetObservMovChaveEquipTest: KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetObservMovChaveEquip -> IMovChaveEquipRepository.setObserv -> IMovChaveEquipRoomDatasource.setObserv"
+                "ISetObservMovChaveEquip -> IMovChaveEquipRepository.setObserv -> IMovChaveEquipRoomDatasource.setObserv",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException: Attempt to invoke virtual method 'void br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveEquipRoomModel.setObservMovChaveEquip(java.lang.String)' on a null object reference"
+                "java.lang.NullPointerException: Attempt to invoke virtual method 'void br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveEquipRoomModel.setObservMovChaveEquip(java.lang.String)' on a null object reference",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -137,13 +140,13 @@ class ISetObservMovChaveEquipTest: KoinTest {
             )
             val listRoomBefore = movChavEquipeDao.listByStatusData(StatusData.OPEN)
             assertEquals(
-                listRoomBefore.size,
-                1
+                1,
+                listRoomBefore.size
             )
             val entityRoomBefore = listRoomBefore[0]
             assertEquals(
-                entityRoomBefore.observMovChaveEquip,
-                "OBSERV"
+                "OBSERV",
+                entityRoomBefore.observMovChaveEquip
             )
             val result = usecase(
                 observ = "OBSERV TESTE",
@@ -151,19 +154,22 @@ class ISetObservMovChaveEquipTest: KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val listRoomAfter = movChavEquipeDao.listByStatusData(StatusData.OPEN)
             assertEquals(
-                listRoomAfter.size,
-                1
+                1,
+                listRoomAfter.size
             )
             val entityRoomAfter = listRoomAfter[0]
             assertEquals(
-                entityRoomAfter.observMovChaveEquip,
-                "OBSERV TESTE"
+                "OBSERV TESTE",
+                entityRoomAfter.observMovChaveEquip
             )
         }
 
 }
+
+
+

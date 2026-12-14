@@ -1,8 +1,9 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface GetTypeMov {
@@ -13,17 +14,9 @@ class IGetTypeMov @Inject constructor(
     private val movEquipProprioRepository: MovEquipProprioRepository,
 ) : GetTypeMov {
 
-    override suspend fun invoke(): Result<TypeMovEquip> {
-        val result = movEquipProprioRepository.getTipoMovById()
-        if (result.isFailure) {
-            val e = result.exceptionOrNull()!!
-            return resultFailure(
-                context = "IGetObservProprio",
-                message = e.message,
-                cause = e.cause
-            )
+    override suspend fun invoke(): Result<TypeMovEquip> =
+        call(getClassAndMethod()) {
+            movEquipProprioRepository.getTipoMovById().getOrThrow()
         }
-        return result
-    }
 
 }

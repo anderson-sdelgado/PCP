@@ -1,7 +1,8 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface CheckSendMovVisitTerc {
@@ -12,17 +13,9 @@ class ICheckSendMovVisitTerc @Inject constructor(
     private val movEquipVisitTercRepository: MovEquipVisitTercRepository
 ): CheckSendMovVisitTerc {
 
-    override suspend fun invoke(): Result<Boolean> {
-        val result = movEquipVisitTercRepository.hasSend()
-        if (result.isFailure) {
-            val e = result.exceptionOrNull()!!
-            return resultFailure(
-                context = "ICheckSendMovResidencia",
-                message = e.message,
-                cause = e.cause
-            )
+    override suspend fun invoke(): Result<Boolean> =
+        call(getClassAndMethod()) {
+            movEquipVisitTercRepository.hasSend().getOrThrow()
         }
-        return result
-    }
 
 }

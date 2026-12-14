@@ -1,6 +1,6 @@
-package br.com.usinasantafe.pcp.utils
+﻿package br.com.usinasantafe.pcp.utils
 
-import br.com.usinasantafe.pcp.resultTokenRetrofit
+import br.com.usinasantafe.pcp._e2e_.resultTokenRetrofit
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.RecordedRequest
@@ -32,3 +32,5 @@ val dispatcherSuccessFunctional: Dispatcher = object : Dispatcher() {
         return MockResponse().setResponseCode(404)
     }
 }
+
+

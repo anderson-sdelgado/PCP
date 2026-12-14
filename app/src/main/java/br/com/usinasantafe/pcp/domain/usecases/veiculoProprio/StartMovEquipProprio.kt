@@ -1,14 +1,16 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioPassagRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioEquipSegRepository
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
+import br.com.usinasantafe.pcp.utils.EmptyResult
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface StartMovEquipProprio {
-    suspend operator fun invoke(typeMov: TypeMovEquip): Result<Boolean>
+    suspend operator fun invoke(typeMov: TypeMovEquip): EmptyResult
 }
 
 class IStartMovEquipProprio @Inject constructor(
@@ -17,43 +19,11 @@ class IStartMovEquipProprio @Inject constructor(
     private val movEquipProprioPassagRepository: MovEquipProprioPassagRepository
 ): StartMovEquipProprio {
 
-    override suspend fun invoke(typeMov: TypeMovEquip): Result<Boolean> {
-        try {
-            val resultStart = movEquipProprioRepository.start(typeMov)
-            if (resultStart.isFailure) {
-                val e = resultStart.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IStartMovEquipProprio",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val resultEquipSegClear = movEquipProprioEquipSegRepository.clean()
-            if (resultEquipSegClear.isFailure) {
-                val e = resultEquipSegClear.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IStartMovEquipProprio",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val resultPassagClear = movEquipProprioPassagRepository.clean()
-            if (resultPassagClear.isFailure) {
-                val e = resultPassagClear.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IStartMovEquipProprio",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            return Result.success(true)
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "IStartMovEquipProprio",
-                message = "-",
-                cause = e
-            )
+    override suspend fun invoke(typeMov: TypeMovEquip): EmptyResult =
+        call(getClassAndMethod()) {
+            movEquipProprioRepository.start(typeMov).getOrThrow()
+            movEquipProprioEquipSegRepository.clean().getOrThrow()
+            movEquipProprioPassagRepository.clean().getOrThrow()
         }
-    }
 
 }

@@ -9,6 +9,7 @@ import br.com.usinasantafe.pcp.lib.StatusForeigner
 import br.com.usinasantafe.pcp.lib.StatusSend
 import br.com.usinasantafe.pcp.lib.TypeMovKey
 import br.com.usinasantafe.pcp.lib.token
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.Mockito.mock
@@ -31,18 +32,24 @@ class ISendMovChaveEquipListTest {
             whenever(
                 movChaveEquipRepository.listSend()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveEquipRepository.listSend",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISendMovChaveEquipList -> Unknown Error"
+                "ISendMovChaveEquipList -> IMovChaveEquipRepository.listSend",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -75,18 +82,24 @@ class ISendMovChaveEquipListTest {
             whenever(
                 configRepository.getConfig()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IConfigRepository.getConfig",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISendMovChaveEquipList -> Unknown Error"
+                "ISendMovChaveEquipList -> IConfigRepository.getConfig",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -138,18 +151,24 @@ class ISendMovChaveEquipListTest {
                     )
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveEquipRepository.send",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISendMovChaveEquipList -> Unknown Error"
+                "ISendMovChaveEquipList -> IMovChaveEquipRepository.send",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -212,18 +231,18 @@ class ISendMovChaveEquipListTest {
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val listResult = result.getOrNull()!!
             assertEquals(
-                listResult.size,
-                1
+                1,
+                listResult.size
             )
             val entityResult = listResult[0]
             assertEquals(
-                entityResult.idMovChaveEquip,
-                1
+                1,
+                entityResult.idMovChaveEquip
             )
         }
 }

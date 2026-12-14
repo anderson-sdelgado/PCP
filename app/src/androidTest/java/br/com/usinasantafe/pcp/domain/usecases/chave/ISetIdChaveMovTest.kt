@@ -1,9 +1,14 @@
-package br.com.usinasantafe.pcp.domain.usecases.chave
+﻿package br.com.usinasantafe.pcp.domain.usecases.chave
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovChaveDao
 import br.com.usinasantafe.pcp.external.sharedpreferences.datasource.IMovChaveSharedPreferencesDatasource
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveRoomModel
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.MovChaveSharedPreferencesModel
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.StatusData
 import br.com.usinasantafe.pcp.lib.StatusForeigner
@@ -14,29 +19,27 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import java.util.Date
 import kotlin.test.assertEquals
 
-class ISetIdChaveMovTest: KoinTest {
+@HiltAndroidTest
+class ISetIdChaveMovTest {
 
-    private val usecase: SetIdChaveMovChave by inject()
-    private val movChaveSharedPreferencesDatasource:
-            IMovChaveSharedPreferencesDatasource by inject()
-    private val movChaveDao: MovChaveDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: SetIdChaveMovChave
+    @Inject
+    lateinit var movChaveSharedPreferencesDatasource: IMovChaveSharedPreferencesDatasource
+    @Inject
+    lateinit var movChaveDao: MovChaveDao
+
+    
 
     @Test
     fun check_return_failure_if_not_have_started_mov_chave_add() =
@@ -47,41 +50,41 @@ class ISetIdChaveMovTest: KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdChaveMovChave -> IMovChaveRepository.setIdChave -> IMovChaveSharedPreferencesDatasource.get"
+                "ISetIdChaveMovChave -> IMovChaveRepository.setIdChave -> IMovChaveSharedPreferencesDatasource.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause!!.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause!!.toString()
             )
         }
 
     @Test
     fun check_return_true_and_data_returned_add() =
         runTest {
-            movChaveSharedPreferencesDatasource.save()
+            movChaveSharedPreferencesDatasource.save(MovChaveSharedPreferencesModel())
             val result = usecase(
                 idChave = 1,
                 flowApp = FlowApp.ADD,
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val resultGet = movChaveSharedPreferencesDatasource.get()
             assertEquals(
-                resultGet.isSuccess,
-                true
+                true,
+                resultGet.isSuccess
             )
             val movChave = resultGet.getOrNull()!!
             assertEquals(
-                movChave.idChaveMovChave,
-                1
+                1,
+                movChave.idChaveMovChave
             )
         }
 
@@ -94,16 +97,16 @@ class ISetIdChaveMovTest: KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdChaveMovChave -> IMovChaveRepository.setIdChave -> IMovChaveRoomDatasource.setIdChave"
+                "ISetIdChaveMovChave -> IMovChaveRepository.setIdChave -> IMovChaveRoomDatasource.setIdChave",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause!!.toString(),
-                "java.lang.NullPointerException: Attempt to invoke virtual method 'void br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveRoomModel.setIdChaveMovChave(int)' on a null object reference"
+                "java.lang.NullPointerException: Attempt to invoke virtual method 'void br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveRoomModel.setIdChaveMovChave(int)' on a null object reference",
+                result.exceptionOrNull()!!.cause!!.toString()
             )
         }
 
@@ -127,8 +130,8 @@ class ISetIdChaveMovTest: KoinTest {
             movChaveDao.insert(roomModel)
             val modelBefore = movChaveDao.getById(1)
             Assert.assertEquals(
-                modelBefore.idChaveMovChave,
-                1
+                1,
+                modelBefore.idChaveMovChave
             )
             val result = usecase(
                 idChave = 2,
@@ -136,17 +139,17 @@ class ISetIdChaveMovTest: KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()
             )
             val modelAfter = movChaveDao.getById(1)
             Assert.assertEquals(
-                modelAfter.idChaveMovChave,
-                2
+                2,
+                modelAfter.idChaveMovChave
             )
         }
 }

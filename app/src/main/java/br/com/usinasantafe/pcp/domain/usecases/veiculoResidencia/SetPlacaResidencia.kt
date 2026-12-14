@@ -1,9 +1,11 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipResidenciaRepository
 import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
 import br.com.usinasantafe.pcp.lib.FlowApp
+import br.com.usinasantafe.pcp.utils.EmptyResult
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface SetPlacaResidencia {
@@ -11,7 +13,7 @@ interface SetPlacaResidencia {
         placa: String,
         flowApp: FlowApp,
         id: Int
-    ): Result<Boolean>
+    ): EmptyResult
 }
 
 class ISetPlacaResidencia @Inject constructor(
@@ -23,32 +25,15 @@ class ISetPlacaResidencia @Inject constructor(
         placa: String,
         flowApp: FlowApp,
         id: Int
-    ): Result<Boolean> {
-        try {
-            val result = movEquipResidenciaRepository.setPlaca(
+    ): EmptyResult =
+        call(getClassAndMethod()) {
+            movEquipResidenciaRepository.setPlaca(
                 placa = placa,
                 flowApp = flowApp,
                 id = id
-            )
-            if (result.isFailure) {
-                val e = result.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ISetPlacaResidencia",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
+            ).getOrThrow()
             if (flowApp == FlowApp.CHANGE)
                 startProcessSendData()
-            return result
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "ISetPlacaResidencia",
-                message = "-",
-                cause = e
-            )
         }
-
-    }
 
 }

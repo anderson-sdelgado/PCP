@@ -1,8 +1,10 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioPassagRepository
 import br.com.usinasantafe.pcp.lib.FlowApp
+import br.com.usinasantafe.pcp.utils.EmptyResult
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface DeletePassagColab {
@@ -10,7 +12,7 @@ interface DeletePassagColab {
         matricColab: Int,
         flowApp: FlowApp,
         id: Int
-    ): Result<Boolean>
+    ): EmptyResult
 }
 
 class IDeletePassagColab @Inject constructor(
@@ -21,21 +23,13 @@ class IDeletePassagColab @Inject constructor(
         matricColab: Int,
         flowApp: FlowApp,
         id: Int
-    ): Result<Boolean> {
-        val result = movEquipProprioPassagRepository.delete(
-            matricColab = matricColab,
-            flowApp = flowApp,
-            id = id
-        )
-        if (result.isFailure) {
-            val e = result.exceptionOrNull()!!
-            return resultFailure(
-                context = "IDeletePassagColab",
-                message = e.message,
-                cause = e.cause
-            )
+    ): EmptyResult =
+        call(getClassAndMethod()) {
+            movEquipProprioPassagRepository.delete(
+                matricColab = matricColab,
+                flowApp = flowApp,
+                id = id
+            ).getOrThrow()
         }
-        return result
-    }
 
 }

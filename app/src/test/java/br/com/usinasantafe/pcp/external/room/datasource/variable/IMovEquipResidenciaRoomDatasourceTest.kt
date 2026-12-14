@@ -49,8 +49,8 @@ class IMovEquipResidenciaRoomDatasourceTest {
             exception
         }
         assertEquals(
-            exception,
-            null
+            null,
+            exception
         )
     }
 
@@ -75,17 +75,17 @@ class IMovEquipResidenciaRoomDatasourceTest {
         )
         val result = datasource.listOpen()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         val model = result.getOrNull()!![0]
         assertEquals(
-            model.motoristaMovEquipResidencia,
-            "MOTORISTA TESTE"
+            "MOTORISTA TESTE",
+            model.motoristaMovEquipResidencia
         )
         assertEquals(
-            model.placaMovEquipResidencia,
-            "PLACA TESTE"
+            "PLACA TESTE",
+            model.placaMovEquipResidencia
         )
     }
 
@@ -110,22 +110,22 @@ class IMovEquipResidenciaRoomDatasourceTest {
         )
         val roomModelBefore = movEquipResidenciaDao.getById(1)
         assertEquals(
-            roomModelBefore.statusMovEquipResidencia,
-            StatusData.OPEN
+            StatusData.OPEN,
+            roomModelBefore.statusMovEquipResidencia
         )
         val result = datasource.setClose(1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
         val roomModelAfter = movEquipResidenciaDao.getById(1)
         assertEquals(
-            roomModelAfter.statusMovEquipResidencia,
-            StatusData.CLOSE
+            StatusData.CLOSE,
+            roomModelAfter.statusMovEquipResidencia
         )
     }
 
@@ -148,22 +148,22 @@ class IMovEquipResidenciaRoomDatasourceTest {
         val resultSave = datasource.save(movEquipResidenciaRoomModel)
         val id = resultSave.getOrNull()!!
         assertEquals(
-            id.toInt(),
-            1
+            1,
+            id.toInt()
         )
         val resultList = datasource.listOpen()
         assertEquals(
-            resultList.isSuccess,
-            true
+            true,
+            resultList.isSuccess
         )
         val model = resultList.getOrNull()!![0]
         assertEquals(
-            model.dthrMovEquipResidencia,
-            movEquipResidenciaRoomModel.dthrMovEquipResidencia
+            movEquipResidenciaRoomModel.dthrMovEquipResidencia,
+            model.dthrMovEquipResidencia
         )
         assertEquals(
-            model.placaMovEquipResidencia,
-            movEquipResidenciaRoomModel.placaMovEquipResidencia
+            movEquipResidenciaRoomModel.placaMovEquipResidencia,
+            model.placaMovEquipResidencia
         )
     }
 
@@ -177,8 +177,8 @@ class IMovEquipResidenciaRoomDatasourceTest {
             exception
         }
         assertEquals(
-            exception,
-            null
+            null,
+            exception
         )
     }
 
@@ -201,13 +201,13 @@ class IMovEquipResidenciaRoomDatasourceTest {
         datasource.save(movEquipResidenciaRoomModel)
         val result = datasource.get(1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         val roomModel = result.getOrNull()!!
         assertEquals(
-            roomModel.observMovEquipResidencia,
-            "OBSERV TESTE"
+            "OBSERV TESTE",
+            roomModel.observMovEquipResidencia
         )
     }
 
@@ -230,21 +230,21 @@ class IMovEquipResidenciaRoomDatasourceTest {
         datasource.save(movEquipResidenciaRoomModel)
         val result = datasource.setMotorista("MOTORISTA TESTE ALTERAR", 1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
         val roomModelAfter = movEquipResidenciaDao.getById(1)
         assertEquals(
-            roomModelAfter.motoristaMovEquipResidencia,
-            "MOTORISTA TESTE ALTERAR"
+            "MOTORISTA TESTE ALTERAR",
+            roomModelAfter.motoristaMovEquipResidencia
         )
         assertEquals(
-            roomModelAfter.statusSendMovEquipResidencia,
-            StatusSend.SEND
+            StatusSend.SEND,
+            roomModelAfter.statusSendMovEquipResidencia
         )
     }
 
@@ -267,21 +267,21 @@ class IMovEquipResidenciaRoomDatasourceTest {
         datasource.save(movEquipResidenciaRoomModel)
         val result = datasource.setObserv("OBSERV TESTE ALTERAR", 1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
         val roomModelAfter = movEquipResidenciaDao.getById(1)
         assertEquals(
-            roomModelAfter.observMovEquipResidencia,
-            "OBSERV TESTE ALTERAR"
+            "OBSERV TESTE ALTERAR",
+            roomModelAfter.observMovEquipResidencia
         )
         assertEquals(
-            roomModelAfter.statusSendMovEquipResidencia,
-            StatusSend.SEND
+            StatusSend.SEND,
+            roomModelAfter.statusSendMovEquipResidencia
         )
     }
 
@@ -304,21 +304,21 @@ class IMovEquipResidenciaRoomDatasourceTest {
         datasource.save(movEquipResidenciaRoomModel)
         val result = datasource.setObserv(null, 1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
         val roomModelAfter = movEquipResidenciaDao.getById(1)
         assertEquals(
-            roomModelAfter.observMovEquipResidencia,
-            null
+            null,
+            roomModelAfter.observMovEquipResidencia
         )
         assertEquals(
-            roomModelAfter.statusSendMovEquipResidencia,
-            StatusSend.SEND
+            StatusSend.SEND,
+            roomModelAfter.statusSendMovEquipResidencia
         )
     }
 
@@ -344,22 +344,22 @@ class IMovEquipResidenciaRoomDatasourceTest {
         )
         val roomModelBefore = movEquipResidenciaDao.getById(1)
         assertEquals(
-            roomModelBefore.statusMovEquipForeignerResidencia,
-            StatusForeigner.INSIDE
+            StatusForeigner.INSIDE,
+            roomModelBefore.statusMovEquipForeignerResidencia
         )
         val result = datasource.setOutside(1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
         val roomModelAfter = movEquipResidenciaDao.getById(1)
         assertEquals(
-            roomModelAfter.statusMovEquipForeignerResidencia,
-            StatusForeigner.OUTSIDE
+            StatusForeigner.OUTSIDE,
+            roomModelAfter.statusMovEquipForeignerResidencia
         )
     }
 
@@ -385,21 +385,21 @@ class IMovEquipResidenciaRoomDatasourceTest {
             1
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
         val roomModelAfter = movEquipResidenciaDao.getById(1)
         assertEquals(
-            roomModelAfter.placaMovEquipResidencia,
-            "PLACA TESTE ALTERAR"
+            "PLACA TESTE ALTERAR",
+            roomModelAfter.placaMovEquipResidencia
         )
         assertEquals(
-            roomModelAfter.statusSendMovEquipResidencia,
-            StatusSend.SEND
+            StatusSend.SEND,
+            roomModelAfter.statusSendMovEquipResidencia
         )
     }
 
@@ -422,21 +422,21 @@ class IMovEquipResidenciaRoomDatasourceTest {
         datasource.save(movEquipResidenciaRoomModel)
         val result = datasource.setVeiculo("VEICULO TESTE ALTERAR", 1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
         val roomModelAfter = movEquipResidenciaDao.getById(1)
         assertEquals(
-            roomModelAfter.veiculoMovEquipResidencia,
-            "VEICULO TESTE ALTERAR"
+            "VEICULO TESTE ALTERAR",
+            roomModelAfter.veiculoMovEquipResidencia
         )
         assertEquals(
-            roomModelAfter.statusSendMovEquipResidencia,
-            StatusSend.SEND
+            StatusSend.SEND,
+            roomModelAfter.statusSendMovEquipResidencia
         )
     }
 
@@ -460,12 +460,12 @@ class IMovEquipResidenciaRoomDatasourceTest {
             datasource.save(movEquipResidenciaRoomModel)
             val result = datasource.hasSend()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
         }
 
@@ -475,12 +475,12 @@ class IMovEquipResidenciaRoomDatasourceTest {
             val datasource = IMovEquipResidenciaRoomDatasource(movEquipResidenciaDao)
             val result = datasource.hasSend()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                false
+                false,
+                result.getOrNull()!!
             )
         }
 
@@ -503,22 +503,22 @@ class IMovEquipResidenciaRoomDatasourceTest {
         datasource.save(roomModel)
         val result = datasource.listSend()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         val list = result.getOrNull()!!
         assertEquals(
-            list.size,
-            1
+            1,
+            list.size
         )
         val entity = list[0]
         assertEquals(
-            entity.dthrMovEquipResidencia,
-            roomModel.dthrMovEquipResidencia
+            roomModel.dthrMovEquipResidencia,
+            entity.dthrMovEquipResidencia
         )
         assertEquals(
-            entity.motoristaMovEquipResidencia,
-            "MOTORISTA TESTE"
+            "MOTORISTA TESTE",
+            entity.motoristaMovEquipResidencia
         )
     }
 
@@ -541,13 +541,13 @@ class IMovEquipResidenciaRoomDatasourceTest {
         datasource.save(roomModel)
         val result = datasource.listSend()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         val list = result.getOrNull()!!
         assertEquals(
-            list.size,
-            0
+            0,
+            list.size
         )
     }
 
@@ -556,16 +556,16 @@ class IMovEquipResidenciaRoomDatasourceTest {
         val datasource = IMovEquipResidenciaRoomDatasource(movEquipResidenciaDao)
         val result = datasource.setSent(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IMovEquipResidenciaRoomDatasource.setSent"
+            "IMovEquipResidenciaRoomDatasource.setSent",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.NullPointerException: Cannot invoke \"br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipResidenciaRoomModel.setStatusSendMovEquipResidencia(br.com.usinasantafe.pcp.utils.StatusSend)\" because \"roomModel\" is null"
+            "java.lang.NullPointerException: Cannot invoke \"br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipResidenciaRoomModel.setStatusSendMovEquipResidencia(br.com.usinasantafe.pcp.utils.StatusSend)\" because \"roomModel\" is null",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -588,21 +588,21 @@ class IMovEquipResidenciaRoomDatasourceTest {
         datasource.save(roomModel)
         val result = datasource.setSent(1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
         val roomModelAfter = movEquipResidenciaDao.getById(1)
         assertEquals(
-            roomModelAfter.statusSendMovEquipResidencia,
-            StatusSend.SENT
+            StatusSend.SENT,
+            roomModelAfter.statusSendMovEquipResidencia
         )
         assertEquals(
-            roomModelAfter.observMovEquipResidencia,
-            "OBSERV TESTE"
+            "OBSERV TESTE",
+            roomModelAfter.observMovEquipResidencia
         )
     }
 
@@ -657,21 +657,21 @@ class IMovEquipResidenciaRoomDatasourceTest {
             val datasource = IMovEquipResidenciaRoomDatasource(movEquipResidenciaDao)
             val result = datasource.listSent()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val list = result.getOrNull()!!
             assertEquals(
-                list.size,
-                2
+                2,
+                list.size
             )
             assertEquals(
-                list[0].idMovEquipResidencia,
-                1
+                1,
+                list[0].idMovEquipResidencia
             )
             assertEquals(
-                list[1].idMovEquipResidencia,
-                2
+                2,
+                list[1].idMovEquipResidencia
             )
         }
 
@@ -709,24 +709,24 @@ class IMovEquipResidenciaRoomDatasourceTest {
             movEquipResidenciaDao.insert(roomModel1)
             movEquipResidenciaDao.insert(roomModel2)
             val datasource = IMovEquipResidenciaRoomDatasource(movEquipResidenciaDao)
-            val result = datasource.deleteById(roomModel1)
+            val result = datasource.deleteById(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val resultList = datasource.listSent()
             assertEquals(
-                resultList.isSuccess,
-                true
+                true,
+                resultList.isSuccess
             )
             val list = resultList.getOrNull()!!
             assertEquals(
-                list.size,
-                1
+                1,
+                list.size
             )
             assertEquals(
-                list[0].idMovEquipResidencia,
-                2
+                2,
+                list[0].idMovEquipResidencia
             )
         }
 
@@ -750,12 +750,12 @@ class IMovEquipResidenciaRoomDatasourceTest {
             datasource.save(movEquipResidenciaRoomModel)
             val result = datasource.hasOpen()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
         }
 
@@ -765,12 +765,12 @@ class IMovEquipResidenciaRoomDatasourceTest {
             val datasource = IMovEquipResidenciaRoomDatasource(movEquipResidenciaDao)
             val result = datasource.hasOpen()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                false
+                false,
+                result.getOrNull()!!
             )
         }
 

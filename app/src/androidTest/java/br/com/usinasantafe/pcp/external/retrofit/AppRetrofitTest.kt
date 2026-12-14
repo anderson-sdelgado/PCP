@@ -1,4 +1,4 @@
-package br.com.usinasantafe.pcp.external.retrofit
+﻿package br.com.usinasantafe.pcp.external.retrofit
 
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
@@ -24,6 +24,8 @@ fun provideRetrofitAndroidTest(baseTestApi: String): Retrofit = Retrofit.Builder
         .addConverterFactory(GsonConverterFactory.create())
         .client(provideHttpClient())
         .build()
+
+
 
 
 

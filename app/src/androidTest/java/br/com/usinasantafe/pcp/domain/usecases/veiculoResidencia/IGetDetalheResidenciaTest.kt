@@ -1,7 +1,11 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipResidenciaDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipResidenciaRoomModel
 import br.com.usinasantafe.pcp.lib.StatusData
 import br.com.usinasantafe.pcp.lib.StatusForeigner
@@ -12,41 +16,39 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class IGetDetalheResidenciaTest : KoinTest {
+@HiltAndroidTest
+class IGetDetalheResidenciaTest {
 
-    private val usecase: GetDetalheResidencia by inject()
-    private val movEquipResidenciaDao: MovEquipResidenciaDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("/").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: GetDetalheResidencia
+    @Inject
+    lateinit var movEquipResidenciaDao: MovEquipResidenciaDao
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data() =
         runTest {
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetDetalheResidencia -> IMovEquipResidenciaRepository.get"
+                "IGetDetalheResidencia -> IMovEquipResidenciaRepository.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -69,22 +71,25 @@ class IGetDetalheResidenciaTest : KoinTest {
             movEquipResidenciaDao.insert(roomModel)
             val result = usecase(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val entity = result.getOrNull()!!
             assertEquals(
-                entity.motorista,
-                "MOTORISTA TESTE"
+                "MOTORISTA TESTE",
+                entity.motorista
             )
             assertEquals(
-                entity.tipoMov,
-                "ENTRADA"
+                "ENTRADA",
+                entity.tipoMov
             )
             assertEquals(
-                entity.placa,
-                "PLACA TESTE"
+                "PLACA TESTE",
+                entity.placa
             )
         }
 
 }
+
+
+

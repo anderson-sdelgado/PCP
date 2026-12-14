@@ -1,10 +1,12 @@
 package br.com.usinasantafe.pcp.domain.usecases.initial
 
 import br.com.usinasantafe.pcp.domain.entities.stable.Fluxo
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.stable.FluxoRepository
 import br.com.usinasantafe.pcp.domain.repositories.stable.RLocalFluxoRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
+import br.com.usinasantafe.pcp.utils.required
 import javax.inject.Inject
 
 interface GetFlowList {
@@ -17,50 +19,15 @@ class IGetFlowList @Inject constructor(
     private val fluxoRepository: FluxoRepository
 ): GetFlowList {
 
-    override suspend fun invoke(): Result<List<Fluxo>> {
-        try {
-            val resultConfig = configRepository.getConfig()
-            if (resultConfig.isFailure) {
-                val e = resultConfig.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetFlowList",
-                    message = e.message,
-                    cause = e.cause
-                )
+    override suspend fun invoke(): Result<List<Fluxo>> =
+        call(getClassAndMethod()) {
+            val config = configRepository.getConfig().getOrThrow()
+            val rLocalFluxoList = rLocalFluxoRepository.listByIdLocal(
+                config::idLocal.required()
+            ).getOrThrow()
+            rLocalFluxoList.map {
+                fluxoRepository.getById(it.idFluxo).getOrThrow()
             }
-            val config = resultConfig.getOrNull()!!
-            val resultRLocalFluxo = rLocalFluxoRepository.listByIdLocal(
-                config.idLocal!!
-            )
-            if (resultRLocalFluxo.isFailure) {
-                val e = resultRLocalFluxo.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetFlowList",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val rLocalFluxoList = resultRLocalFluxo.getOrNull()!!
-            val fluxoList = rLocalFluxoList.map {
-                val resultFluxo = fluxoRepository.getById(it.idFluxo)
-                if (resultFluxo.isFailure) {
-                    val e = resultFluxo.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "IGetFlowList",
-                        message = e.message,
-                        cause = e.cause
-                    )
-                }
-                return@map resultFluxo.getOrNull()!!
-            }
-            return Result.success(fluxoList)
-        } catch (e: Exception){
-            return resultFailure(
-                context = "IGetFlowList",
-                message = "-",
-                cause = e
-            )
         }
-    }
 
 }

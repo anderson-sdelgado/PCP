@@ -98,7 +98,7 @@ class MenuApontViewModel @Inject constructor(
         runCatching {
             closeAllMov().getOrThrow()
         }
-            .onSuccess { updateState { copy(flagReturn = it, flagDialogCheck = false) }}
+            .onSuccess { updateState { copy(flagReturn = true, flagDialogCheck = false) }}
             .onFailureState(::updateState)
     }
 

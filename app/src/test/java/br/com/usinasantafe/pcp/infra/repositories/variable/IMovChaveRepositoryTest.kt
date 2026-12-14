@@ -46,12 +46,12 @@ class IMovChaveRepositoryTest {
             )
             val result = repository.listInside()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.listInside -> Unknown Error"
+                "IMovChaveRepository.listInside",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -82,26 +82,26 @@ class IMovChaveRepositoryTest {
             )
             val result = repository.listInside()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val entityList = result.getOrNull()!!
             assertEquals(
-                entityList.size,
-                1
+                1,
+                entityList.size
             )
             val entity = entityList[0]
             assertEquals(
-                entity.idMovChave,
-                1
+                1,
+                entity.idMovChave
             )
             assertEquals(
-                entity.matricVigiaMovChave,
-                19035
+                19035,
+                entity.matricVigiaMovChave
             )
             assertEquals(
-                entity.idLocalMovChave,
-                1
+                1,
+                entity.idLocalMovChave
             )
         }
 
@@ -121,12 +121,12 @@ class IMovChaveRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.setIdChave -> Unknown Error"
+                "IMovChaveRepository.setIdChave",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -136,7 +136,7 @@ class IMovChaveRepositoryTest {
             whenever(
                 movChaveSharedPreferencesDatasource.setIdChave(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.setIdChave(
                 idChave = 1,
@@ -144,12 +144,12 @@ class IMovChaveRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -169,12 +169,12 @@ class IMovChaveRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.setMatricColab -> Unknown Error"
+                "IMovChaveRepository.setMatricColab",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -184,7 +184,7 @@ class IMovChaveRepositoryTest {
             whenever(
                 movChaveSharedPreferencesDatasource.setMatricColab(19759)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.setMatricColab(
                 matricColab = 19759,
@@ -192,12 +192,12 @@ class IMovChaveRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -217,12 +217,12 @@ class IMovChaveRepositoryTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.setObserv -> Unknown Error"
+                "IMovChaveRepository.setObserv",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -232,7 +232,7 @@ class IMovChaveRepositoryTest {
             whenever(
                 movChaveSharedPreferencesDatasource.setObserv("OBSERV")
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.setObserv(
                 observ = "OBSERV",
@@ -240,12 +240,12 @@ class IMovChaveRepositoryTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -265,12 +265,12 @@ class IMovChaveRepositoryTest {
                 uuid = "UUID"
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.save -> Unknown Error"
+                "IMovChaveRepository.save",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -310,12 +310,12 @@ class IMovChaveRepositoryTest {
                 uuid = "UUID"
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.save -> Unknown Error"
+                "IMovChaveRepository.save",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -353,16 +353,16 @@ class IMovChaveRepositoryTest {
                 uuid = "UUID"
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.save"
+                "IMovChaveRepository.save -> Id is 0",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause!!.message,
-                "Id is 0"
+                "Id is 0",
+                result.exceptionOrNull()!!.cause!!.message
             )
         }
 
@@ -407,12 +407,12 @@ class IMovChaveRepositoryTest {
                 uuid = "UUID"
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.save -> Unknown Error"
+                "IMovChaveRepository.save",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -447,7 +447,7 @@ class IMovChaveRepositoryTest {
             whenever(
                 movChaveSharedPreferencesDatasource.clean()
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.save(
                 matricVigia = 19035,
@@ -455,12 +455,12 @@ class IMovChaveRepositoryTest {
                 uuid = "UUID"
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                1
+                1,
+                result.getOrNull()!!
             )
         }
 
@@ -476,12 +476,12 @@ class IMovChaveRepositoryTest {
             )
             val result = repository.getById(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.get -> Unknown Error"
+                "IMovChaveRepository.getById",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -509,8 +509,8 @@ class IMovChaveRepositoryTest {
             )
             val result = repository.getById(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val entity = result.getOrNull()!!
             assertEquals(
@@ -518,12 +518,12 @@ class IMovChaveRepositoryTest {
                 roomModel.roomModelToEntity()
             )
             assertEquals(
-                entity.idMovChave,
-                1
+                1,
+                entity.idMovChave
             )
             assertEquals(
-                entity.matricVigiaMovChave,
-                19035
+                19035,
+                entity.matricVigiaMovChave
             )
         }
 
@@ -554,12 +554,12 @@ class IMovChaveRepositoryTest {
             )
             val result = repository.start(entity)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.start(OUTSIDE) -> Unknown Error"
+                "IMovChaveRepository.start",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -584,16 +584,16 @@ class IMovChaveRepositoryTest {
                     entity.sharedPreferencesModelToEntity()
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.start(entity)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -609,12 +609,12 @@ class IMovChaveRepositoryTest {
             )
             val result = repository.setOutside(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.setOutside -> Unknown Error"
+                "IMovChaveRepository.setOutside",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -624,16 +624,16 @@ class IMovChaveRepositoryTest {
             whenever(
                 movChaveRoomDatasource.setOutside(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.setOutside(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -649,12 +649,12 @@ class IMovChaveRepositoryTest {
             )
             val result = repository.listOpen()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.listOpen -> Unknown Error"
+                "IMovChaveRepository.listOpen",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -685,26 +685,26 @@ class IMovChaveRepositoryTest {
             )
             val result = repository.listOpen()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val entityList = result.getOrNull()!!
             assertEquals(
-                entityList.size,
-                1
+                1,
+                entityList.size
             )
             val entity = entityList[0]
             assertEquals(
-                entity.idMovChave,
-                1
+                1,
+                entity.idMovChave
             )
             assertEquals(
-                entity.matricVigiaMovChave,
-                19035
+                19035,
+                entity.matricVigiaMovChave
             )
             assertEquals(
-                entity.idLocalMovChave,
-                1
+                1,
+                entity.idLocalMovChave
             )
         }
 
@@ -720,12 +720,12 @@ class IMovChaveRepositoryTest {
             )
             val result = repository.setClose(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.setClose -> Unknown Error"
+                "IMovChaveRepository.setClose",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -735,16 +735,16 @@ class IMovChaveRepositoryTest {
             whenever(
                 movChaveRoomDatasource.setClose(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.setClose(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -767,12 +767,12 @@ class IMovChaveRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.setIdChave -> Unknown Error"
+                "IMovChaveRepository.setIdChave",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -785,7 +785,7 @@ class IMovChaveRepositoryTest {
                     id = 1
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.setIdChave(
                 idChave = 1,
@@ -793,12 +793,12 @@ class IMovChaveRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -826,12 +826,12 @@ class IMovChaveRepositoryTest {
             )
             val result = repository.getMatricColabById(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                19759
+                19759,
+                result.getOrNull()!!
             )
         }
 
@@ -854,12 +854,12 @@ class IMovChaveRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.setMatricColab -> Unknown Error"
+                "IMovChaveRepository.setMatricColab",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -872,7 +872,7 @@ class IMovChaveRepositoryTest {
                     id = 1
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.setMatricColab(
                 matricColab = 19759,
@@ -880,12 +880,12 @@ class IMovChaveRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -905,12 +905,12 @@ class IMovChaveRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.setObserv -> Unknown Error"
+                "IMovChaveRepository.setObserv",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -920,7 +920,7 @@ class IMovChaveRepositoryTest {
             whenever(
                 movChaveRoomDatasource.setObserv("OBSERV", 1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.setObserv(
                 observ = "OBSERV",
@@ -928,12 +928,12 @@ class IMovChaveRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -961,12 +961,12 @@ class IMovChaveRepositoryTest {
             )
             val result = repository.getObservById(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                "OBSERV"
+                "OBSERV",
+                result.getOrNull()!!
             )
         }
 
@@ -982,12 +982,12 @@ class IMovChaveRepositoryTest {
             )
             val result = repository.hasSend()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.checkSend -> Unknown Error"
+                "IMovChaveRepository.hasSend",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -1001,12 +1001,12 @@ class IMovChaveRepositoryTest {
             )
             val result = repository.hasSend()
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
         }
 
@@ -1022,12 +1022,12 @@ class IMovChaveRepositoryTest {
             )
             val result = repository.listSend()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.listSend -> Unknown Error"
+                "IMovChaveRepository.listSend",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -1057,18 +1057,18 @@ class IMovChaveRepositoryTest {
             )
             val result = repository.listSend()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val entityList = result.getOrNull()!!
             assertEquals(
-                entityList.size,
-                1
+                1,
+                entityList.size
             )
             val entity = entityList[0]
             assertEquals(
-                entity.idMovChave,
-                1
+                1,
+                entity.idMovChave
             )
         }
 
@@ -1110,12 +1110,12 @@ class IMovChaveRepositoryTest {
                 token = "TOKEN"
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.send -> Unknown Error"
+                "IMovChaveRepository.send",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -1162,18 +1162,18 @@ class IMovChaveRepositoryTest {
                 token = "TOKEN"
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val entityList = result.getOrNull()!!
             assertEquals(
-                entityList.size,
-                1
+                1,
+                entityList.size
             )
             val entity = entityList[0]
             assertEquals(
-                entity.idMovChave,
-                1
+                1,
+                entity.idMovChave
             )
         }
 
@@ -1194,12 +1194,12 @@ class IMovChaveRepositoryTest {
             )
             val result = repository.setSent(entityInputList)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.setSent -> Unknown Error"
+                "IMovChaveRepository.setSent",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -1214,16 +1214,16 @@ class IMovChaveRepositoryTest {
             whenever(
                 movChaveRoomDatasource.setSent(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.setSent(entityInputList)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -1239,12 +1239,12 @@ class IMovChaveRepositoryTest {
             )
             val result = repository.hasOpen()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveRepository.checkOpen -> Unknown Error"
+                "IMovChaveRepository.hasOpen",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -1258,12 +1258,12 @@ class IMovChaveRepositoryTest {
             )
             val result = repository.hasOpen()
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
         }
 

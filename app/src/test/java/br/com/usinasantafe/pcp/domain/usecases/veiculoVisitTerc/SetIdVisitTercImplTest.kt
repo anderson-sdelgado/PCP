@@ -8,6 +8,7 @@ import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeOcupante
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -38,7 +39,9 @@ class SetIdVisitTercImplTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercRepository.getTypeVisitTercByFlowAndId",
+                    "-",
                     Exception()
                 )
             )
@@ -49,12 +52,16 @@ class SetIdVisitTercImplTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdVisitTerc -> Unknown Error"
+                "ISetIdVisitTerc -> IMovEquipVisitTercRepository.getTypeVisitTercByFlowAndId",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -76,7 +83,9 @@ class SetIdVisitTercImplTest {
                     cpf = "123.456.789-00"
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IVisitanteRepository.getIdByCpf",
+                    "-",
                     Exception()
                 )
             )
@@ -87,12 +96,16 @@ class SetIdVisitTercImplTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdVisitTerc -> Unknown Error"
+                "ISetIdVisitTerc -> IVisitanteRepository.getIdByCpf",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -114,7 +127,9 @@ class SetIdVisitTercImplTest {
                     cpf = "123.456.789-00"
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "ITerceiroRepository.getIdByCpf",
+                    "-",
                     Exception()
                 )
             )
@@ -125,12 +140,16 @@ class SetIdVisitTercImplTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdVisitTerc -> Unknown Error"
+                "ISetIdVisitTerc -> ITerceiroRepository.getIdByCpf",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -161,7 +180,9 @@ class SetIdVisitTercImplTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercRepository.setIdVisitTerc",
+                    "-",
                     Exception()
                 )
             )
@@ -172,12 +193,16 @@ class SetIdVisitTercImplTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdVisitTerc -> Unknown Error"
+                "ISetIdVisitTerc -> IMovEquipVisitTercRepository.setIdVisitTerc",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -208,7 +233,9 @@ class SetIdVisitTercImplTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercPassagRepository.add",
+                    "-",
                     Exception()
                 )
             )
@@ -219,12 +246,16 @@ class SetIdVisitTercImplTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdVisitTerc -> Unknown Error"
+                "ISetIdVisitTerc -> IMovEquipVisitTercPassagRepository.add",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -255,14 +286,16 @@ class SetIdVisitTercImplTest {
                     id = 1
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercRepository.setSend(
                     id = 1
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercRepository.setSend",
+                    "-",
                     Exception()
                 )
             )
@@ -273,12 +306,16 @@ class SetIdVisitTercImplTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdVisitTerc -> Unknown Error"
+                "ISetIdVisitTerc -> IMovEquipVisitTercRepository.setSend",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -309,7 +346,7 @@ class SetIdVisitTercImplTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase(
                 cpf = "123.456.789-00",
@@ -318,12 +355,8 @@ class SetIdVisitTercImplTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 
@@ -354,7 +387,7 @@ class SetIdVisitTercImplTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase(
                 cpf = "123.456.789-00",
@@ -363,12 +396,8 @@ class SetIdVisitTercImplTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 
@@ -399,14 +428,14 @@ class SetIdVisitTercImplTest {
                     id = 1
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercRepository.setSend(
                     id = 1
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase(
                 cpf = "123.456.789-00",
@@ -415,12 +444,8 @@ class SetIdVisitTercImplTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 }

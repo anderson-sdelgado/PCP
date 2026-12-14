@@ -1,8 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.proprio.nomecolab
+﻿package br.com.usinasantafe.pcp.presenter.view.veiculoProprio.nomecolab
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.common.GetNomeColab
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.SetMatricColab
 import br.com.usinasantafe.pcp.presenter.Args
@@ -17,6 +17,7 @@ import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
 
+import br.com.usinasantafe.pcp.presenter.model.*
 @ExperimentalCoroutinesApi
 class NomeColabViewModelTest {
 
@@ -42,12 +43,12 @@ class NomeColabViewModelTest {
     @Test
     fun `Check set fields initial`() {
         assertEquals(
-            viewModel.uiState.value.flowApp,
-            FlowApp.ADD
+            FlowApp.ADD,
+            viewModel.uiState.value.flowApp
         )
         assertEquals(
-            viewModel.uiState.value.typeOcupante,
-            TypeOcupante.MOTORISTA
+            TypeOcupante.MOTORISTA,
+            viewModel.uiState.value.typeOcupante
         )
     }
 
@@ -62,14 +63,14 @@ class NomeColabViewModelTest {
                 Exception()
             )
         )
-        viewModel.returnNomeColab()
+        viewModel.recover()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "NomeColabViewModel.returnNomeColab -> RecoverNomeColab - java.lang.Exception"
+            "NomeColabViewModel.returnNomeColab -> RecoverNomeColab - java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -80,14 +81,14 @@ class NomeColabViewModelTest {
         ).thenReturn(
             Result.success("ANDERSON DA SILVA DELGADO")
         )
-        viewModel.returnNomeColab()
+        viewModel.recover()
         assertEquals(
-            viewModel.uiState.value.flagDialog, 
-            false
+            false,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.nomeColab, 
-            "ANDERSON DA SILVA DELGADO"
+            "ANDERSON DA SILVA DELGADO",
+            viewModel.uiState.value.nome
         )
     }
 
@@ -107,14 +108,14 @@ class NomeColabViewModelTest {
                 Exception()
             )
         )
-        viewModel.setMatric()
+        viewModel.set()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "NomeColabViewModel.setMatric -> SetMatricColab - java.lang.Exception"
+            "NomeColabViewModel.setMatric -> SetMatricColab - java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -128,16 +129,16 @@ class NomeColabViewModelTest {
                 id = 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
-        viewModel.setMatric()
+        viewModel.set()
         assertEquals(
-            viewModel.uiState.value.flagAccess,
-            true
+            true,
+            viewModel.uiState.value.status.flagAccess
         )
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            false
+            false,
+            viewModel.uiState.value.status.flagDialog
         )
     }
 
@@ -169,14 +170,14 @@ class NomeColabViewModelTest {
             getNomeColab,
             setMatricColab
         )
-        viewModel.setMatric()
+        viewModel.set()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "NomeColabViewModel.setMatric -> SetMatricColab - java.lang.Exception"
+            "NomeColabViewModel.setMatric -> SetMatricColab - java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -190,7 +191,7 @@ class NomeColabViewModelTest {
                 id = 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val viewModel = NomeColabViewModel(
             SavedStateHandle(
@@ -204,14 +205,14 @@ class NomeColabViewModelTest {
             getNomeColab,
             setMatricColab
         )
-        viewModel.setMatric()
+        viewModel.set()
         assertEquals(
-            viewModel.uiState.value.flagAccess,
-            true
+            true,
+            viewModel.uiState.value.status.flagAccess
         )
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            false
+            false,
+            viewModel.uiState.value.status.flagDialog
         )
     }
 

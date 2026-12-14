@@ -1,11 +1,10 @@
-package br.com.usinasantafe.pcp.presenter.chave.controlelist
+package br.com.usinasantafe.pcp.presenter.view.chave.controlelist
 
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.chave.GetMovChaveInsideList
 import br.com.usinasantafe.pcp.domain.usecases.chave.StartRemoveMovChave
 import br.com.usinasantafe.pcp.domain.usecases.common.GetHeader
-import br.com.usinasantafe.pcp.presenter.chave.model.ControleChaveModel
 import br.com.usinasantafe.pcp.presenter.model.HeaderModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
@@ -15,6 +14,7 @@ import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 import kotlin.test.assertEquals
 
+import br.com.usinasantafe.pcp.presenter.model.*
 @ExperimentalCoroutinesApi
 class ControleChaveListViewModelTest {
 
@@ -43,14 +43,14 @@ class ControleChaveListViewModelTest {
                 Exception()
             )
         )
-        viewModel.returnHeader()
+        viewModel.recover()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "ControleChaveListViewModel.returnHeader -> GetHeader -> java.lang.Exception"
+            "ControleChaveListViewModel.returnHeader -> GetHeader -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -67,14 +67,14 @@ class ControleChaveListViewModelTest {
                     )
                 )
             )
-            viewModel.returnHeader()
+            viewModel.recover()
             assertEquals(
-                viewModel.uiState.value.descrVigia,
-                "19759 - Anderson da Silva Delgado"
+                "19759 - Anderson da Silva Delgado",
+                viewModel.uiState.value.descrVigia
             )
             assertEquals(
-                viewModel.uiState.value.descrLocal,
-                "1 - Usina"
+                "1 - Usina",
+                viewModel.uiState.value.descrLocal
             )
         }
 
@@ -90,14 +90,14 @@ class ControleChaveListViewModelTest {
                     Exception()
                 )
             )
-            viewModel.recoverMovList()
+            viewModel.list()
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                true
+                true,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.failure,
-                "ControleChaveListViewModel.recoverMovList -> GetMovChaveInsideList -> java.lang.Exception"
+                "ControleChaveListViewModel.recoverMovList -> GetMovChaveInsideList -> java.lang.Exception",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -118,20 +118,20 @@ class ControleChaveListViewModelTest {
                     )
                 )
             )
-            viewModel.recoverMovList()
+            viewModel.list()
             val entityList = viewModel.uiState.value.controleChaveModelList
             assertEquals(
-                entityList.size,
-                1
+                1,
+                entityList.size
             )
             val entity = entityList[0]
             assertEquals(
-                entity.id,
-                1
+                1,
+                entity.id
             )
             assertEquals(
-                entity.chave,
-                "01 - SALA TI - TI"
+                "01 - SALA TI - TI",
+                entity.chave
             )
         }
 
@@ -149,12 +149,12 @@ class ControleChaveListViewModelTest {
             )
             viewModel.startMov()
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                true
+                true,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.failure,
-                "ControleChaveListViewModel.startMov -> StartRemoveChave -> java.lang.Exception"
+                "ControleChaveListViewModel.startMov -> StartRemoveChave -> java.lang.Exception",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -164,16 +164,16 @@ class ControleChaveListViewModelTest {
             whenever(
                 startRemoveMovChave()
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             viewModel.startMov()
             assertEquals(
-                viewModel.uiState.value.flagAccess,
-                true
+                true,
+                viewModel.uiState.value.status.flagAccess
             )
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                false
+                false,
+                viewModel.uiState.value.status.flagDialog
             )
         }
 }

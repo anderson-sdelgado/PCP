@@ -39,8 +39,8 @@ class IColabRoomDatasourceTest {
         val datasource = IColabRoomDatasource(colabDao)
         val result = datasource.deleteAll()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
     }
 
@@ -60,16 +60,16 @@ class IColabRoomDatasourceTest {
             )
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IColabRoomDatasource.addAll"
+            "IColabRoomDatasource.addAll",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "android.database.sqlite.SQLiteConstraintException: Cannot execute for last inserted row ID"
+            "android.database.sqlite.SQLiteConstraintException: Cannot execute for last inserted row ID",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -89,12 +89,12 @@ class IColabRoomDatasourceTest {
             )
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
@@ -103,12 +103,12 @@ class IColabRoomDatasourceTest {
         val datasource = IColabRoomDatasource(colabDao)
         val result = datasource.hasMatric(19759)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            false
+            false,
+            result.getOrNull()!!
         )
     }
 
@@ -129,12 +129,12 @@ class IColabRoomDatasourceTest {
         )
         val result = datasource.hasMatric(19759)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
@@ -148,8 +148,8 @@ class IColabRoomDatasourceTest {
             exception
         }
         assertEquals(
-            exception,
-            null
+            null,
+            exception
         )
     }
 
@@ -170,12 +170,12 @@ class IColabRoomDatasourceTest {
         )
         val result = datasource.getNomeByMatric(19759)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            "ANDERSON DA SILVA DELGADO"
+            "ANDERSON DA SILVA DELGADO",
+            result.getOrNull()!!
         )
     }
 }

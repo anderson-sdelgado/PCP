@@ -1,7 +1,11 @@
-package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
+﻿package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovChaveEquipDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveEquipRoomModel
 import br.com.usinasantafe.pcp.lib.StatusData
 import br.com.usinasantafe.pcp.lib.StatusForeigner
@@ -12,42 +16,40 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import java.util.Date
 
-class IGetMatricColabMovChaveEquipTest : KoinTest {
+@HiltAndroidTest
+class IGetMatricColabMovChaveEquipTest {
 
-    private val usecase: GetMatricColabMovChaveEquip by inject()
-    private val movChaveEquipDao: MovChaveEquipDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: GetMatricColabMovChaveEquip
+    @Inject
+    lateinit var movChaveEquipDao: MovChaveEquipDao
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data() =
         runTest {
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetMatricColabMovChaveEquip -> IMovChaveEquipRepository.getMatricColab"
+                "IGetMatricColabMovChaveEquip -> IMovChaveEquipRepository.getMatricColab",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -72,12 +74,15 @@ class IGetMatricColabMovChaveEquipTest : KoinTest {
             )
             val result = usecase(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull(),
-                "19035"
+                "19035",
+                result.getOrNull()
             )
         }
 }
+
+
+

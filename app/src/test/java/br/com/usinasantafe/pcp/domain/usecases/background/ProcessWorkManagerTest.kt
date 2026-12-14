@@ -28,6 +28,6 @@ class ProcessWorkManagerTest {
             context = context,
         ).build()
         val result = worker.doWork()
-        assertEquals(result, ListenableWorker.Result.retry())
+        assertEquals(ListenableWorker.Result.retry(), result)
     }
 }

@@ -5,6 +5,7 @@ import br.com.usinasantafe.pcp.domain.repositories.stable.VisitanteRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -30,18 +31,24 @@ class GetCpfVisitTercImplTest {
                 id = 1
             )
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipVisitTercRepository.getTypeVisitTercByFlowAndId",
+                "-",
                 Exception()
             )
         )
         val result = usecase(id = 1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetCpfVisitTerc -> Unknown Error"
+            "IGetCpfVisitTerc -> IMovEquipVisitTercRepository.getTypeVisitTercByFlowAndId",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -62,18 +69,24 @@ class GetCpfVisitTercImplTest {
                 id = 1
             )
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipVisitTercRepository.getIdVisitTercById",
+                "-",
                 Exception()
             )
         )
         val result = usecase(id = 1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetCpfVisitTerc -> Unknown Error"
+            "IGetCpfVisitTerc -> IMovEquipVisitTercRepository.getIdVisitTercById",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -101,18 +114,24 @@ class GetCpfVisitTercImplTest {
                 id = 10
             )
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "ITerceiroRepository.getCpfById",
+                "-",
                 Exception()
             )
         )
         val result = usecase(id = 1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetCpfVisitTerc -> Unknown Error"
+            "IGetCpfVisitTerc -> ITerceiroRepository.getCpfById",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -140,18 +159,24 @@ class GetCpfVisitTercImplTest {
                 id = 10
             )
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IVisitanteRepository.getCpfById",
+                "-",
                 Exception()
             )
         )
         val result = usecase(id = 1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetCpfVisitTerc -> Unknown Error"
+            "IGetCpfVisitTerc -> IVisitanteRepository.getCpfById",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -183,12 +208,12 @@ class GetCpfVisitTercImplTest {
         )
         val result = usecase(id = 1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            "123.456.789-00"
+            "123.456.789-00",
+            result.getOrNull()!!
         )
     }
 
@@ -220,12 +245,12 @@ class GetCpfVisitTercImplTest {
         )
         val result = usecase(id = 1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            "123.456.789-01"
+            "123.456.789-01",
+            result.getOrNull()!!
         )
     }
 

@@ -1,8 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.visitterc.placa
+package br.com.usinasantafe.pcp.presenter.view.veiculoVisitTerc.placa
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.GetPlacaVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.SetPlacaVisitTerc
 import br.com.usinasantafe.pcp.presenter.Args
@@ -23,14 +23,14 @@ class PlacaVisitTercViewModelTest {
     @get:Rule
     val mainCoroutineRule = MainCoroutineRule()
 
-    private val setPlacaVisitTerc = mock<SetPlacaVisitTerc>()
+    private val setVisitTerc = mock<SetPlacaVisitTerc>()
     private val getPlacaVisitTerc = mock<GetPlacaVisitTerc>()
 
     private fun getViewModel(
         savedStateHandle: SavedStateHandle
     ) = PlacaVisitTercViewModel(
         savedStateHandle,
-        setPlacaVisitTerc,
+        setVisitTerc,
         getPlacaVisitTerc
     )
 
@@ -45,32 +45,32 @@ class PlacaVisitTercViewModelTest {
             )
         )
 
-        viewModel.setPlaca()
+        viewModel.set()
         val state = viewModel.uiState.value
 
         assertEquals(
-            state.flagDialog,
-            true
+            true,
+            state.status.flagDialog
         )
 
         assertEquals(
-            state.placa,
-            ""
+            "",
+            state.text
         )
         assertEquals(
-            state.checkGetPlaca,
-            true
+            true,
+            state.text
         )
         assertEquals(
-            state.flagAccess,
-            false
+            false,
+            state.status.flagAccess
         )
     }
 
     @Test
     fun `Check return failure if have error in SetPlaca`() = runTest {
         whenever(
-            setPlacaVisitTerc(
+            setVisitTerc(
                 placa = "AAA0000",
                 flowApp = FlowApp.ADD,
                 id = 0
@@ -91,42 +91,42 @@ class PlacaVisitTercViewModelTest {
             )
         )
 
-        viewModel.onPlacaChanged("AAA0000")
-        viewModel.setPlaca()
+        viewModel.onChanged("AAA0000")
+        viewModel.set()
         val state = viewModel.uiState.value
 
         assertEquals(
-            state.flagDialog,
-            true
+            true,
+            state.status.flagDialog
         )
         assertEquals(
-            "PlacaVisitTercViewModel.setPlaca -> SetPlacaVisitTerc -> java.lang.Exception",
-            state.failure
+            "PlacaVisitTercViewModel.set -> SetPlacaVisitTerc -> java.lang.Exception",
+            state.status.failure
         )
         assertEquals(
-            state.placa,
-            "AAA0000"
+            "AAA0000",
+            state.text
         )
         assertEquals(
-            state.checkGetPlaca,
-            true
+            true,
+            state.text
         )
         assertEquals(
-            state.flagAccess,
-            false
+            false,
+            state.status.flagAccess
         )
     }
 
     @Test
     fun `Check return true if SetPlaca execute success`() = runTest {
         whenever(
-            setPlacaVisitTerc(
+            setVisitTerc(
                 placa = "AAA0000",
                 flowApp = FlowApp.ADD,
                 id = 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val viewModel = getViewModel(
             SavedStateHandle(
@@ -137,26 +137,26 @@ class PlacaVisitTercViewModelTest {
             )
         )
 
-        viewModel.onPlacaChanged("AAA0000")
-        viewModel.setPlaca()
+        viewModel.onChanged("AAA0000")
+        viewModel.set()
         val state = viewModel.uiState.value
 
         assertEquals(
-            state.flagAccess,
-            true
+            true,
+            state.status.flagAccess
         )
         assertEquals(
-            state.flagDialog,
-            false
+            false,
+            state.status.flagDialog
         )
 
         assertEquals(
-            state.placa,
-            "AAA0000"
+            "AAA0000",
+            state.text
         )
         assertEquals(
-            state.checkGetPlaca,
-            true
+            true,
+            state.text
         )
     }
 
@@ -182,28 +182,28 @@ class PlacaVisitTercViewModelTest {
             )
         )
 
-        viewModel.recoverPlaca()
+        viewModel.recover()
         val state = viewModel.uiState.value
 
         assertEquals(
-            state.flagDialog,
-            true
+            true,
+            state.status.flagDialog
         )
         assertEquals(
-            "PlacaVisitTercViewModel.recoverPlaca -> GetPlacaVisitTerc -> java.lang.Exception",
-            state.failure
+            "PlacaVisitTercViewModel.recover -> GetPlacaVisitTerc -> java.lang.Exception",
+            state.status.failure
         )
         assertEquals(
-            state.placa,
-            ""
+            "",
+            state.text
         )
         assertEquals(
-            state.checkGetPlaca,
-            true
+            true,
+            state.text
         )
         assertEquals(
-            state.flagAccess,
-            false
+            false,
+            state.status.flagAccess
         )
     }
 
@@ -225,24 +225,24 @@ class PlacaVisitTercViewModelTest {
             )
         )
 
-        viewModel.recoverPlaca()
+        viewModel.recover()
         val state = viewModel.uiState.value
 
         assertEquals(
             "AAA0000",
-            state.placa
+            state.text
         )
         assertEquals(
-            state.checkGetPlaca,
-            false
+            false,
+            state.text
         )
         assertEquals(
-            state.flagDialog,
-            false
+            false,
+            state.status.flagDialog
         )
         assertEquals(
-            state.flagAccess,
-            false
+            false,
+            state.status.flagAccess
         )
     }
 }

@@ -1,8 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.chaveequip.observ
+package br.com.usinasantafe.pcp.presenter.view.chaveEquip.observ
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.chaveEquip.GetObservMovChaveEquip
 import br.com.usinasantafe.pcp.domain.usecases.chaveEquip.SaveMovChaveEquip
 import br.com.usinasantafe.pcp.domain.usecases.chaveEquip.SetObservMovChaveEquip
@@ -24,7 +24,7 @@ class ObservChaveEquipViewModelTest {
     @get:Rule
     val mainCoroutineRule = MainCoroutineRule()
 
-    private val setObservMovChaveEquip = mock<SetObservMovChaveEquip>()
+    private val setMovChaveEquip = mock<SetObservMovChaveEquip>()
     private val saveMovChaveEquip = mock<SaveMovChaveEquip>()
     private val getObservMovChaveEquip = mock<GetObservMovChaveEquip>()
 
@@ -38,16 +38,16 @@ class ObservChaveEquipViewModelTest {
         )
     ) = ObservChaveEquipViewModel(
         savedStateHandle,
-        setObservMovChaveEquip,
+        setMovChaveEquip,
         saveMovChaveEquip,
         getObservMovChaveEquip
     )
 
     @Test
-    fun `setObserv - Check return failure if have error in SetObservMovChave - RECEIPT - ADD`() =
+    fun `set - Check return failure if have error in SetObservMovChave - RECEIPT - ADD`() =
         runTest {
             whenever(
-                setObservMovChaveEquip(
+                setMovChaveEquip(
                     flowApp = FlowApp.ADD,
                     id = 0,
                     observ = null
@@ -60,28 +60,28 @@ class ObservChaveEquipViewModelTest {
                 )
             )
             val viewModel = getViewModel()
-            viewModel.setObserv()
+            viewModel.set()
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                true
+                true,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.failure,
-                "ObservChaveEquipViewModel.setObserv -> ISetObservMovChaveEquip -> java.lang.Exception"
+                "ObservChaveEquipViewModel.set -> ISetObservMovChaveEquip -> java.lang.Exception",
+                viewModel.uiState.value.status.failure
             )
         }
 
     @Test
-    fun `setObserv - Check return failure if have error in SaveMovChave - RECEIPT - ADD`() =
+    fun `set - Check return failure if have error in SaveMovChave - RECEIPT - ADD`() =
         runTest {
             whenever(
-                setObservMovChaveEquip(
+                setMovChaveEquip(
                     flowApp = FlowApp.ADD,
                     id = 0,
                     observ = null
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 saveMovChaveEquip(
@@ -96,28 +96,28 @@ class ObservChaveEquipViewModelTest {
                 )
             )
             val viewModel = getViewModel()
-            viewModel.setObserv()
+            viewModel.set()
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                true
+                true,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.failure,
-                "ObservChaveEquipViewModel.setObserv -> ISaveMovChave -> java.lang.Exception"
+                "ObservChaveEquipViewModel.set -> ISaveMovChave -> java.lang.Exception",
+                viewModel.uiState.value.status.failure
             )
         }
 
     @Test
-    fun `setObserv - Check return correct if function execute successfully - RECEIPT - ADD`() =
+    fun `set - Check return correct if function execute successfully - RECEIPT - ADD`() =
         runTest {
             whenever(
-                setObservMovChaveEquip(
+                setMovChaveEquip(
                     flowApp = FlowApp.ADD,
                     id = 0,
                     observ = null
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 saveMovChaveEquip(
@@ -125,17 +125,17 @@ class ObservChaveEquipViewModelTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val viewModel = getViewModel()
-            viewModel.setObserv()
+            viewModel.set()
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                false
+                false,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.flagAccess,
-                true
+                true,
+                viewModel.uiState.value.status.flagAccess
             )
         }
 
@@ -162,14 +162,14 @@ class ObservChaveEquipViewModelTest {
                     )
                 )
             )
-            viewModel.getObserv()
+            viewModel.recover()
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                true
+                true,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.failure,
-                "ObservChaveEquipViewModel.getObserv -> IGetObservMovChaveEquip -> java.lang.Exception"
+                "ObservChaveEquipViewModel.getObserv -> IGetObservMovChaveEquip -> java.lang.Exception",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -192,14 +192,14 @@ class ObservChaveEquipViewModelTest {
                     )
                 )
             )
-            viewModel.getObserv()
+            viewModel.recover()
             assertEquals(
-                viewModel.uiState.value.flagGetObserv,
-                false
+                false,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.observ,
-                "OBSERV"
+                "OBSERV",
+                viewModel.uiState.value.text
             )
         }
 }

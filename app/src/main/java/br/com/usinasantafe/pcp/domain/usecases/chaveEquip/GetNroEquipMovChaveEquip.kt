@@ -1,8 +1,9 @@
 package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.stable.EquipRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveEquipRepository
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface GetNroEquipMovChaveEquip {
@@ -14,35 +15,11 @@ class IGetNroEquipMovChaveEquip @Inject constructor(
     private val equipRepository: EquipRepository
 ): GetNroEquipMovChaveEquip {
 
-    override suspend fun invoke(id: Int): Result<String> {
-        try {
-            val resultIdEquip = movChaveEquipRepository.getIdEquipById(id = id)
-            if (resultIdEquip.isFailure) {
-                val e = resultIdEquip.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetNroEquipMovChaveEquip",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val idEquip = resultIdEquip.getOrNull()!!
-            val resultEquip = equipRepository.getNroById(idEquip = idEquip)
-            if (resultEquip.isFailure) {
-                val e = resultEquip.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetNroEquipMovChaveEquip",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            return Result.success(resultEquip.getOrNull()!!.toString())
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "IGetNroEquipMovChaveEquip",
-                message = "-",
-                cause = e
-            )
+    override suspend fun invoke(id: Int): Result<String> =
+        call(getClassAndMethod()) {
+            val idEquip = movChaveEquipRepository.getIdEquipById(id = id).getOrThrow()
+            val nroEquip = equipRepository.getNroById(idEquip = idEquip).getOrThrow()
+            nroEquip.toString()
         }
-    }
 
 }

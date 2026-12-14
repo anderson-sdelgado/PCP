@@ -1,8 +1,38 @@
-package br.com.usinasantafe.pcp.presenter.proprio.matriccolab
+﻿package br.com.usinasantafe.pcp.presenter.proprio.matriccolab
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.ConfigSharedPreferencesModel
+import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
+import br.com.usinasantafe.pcp.infra.models.room.stable.entityToRoomModel
+import br.com.usinasantafe.pcp.external.room.dao.stable.*
+import br.com.usinasantafe.pcp.presenter.view.veiculoProprio.matriccolab.*
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
-import org.koin.test.KoinTest
 
-class MatricColabScreenTest : KoinTest {
+@HiltAndroidTest
+class MatricColabScreenTest {
+    @Inject
+    lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
+    @Inject
+    lateinit var chaveDao: ChaveDao
+    @Inject
+    lateinit var colabDao: ColabDao
+    @Inject
+    lateinit var equipDao: EquipDao
+    @Inject
+    lateinit var fluxoDao: FluxoDao
+    @Inject
+    lateinit var localDao: LocalDao
+    @Inject
+    lateinit var localTrabDao: LocalTrabDao
+    @Inject
+    lateinit var rLocalFluxoDao: RLocalFluxoDao
+    @Inject
+    lateinit var terceiroDao: TerceiroDao
+    @Inject
+    lateinit var visitanteDao: VisitanteDao
 //
 //    @get:Rule
 //    val composeTestRule = createComposeRule()
@@ -15,7 +45,7 @@ class MatricColabScreenTest : KoinTest {
 //    fun before() {
 //        val server = MockWebServer()
 //        server.start()
-//        loadKoinModules(generateTestAppComponent(server.url("").toString()))
+//        TestBaseUrl.url = server.url("").toString()
 //    }
 //
 //    @Test
@@ -75,7 +105,7 @@ class MatricColabScreenTest : KoinTest {
 //        val server = MockWebServer()
 //        server.start()
 //        server.enqueue(MockResponse().setBody("{ error : Authorization header is missing }"))
-//        loadKoinModules(generateTestAppComponent(server.url("").toString()))
+//        TestBaseUrl.url = server.url("").toString()
 //        setContent()
 //        composeTestRule.onNodeWithText("ATUALIZAR DADOS").performClick()
 //        composeTestRule.waitUntilTimeout(2_000)
@@ -95,7 +125,7 @@ class MatricColabScreenTest : KoinTest {
 //        val server = MockWebServer()
 //        server.start()
 //        server.enqueue(MockResponse().setBody(resultColabRetrofit))
-//        loadKoinModules(generateTestAppComponent(server.url("").toString()))
+//        TestBaseUrl.url = server.url("").toString()
 //        val configSharedPreferences: ConfigSharedPreferencesDatasource by inject()
 //        configSharedPreferences.save(
 //            Config(
@@ -123,7 +153,7 @@ class MatricColabScreenTest : KoinTest {
 //        val server = MockWebServer()
 //        server.start()
 //        server.enqueue(MockResponse().setBody(resultColabRetrofit))
-//        loadKoinModules(generateTestAppComponent(server.url("").toString()))
+//        TestBaseUrl.url = server.url("").toString()
 //        val configSharedPreferences: ConfigSharedPreferencesDatasource by inject()
 //        configSharedPreferences.save(
 //            Config(
@@ -214,3 +244,7 @@ class MatricColabScreenTest : KoinTest {
 //        }
 //    }
 }
+
+
+
+

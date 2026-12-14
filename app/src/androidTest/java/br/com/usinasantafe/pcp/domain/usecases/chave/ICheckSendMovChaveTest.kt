@@ -1,49 +1,53 @@
-package br.com.usinasantafe.pcp.domain.usecases.chave
+﻿package br.com.usinasantafe.pcp.domain.usecases.chave
 
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovChaveDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveRoomModel
 import br.com.usinasantafe.pcp.lib.StatusData
 import br.com.usinasantafe.pcp.lib.StatusForeigner
 import br.com.usinasantafe.pcp.lib.StatusSend
 import br.com.usinasantafe.pcp.lib.TypeMovKey
+import dagger.hilt.android.testing.HiltAndroidRule
+import dagger.hilt.android.testing.HiltAndroidTest
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import java.util.Date
+import javax.inject.Inject
 import kotlin.test.assertEquals
 
-class ICheckSendMovChaveTest: KoinTest {
+@HiltAndroidTest
+class ICheckSendMovChaveTest {
 
-    private val usecase: CheckSendMovChave by inject()
-    private val movChaveDao: MovChaveDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+
+    @Inject
+    lateinit var usecase: CheckSendMovChave
+
+    @Inject
+    lateinit var movChaveDao: MovChaveDao
+
+    
 
     @Test
     fun check_return_false_if_not_have_mov_to_send() =
         runTest {
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                false
+                false,
+                result.getOrNull()!!
             )
         }
 
@@ -67,13 +71,15 @@ class ICheckSendMovChaveTest: KoinTest {
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
         }
 
 }
+
+

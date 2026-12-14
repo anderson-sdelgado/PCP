@@ -1,77 +1,84 @@
-package br.com.usinasantafe.pcp.domain.usecases.config
+﻿package br.com.usinasantafe.pcp.domain.usecases.config
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-class ICheckPasswordTest: KoinTest {
+@HiltAndroidTest
+class ICheckPasswordTest {
 
-    private val usecase: CheckPassword by inject()
-    private val configSharedPreferences: ConfigSharedPreferencesDatasource by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: CheckPassword
+    
+    @Inject
+    lateinit var configSharedPreferences: ConfigSharedPreferencesDatasource
+
+    
 
     @Test
     fun verify_return_true_if_not_data_config() = runTest {
         val result = usecase("12345")
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
     @Test
     fun verify_return_false_if_password_typed_incorrect() = runTest {
         configSharedPreferences.save(
-            Config(password = "12345")
+            Config(password = "12345").entityToSharedPreferencesModel()
         )
         val result = usecase("123456")
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            false
+            false,
+            result.getOrNull()!!
         )
     }
 
     @Test
     fun verify_return_true_if_password_typed_correct() = runTest {
         configSharedPreferences.save(
-            Config(password = "12345")
+            Config(password = "12345").entityToSharedPreferencesModel()
         )
         val result = usecase("12345")
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 }
+
+
+

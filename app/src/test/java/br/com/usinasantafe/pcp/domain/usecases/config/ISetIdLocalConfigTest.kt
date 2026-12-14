@@ -1,6 +1,7 @@
 package br.com.usinasantafe.pcp.domain.usecases.config
 
 import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -16,23 +17,25 @@ class ISetIdLocalConfigTest {
         whenever(
             configRepository.setIdLocal(1)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IConfigRepository.setIdLocal",
+                "-",
                 Exception()
             )
         )
         val usecase = ISetIdLocalConfig(configRepository)
         val result = usecase(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ISetIdLocalConfig -> Unknown Error"
+            "ISetIdLocalConfig -> IConfigRepository.setIdLocal",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            Exception().toString()
+            Exception().toString(),
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -40,17 +43,13 @@ class ISetIdLocalConfigTest {
     fun `Chech return true if usecase is success`() = runTest {
         val configRepository = mock<ConfigRepository>()
         whenever(configRepository.setIdLocal(1)).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val usecase = ISetIdLocalConfig(configRepository)
         val result = usecase(1)
         assertEquals(
-            result.isSuccess,
-            true
-        )
-        assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.isSuccess
         )
     }
 }

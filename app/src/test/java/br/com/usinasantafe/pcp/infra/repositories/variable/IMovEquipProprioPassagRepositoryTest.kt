@@ -33,12 +33,12 @@ class IMovEquipProprioPassagRepositoryTest {
         )
         val result = repository.clean()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IMovEquipProprioPassagRepository.clean -> Unknown Error"
+            "IMovEquipProprioPassagRepository.clean",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -47,16 +47,16 @@ class IMovEquipProprioPassagRepositoryTest {
         whenever(
             movEquipProprioPassagSharedPreferencesDatasource.clean()
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val result = repository.clean()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            Unit,
+            result.getOrNull()!!
         )
     }
 
@@ -75,12 +75,12 @@ class IMovEquipProprioPassagRepositoryTest {
                 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipProprioPassagRepository.list -> Unknown Error"
+                "IMovEquipProprioPassagRepository.list",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -99,12 +99,12 @@ class IMovEquipProprioPassagRepositoryTest {
                 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipProprioPassagRepository.list -> Unknown Error"
+                "IMovEquipProprioPassagRepository.list",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -123,16 +123,16 @@ class IMovEquipProprioPassagRepositoryTest {
                 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!.size,
-                1
+                1,
+                result.getOrNull()!!.size
             )
             assertEquals(
-                result.getOrNull()!![0].matricColab,
-                19759
+                19759,
+                result.getOrNull()!![0].matricColab
             )
         }
 
@@ -157,16 +157,16 @@ class IMovEquipProprioPassagRepositoryTest {
                 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!.size,
-                1
+                1,
+                result.getOrNull()!!.size
             )
             assertEquals(
-                result.getOrNull()!![0].matricColab,
-                19759
+                19759,
+                result.getOrNull()!![0].matricColab
             )
         }
 
@@ -186,12 +186,12 @@ class IMovEquipProprioPassagRepositoryTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipProprioPassagRepository.delete -> Unknown Error"
+                "IMovEquipProprioPassagRepository.delete",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -211,12 +211,12 @@ class IMovEquipProprioPassagRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipProprioPassagRepository.delete -> Unknown Error"
+                "IMovEquipProprioPassagRepository.delete",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -226,7 +226,7 @@ class IMovEquipProprioPassagRepositoryTest {
             whenever(
                 movEquipProprioPassagSharedPreferencesDatasource.delete(19759)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.delete(
                 matricColab = 19759,
@@ -234,12 +234,12 @@ class IMovEquipProprioPassagRepositoryTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -249,7 +249,7 @@ class IMovEquipProprioPassagRepositoryTest {
             whenever(
                 movEquipProprioPassagRoomDatasource.delete(19759, 1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.delete(
                 matricColab = 19759,
@@ -257,12 +257,12 @@ class IMovEquipProprioPassagRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -282,12 +282,12 @@ class IMovEquipProprioPassagRepositoryTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipProprioPassagRepository.add -> Unknown Error"
+                "IMovEquipProprioPassagRepository.add",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -307,12 +307,12 @@ class IMovEquipProprioPassagRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipProprioPassagRepository.add -> Unknown Error"
+                "IMovEquipProprioPassagRepository.add",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -320,7 +320,7 @@ class IMovEquipProprioPassagRepositoryTest {
     fun `Check return true if MovEquipProprioPassagRepository add execute success - FlowApp ADD`() =
         runTest {
             whenever(movEquipProprioPassagSharedPreferencesDatasource.add(19759)).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.add(
                 matricColab = 19759,
@@ -328,12 +328,12 @@ class IMovEquipProprioPassagRepositoryTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -343,7 +343,7 @@ class IMovEquipProprioPassagRepositoryTest {
             whenever(
                 movEquipProprioPassagRoomDatasource.add(19759, 1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.add(
                 matricColab = 19759,
@@ -351,12 +351,12 @@ class IMovEquipProprioPassagRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -371,12 +371,12 @@ class IMovEquipProprioPassagRepositoryTest {
         )
         val result = repository.save(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IMovEquipProprioPassagRepository.save -> Unknown Error"
+            "IMovEquipProprioPassagRepository.save",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -406,12 +406,12 @@ class IMovEquipProprioPassagRepositoryTest {
             )
             val result = repository.save(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipProprioPassagRepository.save -> Unknown Error"
+                "IMovEquipProprioPassagRepository.save",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -435,16 +435,16 @@ class IMovEquipProprioPassagRepositoryTest {
                     movEquipProprioPassagRoomModelList
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.save(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -460,12 +460,12 @@ class IMovEquipProprioPassagRepositoryTest {
             )
             val result = repository.delete(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipProprioPassagRepository.delete -> Unknown Error"
+                "IMovEquipProprioPassagRepository.delete",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -475,16 +475,16 @@ class IMovEquipProprioPassagRepositoryTest {
             whenever(
                 movEquipProprioPassagRoomDatasource.delete(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.delete(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 }

@@ -1,9 +1,13 @@
 package br.com.usinasantafe.pcp.domain.usecases.chave
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.stable.ColabRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveRepository
 import br.com.usinasantafe.pcp.presenter.model.ControleChaveModel
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.dateToString
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
+import br.com.usinasantafe.pcp.utils.required
 import java.text.SimpleDateFormat
 import java.util.Locale
 import javax.inject.Inject
@@ -18,56 +22,19 @@ class IGetMovChaveInsideList @Inject constructor(
     private val getDescrFullChave: GetDescrFullChave,
 ) : GetMovChaveInsideList {
 
-    override suspend fun invoke(): Result<List<ControleChaveModel>> {
-        try {
-            val resultList = movChaveRepository.listInside()
-            if (resultList.isFailure) {
-                val e = resultList.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetMovChaveInsideList",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val entityList = resultList.getOrNull()!!.map {
-                val resultNomeColab = colabRepository.getNomeByMatric(it.matricColabMovChave!!)
-                if (resultNomeColab.isFailure) {
-                    val e = resultNomeColab.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "IGetMovChaveInsideList",
-                        message = e.message,
-                        cause = e.cause
-                    )
-                }
-                val nomeColab = resultNomeColab.getOrNull()!!
-                val resultGetDescrFullChave = getDescrFullChave(it.idChaveMovChave!!)
-                if (resultGetDescrFullChave.isFailure) {
-                    val e = resultGetDescrFullChave.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "IGetMovChaveInsideList",
-                        message = e.message,
-                        cause = e.cause
-                    )
-                }
-                val descrFullChave = resultGetDescrFullChave.getOrNull()!!
+    override suspend fun invoke(): Result<List<ControleChaveModel>> =
+        call(getClassAndMethod()) {
+            movChaveRepository.listInside().getOrThrow().map {
+                val nomeColab = colabRepository.getNomeByMatric(it::matricColabMovChave.required()).getOrThrow()
+                val descrFullChave = getDescrFullChave(it::idChaveMovChave.required()).getOrThrow()
                 ControleChaveModel(
-                    id = it.idMovChave!!,
-                    dthr = SimpleDateFormat(
-                        "dd/MM/yyyy HH:mm",
-                        Locale("pt", "BR")
-                    ).format(it.dthrMovChave),
+                    id = it::idMovChave.required(),
+                    dthr = it.dthrMovChave.dateToString(),
                     chave = descrFullChave,
-                    colab = "${it.matricColabMovChave!!} - $nomeColab"
+                    colab = "${it::matricColabMovChave.required()} - $nomeColab"
                 )
             }
-            return Result.success(entityList)
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "IGetMovChaveInsideList",
-                message = "-",
-                cause = e
-            )
-        }
+
     }
 
 }

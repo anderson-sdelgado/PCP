@@ -1,10 +1,10 @@
-package br.com.usinasantafe.pcp.presenter.chaveequip.controleeditlist
+package br.com.usinasantafe.pcp.presenter.view.chaveEquip.controleeditlist
 
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
+import br.com.usinasantafe.pcp.presenter.model.ControleChaveEquipModel
 import br.com.usinasantafe.pcp.domain.usecases.chaveEquip.CloseAllMovChaveEquip
 import br.com.usinasantafe.pcp.domain.usecases.chaveEquip.GetMovChaveEquipOpenList
-import br.com.usinasantafe.pcp.presenter.chaveequip.model.ControleChaveEquipModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
@@ -39,15 +39,15 @@ class ControleChaveEquipEditListViewModelTest {
                     Exception()
                 )
             )
-            viewModel.recoverMovOpenList()
+            viewModel.list()
             val state = viewModel.uiState.value
             assertEquals(
-                state.flagDialog,
-                true
+                true,
+                state.status.flagDialog
             )
             assertEquals(
-                state.failure,
-                "ControleChaveEquipEditListViewModel.recoverMovOpenList -> GetMovChaveEquipOpenList -> java.lang.Exception"
+                "ControleChaveEquipEditListViewModel.recoverMovOpenList -> GetMovChaveEquipOpenList -> java.lang.Exception",
+                state.status.failure
             )
         }
 
@@ -70,37 +70,37 @@ class ControleChaveEquipEditListViewModelTest {
                     list
                 )
             )
-            viewModel.recoverMovOpenList()
+            viewModel.list()
             val state = viewModel.uiState.value
             assertEquals(
-                state.flagDialog,
-                false
+                false,
+                state.status.flagDialog
             )
-            val listState = state.controleChaveEquipModelList
+            val listState = state.list
             assertEquals(
-                listState.size,
-                1
+                1,
+                listState.size
             )
             val model = listState[0]
             assertEquals(
-                model.id,
-                1
+                1,
+                model.id
             )
             assertEquals(
-                model.dthr,
-                "08/08/2024 12:00"
+                "08/08/2024 12:00",
+                model.dthr
             )
             assertEquals(
-                model.tipoMov,
-                "RETIRADA"
+                "RETIRADA",
+                model.tipoMov
             )
             assertEquals(
-                model.equip,
-                "Trator"
+                "Trator",
+                model.equip
             )
             assertEquals(
-                model.colab,
-                "Anderson da Silva Delgado"
+                "Anderson da Silva Delgado",
+                model.colab
             )
         }
 
@@ -116,15 +116,15 @@ class ControleChaveEquipEditListViewModelTest {
                     Exception()
                 )
             )
-            viewModel.closeAllMov()
+            viewModel.onCloseAllMov()
             val state = viewModel.uiState.value
             assertEquals(
-                state.flagDialog,
-                true
+                true,
+                state.status.flagDialog
             )
             assertEquals(
-                state.failure,
-                "ControleChaveEquipEditListViewModel.closeAllMov -> CloseAllMovChaveEquip -> java.lang.Exception"
+                "ControleChaveEquipEditListViewModel.closeAllMov -> CloseAllMovChaveEquip -> java.lang.Exception",
+                state.status.failure
             )
         }
 
@@ -134,19 +134,17 @@ class ControleChaveEquipEditListViewModelTest {
             whenever(
                 closeAllMovChaveEquip()
             ).thenReturn(
-                Result.success(
-                    true
-                )
+                Result.success(Unit)
             )
-            viewModel.closeAllMov()
+            viewModel.onCloseAllMov()
             val state = viewModel.uiState.value
             assertEquals(
-                state.flagDialog,
-                false
+                false,
+                state.status.flagDialog
             )
             assertEquals(
-                state.flagCloseAllMov,
-                true
+                true,
+                state.flagCloseAllMov
             )
         }
 }

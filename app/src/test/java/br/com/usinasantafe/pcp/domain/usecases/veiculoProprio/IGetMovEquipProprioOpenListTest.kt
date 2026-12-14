@@ -5,6 +5,7 @@ import br.com.usinasantafe.pcp.domain.repositories.stable.ColabRepository
 import br.com.usinasantafe.pcp.domain.repositories.stable.EquipRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -29,18 +30,24 @@ class IGetMovEquipProprioOpenListTest {
         whenever(
             movEquipProprioRepository.listOpen()
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipProprioRepository.listOpen",
+                "-",
                 Exception()
             )
         )
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetMovEquipProprioOpenList -> Unknown Error"
+            "IGetMovEquipProprioOpenList -> IMovEquipProprioRepository.listOpen",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -58,16 +65,16 @@ class IGetMovEquipProprioOpenListTest {
         )
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetMovEquipProprioOpenList"
+            "IGetMovEquipProprioOpenList",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.NullPointerException"
+            "java.lang.NullPointerException",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -87,18 +94,24 @@ class IGetMovEquipProprioOpenListTest {
         whenever(
             equipRepository.getDescrById(1)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IEquipRepository.getDescrById",
+                "-",
                 Exception()
             )
         )
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetMovEquipProprioOpenList -> Unknown Error"
+            "IGetMovEquipProprioOpenList -> IEquipRepository.getDescrById",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -124,18 +137,24 @@ class IGetMovEquipProprioOpenListTest {
         whenever(
             colabRepository.getNomeByMatric(19759)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IColabRepository.getNomeByMatric",
+                "-",
                 Exception()
             )
         )
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetMovEquipProprioOpenList -> Unknown Error"
+            "IGetMovEquipProprioOpenList -> IColabRepository.getNomeByMatric",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -167,20 +186,20 @@ class IGetMovEquipProprioOpenListTest {
         )
         val result = usecase()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.size,
-            1
+            1,
+            result.getOrNull()!!.size
         )
         assertEquals(
-            result.getOrNull()!![0].typeMov,
-            "ENTRADA"
+            "ENTRADA",
+            result.getOrNull()!![0].typeMov
         )
         assertEquals(
-            result.getOrNull()!![0].dthr,
-            "09/08/2024 11:21"
+            "09/08/2024 11:21",
+            result.getOrNull()!![0].dthr
         )
     }
 }

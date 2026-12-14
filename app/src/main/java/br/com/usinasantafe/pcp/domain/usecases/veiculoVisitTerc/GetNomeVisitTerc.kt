@@ -1,12 +1,13 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.stable.TerceiroRepository
 import br.com.usinasantafe.pcp.domain.repositories.stable.VisitanteRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
 import br.com.usinasantafe.pcp.presenter.model.NomeVisitTercModel
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface GetNomeVisitTerc {
@@ -27,59 +28,25 @@ class IGetNomeVisitTerc @Inject constructor(
         cpf: String,
         flowApp: FlowApp,
         id: Int
-    ): Result<NomeVisitTercModel> {
-        try {
-            val resultTypeVisitTerc = movEquipVisitTercRepository.getTypeVisitTercByFlowAndId(
+    ): Result<NomeVisitTercModel> =
+        call(getClassAndMethod()) {
+            val typeVisitTerc = movEquipVisitTercRepository.getTypeVisitTercByFlowAndId(
                 flowApp = flowApp,
                 id = id
-            )
-            if (resultTypeVisitTerc.isFailure) {
-                val e = resultTypeVisitTerc.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetNomeVisitTerc",
-                    message = e.message,
-                    cause = e.cause
-                )
+            ).getOrThrow()
+            val nome = when (typeVisitTerc) {
+                TypeVisitTerc.VISITANTE -> visitanteRepository.getNomeByCpf(cpf).getOrThrow()
+                TypeVisitTerc.TERCEIRO -> terceiroRepository.getNomeByCpf(cpf).getOrThrow()
             }
-            val typeVisitTerc = resultTypeVisitTerc.getOrNull()!!
-            val resultNomeVisitTerc = when (typeVisitTerc) {
-                TypeVisitTerc.VISITANTE -> visitanteRepository.getNomeByCpf(cpf)
-                TypeVisitTerc.TERCEIRO -> terceiroRepository.getNomeByCpf(cpf)
+            val empresa = when (typeVisitTerc) {
+                TypeVisitTerc.VISITANTE -> visitanteRepository.getEmpresasByCpf(cpf).getOrThrow()
+                TypeVisitTerc.TERCEIRO -> terceiroRepository.getEmpresasByCpf(cpf).getOrThrow()
             }
-            if (resultNomeVisitTerc.isFailure) {
-                val e = resultNomeVisitTerc.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetNomeVisitTerc",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val resultEmpresaVisitTerc = when (typeVisitTerc) {
-                TypeVisitTerc.VISITANTE -> visitanteRepository.getEmpresasByCpf(cpf)
-                TypeVisitTerc.TERCEIRO -> terceiroRepository.getEmpresasByCpf(cpf)
-            }
-            if (resultEmpresaVisitTerc.isFailure) {
-                val e = resultEmpresaVisitTerc.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetNomeVisitTerc",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            return Result.success(
-                NomeVisitTercModel(
-                    tipo = typeVisitTerc.name,
-                    nome = resultNomeVisitTerc.getOrNull()!!,
-                    empresa = resultEmpresaVisitTerc.getOrNull()!!
-                )
-            )
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "IGetNomeVisitTerc",
-                message = "-",
-                cause = e
+            NomeVisitTercModel(
+                tipo = typeVisitTerc.name,
+                nome = nome,
+                empresa = empresa
             )
         }
-    }
 
 }

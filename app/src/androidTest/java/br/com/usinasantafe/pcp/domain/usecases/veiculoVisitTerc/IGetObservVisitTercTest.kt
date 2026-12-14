@@ -1,7 +1,11 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipVisitTercDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipVisitTercRoomModel
 import br.com.usinasantafe.pcp.lib.StatusData
 import br.com.usinasantafe.pcp.lib.StatusForeigner
@@ -13,40 +17,38 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class IGetObservVisitTercTest : KoinTest {
+@HiltAndroidTest
+class IGetObservVisitTercTest {
 
-    private val usecase: GetObservVisitTerc by inject()
-    private val movEquipVisitTercDao: MovEquipVisitTercDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("/").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: GetObservVisitTerc
+    @Inject
+    lateinit var movEquipVisitTercDao: MovEquipVisitTercDao
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data() = runTest {
         val result = usecase(id = 1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetObservVisitTerc -> IMovEquipVisitTercRepository.getObserv"
+            "IGetObservVisitTerc -> IMovEquipVisitTercRepository.getObserv",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.NullPointerException"
+            "java.lang.NullPointerException",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -71,12 +73,12 @@ class IGetObservVisitTercTest : KoinTest {
         movEquipVisitTercDao.insert(roomModel)
         val result = usecase(id = 1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            "OBSERV TESTE"
+            "OBSERV TESTE",
+            result.getOrNull()!!
         )
     }
 
@@ -101,13 +103,16 @@ class IGetObservVisitTercTest : KoinTest {
         movEquipVisitTercDao.insert(roomModel)
         val result = usecase(id = 1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull(),
-            null
+            null,
+            result.getOrNull()
         )
     }
 
 }
+
+
+

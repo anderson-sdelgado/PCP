@@ -1,10 +1,9 @@
 package br.com.usinasantafe.pcp.presenter.configuration.config
+
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.entities.ResultUpdate
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.config.GetConfigInternal
-import br.com.usinasantafe.pcp.domain.usecases.config.SaveDataConfig
-import br.com.usinasantafe.pcp.domain.usecases.config.SendDataConfig
+import br.com.usinasantafe.pcp.domain.usecases.config.UpdateConfig
 import br.com.usinasantafe.pcp.domain.usecases.config.SetFinishUpdateAllTable
 import br.com.usinasantafe.pcp.domain.usecases.update.UpdateTableChave
 import br.com.usinasantafe.pcp.domain.usecases.update.UpdateTableColab
@@ -16,8 +15,11 @@ import br.com.usinasantafe.pcp.domain.usecases.update.UpdateTableRLocalFluxo
 import br.com.usinasantafe.pcp.domain.usecases.update.UpdateTableTerceiro
 import br.com.usinasantafe.pcp.domain.usecases.update.UpdateTableVisitante
 import br.com.usinasantafe.pcp.lib.Errors
-import br.com.usinasantafe.pcp.lib.FlagUpdate
 import br.com.usinasantafe.pcp.utils.percentage
+import br.com.usinasantafe.pcp.presenter.model.*
+import br.com.usinasantafe.pcp.presenter.view.configuration.config.ConfigState
+import br.com.usinasantafe.pcp.presenter.view.configuration.config.ConfigViewModel
+import br.com.usinasantafe.pcp.utils.UiStatusStateUpdate
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.toList
@@ -29,6 +31,7 @@ import org.junit.Test
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 
+
 @ExperimentalCoroutinesApi
 class ConfigViewModelTest {
 
@@ -37,8 +40,7 @@ class ConfigViewModelTest {
     val mainCoroutineRule = MainCoroutineRule()
 
     private val getConfigInternal = mock<GetConfigInternal>()
-    private val sendDataConfig = mock<SendDataConfig>()
-    private val saveDataConfig = mock<SaveDataConfig>()
+    private val updateConfig = mock<UpdateConfig>()
     private val updateTableChave = mock<UpdateTableChave>()
     private val updateTableColab = mock<UpdateTableColab>()
     private val updateTableEquip = mock<UpdateTableEquip>()
@@ -56,18 +58,17 @@ class ConfigViewModelTest {
 
     private fun getViewModel() = ConfigViewModel(
         getConfigInternal = getConfigInternal,
-        sendDataConfig = sendDataConfig,
-        saveDataConfig = saveDataConfig,
-        updateChave = updateTableChave,
-        updateColab = updateTableColab,
-        updateEquip = updateTableEquip,
-        updateFluxo = updateTableFluxo,
-        updateLocal = updateTableLocal,
-        updateLocalTrab = updateTableLocalTrab,
-        updateRLocalFluxo = updateTableRLocalFluxo,
-        updateTerceiro = updateTableTerceiro,
-        updateVisitante = updateTableVisitante,
-        setCheckUpdateAllTable = setFinishUpdateAllTable,
+        updateConfig = updateConfig,
+        updateTableChave = updateTableChave,
+        updateTableColab = updateTableColab,
+        updateTableEquip = updateTableEquip,
+        updateTableFluxo = updateTableFluxo,
+        updateTableLocal = updateTableLocal,
+        updateTableLocalTrab = updateTableLocalTrab,
+        updateTableRLocalFluxo = updateTableRLocalFluxo,
+        updateTableTerceiro = updateTableTerceiro,
+        updateTableVisitante = updateTableVisitante,
+        setFinishUpdateAllTable = setFinishUpdateAllTable,
     )
 
     @Test
@@ -75,17 +76,17 @@ class ConfigViewModelTest {
         whenever(
             getConfigInternal()
         ).thenReturn(
-            null
+            Result.success(null)
         )
         val viewModel = getViewModel()
-        viewModel.returnDataConfig()
+        viewModel.recoverDataConfig()
         assertEquals(
-            viewModel.uiState.value.number,
-            ""
+            "",
+            viewModel.uiState.value.number
         )
         assertEquals(
-            viewModel.uiState.value.password,
-            ""
+            "",
+            viewModel.uiState.value.password
         )
     }
 
@@ -101,246 +102,63 @@ class ConfigViewModelTest {
             Result.success(configModel)
         )
         val viewModel = getViewModel()
-        viewModel.returnDataConfig()
+        viewModel.recoverDataConfig()
         assertEquals(
-            viewModel.uiState.value.number,
-            "16997417840"
+            "16997417840",
+            viewModel.uiState.value.number
         )
         assertEquals(
-            viewModel.uiState.value.password,
-            "12345"
+            "12345",
+            viewModel.uiState.value.password
         )
     }
 
     @Test
     fun `Check return msg when field empty`() = runTest {
         val viewModel = getViewModel()
-        viewModel.saveTokenAndUpdateAllDatabase()
+        viewModel.onSaveAndUpdate().join()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.errors,
-            Errors.FIELD_EMPTY
+            Errors.FIELD_EMPTY,
+            viewModel.uiState.value.status.errors
         )
     }
 
     @Test
-    fun `check return failure usecase when field number type is not type number`() = runTest {
+    fun `Check return failure if UpdateConfig emits failure`() = runTest {
         whenever(
-            sendDataConfig(
-                number = "16dfda",
-                password = "12345",
-                version = "6.00"
-            )
-        ).thenReturn(
-            resultFailure(
-                "ISendDataConfig",
-                "-",
-                Exception()
-            )
-        )
-        val viewModel = getViewModel()
-        viewModel.onNumberChanged("16dfda")
-        viewModel.onPasswordChanged("12345")
-        viewModel.updateVersion("6.00")
-        val result = viewModel.token().toList()
-        assertEquals(
-            result.count(),
-            2
-        )
-        assertEquals(
-            result[0],
-            ConfigState(
-                flagProgress = true,
-                msgProgress = "Enviando dados de Token",
-                currentProgress = percentage(1f, 3f)
-            )
-        )
-        assertEquals(
-            result[1],
-            ConfigState(
-                errors = Errors.TOKEN,
-                flagDialog = true,
-                flagFailure = true,
-                failure = "ConfigViewModel.token -> ISendDataConfig -> java.lang.Exception",
-                msgProgress = "ConfigViewModel.token -> ISendDataConfig -> java.lang.Exception",
-                currentProgress = 1f,
-            )
-        )
-        viewModel.saveTokenAndUpdateAllDatabase()
-        assertEquals(
-            viewModel.uiState.value.msgProgress,
-            "ConfigViewModel.token -> ISendDataConfig -> java.lang.Exception"
-        )
-    }
-
-    @Test
-    fun `Check return failure datasource if have errors in Datasource`() = runTest {
-        whenever(
-            sendDataConfig(
-                number = "16997417840",
-                password = "12345",
-                version = "6.00"
-            )
-        ).thenReturn(
-            resultFailure(
-                "ISendDataConfig",
-                "-",
-                Exception()
-            )
-        )
-        val viewModel = getViewModel()
-        viewModel.onNumberChanged("16997417840")
-        viewModel.onPasswordChanged("12345")
-        viewModel.updateVersion("6.00")
-        val result = viewModel.token().toList()
-        assertEquals(result.count(), 2)
-        assertEquals(
-            result[0],
-            ConfigState(
-                flagProgress = true,
-                msgProgress = "Enviando dados de Token",
-                currentProgress = percentage(1f, 3f)
-            )
-        )
-        assertEquals(
-            result[1],
-            ConfigState(
-                errors = Errors.TOKEN,
-                flagDialog = true,
-                flagFailure = true,
-                failure = "ConfigViewModel.token -> ISendDataConfig -> java.lang.Exception",
-                msgProgress = "ConfigViewModel.token -> ISendDataConfig -> java.lang.Exception",
-                currentProgress = 1f,
-            )
-        )
-        viewModel.saveTokenAndUpdateAllDatabase()
-        assertEquals(
-            viewModel.uiState.value.msgProgress,
-            "ConfigViewModel.token -> ISendDataConfig -> java.lang.Exception"
-        )
-    }
-
-    @Test
-    fun `Check return failure usecase in save if have errors in Save data Usecase`() = runTest {
-        whenever(
-            sendDataConfig(
-                number = "16997417840",
-                password = "12345",
-                version = "6.00"
-            )
-        ).thenReturn(
-            Result.success(1)
-        )
-        whenever(
-            saveDataConfig(
+            updateConfig(
                 number = "16997417840",
                 password = "12345",
                 version = "6.00",
-                idBD = 1
+                sizeAll = 3f,
+                count = 1f
             )
         ).thenReturn(
-            resultFailure(
-                "ISaveDataConfig",
-                "-",
-                Exception()
+            flowOf(
+                UiStatusStateUpdate(
+                    flagDialog = true,
+                    flagFailure = true,
+                    errors = Errors.TOKEN,
+                    failure = "UpdateConfig -> ConfigRepository.send -> java.lang.Exception"
+                )
             )
         )
         val viewModel = getViewModel()
         viewModel.onNumberChanged("16997417840")
         viewModel.onPasswordChanged("12345")
-        viewModel.updateVersion("6.00")
-        val result = viewModel.token().toList()
+        viewModel.onVersionChanged("6.00")
+        viewModel.onSaveAndUpdate().join()
+        val status = viewModel.uiState.value.status
+        assertEquals(true, status.flagDialog)
+        assertEquals(true, status.flagFailure)
+        assertEquals(Errors.TOKEN, status.errors)
         assertEquals(
-            result.count(),
-            3
-        )
-        assertEquals(
-            result[0],
-            ConfigState(
-                flagProgress = true,
-                msgProgress = "Enviando dados de Token",
-                currentProgress = percentage(1f, 3f)
-            )
-        )
-        assertEquals(
-            result[1],
-            ConfigState(
-                flagProgress = true,
-                msgProgress = "Salvando dados de Token",
-                currentProgress = percentage(2f, 3f),
-            )
-        )
-        assertEquals(
-            result[2],
-            ConfigState(
-                errors = Errors.TOKEN,
-                flagDialog = true,
-                flagFailure = true,
-                failure = "ConfigViewModel.token -> ISaveDataConfig -> java.lang.Exception",
-                msgProgress = "ConfigViewModel.token -> ISaveDataConfig -> java.lang.Exception",
-                currentProgress = 1f,
-            )
-        )
-        viewModel.saveTokenAndUpdateAllDatabase()
-        assertEquals(
-            viewModel.uiState.value.msgProgress,
-            "ConfigViewModel.token -> ISaveDataConfig -> java.lang.Exception"
-        )
-    }
-
-    @Test
-    fun `Check return finally sent and save Config`() = runTest {
-        whenever(
-            sendDataConfig(
-                number = "16997417840",
-                password = "12345",
-                version = "6.00"
-            )
-        ).thenReturn(
-            Result.success(1)
-        )
-        whenever(
-            saveDataConfig(
-                number = "16997417840",
-                password = "12345",
-                version = "6.00",
-                idBD = 1
-            )
-        ).thenReturn(
-            Result.success(true)
-        )
-        val viewModel = getViewModel()
-        viewModel.onNumberChanged("16997417840")
-        viewModel.onPasswordChanged("12345")
-        viewModel.updateVersion("6.00")
-        val result = viewModel.token().toList()
-        assertEquals(result.count(), 3)
-        assertEquals(
-            result[0],
-            ConfigState(
-                flagProgress = true,
-                msgProgress = "Enviando dados de Token",
-                currentProgress = percentage(1f, 3f)
-            )
-        )
-        assertEquals(
-            result[1],
-            ConfigState(
-                flagProgress = true,
-                msgProgress = "Salvando dados de Token",
-                currentProgress = percentage(2f, 3f),
-            )
-        )
-        assertEquals(
-            result[2],
-            ConfigState(
-                flagProgress = true,
-                msgProgress = "Ajuste iniciais finalizado com sucesso!",
-                currentProgress = 1f,
-            )
+            "ConfigViewModel.onSaveAndUpdate -> UpdateConfig -> ConfigRepository.send -> java.lang.Exception",
+            status.failure
         )
     }
 
@@ -353,40 +171,42 @@ class ConfigViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_chave",
                     currentProgress = percentage(1f, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     errors = Errors.UPDATE,
                     flagDialog = true,
                     flagFailure = true,
                     failure = "CleanChave -> java.lang.NullPointerException",
-                    msgProgress = "CleanChave -> java.lang.NullPointerException",
                 )
             )
         )
         val viewModel = getViewModel()
         val result = viewModel.updateAllDatabase().toList()
-        assertEquals(result.count(), 2)
+        assertEquals(2, result.count())
         assertEquals(
-            result[0],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_chave",
-                currentProgress = percentage(1f, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(1f, sizeAll)
+                )
+            ),
+            result[0]
         )
         assertEquals(
-            result[1],
             ConfigState(
-                errors = Errors.UPDATE,
-                flagDialog = true,
-                flagFailure = true,
-                failure = "ConfigViewModel.updateAllDatabase -> CleanChave -> java.lang.NullPointerException",
-                msgProgress = "ConfigViewModel.updateAllDatabase -> CleanChave -> java.lang.NullPointerException",
-            )
+                status = UiStatusStateUpdate(
+                    errors = Errors.UPDATE,
+                    flagDialog = true,
+                    flagFailure = true,
+                    flagProgress = true,
+                    currentProgress = 1f,
+                    failure = "ConfigViewModel.updateAllDatabase -> CleanChave -> java.lang.NullPointerException"
+                )
+            ),
+            result[1]
         )
     }
 
@@ -401,44 +221,46 @@ class ConfigViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_colab",
                     currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     errors = Errors.UPDATE,
                     flagDialog = true,
                     flagFailure = true,
                     failure = "CleanColab -> java.lang.NullPointerException",
-                    msgProgress = "CleanColab -> java.lang.NullPointerException",
                 )
             )
         )
         val viewModel = getViewModel()
         val result = viewModel.updateAllDatabase().toList()
         assertEquals(
-            result.count(),
-            ((qtdBefore * 3) + 2).toInt()
+            ((qtdBefore * 3) + 2).toInt(),
+            result.count()
         )
         checkResultUpdateChave(result)
         assertEquals(
-            result[(qtdBefore * 3).toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_colab",
-                currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
+                )
+            ),
+            result[(qtdBefore * 3).toInt()]
         )
         assertEquals(
-            result[((qtdBefore * 3) + 1).toInt()],
             ConfigState(
-                errors = Errors.UPDATE,
-                flagDialog = true,
-                flagFailure = true,
-                failure = "ConfigViewModel.updateAllDatabase -> CleanColab -> java.lang.NullPointerException",
-                msgProgress = "ConfigViewModel.updateAllDatabase -> CleanColab -> java.lang.NullPointerException",
-            )
+                status = UiStatusStateUpdate(
+                    errors = Errors.UPDATE,
+                    flagDialog = true,
+                    flagFailure = true,
+                    flagProgress = true,
+                    currentProgress = 1f,
+                    failure = "ConfigViewModel.updateAllDatabase -> CleanColab -> java.lang.NullPointerException"
+                )
+            ),
+            result[((qtdBefore * 3) + 1).toInt()]
         )
     }
 
@@ -454,45 +276,47 @@ class ConfigViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_equip",
                     currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     errors = Errors.UPDATE,
                     flagDialog = true,
                     flagFailure = true,
                     failure = "CleanEquip -> java.lang.NullPointerException",
-                    msgProgress = "CleanEquip -> java.lang.NullPointerException",
                 )
             )
         )
         val viewModel = getViewModel()
         val result = viewModel.updateAllDatabase().toList()
         assertEquals(
-            result.count(),
-            ((qtdBefore * 3) + 2).toInt()
+            ((qtdBefore * 3) + 2).toInt(),
+            result.count()
         )
         checkResultUpdateChave(result)
         checkResultUpdateColab(result)
         assertEquals(
-            result[(qtdBefore * 3).toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_equip",
-                currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
+                )
+            ),
+            result[(qtdBefore * 3).toInt()]
         )
         assertEquals(
-            result[((qtdBefore * 3) + 1).toInt()],
             ConfigState(
-                errors = Errors.UPDATE,
-                flagDialog = true,
-                flagFailure = true,
-                failure = "ConfigViewModel.updateAllDatabase -> CleanEquip -> java.lang.NullPointerException",
-                msgProgress = "ConfigViewModel.updateAllDatabase -> CleanEquip -> java.lang.NullPointerException",
-            )
+                status = UiStatusStateUpdate(
+                    errors = Errors.UPDATE,
+                    flagDialog = true,
+                    flagFailure = true,
+                    flagProgress = true,
+                    currentProgress = 1f,
+                    failure = "ConfigViewModel.updateAllDatabase -> CleanEquip -> java.lang.NullPointerException"
+                )
+            ),
+            result[((qtdBefore * 3) + 1).toInt()]
         )
     }
 
@@ -509,46 +333,48 @@ class ConfigViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_fluxo",
                     currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     errors = Errors.UPDATE,
                     flagDialog = true,
                     flagFailure = true,
                     failure = "CleanFluxo -> java.lang.NullPointerException",
-                    msgProgress = "CleanFluxo -> java.lang.NullPointerException",
                 )
             )
         )
         val viewModel = getViewModel()
         val result = viewModel.updateAllDatabase().toList()
         assertEquals(
-            result.count(),
-            ((qtdBefore * 3) + 2).toInt()
+            ((qtdBefore * 3) + 2).toInt(),
+            result.count()
         )
         checkResultUpdateChave(result)
         checkResultUpdateColab(result)
         checkResultUpdateEquip(result)
         assertEquals(
-            result[(qtdBefore * 3).toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_fluxo",
-                currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
+                )
+            ),
+            result[(qtdBefore * 3).toInt()]
         )
         assertEquals(
-            result[((qtdBefore * 3) + 1).toInt()],
             ConfigState(
-                errors = Errors.UPDATE,
-                flagDialog = true,
-                flagFailure = true,
-                failure = "ConfigViewModel.updateAllDatabase -> CleanFluxo -> java.lang.NullPointerException",
-                msgProgress = "ConfigViewModel.updateAllDatabase -> CleanFluxo -> java.lang.NullPointerException",
-            )
+                status = UiStatusStateUpdate(
+                    errors = Errors.UPDATE,
+                    flagDialog = true,
+                    flagFailure = true,
+                    flagProgress = true,
+                    currentProgress = 1f,
+                    failure = "ConfigViewModel.updateAllDatabase -> CleanFluxo -> java.lang.NullPointerException"
+                )
+            ),
+            result[((qtdBefore * 3) + 1).toInt()]
         )
     }
 
@@ -566,47 +392,49 @@ class ConfigViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_local",
                     currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     errors = Errors.UPDATE,
                     flagDialog = true,
                     flagFailure = true,
                     failure = "CleanLocal -> java.lang.NullPointerException",
-                    msgProgress = "CleanLocal -> java.lang.NullPointerException",
                 )
             )
         )
         val viewModel = getViewModel()
         val result = viewModel.updateAllDatabase().toList()
         assertEquals(
-            result.count(),
-            ((qtdBefore * 3) + 2).toInt()
+            ((qtdBefore * 3) + 2).toInt(),
+            result.count()
         )
         checkResultUpdateChave(result)
         checkResultUpdateColab(result)
         checkResultUpdateEquip(result)
         checkResultUpdateFluxo(result)
         assertEquals(
-            result[(qtdBefore * 3).toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_local",
-                currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
+                )
+            ),
+            result[(qtdBefore * 3).toInt()]
         )
         assertEquals(
-            result[((qtdBefore * 3) + 1).toInt()],
             ConfigState(
-                errors = Errors.UPDATE,
-                flagDialog = true,
-                flagFailure = true,
-                failure = "ConfigViewModel.updateAllDatabase -> CleanLocal -> java.lang.NullPointerException",
-                msgProgress = "ConfigViewModel.updateAllDatabase -> CleanLocal -> java.lang.NullPointerException",
-            )
+                status = UiStatusStateUpdate(
+                    errors = Errors.UPDATE,
+                    flagDialog = true,
+                    flagFailure = true,
+                    flagProgress = true,
+                    currentProgress = 1f,
+                    failure = "ConfigViewModel.updateAllDatabase -> CleanLocal -> java.lang.NullPointerException"
+                )
+            ),
+            result[((qtdBefore * 3) + 1).toInt()]
         )
     }
 
@@ -625,44 +453,46 @@ class ConfigViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_local_trab",
                     currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     errors = Errors.UPDATE,
                     flagDialog = true,
                     flagFailure = true,
                     failure = "CleanLocalTrab -> java.lang.NullPointerException",
-                    msgProgress = "CleanLocalTrab -> java.lang.NullPointerException",
                 )
             )
         )
         val viewModel = getViewModel()
         val result = viewModel.updateAllDatabase().toList()
-        assertEquals(result.count(), ((qtdBefore * 3) + 2).toInt())
+        assertEquals(((qtdBefore * 3) + 2).toInt(), result.count())
         checkResultUpdateChave(result)
         checkResultUpdateColab(result)
         checkResultUpdateEquip(result)
         checkResultUpdateFluxo(result)
         assertEquals(
-            result[(qtdBefore * 3).toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_local_trab",
-                currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
+                )
+            ),
+            result[(qtdBefore * 3).toInt()]
         )
         assertEquals(
-            result[((qtdBefore * 3) + 1).toInt()],
             ConfigState(
-                errors = Errors.UPDATE,
-                flagDialog = true,
-                flagFailure = true,
-                failure = "ConfigViewModel.updateAllDatabase -> CleanLocalTrab -> java.lang.NullPointerException",
-                msgProgress = "ConfigViewModel.updateAllDatabase -> CleanLocalTrab -> java.lang.NullPointerException",
-            )
+                status = UiStatusStateUpdate(
+                    errors = Errors.UPDATE,
+                    flagDialog = true,
+                    flagFailure = true,
+                    flagProgress = true,
+                    currentProgress = 1f,
+                    failure = "ConfigViewModel.updateAllDatabase -> CleanLocalTrab -> java.lang.NullPointerException"
+                )
+            ),
+            result[((qtdBefore * 3) + 1).toInt()]
         )
     }
 
@@ -682,23 +512,21 @@ class ConfigViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_r_local_fluxo",
                     currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     errors = Errors.UPDATE,
                     flagDialog = true,
                     flagFailure = true,
                     failure = "CleanRLocalFluxo -> java.lang.NullPointerException",
-                    msgProgress = "CleanRLocalFluxo -> java.lang.NullPointerException",
                 )
             )
         )
         val viewModel = getViewModel()
         val result = viewModel.updateAllDatabase().toList()
-        assertEquals(result.count(), ((qtdBefore * 3) + 2).toInt())
+        assertEquals(((qtdBefore * 3) + 2).toInt(), result.count())
         checkResultUpdateChave(result)
         checkResultUpdateColab(result)
         checkResultUpdateEquip(result)
@@ -706,22 +534,26 @@ class ConfigViewModelTest {
         checkResultUpdateLocal(result)
         checkResultUpdateLocalTrab(result)
         assertEquals(
-            result[(qtdBefore * 3).toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_r_local_fluxo",
-                currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
+                )
+            ),
+            result[(qtdBefore * 3).toInt()]
         )
         assertEquals(
-            result[((qtdBefore * 3) + 1).toInt()],
             ConfigState(
-                errors = Errors.UPDATE,
-                flagDialog = true,
-                flagFailure = true,
-                failure = "ConfigViewModel.updateAllDatabase -> CleanRLocalFluxo -> java.lang.NullPointerException",
-                msgProgress = "ConfigViewModel.updateAllDatabase -> CleanRLocalFluxo -> java.lang.NullPointerException",
-            )
+                status = UiStatusStateUpdate(
+                    errors = Errors.UPDATE,
+                    flagDialog = true,
+                    flagFailure = true,
+                    flagProgress = true,
+                    currentProgress = 1f,
+                    failure = "ConfigViewModel.updateAllDatabase -> CleanRLocalFluxo -> java.lang.NullPointerException"
+                )
+            ),
+            result[((qtdBefore * 3) + 1).toInt()]
         )
     }
 
@@ -742,23 +574,21 @@ class ConfigViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_terceiro",
                     currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     errors = Errors.UPDATE,
                     flagDialog = true,
                     flagFailure = true,
                     failure = "CleanTerceiro -> java.lang.NullPointerException",
-                    msgProgress = "CleanTerceiro -> java.lang.NullPointerException",
                 )
             )
         )
         val viewModel = getViewModel()
         val result = viewModel.updateAllDatabase().toList()
-        assertEquals(result.count(), ((qtdBefore * 3) + 2).toInt())
+        assertEquals(((qtdBefore * 3) + 2).toInt(), result.count())
         checkResultUpdateChave(result)
         checkResultUpdateColab(result)
         checkResultUpdateEquip(result)
@@ -767,22 +597,26 @@ class ConfigViewModelTest {
         checkResultUpdateLocalTrab(result)
         checkResultUpdateRLocalFluxo(result)
         assertEquals(
-            result[(qtdBefore * 3).toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_terceiro",
-                currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
+                )
+            ),
+            result[(qtdBefore * 3).toInt()]
         )
         assertEquals(
-            result[((qtdBefore * 3) + 1).toInt()],
             ConfigState(
-                errors = Errors.UPDATE,
-                flagDialog = true,
-                flagFailure = true,
-                failure = "ConfigViewModel.updateAllDatabase -> CleanTerceiro -> java.lang.NullPointerException",
-                msgProgress = "ConfigViewModel.updateAllDatabase -> CleanTerceiro -> java.lang.NullPointerException",
-            )
+                status = UiStatusStateUpdate(
+                    errors = Errors.UPDATE,
+                    flagDialog = true,
+                    flagFailure = true,
+                    flagProgress = true,
+                    currentProgress = 1f,
+                    failure = "ConfigViewModel.updateAllDatabase -> CleanTerceiro -> java.lang.NullPointerException"
+                )
+            ),
+            result[((qtdBefore * 3) + 1).toInt()]
         )
     }
 
@@ -804,23 +638,21 @@ class ConfigViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_visitante",
                     currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     errors = Errors.UPDATE,
                     flagDialog = true,
                     flagFailure = true,
                     failure = "CleanVisitante -> java.lang.NullPointerException",
-                    msgProgress = "CleanVisitante -> java.lang.NullPointerException",
                 )
             )
         )
         val viewModel = getViewModel()
         val result = viewModel.updateAllDatabase().toList()
-        assertEquals(result.count(), ((qtdBefore * 3) + 2).toInt())
+        assertEquals(((qtdBefore * 3) + 2).toInt(), result.count())
         checkResultUpdateChave(result)
         checkResultUpdateColab(result)
         checkResultUpdateEquip(result)
@@ -830,28 +662,32 @@ class ConfigViewModelTest {
         checkResultUpdateRLocalFluxo(result)
         checkResultUpdateTerceiro(result)
         assertEquals(
-            result[(qtdBefore * 3).toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_visitante",
-                currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
+                )
+            ),
+            result[(qtdBefore * 3).toInt()]
         )
         assertEquals(
-            result[((qtdBefore * 3) + 1).toInt()],
             ConfigState(
-                errors = Errors.UPDATE,
-                flagDialog = true,
-                flagFailure = true,
-                failure = "ConfigViewModel.updateAllDatabase -> CleanVisitante -> java.lang.NullPointerException",
-                msgProgress = "ConfigViewModel.updateAllDatabase -> CleanVisitante -> java.lang.NullPointerException",
-            )
+                status = UiStatusStateUpdate(
+                    errors = Errors.UPDATE,
+                    flagDialog = true,
+                    flagFailure = true,
+                    flagProgress = true,
+                    currentProgress = 1f,
+                    failure = "ConfigViewModel.updateAllDatabase -> CleanVisitante -> java.lang.NullPointerException"
+                )
+            ),
+            result[((qtdBefore * 3) + 1).toInt()]
         )
     }
 
     @Test
-    fun `Check return failure datasource if have error in datasource SetCheckUpdateAllTable`() = runTest {
-        val qtdBefore = 9f
+    fun `Check return failure if SetFinishUpdateAllTable fails`() = runTest {
+        wheneverSuccessUpdateConfig()
         wheneverSuccessChave()
         wheneverSuccessColab()
         wheneverSuccessEquip()
@@ -862,34 +698,26 @@ class ConfigViewModelTest {
         wheneverSuccessTerceiro()
         wheneverSuccessVisitante()
         whenever(
-            setFinishUpdateAllTable(FlagUpdate.UPDATED)
+            setFinishUpdateAllTable()
         ).thenReturn(
             resultFailure(
-                "ISetCheckUpdateAllTable",
+                "ISetFinishUpdateAllTable",
                 "-",
                 Exception()
             )
         )
         val viewModel = getViewModel()
-        val result = viewModel.updateAllDatabase().toList()
-        assertEquals(result.count(), ((qtdBefore * 3) + 1).toInt())
-        checkResultUpdateChave(result)
-        checkResultUpdateColab(result)
-        checkResultUpdateEquip(result)
-        checkResultUpdateFluxo(result)
-        checkResultUpdateLocal(result)
-        checkResultUpdateLocalTrab(result)
-        checkResultUpdateRLocalFluxo(result)
-        checkResultUpdateTerceiro(result)
-        checkResultUpdateVisitante(result)
+        viewModel.onNumberChanged("16997417840")
+        viewModel.onPasswordChanged("12345")
+        viewModel.onVersionChanged("6.00")
+        viewModel.onSaveAndUpdate().join()
+        val status = viewModel.uiState.value.status
+        assertEquals(true, status.flagDialog)
+        assertEquals(true, status.flagFailure)
+        assertEquals(Errors.UPDATE, status.errors)
         assertEquals(
-            result[27],
-            ConfigState(
-                errors = Errors.EXCEPTION,
-                flagDialog = true,
-                flagFailure = true,
-                failure = "ConfigViewModel.updateAllDatabase -> ISetCheckUpdateAllTable -> java.lang.Exception",
-            )
+            "ConfigViewModel.onSaveAndUpdate -> ConfigViewModel.updateState -> ISetFinishUpdateAllTable -> java.lang.Exception",
+            status.failure
         )
     }
 
@@ -905,14 +733,9 @@ class ConfigViewModelTest {
         wheneverSuccessRLocalFluxo()
         wheneverSuccessTerceiro()
         wheneverSuccessVisitante()
-        whenever(
-            setFinishUpdateAllTable(FlagUpdate.UPDATED)
-        ).thenReturn(
-            Result.success(true)
-        )
         val viewModel = getViewModel()
         val result = viewModel.updateAllDatabase().toList()
-        assertEquals(result.count(), ((qtdBefore * 3) + 1).toInt())
+        assertEquals((qtdBefore * 3).toInt(), result.count())
         checkResultUpdateChave(result)
         checkResultUpdateColab(result)
         checkResultUpdateEquip(result)
@@ -922,20 +745,11 @@ class ConfigViewModelTest {
         checkResultUpdateRLocalFluxo(result)
         checkResultUpdateTerceiro(result)
         checkResultUpdateVisitante(result)
-        assertEquals(
-            result[27],
-            ConfigState(
-                flagDialog = true,
-                flagProgress = true,
-                msgProgress = "Atualização de dados realizado com sucesso!",
-                currentProgress = 1f,
-            )
-        )
     }
 
     @Test
-    fun `check return success if saveTokenAndUpdateAllDatabase is success`() = runTest {
-        wheneverSuccessToken()
+    fun `check return success if save and update all database succeeds`() = runTest {
+        wheneverSuccessUpdateConfig()
         wheneverSuccessChave()
         wheneverSuccessColab()
         wheneverSuccessEquip()
@@ -945,36 +759,31 @@ class ConfigViewModelTest {
         wheneverSuccessRLocalFluxo()
         wheneverSuccessTerceiro()
         wheneverSuccessVisitante()
+        whenever(setFinishUpdateAllTable()).thenReturn(Result.success(Unit))
         val viewModel = getViewModel()
         viewModel.onNumberChanged("16997417840")
         viewModel.onPasswordChanged("12345")
-        viewModel.updateVersion("6.00")
-        viewModel.saveTokenAndUpdateAllDatabase()
-        assertEquals(
-            viewModel.uiState.value.msgProgress,
-            "Atualização de dados realizado com sucesso!"
-        )
+        viewModel.onVersionChanged("6.00")
+        viewModel.onSaveAndUpdate().join()
+        assertEquals(false, viewModel.uiState.value.status.flagAccess)
+        assertEquals(true, viewModel.uiState.value.status.flagDialog)
     }
 
-    private fun wheneverSuccessToken() = runTest {
+    private fun wheneverSuccessUpdateConfig() = runTest {
         whenever(
-            sendDataConfig(
-                number = "16997417840",
-                password = "12345",
-                version = "6.00"
-            )
-        ).thenReturn(
-            Result.success(1)
-        )
-        whenever(
-            saveDataConfig(
+            updateConfig(
                 number = "16997417840",
                 password = "12345",
                 version = "6.00",
-                idBD = 1
+                sizeAll = 3f,
+                count = 1f
             )
         ).thenReturn(
-            Result.success(true)
+            flowOf(
+                UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(1f, 3f)),
+                UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(2f, 3f)),
+                UiStatusStateUpdate(flagProgress = true, currentProgress = 1f)
+            )
         )
     }
 
@@ -987,19 +796,16 @@ class ConfigViewModelTest {
                 )
             ).thenReturn(
                 flowOf(
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Limpando a tabela tb_chave",
                         currentProgress = percentage(++contWhenever, sizeAll)
                     ),
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Recuperando dados da tabela tb_chave do Web Service",
                         currentProgress = percentage(++contWhenever, sizeAll)
                     ),
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Salvando dados na tabela tb_chave",
                         currentProgress = percentage(++contWhenever, sizeAll)
                     ),
                 )
@@ -1009,28 +815,31 @@ class ConfigViewModelTest {
     private fun checkResultUpdateChave(result: List<ConfigState>) =
         runTest {
             assertEquals(
-                result[contResult.toInt()],
                 ConfigState(
-                    flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_chave",
-                    currentProgress = percentage(++contResult, sizeAll)
-                )
+                    status = UiStatusStateUpdate(
+                        flagProgress = true,
+                        currentProgress = percentage(++contResult, sizeAll)
+                    )
+                ),
+                result[contResult.toInt()]
             )
             assertEquals(
-                result[contResult.toInt()],
                 ConfigState(
-                    flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_chave do Web Service",
-                    currentProgress = percentage(++contResult, sizeAll)
-                )
+                    status = UiStatusStateUpdate(
+                        flagProgress = true,
+                        currentProgress = percentage(++contResult, sizeAll)
+                    )
+                ),
+                result[contResult.toInt()]
             )
             assertEquals(
-                result[contResult.toInt()],
                 ConfigState(
-                    flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_chave",
-                    currentProgress = percentage(++contResult, sizeAll)
-                )
+                    status = UiStatusStateUpdate(
+                        flagProgress = true,
+                        currentProgress = percentage(++contResult, sizeAll)
+                    )
+                ),
+                result[contResult.toInt()]
             )
         }
 
@@ -1042,19 +851,16 @@ class ConfigViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_colab",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_colab do Web Service",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_colab",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
             )
@@ -1064,28 +870,31 @@ class ConfigViewModelTest {
     private fun checkResultUpdateColab(result: List<ConfigState>) =
         runTest {
             assertEquals(
-                result[contResult.toInt()],
                 ConfigState(
-                    flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_colab",
-                    currentProgress = percentage(++contResult, sizeAll)
-                )
+                    status = UiStatusStateUpdate(
+                        flagProgress = true,
+                        currentProgress = percentage(++contResult, sizeAll)
+                    )
+                ),
+                result[contResult.toInt()]
             )
             assertEquals(
-                result[contResult.toInt()],
                 ConfigState(
-                    flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_colab do Web Service",
-                    currentProgress = percentage(++contResult, sizeAll)
-                )
+                    status = UiStatusStateUpdate(
+                        flagProgress = true,
+                        currentProgress = percentage(++contResult, sizeAll)
+                    )
+                ),
+                result[contResult.toInt()]
             )
             assertEquals(
-                result[contResult.toInt()],
                 ConfigState(
-                    flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_colab",
-                    currentProgress = percentage(++contResult, sizeAll)
-                )
+                    status = UiStatusStateUpdate(
+                        flagProgress = true,
+                        currentProgress = percentage(++contResult, sizeAll)
+                    )
+                ),
+                result[contResult.toInt()]
             )
         }
 
@@ -1097,19 +906,16 @@ class ConfigViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_equip",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_equip do Web Service",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_equip",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
             )
@@ -1118,28 +924,31 @@ class ConfigViewModelTest {
 
     private fun checkResultUpdateEquip(result: List<ConfigState>) = runTest {
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_equip",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Recuperando dados da tabela tb_equip do Web Service",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Salvando dados na tabela tb_equip",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
     }
 
@@ -1151,19 +960,16 @@ class ConfigViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_fluxo",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_fluxo do Web Service",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_fluxo",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
             )
@@ -1172,28 +978,31 @@ class ConfigViewModelTest {
 
     private fun checkResultUpdateFluxo(result: List<ConfigState>) = runTest {
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_fluxo",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Recuperando dados da tabela tb_fluxo do Web Service",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Salvando dados na tabela tb_fluxo",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
     }
 
@@ -1205,19 +1014,16 @@ class ConfigViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_local",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_local do Web Service",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_local",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
             )
@@ -1226,28 +1032,31 @@ class ConfigViewModelTest {
 
     private fun checkResultUpdateLocal(result: List<ConfigState>) = runTest {
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_local",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Recuperando dados da tabela tb_local do Web Service",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Salvando dados na tabela tb_local",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
     }
 
@@ -1259,19 +1068,16 @@ class ConfigViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_local_trab",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_local_trab do Web Service",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_local_trab",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
             )
@@ -1280,28 +1086,31 @@ class ConfigViewModelTest {
 
     private fun checkResultUpdateLocalTrab(result: List<ConfigState>) = runTest {
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_local_trab",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Recuperando dados da tabela tb_local_trab do Web Service",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Salvando dados na tabela tb_local_trab",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
     }
 
@@ -1313,19 +1122,16 @@ class ConfigViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_r_local_fluxo",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_r_local_fluxo do Web Service",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_r_local_fluxo",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
             )
@@ -1334,28 +1140,31 @@ class ConfigViewModelTest {
 
     private fun checkResultUpdateRLocalFluxo(result: List<ConfigState>) = runTest {
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_r_local_fluxo",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Recuperando dados da tabela tb_r_local_fluxo do Web Service",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Salvando dados na tabela tb_r_local_fluxo",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
     }
 
@@ -1367,19 +1176,16 @@ class ConfigViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_terceiro",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_terceiro do Web Service",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_terceiro",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
             )
@@ -1388,28 +1194,31 @@ class ConfigViewModelTest {
 
     private fun checkResultUpdateTerceiro(result: List<ConfigState>) = runTest {
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_terceiro",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Recuperando dados da tabela tb_terceiro do Web Service",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Salvando dados na tabela tb_terceiro",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
     }
 
@@ -1421,19 +1230,16 @@ class ConfigViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_visitante",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_visitante do Web Service",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_visitante",
                     currentProgress = percentage(++contWhenever, sizeAll)
                 ),
             )
@@ -1442,28 +1248,31 @@ class ConfigViewModelTest {
 
     private fun checkResultUpdateVisitante(result: List<ConfigState>) = runTest {
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_visitante",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Recuperando dados da tabela tb_visitante do Web Service",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
         assertEquals(
-            result[contResult.toInt()],
             ConfigState(
-                flagProgress = true,
-                msgProgress = "Salvando dados na tabela tb_visitante",
-                currentProgress = percentage(++contResult, sizeAll)
-            )
+                status = UiStatusStateUpdate(
+                    flagProgress = true,
+                    currentProgress = percentage(++contResult, sizeAll)
+                )
+            ),
+            result[contResult.toInt()]
         )
     }
 

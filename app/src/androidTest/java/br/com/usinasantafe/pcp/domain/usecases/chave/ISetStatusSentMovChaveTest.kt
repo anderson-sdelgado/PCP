@@ -1,8 +1,12 @@
-package br.com.usinasantafe.pcp.domain.usecases.chave
+﻿package br.com.usinasantafe.pcp.domain.usecases.chave
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.domain.entities.variable.MovChave
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovChaveDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveRoomModel
 import br.com.usinasantafe.pcp.lib.StatusData
 import br.com.usinasantafe.pcp.lib.StatusForeigner
@@ -12,26 +16,24 @@ import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import kotlin.test.assertEquals
 
-class ISetStatusSentMovChaveTest: KoinTest {
+@HiltAndroidTest
+class ISetStatusSentMovChaveTest {
 
-    private val usecase: SetStatusSentMovChave by inject()
-    private val movChaveDao: MovChaveDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: SetStatusSentMovChave
+    @Inject
+    lateinit var movChaveDao: MovChaveDao
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data() =
@@ -44,16 +46,16 @@ class ISetStatusSentMovChaveTest: KoinTest {
                 )
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetObservMovChave -> IMovChaveRepository.setSent -> IMovChaveRoomDatasource.setSent"
+                "ISetObservMovChave -> IMovChaveRepository.setSent -> IMovChaveRoomDatasource.setSent",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException: Attempt to invoke virtual method 'void br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveRoomModel.setStatusSendMovChave(br.com.usinasantafe.pcp.utils.StatusSend)' on a null object reference"
+                "java.lang.NullPointerException: Attempt to invoke virtual method 'void br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveRoomModel.setStatusSendMovChave(br.com.usinasantafe.pcp.utils.StatusSend)' on a null object reference",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -78,13 +80,13 @@ class ISetStatusSentMovChaveTest: KoinTest {
             )
             val listBefore = movChaveDao.listByStatusData(StatusData.OPEN)
             assertEquals(
-                listBefore.size,
-                1
+                1,
+                listBefore.size
             )
             val entityBefore = listBefore[0]
             assertEquals(
-                entityBefore.statusSendMovChave,
-                StatusSend.SEND
+                StatusSend.SEND,
+                entityBefore.statusSendMovChave
             )
             val result = usecase(
                 list = listOf(
@@ -94,22 +96,22 @@ class ISetStatusSentMovChaveTest: KoinTest {
                 )
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()
             )
             val listAfter = movChaveDao.listByStatusData(StatusData.OPEN)
             assertEquals(
-                listAfter.size,
-                1
+                1,
+                listAfter.size
             )
             val entityAfter = listAfter[0]
             assertEquals(
-                entityAfter.statusSendMovChave,
-                StatusSend.SENT
+                StatusSend.SENT,
+                entityAfter.statusSendMovChave
             )
         }
 

@@ -18,13 +18,13 @@ data class MovEquipProprioRoomModel(
     val idLocalMovEquipProprio: Int,
     val tipoMovEquipProprio: TypeMovEquip,
     val dthrMovEquipProprio: Long,
-    val idEquipMovEquipProprio: Int,
-    val matricColabMovEquipProprio: Int,
-    val destinoMovEquipProprio: String,
-    val notaFiscalMovEquipProprio: Int?,
-    val observMovEquipProprio: String?,
-    val statusMovEquipProprio: StatusData,
-    val statusSendMovEquipProprio: StatusSend,
+    var idEquipMovEquipProprio: Int,
+    var matricColabMovEquipProprio: Int,
+    var destinoMovEquipProprio: String,
+    var notaFiscalMovEquipProprio: Int?,
+    var observMovEquipProprio: String?,
+    var statusMovEquipProprio: StatusData,
+    var statusSendMovEquipProprio: StatusSend,
 )
 
 fun MovEquipProprioRoomModel.roomModelToEntity(): MovEquipProprio {

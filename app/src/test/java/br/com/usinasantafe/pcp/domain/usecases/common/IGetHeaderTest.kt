@@ -4,6 +4,7 @@ import br.com.usinasantafe.pcp.domain.entities.variable.Config
 import br.com.usinasantafe.pcp.domain.repositories.stable.ColabRepository
 import br.com.usinasantafe.pcp.domain.repositories.stable.LocalRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -21,7 +22,9 @@ class IGetHeaderTest {
         whenever(
             configRepository.getConfig()
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IConfigRepository.getConfig",
+                "-",
                 Exception()
             )
         )
@@ -32,16 +35,16 @@ class IGetHeaderTest {
         )
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetHeader -> Unknown Error"
+            "IGetHeader -> IConfigRepository.getConfig",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            Exception().toString()
+            Exception().toString(),
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -61,7 +64,9 @@ class IGetHeaderTest {
         whenever(
             colabRepository.getNomeByMatric(19759)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IColabRepository.getNomeByMatric",
+                "-",
                 Exception()
             )
         )
@@ -72,12 +77,16 @@ class IGetHeaderTest {
         )
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetHeader -> Unknown Error"
+            "IGetHeader -> IColabRepository.getNomeByMatric",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -103,7 +112,9 @@ class IGetHeaderTest {
         whenever(
             localRepository.getDescrById(1)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "ILocalRepository.getDescrById",
+                "-",
                 Exception()
             )
         )
@@ -114,12 +125,16 @@ class IGetHeaderTest {
         )
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetHeader -> Unknown Error"
+            "IGetHeader -> ILocalRepository.getDescrById",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -154,17 +169,17 @@ class IGetHeaderTest {
         )
         val result = usecase()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         val header = result.getOrNull()!!
         assertEquals(
-            header.descrVigia,
-            "19759 - ANDERSON DA SILVA DELGADO"
+            "19759 - ANDERSON DA SILVA DELGADO",
+            header.descrVigia
         )
         assertEquals(
-            header.descrLocal,
-            "1 - USINA"
+            "1 - USINA",
+            header.descrLocal
         )
     }
 }

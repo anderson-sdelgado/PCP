@@ -38,8 +38,8 @@ class IVisitanteRoomDatasourceTest {
         val datasource = IVisitanteRoomDatasource(visitanteDao)
         val result = datasource.deleteAll()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
     }
 
@@ -63,16 +63,16 @@ class IVisitanteRoomDatasourceTest {
             )
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IVisitanteRoomDatasource.addAll"
+            "IVisitanteRoomDatasource.addAll",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "android.database.sqlite.SQLiteConstraintException: Cannot execute for last inserted row ID"
+            "android.database.sqlite.SQLiteConstraintException: Cannot execute for last inserted row ID",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -96,12 +96,8 @@ class IVisitanteRoomDatasourceTest {
             )
         )
         assertEquals(
-            result.isSuccess,
-            true
-        )
-        assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.isSuccess
         )
     }
 
@@ -110,12 +106,12 @@ class IVisitanteRoomDatasourceTest {
         val datasource = IVisitanteRoomDatasource(visitanteDao)
         val result = datasource.checkCpf("123.456.789-00")
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            false
+            false,
+            result.getOrNull()!!
         )
     }
 
@@ -140,12 +136,12 @@ class IVisitanteRoomDatasourceTest {
         )
         val result = datasource.checkCpf("123.456.789-00")
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
@@ -168,19 +164,19 @@ class IVisitanteRoomDatasourceTest {
                 )
             )
         )
-        val result = datasource.getByCpf(1)
+        val result = datasource.getByCpf("123.456.789-00")
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         val roomModel = result.getOrNull()!!
         assertEquals(
-            roomModel.idVisitante,
-            1
+            1,
+            roomModel.idVisitante
         )
         assertEquals(
-            roomModel.empresaVisitante,
-            "Empresa Visitante"
+            "Empresa Visitante",
+            roomModel.empresaVisitante
         )
     }
 
@@ -205,17 +201,17 @@ class IVisitanteRoomDatasourceTest {
         )
         val result = datasource.getByCpf("123.456.789-99")
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         val roomModel = result.getOrNull()!!
         assertEquals(
-            roomModel.idVisitante,
-            2
+            2,
+            roomModel.idVisitante
         )
         assertEquals(
-            roomModel.empresaVisitante,
-            "Empresa Visitante 2"
+            "Empresa Visitante 2",
+            roomModel.empresaVisitante
         )
     }
 }

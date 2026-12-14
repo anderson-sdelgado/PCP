@@ -1,4 +1,4 @@
-package br.com.usinasantafe.pcp.utils
+﻿package br.com.usinasantafe.pcp.utils
     
 val returnDataServerChave = """
 [
@@ -79887,3 +79887,4 @@ val returnDataSendMovEquipProprio = """[{"idMovEquipProprio":1}]"""
 val returnDataSendMovEquipVisitTerc = """[{"idMovEquipVisitTerc":1}]"""
 
 val returnDataSendMovEquipResidencia = """[{"idMovEquipResidencia":1}]"""
+

@@ -1,48 +1,26 @@
 package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveEquipRepository
+import br.com.usinasantafe.pcp.utils.EmptyResult
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
+import br.com.usinasantafe.pcp.utils.required
 import javax.inject.Inject
 
 interface CloseAllMovChaveEquip {
-    suspend operator fun invoke(): Result<Boolean>
+    suspend operator fun invoke(): EmptyResult
 }
 
 class ICloseAllMovChaveEquip @Inject constructor(
     private val movChaveEquipRepository: MovChaveEquipRepository
 ): CloseAllMovChaveEquip {
 
-    override suspend fun invoke(): Result<Boolean> {
-        try {
-            val resultList = movChaveEquipRepository.listOpen()
-            if (resultList.isFailure) {
-                val e = resultList.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ICloseAllMovChaveEquip",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val entityList = resultList.getOrNull()!!
+    override suspend fun invoke(): EmptyResult =
+        call(getClassAndMethod()) {
+            val entityList = movChaveEquipRepository.listOpen().getOrThrow()
             for(entity in entityList){
-                val resulClose = movChaveEquipRepository.setClose(entity.idMovChaveEquip!!)
-                if (resulClose.isFailure) {
-                    val e = resulClose.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "ICloseAllMovChaveEquip",
-                        message = e.message,
-                                cause = e.cause
-                            )
-                }
+                movChaveEquipRepository.setClose(entity::idMovChaveEquip.required()).getOrThrow()
             }
-            return Result.success(true)
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "ICloseAllMovChaveEquip",
-                message = "-",
-                cause = e
-            )
         }
-    }
 
 }

@@ -1,7 +1,8 @@
 package br.com.usinasantafe.pcp.domain.usecases.common
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.stable.ColabRepository
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface CheckMatricColab {
@@ -12,26 +13,10 @@ class ICheckMatricColab @Inject constructor(
     private val colabRepository: ColabRepository
 ): CheckMatricColab {
 
-    override suspend fun invoke(matricColab: String): Result<Boolean> {
-        try {
+    override suspend fun invoke(matricColab: String): Result<Boolean> =
+        call(getClassAndMethod()) {
             val matric = matricColab.toInt()
-            val result = colabRepository.hasMatric(matric)
-            if (result.isFailure) {
-                val e = result.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ICheckMatricColab",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            return result
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "ICheckMatricColab",
-                message = "-",
-                cause = e
-            )
+            colabRepository.hasMatric(matric).getOrThrow()
         }
-    }
 
 }

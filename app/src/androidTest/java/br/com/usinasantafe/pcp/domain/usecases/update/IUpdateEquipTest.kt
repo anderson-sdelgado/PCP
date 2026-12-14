@@ -1,9 +1,15 @@
-package br.com.usinasantafe.pcp.domain.usecases.update
+﻿package br.com.usinasantafe.pcp.domain.usecases.update
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
+import org.junit.Before
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.domain.entities.ResultUpdate
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
 import br.com.usinasantafe.pcp.external.room.dao.stable.EquipDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.utils.updatePercentage
 import kotlinx.coroutines.flow.toList
@@ -12,15 +18,24 @@ import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.assertEquals
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class IUpdateEquipTest : KoinTest {
+@HiltAndroidTest
+class IUpdateEquipTest {
 
-    private val configSharedPreferences: ConfigSharedPreferencesDatasource by inject()
-    private val usecase: UpdateTableEquip by inject()
-    private val equipDao: EquipDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
+
+    @Before
+    fun setup() {
+        hiltRule.inject()
+    }
+    @Inject
+    lateinit var configSharedPreferences: ConfigSharedPreferencesDatasource
+    @Inject
+    lateinit var usecase: UpdateTableEquip
+    @Inject
+    lateinit var equipDao: EquipDao
+    
 
     @Test
     fun verify_return_data_if_success_usecase() =
@@ -31,18 +46,14 @@ class IUpdateEquipTest : KoinTest {
             server.enqueue(
                 MockResponse().setBody(resultEquipUpdate)
             )
-            loadKoinModules(
-                generateTestAppComponent(
-                    server.url("/").toString()
-                )
-            )
+            TestBaseUrl.url = server.url("").toString()
             configSharedPreferences.save(
                 Config(
                     number = 16997417840,
                     password = "12345",
                     version = "6.00",
                     idServ = 1
-                )
+                ).entityToSharedPreferencesModel()
             )
             val result = usecase(
                 sizeAll = 16f,
@@ -50,37 +61,37 @@ class IUpdateEquipTest : KoinTest {
             )
             val list = result.toList()
             assertEquals(
-                list.count(),
-                3
+                3,
+                list.count()
             )
             assertEquals(
-                list[0],
                 ResultUpdate(
                     flagProgress = true,
                     msgProgress = "Recuperando dados da tabela tb_equip do Web Service",
                     currentProgress = updatePercentage(++pos, 1f, 16f)
-                )
+                ),
+                list[0]
             )
             assertEquals(
-                list[1],
                 ResultUpdate(
                     flagProgress = true,
                     msgProgress = "Limpando a tabela tb_equip",
                     currentProgress = updatePercentage(++pos, 1f, 16f)
-                )
+                ),
+                list[1]
             )
             assertEquals(
-                list[2],
                 ResultUpdate(
                     flagProgress = true,
                     msgProgress = "Salvando dados na tabela tb_equip",
                     currentProgress = updatePercentage(++pos, 1f, 16f)
-                )
+                ),
+                list[2]
             )
             val listData = equipDao.listAll()
             assertEquals(
-                listData.size,
-                1
+                1,
+                listData.size
             )
         }
 }
@@ -89,3 +100,7 @@ class IUpdateEquipTest : KoinTest {
 val resultEquipUpdate = """
     [{"idEquip":10,"nroEquip":100,"descrEquip":"Teste"}]
 """.trimIndent()
+
+
+
+

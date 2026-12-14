@@ -2,6 +2,7 @@ package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
 
 import br.com.usinasantafe.pcp.domain.repositories.stable.EquipRepository
 import br.com.usinasantafe.pcp.domain.usecases.common.ICheckNroEquip
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -20,12 +21,12 @@ class ICheckNroEquipTest {
     fun `Check return failure if matric is incorrect`() = runTest {
         val result = usecase("100a")
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICheckNroEquip"
+            "ICheckNroEquip -> For input string: \"100a\"",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -34,18 +35,24 @@ class ICheckNroEquipTest {
         whenever(
             equipRepository.hasNro(100)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IEquipRepository.hasNro",
+                "-",
                 Exception()
             )
         )
         val result = usecase("100")
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICheckNroEquip -> Unknown Error"
+            "ICheckNroEquip -> IEquipRepository.hasNro",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -58,12 +65,12 @@ class ICheckNroEquipTest {
         )
         val result = usecase("19759")
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
@@ -76,12 +83,12 @@ class ICheckNroEquipTest {
         )
         val result = usecase("19759")
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            false
+            false,
+            result.getOrNull()!!
         )
     }
 }

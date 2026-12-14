@@ -2,6 +2,7 @@ package br.com.usinasantafe.pcp.domain.usecases.chave
 
 import br.com.usinasantafe.pcp.domain.entities.stable.Chave
 import br.com.usinasantafe.pcp.domain.repositories.stable.ChaveRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.Mockito.mock
@@ -23,18 +24,24 @@ class IGetChaveListTest {
             whenever(
                 chaveRepository.listAll()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IChaveRepository.listAll",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetChaveList -> Unknown Error"
+                "IGetChaveList -> IChaveRepository.listAll",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -57,18 +64,24 @@ class IGetChaveListTest {
             whenever(
                 getDescrFullChave(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IGetDescrFullChave",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetChaveList -> Unknown Error"
+                "IGetChaveList -> IGetDescrFullChave",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -97,22 +110,22 @@ class IGetChaveListTest {
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val list = result.getOrNull()!!
             assertEquals(
-                list.count(),
-                1
+                1,
+                list.count()
             )
             val model = list[0]
             assertEquals(
-                model.id,
-                1
+                1,
+                model.id
             )
             assertEquals(
-                model.description,
-                "01 - SALA TI - TI"
+                "01 - SALA TI - TI",
+                model.description
             )
         }
 

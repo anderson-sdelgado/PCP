@@ -4,6 +4,7 @@ import br.com.usinasantafe.pcp.domain.entities.variable.MovEquipProprioPassag
 import br.com.usinasantafe.pcp.domain.repositories.stable.ColabRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioPassagRepository
 import br.com.usinasantafe.pcp.lib.FlowApp
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -29,7 +30,9 @@ class IGetPassagColabTest {
                     0
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipProprioPassagRepository.list",
+                    "-",
                     Exception()
                 )
             )
@@ -38,12 +41,16 @@ class IGetPassagColabTest {
                 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetPassagColabList -> Unknown Error"
+                "IGetPassagColabList -> IMovEquipProprioPassagRepository.list",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -63,21 +70,30 @@ class IGetPassagColabTest {
                 )
             )
         )
+        whenever(
+            colabRepository.getNomeByMatric(19759)
+        ).thenReturn(
+            resultFailure(
+                "IColabRepository.getNomeByMatric",
+                "-",
+                Exception()
+            )
+        )
         val result = usecase(
             FlowApp.ADD,
             0
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetPassagColabList"
+            "IGetPassagColabList -> IColabRepository.getNomeByMatric",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.NullPointerException"
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -100,7 +116,9 @@ class IGetPassagColabTest {
         whenever(
             colabRepository.getNomeByMatric(19759)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IColabRepository.getNomeByMatric",
+                "-",
                 Exception()
             )
         )
@@ -109,12 +127,16 @@ class IGetPassagColabTest {
             0
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetPassagColabList -> Unknown Error"
+            "IGetPassagColabList -> IColabRepository.getNomeByMatric",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -144,16 +166,16 @@ class IGetPassagColabTest {
             0
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.size,
-            1
+            1,
+            result.getOrNull()!!.size
         )
         assertEquals(
-            result.getOrNull()!![0].matricColab,
-            19759
+            19759,
+            result.getOrNull()!![0].matricColab
         )
     }
 }

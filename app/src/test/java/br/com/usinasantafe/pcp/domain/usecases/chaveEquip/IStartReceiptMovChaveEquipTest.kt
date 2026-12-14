@@ -1,6 +1,7 @@
 package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
 
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveEquipRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.Mockito.mock
@@ -20,18 +21,24 @@ class IStartReceiptMovChaveEquipTest {
             whenever(
                 movChaveEquipRepository.start()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveEquipRepository.start",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IStartReceiptMovChaveEquip -> Unknown Error"
+                "IStartReceiptMovChaveEquip -> IMovChaveEquipRepository.start",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -41,16 +48,12 @@ class IStartReceiptMovChaveEquipTest {
             whenever(
                 movChaveEquipRepository.start()
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 

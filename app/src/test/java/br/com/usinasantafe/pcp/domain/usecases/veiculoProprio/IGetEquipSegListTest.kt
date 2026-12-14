@@ -5,6 +5,7 @@ import br.com.usinasantafe.pcp.domain.entities.variable.MovEquipProprioEquipSeg
 import br.com.usinasantafe.pcp.domain.repositories.stable.EquipRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioEquipSegRepository
 import br.com.usinasantafe.pcp.lib.FlowApp
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -31,7 +32,9 @@ class IGetEquipSegListTest {
                     0
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipProprioEquipSegRepository.list",
+                    "-",
                     Exception()
                 )
             )
@@ -40,12 +43,16 @@ class IGetEquipSegListTest {
                 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetEquipSegList -> Unknown Error"
+                "IGetEquipSegList -> IMovEquipProprioEquipSegRepository.list",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -65,21 +72,30 @@ class IGetEquipSegListTest {
                 )
             )
         )
+        whenever(
+            equipRepository.getById(10)
+        ).thenReturn(
+            resultFailure(
+                "IEquipRepository.getById",
+                "-",
+                Exception()
+            )
+        )
         val result = usecase(
             FlowApp.ADD,
             0
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetEquipSegList"
+            "IGetEquipSegList -> IEquipRepository.getById",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.NullPointerException"
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -102,7 +118,9 @@ class IGetEquipSegListTest {
         whenever(
             equipRepository.getById(10)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IEquipRepository.getById",
+                "-",
                 Exception()
             )
         )
@@ -111,12 +129,16 @@ class IGetEquipSegListTest {
             0
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetEquipSegList -> Unknown Error"
+            "IGetEquipSegList -> IEquipRepository.getById",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -152,20 +174,20 @@ class IGetEquipSegListTest {
             0
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.size,
-            1
+            1,
+            result.getOrNull()!!.size
         )
         assertEquals(
-            result.getOrNull()!![0].nroEquip,
-            100
+            100,
+            result.getOrNull()!![0].nroEquip
         )
         assertEquals(
-            result.getOrNull()!![0].idEquip,
-            10
+            10,
+            result.getOrNull()!![0].idEquip
         )
     }
 }

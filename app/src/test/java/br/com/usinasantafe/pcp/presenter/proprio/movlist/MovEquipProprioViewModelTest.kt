@@ -1,7 +1,7 @@
-package br.com.usinasantafe.pcp.presenter.proprio.movlist
+package br.com.usinasantafe.pcp.presenter.view.veiculoProprio.movlist
 
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.common.GetHeader
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.CloseAllMovProprio
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetMovEquipProprioOpenList
@@ -17,6 +17,7 @@ import org.junit.Test
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 
+import br.com.usinasantafe.pcp.presenter.model.*
 @ExperimentalCoroutinesApi
 class MovEquipProprioViewModelTest {
 
@@ -46,14 +47,14 @@ class MovEquipProprioViewModelTest {
                 Exception()
             )
         )
-        viewModel.returnHeader()
+        viewModel.recover()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "MovEquipProprioListViewModel.returnHeader -> GetHeader -> java.lang.Exception"
+            "MovEquipProprioListViewModel.returnHeader -> GetHeader -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -69,14 +70,14 @@ class MovEquipProprioViewModelTest {
                 )
             )
         )
-        viewModel.returnHeader()
+        viewModel.recover()
         assertEquals(
-            viewModel.uiState.value.descrVigia,
-            "19759 - Anderson da Silva Delgado"
+            "19759 - Anderson da Silva Delgado",
+            viewModel.uiState.value.descrVigia
         )
         assertEquals(
-            viewModel.uiState.value.descrLocal,
-            "1 - Usina"
+            "1 - Usina",
+            viewModel.uiState.value.descrLocal
         )
     }
 
@@ -93,14 +94,14 @@ class MovEquipProprioViewModelTest {
                 Exception()
             )
         )
-        viewModel.startMov(typeMov = TypeMovEquip.INPUT)
+        viewModel.onStartMov(typeMov = TypeMovEquip.INPUT)
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "MovEquipProprioListViewModel.startMov -> StartMovEquipProprio -> java.lang.Exception"
+            "MovEquipProprioListViewModel.startMov -> StartMovEquipProprio -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -111,18 +112,18 @@ class MovEquipProprioViewModelTest {
                 typeMov = TypeMovEquip.INPUT
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
-        viewModel.startMov(
+        viewModel.onStartMov(
             typeMov = TypeMovEquip.INPUT
         )
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            false
+            false,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.flagAccess,
-            true
+            true,
+            viewModel.uiState.value.status.flagAccess
         )
     }
 
@@ -137,14 +138,14 @@ class MovEquipProprioViewModelTest {
                 Exception()
             )
         )
-        viewModel.recoverMovEquipOpenList()
+        viewModel.list()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "MovEquipProprioListViewModel.recoverMovEquipOpenList -> GetMovEquipProprioOpenList -> java.lang.Exception"
+            "MovEquipProprioListViewModel.recoverMovEquipOpenList -> GetMovEquipProprioOpenList -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -157,10 +158,10 @@ class MovEquipProprioViewModelTest {
                 emptyList()
             )
         )
-        viewModel.recoverMovEquipOpenList()
+        viewModel.list()
         assertEquals(
-            viewModel.uiState.value.movEquipProprioModelList.isEmpty(),
-            true
+            true,
+            viewModel.uiState.value.list.isEmpty()
         )
     }
 
@@ -182,14 +183,14 @@ class MovEquipProprioViewModelTest {
                 )
             )
         )
-        viewModel.recoverMovEquipOpenList()
+        viewModel.list()
         assertEquals(
-            viewModel.uiState.value.movEquipProprioModelList.size,
-            1
+            1,
+            viewModel.uiState.value.list.size
         )
         assertEquals(
-            viewModel.uiState.value.movEquipProprioModelList[0],
-            movEquipProprioViewModel
+            movEquipProprioViewModel,
+            viewModel.uiState.value.list[0]
         )
     }
 
@@ -204,14 +205,14 @@ class MovEquipProprioViewModelTest {
                 Exception()
             )
         )
-        viewModel.closeAllMov()
+        viewModel.onCloseAllMov()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "MovEquipProprioListViewModel.closeAllMov -> CloseAllMovProprio -> java.lang.Exception"
+            "MovEquipProprioListViewModel.closeAllMov -> CloseAllMovProprio -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -220,12 +221,12 @@ class MovEquipProprioViewModelTest {
         whenever(
             closeAllMovProprio()
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
-        viewModel.closeAllMov()
+        viewModel.onCloseAllMov()
         assertEquals(
-            viewModel.uiState.value.flagCloseAllMov,
-            true
+            true,
+            viewModel.uiState.value.flagCloseAllMov
         )
     }
 }

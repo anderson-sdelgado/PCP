@@ -48,12 +48,12 @@ class IFluxoRepositoryTest {
                 entityList
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IFluxoRepository.addAll -> Unknown Error"
+                "IFluxoRepository.addAll",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -78,21 +78,19 @@ class IFluxoRepositoryTest {
                 )
             ).thenReturn(
                 Result.success(
-                    true
+                Unit
                 )
             )
             val result = repository.addAll(
                 entityList
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result,
-                Result.success(
-                    true
-                )
+                Result.success(Unit),
+                result
             )
         }
 
@@ -108,12 +106,12 @@ class IFluxoRepositoryTest {
             )
             val result = repository.deleteAll()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IFluxoRepository.deleteAll -> Unknown Error"
+                "IFluxoRepository.deleteAll",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -123,16 +121,16 @@ class IFluxoRepositoryTest {
             whenever(
                 fluxoRoomDatasource.deleteAll()
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.deleteAll()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result,
-                Result.success(true)
+                Result.success(Unit),
+                result
             )
         }
 
@@ -152,12 +150,12 @@ class IFluxoRepositoryTest {
                 "token"
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IFluxoRepository.recoverAll -> Unknown Error"
+                "IFluxoRepository.listAll",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -189,14 +187,14 @@ class IFluxoRepositoryTest {
                 "token"
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result,
                 Result.success(
                     entityList
-                )
+                ),
+                result
             )
         }
 
@@ -212,12 +210,12 @@ class IFluxoRepositoryTest {
             )
             val result = repository.getById(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IFluxoRepository.get -> Unknown Error"
+                "IFluxoRepository.getById",
+                result.exceptionOrNull()!!.message
             )
         }
 

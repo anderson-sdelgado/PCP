@@ -1,11 +1,15 @@
-package br.com.usinasantafe.pcp.domain.usecases.common
+﻿package br.com.usinasantafe.pcp.domain.usecases.common
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovChaveDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovChaveEquipDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipResidenciaDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipVisitTercDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveEquipRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioRoomModel
@@ -23,36 +27,42 @@ import org.junit.Assert.assertEquals
 import org.junit.Before
 
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class ICloseAllMovTest: KoinTest {
+@HiltAndroidTest
+class ICloseAllMovTest {
 
-    private val usecase: CloseAllMov by inject()
-    private val movEquipProprioDao: MovEquipProprioDao by inject()
-    private val movEquipVisitTercDao: MovEquipVisitTercDao by inject()
-    private val movEquipResidenciaDao: MovEquipResidenciaDao by inject()
-    private val movChaveDao: MovChaveDao by inject()
-    private val movChaveEquipDao: MovChaveEquipDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(generateTestAppComponent(server.url("").toString()))
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: CloseAllMov
+    @Inject
+    lateinit var movEquipProprioDao: MovEquipProprioDao
+    @Inject
+    lateinit var movEquipVisitTercDao: MovEquipVisitTercDao
+    @Inject
+    lateinit var movEquipResidenciaDao: MovEquipResidenciaDao
+    @Inject
+    lateinit var movChaveDao: MovChaveDao
+    @Inject
+    lateinit var movChaveEquipDao: MovChaveEquipDao
+
+    
 
     @Test
     fun check_return_true_if_not_have_mov_open() = runTest {
         val result = usecase()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
@@ -146,65 +156,68 @@ class ICloseAllMovTest: KoinTest {
 
             val movEquipProprioRoomModelBefore = movEquipProprioDao.getById(1)
             assertEquals(
-                movEquipProprioRoomModelBefore.statusMovEquipProprio,
-                StatusData.OPEN
+                StatusData.OPEN,
+                movEquipProprioRoomModelBefore.statusMovEquipProprio
             )
             val movEquipVisitTercRoomModelBefore = movEquipVisitTercDao.getById(1)
             assertEquals(
-                movEquipVisitTercRoomModelBefore.statusMovEquipVisitTerc,
-                StatusData.OPEN
+                StatusData.OPEN,
+                movEquipVisitTercRoomModelBefore.statusMovEquipVisitTerc
             )
             val movEquipResidenciaRoomModelBefore = movEquipResidenciaDao.getById(1)
             assertEquals(
-                movEquipResidenciaRoomModelBefore.statusMovEquipResidencia,
-                StatusData.OPEN
+                StatusData.OPEN,
+                movEquipResidenciaRoomModelBefore.statusMovEquipResidencia
             )
             val movChaveRoomModelBefore = movChaveDao.getById(1)
             assertEquals(
-                movChaveRoomModelBefore.statusMovChave,
-                StatusData.OPEN
+                StatusData.OPEN,
+                movChaveRoomModelBefore.statusMovChave
             )
             val movChaveEquipRoomModelBefore = movChaveEquipDao.getById(1)
             assertEquals(
-                movChaveEquipRoomModelBefore.statusMovChaveEquip,
-                StatusData.OPEN
+                StatusData.OPEN,
+                movChaveEquipRoomModelBefore.statusMovChaveEquip
             )
 
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             );
 
             val movEquipProprioRoomModelAfter = movEquipProprioDao.getById(1)
             assertEquals(
-                movEquipProprioRoomModelAfter.statusMovEquipProprio,
-                StatusData.CLOSE
+                StatusData.CLOSE,
+                movEquipProprioRoomModelAfter.statusMovEquipProprio
             )
             val movEquipVisitTercRoomModelAfter = movEquipVisitTercDao.getById(1)
             assertEquals(
-                movEquipVisitTercRoomModelAfter.statusMovEquipVisitTerc,
-                StatusData.CLOSE
+                StatusData.CLOSE,
+                movEquipVisitTercRoomModelAfter.statusMovEquipVisitTerc
             )
             val movEquipResidenciaRoomModelAfter = movEquipResidenciaDao.getById(1)
             assertEquals(
-                movEquipResidenciaRoomModelAfter.statusMovEquipResidencia,
-                StatusData.CLOSE
+                StatusData.CLOSE,
+                movEquipResidenciaRoomModelAfter.statusMovEquipResidencia
             )
             val movChaveRoomModelAfter = movChaveDao.getById(1)
             assertEquals(
-                movChaveRoomModelAfter.statusMovChave,
-                StatusData.CLOSE
+                StatusData.CLOSE,
+                movChaveRoomModelAfter.statusMovChave
             )
             val movChaveEquipRoomModelAfter = movChaveEquipDao.getById(1)
             assertEquals(
-                movChaveEquipRoomModelAfter.statusMovChaveEquip,
-                StatusData.CLOSE
+                StatusData.CLOSE,
+                movChaveEquipRoomModelAfter.statusMovChaveEquip
             )
 
     }
 }
+
+
+

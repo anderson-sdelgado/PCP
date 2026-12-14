@@ -1,8 +1,10 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercPassagRepository
 import br.com.usinasantafe.pcp.lib.FlowApp
+import br.com.usinasantafe.pcp.utils.EmptyResult
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface DeletePassagVisitTerc {
@@ -10,7 +12,7 @@ interface DeletePassagVisitTerc {
         idVisitTerc: Int,
         flowApp: FlowApp,
         id: Int
-    ): Result<Boolean>
+    ): EmptyResult
 }
 
 class IDeletePassagVisitTerc @Inject constructor(
@@ -21,21 +23,13 @@ class IDeletePassagVisitTerc @Inject constructor(
         idVisitTerc: Int,
         flowApp: FlowApp,
         id: Int
-    ): Result<Boolean> {
-        val result = movEquipVisitTercPassagRepository.delete(
-            idVisitTerc = idVisitTerc,
-            flowApp = flowApp,
-            id = id
-        )
-        if (result.isFailure) {
-            val e = result.exceptionOrNull()!!
-            return resultFailure(
-                context = "IDeletePassagVisitTerc",
-                message = e.message,
-                cause = e.cause
-            )
+    ): EmptyResult =
+        call(getClassAndMethod()) {
+            movEquipVisitTercPassagRepository.delete(
+                idVisitTerc = idVisitTerc,
+                flowApp = flowApp,
+                id = id
+            ).getOrThrow()
         }
-        return result
-    }
 
 }

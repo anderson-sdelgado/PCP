@@ -1,7 +1,12 @@
-package br.com.usinasantafe.pcp.domain.usecases.initial
+﻿package br.com.usinasantafe.pcp.domain.usecases.initial
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.room.stable.ColabRoomDatasource
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.stable.ColabRoomModel
@@ -11,48 +16,47 @@ import org.junit.Assert.*
 import org.junit.Before
 
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class IGetNomeVigiaTest: KoinTest {
+@HiltAndroidTest
+class IGetNomeVigiaTest {
 
-    private val usecase: GetNomeVigia by inject()
-    private val configSharedPreferences: ConfigSharedPreferencesDatasource by inject()
-    private val colabRoomDatasource: ColabRoomDatasource by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: GetNomeVigia
+    @Inject
+    lateinit var configSharedPreferences: ConfigSharedPreferencesDatasource
+    @Inject
+    lateinit var colabRoomDatasource: ColabRoomDatasource
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data_in_config_internal() = runTest {
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetNomeVigia"
+            "IGetNomeVigia",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.NullPointerException"
+            "java.lang.NullPointerException",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
     @Test
     fun check_return_success() = runTest {
         configSharedPreferences.save(
-            Config(matricVigia = 19759)
+            Config(matricVigia = 19759).entityToSharedPreferencesModel()
         )
         colabRoomDatasource.addAll(
             listOf(
@@ -64,12 +68,15 @@ class IGetNomeVigiaTest: KoinTest {
         )
         val result = usecase()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            "ANDERSON DA SILVA DELGADO"
+            "ANDERSON DA SILVA DELGADO",
+            result.getOrNull()!!
         )
     }
 }
+
+
+

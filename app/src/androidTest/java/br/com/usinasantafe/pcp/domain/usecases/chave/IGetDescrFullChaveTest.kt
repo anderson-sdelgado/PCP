@@ -1,8 +1,12 @@
-package br.com.usinasantafe.pcp.domain.usecases.chave
+﻿package br.com.usinasantafe.pcp.domain.usecases.chave
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.stable.ChaveDao
 import br.com.usinasantafe.pcp.external.room.dao.stable.LocalTrabDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.stable.ChaveRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.stable.LocalTrabRoomModel
 import kotlinx.coroutines.test.runTest
@@ -10,43 +14,42 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import kotlin.math.truncate
 
-class IGetDescrFullChaveTest: KoinTest {
+@HiltAndroidTest
+class IGetDescrFullChaveTest {
 
-    private val usecase: GetDescrFullChave by inject()
-    private val chaveDao: ChaveDao by inject()
-    private val localTrabDao: LocalTrabDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: GetDescrFullChave
+    @Inject
+    lateinit var chaveDao: ChaveDao
+    @Inject
+    lateinit var localTrabDao: LocalTrabDao
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data_in_chave_table() =
         runTest {
             val result = usecase(id = 1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetDescrFullChave -> IChaveRepository.get"
+                "IGetDescrFullChave -> IChaveRepository.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException: Parameter specified as non-null is null: method br.com.usinasantafe.pcp.infra.models.room.stable.ChaveRoomModelKt.roomModelToEntity, parameter <this>"
+                "java.lang.NullPointerException: Parameter specified as non-null is null: method br.com.usinasantafe.pcp.infra.models.room.stable.ChaveRoomModelKt.roomModelToEntity, parameter <this>",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -64,16 +67,16 @@ class IGetDescrFullChaveTest: KoinTest {
             )
             val result = usecase(id = 1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetDescrFullChave -> ILocalTrabRepository.getDescr -> ILocalTrabRoomDatasource.getDescr"
+                "IGetDescrFullChave -> ILocalTrabRepository.getDescr -> ILocalTrabRoomDatasource.getDescr",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String br.com.usinasantafe.pcp.infra.models.room.stable.LocalTrabRoomModel.getDescrLocalTrab()' on a null object reference"
+                "java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String br.com.usinasantafe.pcp.infra.models.room.stable.LocalTrabRoomModel.getDescrLocalTrab()' on a null object reference",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -99,12 +102,15 @@ class IGetDescrFullChaveTest: KoinTest {
             )
             val result = usecase(id = 1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                "01 - SALA TI - TI"
+                "01 - SALA TI - TI",
+                result.getOrNull()!!
             )
         }
 }
+
+
+

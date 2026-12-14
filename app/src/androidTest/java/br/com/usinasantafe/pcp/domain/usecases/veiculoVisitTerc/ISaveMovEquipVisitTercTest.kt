@@ -1,8 +1,13 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipVisitTercDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipVisitTercSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipVisitTercRoomModel
@@ -17,29 +22,28 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import java.util.Date
 
-class ISaveMovEquipVisitTercTest: KoinTest {
+@HiltAndroidTest
+class ISaveMovEquipVisitTercTest {
 
-    private val usecase: SaveMovEquipVisitTerc by inject()
-    private val movEquipVisitTercDao: MovEquipVisitTercDao by inject()
-    private val configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource by inject()
-    private val movEquipVisitTercSharedPreferencesDatasource:
-            MovEquipVisitTercSharedPreferencesDatasource by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("/").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: SaveMovEquipVisitTerc
+    @Inject
+    lateinit var movEquipVisitTercDao: MovEquipVisitTercDao
+    @Inject
+    lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
+    @Inject
+    lateinit var movEquipVisitTercSharedPreferencesDatasource: MovEquipVisitTercSharedPreferencesDatasource
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data_output() =
@@ -49,16 +53,16 @@ class ISaveMovEquipVisitTercTest: KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovEquipVisitTerc -> IMovEquipVisitTercRepository.setOutside -> IMovEquipVisitTercRoomDatasource.setOutside"
+                "ISaveMovEquipVisitTerc -> IMovEquipVisitTercRepository.setOutside -> IMovEquipVisitTercRoomDatasource.setOutside",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException: Attempt to invoke virtual method 'void br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipVisitTercRoomModel.setStatusMovEquipForeigVisitTerc(br.com.usinasantafe.pcp.utils.StatusForeigner)' on a null object reference"
+                "java.lang.NullPointerException: Attempt to invoke virtual method 'void br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipVisitTercRoomModel.setStatusMovEquipForeigVisitTerc(br.com.usinasantafe.pcp.utils.StatusForeigner)' on a null object reference",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -88,16 +92,16 @@ class ISaveMovEquipVisitTercTest: KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovEquipVisitTerc"
+                "ISaveMovEquipVisitTerc",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -126,23 +130,23 @@ class ISaveMovEquipVisitTercTest: KoinTest {
                 Config(
                     matricVigia = 19759,
                     idLocal = 1,
-                )
+                ).entityToSharedPreferencesModel()
             )
             val result = usecase(
                 typeMov = TypeMovEquip.OUTPUT,
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovEquipVisitTerc -> IMovEquipVisitTercRepository.save -> IMovEquipVisitTercSharedPreferencesDatasource.get"
+                "ISaveMovEquipVisitTerc -> IMovEquipVisitTercRepository.save -> IMovEquipVisitTercSharedPreferencesDatasource.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -171,7 +175,7 @@ class ISaveMovEquipVisitTercTest: KoinTest {
                 Config(
                     matricVigia = 19759,
                     idLocal = 1,
-                )
+                ).entityToSharedPreferencesModel()
             )
             movEquipVisitTercSharedPreferencesDatasource.save(
                 MovEquipVisitTercSharedPreferencesModel(
@@ -190,46 +194,46 @@ class ISaveMovEquipVisitTercTest: KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val roomModel1 = movEquipVisitTercDao.getById(1)
             assertEquals(
-                roomModel1.idMovEquipVisitTerc,
-                1
+                1,
+                roomModel1.idMovEquipVisitTerc
             )
             assertEquals(
-                roomModel1.tipoMovEquipVisitTerc,
-                TypeMovEquip.INPUT
+                TypeMovEquip.INPUT,
+                roomModel1.tipoMovEquipVisitTerc
             )
             assertEquals(
-                roomModel1.observMovEquipVisitTerc,
-                "OBSERV TESTE"
+                "OBSERV TESTE",
+                roomModel1.observMovEquipVisitTerc
             )
             assertEquals(
-                roomModel1.statusMovEquipForeigVisitTerc,
-                StatusForeigner.OUTSIDE
+                StatusForeigner.OUTSIDE,
+                roomModel1.statusMovEquipForeigVisitTerc
             )
             val roomModel2 = movEquipVisitTercDao.getById(2)
             assertEquals(
-                roomModel2.idMovEquipVisitTerc,
-                2
+                2,
+                roomModel2.idMovEquipVisitTerc
             )
             assertEquals(
-                roomModel2.tipoMovEquipVisitTerc,
-                TypeMovEquip.OUTPUT
+                TypeMovEquip.OUTPUT,
+                roomModel2.tipoMovEquipVisitTerc
             )
             assertEquals(
-                roomModel2.observMovEquipVisitTerc,
-                null
+                null,
+                roomModel2.observMovEquipVisitTerc
             )
             assertEquals(
-                roomModel2.statusMovEquipForeigVisitTerc,
-                StatusForeigner.OUTSIDE
+                StatusForeigner.OUTSIDE,
+                roomModel2.statusMovEquipForeigVisitTerc
             )
         }
 
@@ -241,16 +245,16 @@ class ISaveMovEquipVisitTercTest: KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovEquipVisitTerc"
+                "ISaveMovEquipVisitTerc",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -261,23 +265,23 @@ class ISaveMovEquipVisitTercTest: KoinTest {
                 Config(
                     matricVigia = 19759,
                     idLocal = 1,
-                )
+                ).entityToSharedPreferencesModel()
             )
             val result = usecase(
                 typeMov = TypeMovEquip.INPUT,
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovEquipVisitTerc -> IMovEquipVisitTercRepository.save -> IMovEquipVisitTercSharedPreferencesDatasource.get"
+                "ISaveMovEquipVisitTerc -> IMovEquipVisitTercRepository.save -> IMovEquipVisitTercSharedPreferencesDatasource.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -288,7 +292,7 @@ class ISaveMovEquipVisitTercTest: KoinTest {
                 Config(
                     matricVigia = 19759,
                     idLocal = 1,
-                )
+                ).entityToSharedPreferencesModel()
             )
             movEquipVisitTercSharedPreferencesDatasource.save(
                 MovEquipVisitTercSharedPreferencesModel(
@@ -307,30 +311,33 @@ class ISaveMovEquipVisitTercTest: KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val roomModel1 = movEquipVisitTercDao.getById(1)
             assertEquals(
-                roomModel1.idMovEquipVisitTerc,
-                1
+                1,
+                roomModel1.idMovEquipVisitTerc
             )
             assertEquals(
-                roomModel1.tipoMovEquipVisitTerc,
-                TypeMovEquip.INPUT
+                TypeMovEquip.INPUT,
+                roomModel1.tipoMovEquipVisitTerc
             )
             assertEquals(
-                roomModel1.observMovEquipVisitTerc,
-                "OBSERV TESTE"
+                "OBSERV TESTE",
+                roomModel1.observMovEquipVisitTerc
             )
             assertEquals(
-                roomModel1.statusMovEquipForeigVisitTerc,
-                StatusForeigner.INSIDE
+                StatusForeigner.INSIDE,
+                roomModel1.statusMovEquipForeigVisitTerc
             )
         }
 
 }
+
+
+

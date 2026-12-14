@@ -1,6 +1,7 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
 
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -19,18 +20,24 @@ class CloseMovVisitTercImplTest {
                 1
             )
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipVisitTercRepository.setClose",
+                "-",
                 Exception()
             )
         )
         val result = usecase(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICloseMovVisitTerc -> Unknown Error"
+            "ICloseMovVisitTerc -> IMovEquipVisitTercRepository.setClose",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -41,19 +48,19 @@ class CloseMovVisitTercImplTest {
                 1
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val usecase = ICloseMovVisitTerc(
             movEquipVisitTercRepository
         )
         val result = usecase(1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 }

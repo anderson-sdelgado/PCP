@@ -1,8 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.visitterc.nome
+package br.com.usinasantafe.pcp.presenter.view.veiculoVisitTerc.nome
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.GetNomeVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.SetIdVisitTerc
 import br.com.usinasantafe.pcp.presenter.Args
@@ -17,6 +17,7 @@ import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
 
+import br.com.usinasantafe.pcp.presenter.model.*
 @ExperimentalCoroutinesApi
 class NomeVisitTercViewModelTest {
 
@@ -67,35 +68,35 @@ class NomeVisitTercViewModelTest {
         )
 
         // Act
-        viewModel.returnNome()
+        viewModel.recover()
         val state = viewModel.uiState.value
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
-        assertEquals( // actual, expected (boolean)
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // actual, expected (boolean)
+            state.status.flagDialog
         )
         assertEquals( // expected, actual (string multi-linha) - Formato da mensagem padronizado
-            "NomeVisitTercViewModel.returnNome -> GetNomeVisitTerc -> java.lang.Exception",
-            state.failure
+            "NomeVisitTercViewModel.recover -> GetNomeVisitTerc -> java.lang.Exception",
+            state.status.failure
         )
         // PADRONIZADO: Verificar outros estados relevantes
-        assertEquals( // actual, expected (string) - Estado inicial/erro
-            state.tipo,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial/erro
+            state.tipo
         )
-        assertEquals( // actual, expected (string) - Estado inicial/erro
-            state.nome,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial/erro
+            state.nome
         )
-        assertEquals( // actual, expected (string) - Estado inicial/erro
-            state.empresa,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial/erro
+            state.empresa
         )
-        assertEquals( // actual, expected (boolean) - Estado inicial/erro
-            state.flagAccess,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Estado inicial/erro
+            state.status.flagAccess
         )
     }
 
@@ -130,7 +131,7 @@ class NomeVisitTercViewModelTest {
         )
 
         // Act
-        viewModel.returnNome()
+        viewModel.recover()
         val state = viewModel.uiState.value
 
         // Assert
@@ -147,15 +148,15 @@ class NomeVisitTercViewModelTest {
             expectedModel.empresa,
             state.empresa
         )
-        assertEquals( // actual, expected (boolean) - Verificação de ausência de erro
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Verificação de ausência de erro
+            state.status.flagDialog
         )
         
         // PADRONIZADO: Verificar outros estados relevantes
-        assertEquals( // actual, expected (boolean) - Estado inicial
-            state.flagAccess,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Estado inicial
+            state.status.flagAccess
         )
     }
 
@@ -190,35 +191,35 @@ class NomeVisitTercViewModelTest {
         )
 
         // Act
-        viewModel.setCPF()
+        viewModel.set()
         val state = viewModel.uiState.value
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
-        assertEquals( // actual, expected (boolean)
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // actual, expected (boolean)
+            state.status.flagDialog
         )
         assertEquals( // expected, actual (string multi-linha) - Formato da mensagem padronizado
-            "NomeVisitTercViewModel.setCPF -> SetIdVisitTerc -> java.lang.Exception", // Nome do use case correto
-            state.failure
+            "NomeVisitTercViewModel.set -> SetIdVisitTerc -> java.lang.Exception", // Nome do use case correto
+            state.status.failure
         )
         // PADRONIZADO: Verificar outros estados relevantes (returnNome não foi chamado/sucedido)
-        assertEquals( // actual, expected (string) - Estado inicial/erro
-            state.tipo,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial/erro
+            state.tipo
         )
-        assertEquals( // actual, expected (string) - Estado inicial/erro
-            state.nome,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial/erro
+            state.nome
         )
-        assertEquals( // actual, expected (string) - Estado inicial/erro
-            state.empresa,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial/erro
+            state.empresa
         )
-        assertEquals( // actual, expected (boolean) - Estado inicial/erro
-            state.flagAccess,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Estado inicial/erro
+            state.status.flagAccess
         )
     }
 
@@ -234,7 +235,7 @@ class NomeVisitTercViewModelTest {
                 id = 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         // PADRONIZADO: Usando getViewModel
         val viewModel = getViewModel(
@@ -249,32 +250,32 @@ class NomeVisitTercViewModelTest {
         )
 
         // Act
-        viewModel.setCPF()
+        viewModel.set()
         val state = viewModel.uiState.value
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
-        assertEquals( // actual, expected (boolean)
-            state.flagAccess,
-            true // Acesso/sucesso ocorreu
+        assertEquals( true, // Acesso/sucesso ocorreu
+            // actual, expected (boolean)
+            state.status.flagAccess
         )
-        assertEquals( // actual, expected (boolean) - Verificação de ausência de erro
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Verificação de ausência de erro
+            state.status.flagDialog
         )
         
         // PADRONIZADO: Verificar outros estados relevantes (returnNome não foi chamado/sucedido)
-        assertEquals( // actual, expected (string) - Estado inicial
-            state.tipo,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial
+            state.tipo
         )
-        assertEquals( // actual, expected (string) - Estado inicial
-            state.nome,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial
+            state.nome
         )
-        assertEquals( // actual, expected (string) - Estado inicial
-            state.empresa,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial
+            state.empresa
         )
     }
 }

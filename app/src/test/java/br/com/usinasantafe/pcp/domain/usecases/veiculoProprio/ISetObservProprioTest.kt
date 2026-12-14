@@ -3,6 +3,7 @@ package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
 import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
 import br.com.usinasantafe.pcp.lib.FlowApp
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -28,7 +29,9 @@ class ISetObservProprioTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipProprioRepository.setObserv",
+                    "-",
                     Exception()
                 )
             )
@@ -38,12 +41,16 @@ class ISetObservProprioTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetObservProprio -> Unknown Error"
+                "ISetObservProprio -> IMovEquipProprioRepository.setObserv",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -57,7 +64,7 @@ class ISetObservProprioTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase(
                 observ = "Teste",
@@ -65,12 +72,8 @@ class ISetObservProprioTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 
@@ -85,7 +88,7 @@ class ISetObservProprioTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase(
                 observ = null,
@@ -93,12 +96,8 @@ class ISetObservProprioTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 }

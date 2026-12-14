@@ -1,4 +1,4 @@
-package br.com.usinasantafe.pcp.presenter.proprio.passaglist
+package br.com.usinasantafe.pcp.presenter.view.veiculoProprio.passaglist
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
@@ -9,7 +9,7 @@ import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetPassagColabList
 import br.com.usinasantafe.pcp.presenter.Args
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeOcupante
-import br.com.usinasantafe.pcp.domain.errors.resultFailure // Import necessário
+import br.com.usinasantafe.pcp.utils.resultFailure // Import necessário
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
@@ -19,6 +19,7 @@ import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
 
+import br.com.usinasantafe.pcp.presenter.model.*
 @ExperimentalCoroutinesApi
 class PassagColabListViewModelTest {
 
@@ -59,15 +60,15 @@ class PassagColabListViewModelTest {
                 )
             )
         )
-        viewModel.cleanPassag()
+        viewModel.recover(true)
         val state = viewModel.uiState.value
         assertEquals(
-            state.flagDialog,
-            true
+            true,
+            state.status.flagDialog
         )
         assertEquals(
-            state.failure,
-            "PassagColabListViewModel.cleanPassag -> CleanPassagColab -> java.lang.Exception"
+            "PassagColabListViewModel.cleanPassag -> CleanPassagColab -> java.lang.Exception",
+            state.status.failure
         )
     }
 
@@ -94,15 +95,15 @@ class PassagColabListViewModelTest {
                 )
             )
         )
-        viewModel.recoverPassag()
+        viewModel.recover(true)
         val state = viewModel.uiState.value
         assertEquals(
-            state.flagDialog,
-            true
+            true,
+            state.status.flagDialog
         )
         assertEquals(
-            state.failure,
-            "PassagColabListViewModel.recoverPassag -> GetPassagColabList -> java.lang.Exception"
+            "PassagColabListViewModel.recoverPassag -> GetPassagColabList -> java.lang.Exception",
+            state.status.failure
         )
     }
 
@@ -136,19 +137,19 @@ class PassagColabListViewModelTest {
                 )
             )
         )
-        viewModel.recoverPassag()
+        viewModel.recover(true)
         val state = viewModel.uiState.value
         assertEquals(
-            state.passagList.size,
-            2
+            2,
+            state.list.size
         )
         assertEquals(
-            state.passagList[0].matricColab,
-            19759
+            19759,
+            state.list[0].nomeColab
         )
         assertEquals(
-            state.flagDialog,
-            false
+            false,
+            state.status.flagDialog
         )
         
     }
@@ -179,22 +180,22 @@ class PassagColabListViewModelTest {
         )
         viewModel.setDelete(19759)
         assertEquals(
-            viewModel.uiState.value.flagDialogCheck,
-            true
+            true,
+            viewModel.uiState.value.flagDialogCheck
         )
-        viewModel.deletePassag()
+        viewModel.onDelete()
         val state = viewModel.uiState.value
         assertEquals(
-            state.flagDialogCheck,
-            false
+            false,
+            state.flagDialogCheck
         )
         assertEquals(
-            state.flagDialog,
-            true
+            true,
+            state.status.flagDialog
         )
         assertEquals(
-            state.failure,
-            "PassagColabListViewModel.deletePassag -> DeletePassagColab -> java.lang.Exception"
+            "PassagColabListViewModel.deletePassag -> DeletePassagColab -> java.lang.Exception",
+            state.status.failure
         )
     }
 
@@ -207,7 +208,7 @@ class PassagColabListViewModelTest {
                 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         whenever(
             getPassagColabList(
@@ -235,26 +236,26 @@ class PassagColabListViewModelTest {
         )
         viewModel.setDelete(19759)
         assertEquals(
-            viewModel.uiState.value.flagDialogCheck,
-            true
+            true,
+            viewModel.uiState.value.flagDialogCheck
         )
-        viewModel.deletePassag()
+        viewModel.onDelete()
         val state = viewModel.uiState.value
         assertEquals(
-            state.flagDialogCheck,
-            false
+            false,
+            state.flagDialogCheck
         )
         assertEquals(
-            state.flagDialog,
-            false
+            false,
+            state.status.flagDialog
         )
         assertEquals(
-            state.passagList.size,
-            1
+            1,
+            state.list.size
         )
         assertEquals(
-            state.passagList[0].matricColab,
-            19035
+            19035,
+            state.list[0].nomeColab
         )
         
     }

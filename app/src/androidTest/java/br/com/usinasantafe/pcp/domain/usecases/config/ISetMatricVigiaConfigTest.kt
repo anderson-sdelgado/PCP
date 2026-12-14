@@ -1,7 +1,12 @@
-package br.com.usinasantafe.pcp.domain.usecases.config
+﻿package br.com.usinasantafe.pcp.domain.usecases.config
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
-import br.com.usinasantafe.pcp.generateTestAppComponent
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockWebServer
@@ -9,21 +14,23 @@ import org.junit.Assert.*
 import org.junit.Before
 
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class ISetMatricVigiaConfigTest: KoinTest {
+@HiltAndroidTest
+class ISetMatricVigiaConfigTest {
 
-    private val usecase: SetMatricVigiaConfig by inject()
-    private val configSharedPreferences: ConfigSharedPreferencesDatasource by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(generateTestAppComponent(server.url("").toString()))
+    fun setup() {
+        hiltRule.inject()
     }
+    
+    @Inject
+    lateinit var usecase: SetMatricVigiaConfig
+    
+    @Inject
+    lateinit var configSharedPreferences: ConfigSharedPreferencesDatasource
 
     @Test
     fun check_return_success_if_data_is_correct() = runTest {
@@ -33,15 +40,15 @@ class ISetMatricVigiaConfigTest: KoinTest {
             version = "6.00",
             idServ = 1,
         )
-        configSharedPreferences.save(config)
+        configSharedPreferences.save(config.entityToSharedPreferencesModel())
         val result = usecase("19759")
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            Unit,
+            result.getOrNull()
         )
     }
     
@@ -53,16 +60,16 @@ class ISetMatricVigiaConfigTest: KoinTest {
             version = "6.00",
             idServ = 1,
         )
-        configSharedPreferences.save(config)
+        configSharedPreferences.save(config.entityToSharedPreferencesModel())
         usecase("19759")
         val result = configSharedPreferences.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.matricVigia,
-            19759
+            19759,
+            result.getOrNull()!!.matricVigia
         )
     }
 

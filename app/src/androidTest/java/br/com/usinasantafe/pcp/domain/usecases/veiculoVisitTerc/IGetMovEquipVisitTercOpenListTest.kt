@@ -1,9 +1,13 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.stable.TerceiroDao
 import br.com.usinasantafe.pcp.external.room.dao.stable.VisitanteDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipVisitTercDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.stable.TerceiroRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.stable.VisitanteRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipVisitTercRoomModel
@@ -17,39 +21,39 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class IGetMovEquipVisitTercOpenListTest : KoinTest {
+@HiltAndroidTest
+class IGetMovEquipVisitTercOpenListTest {
 
-    private val usecase: GetMovEquipVisitTercOpenList by inject()
-    private val movEquipVisitTercDao: MovEquipVisitTercDao by inject()
-    private val visitanteDao: VisitanteDao by inject()
-    private val terceiroDao: TerceiroDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("/").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: GetMovEquipVisitTercOpenList
+    @Inject
+    lateinit var movEquipVisitTercDao: MovEquipVisitTercDao
+    @Inject
+    lateinit var visitanteDao: VisitanteDao
+    @Inject
+    lateinit var terceiroDao: TerceiroDao
+
+    
 
     @Test
     fun check_return_list_empty_if_not_have_data() =
         runTest {
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!.size,
-                0
+                0,
+                result.getOrNull()!!.size
             )
         }
 
@@ -75,16 +79,16 @@ class IGetMovEquipVisitTercOpenListTest : KoinTest {
             movEquipVisitTercDao.insert(roomModel)
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetMovEquipVisitTercOpenList -> IGetMotoristaVisitTerc -> ITerceiroRepository.get"
+                "IGetMovEquipVisitTercOpenList -> IGetMotoristaVisitTerc -> ITerceiroRepository.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.IndexOutOfBoundsException: Index: 0, Size: 0"
+                "java.lang.IndexOutOfBoundsException: Index: 0, Size: 0",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -110,16 +114,16 @@ class IGetMovEquipVisitTercOpenListTest : KoinTest {
             movEquipVisitTercDao.insert(roomModel)
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetMovEquipVisitTercOpenList -> IGetMotoristaVisitTerc -> IVisitanteRepository.get"
+                "IGetMovEquipVisitTercOpenList -> IGetMotoristaVisitTerc -> IVisitanteRepository.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -153,22 +157,22 @@ class IGetMovEquipVisitTercOpenListTest : KoinTest {
             terceiroDao.insertAll(listOf(tercRoomModel))
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val list = result.getOrNull()!!
             assertEquals(
-                list.size,
-                1
+                1,
+                list.size
             )
             val entity = list[0]
             assertEquals(
-                entity.placa,
-                "PLACA TESTE"
+                "PLACA TESTE",
+                entity.placa
             )
             assertEquals(
-                entity.motorista,
-                "326.949.728-88 - NOME TESTE"
+                "326.949.728-88 - NOME TESTE",
+                entity.motorista
             )
         }
 
@@ -201,23 +205,26 @@ class IGetMovEquipVisitTercOpenListTest : KoinTest {
             visitanteDao.insertAll(listOf(visitRoomModel))
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val list = result.getOrNull()!!
             assertEquals(
-                list.size,
-                1
+                1,
+                list.size
             )
             val entity = list[0]
             assertEquals(
-                entity.placa,
-                "PLACA TESTE"
+                "PLACA TESTE",
+                entity.placa
             )
             assertEquals(
-                entity.motorista,
-                "123.456.789-00 - NOME TESTE"
+                "123.456.789-00 - NOME TESTE",
+                entity.motorista
             )
         }
 
 }
+
+
+

@@ -1,10 +1,9 @@
-package br.com.usinasantafe.pcp.presenter.residencia.moveditlist
+package br.com.usinasantafe.pcp.presenter.view.veiculoResidencia.moveditlist
 
 import br.com.usinasantafe.pcp.MainCoroutineRule
 import br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia.CloseAllMovResidencia
 import br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia.GetMovEquipResidenciaOpenList
-import br.com.usinasantafe.pcp.presenter.residencia.model.MovEquipResidenciaModel
-import br.com.usinasantafe.pcp.domain.errors.resultFailure // Adicionado/Confirmado
+import br.com.usinasantafe.pcp.utils.resultFailure // Adicionado/Confirmado
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
@@ -13,6 +12,7 @@ import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
 
+import br.com.usinasantafe.pcp.presenter.model.*
 @ExperimentalCoroutinesApi
 class MovEquipResidenciaEditListViewModelTest {
 
@@ -43,16 +43,16 @@ class MovEquipResidenciaEditListViewModelTest {
             )
         )
         val viewModel = createViewModel()
-        viewModel.recoverMovEquipEditList()
+        viewModel.recover()
         val state = viewModel.uiState.value
         // FORMATADO: Todos assertEquals em multi-linhas
-        assertEquals( // Padronizado
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagDialog
         )
-        assertEquals( // Padronizado
-            state.failure,
-            "MovEquipResidenciaEditListViewModel.recoverMovEquipEditList -> GetMovEquipResidenciaOpenList -> java.lang.Exception"
+        assertEquals( "MovEquipResidenciaEditListViewModel.recoverMovEquipEditList -> GetMovEquipResidenciaOpenList -> java.lang.Exception",
+            // Padronizado
+            state.status.failure
         )
     }
 
@@ -71,25 +71,25 @@ class MovEquipResidenciaEditListViewModelTest {
             Result.success(list)
         )
         val viewModel = createViewModel()
-        viewModel.recoverMovEquipEditList()
+        viewModel.recover()
         val state = viewModel.uiState.value
-        val listMov = state.movEquipResidenciaModelList
+        val listMov = state.list
         // FORMATADO: Todos assertEquals em multi-linhas
-        assertEquals( // Padronizado
-            state.flagDialog,
-            false // Garante que não houve diálogo de erro
+        assertEquals( false, // Garante que não houve diálogo de erro
+            // Padronizado
+            state.status.flagDialog
         )
-        assertEquals( // Padronizado
-            listMov.size,
-            1
+        assertEquals( 1,
+            // Padronizado
+            listMov.size
         )
-        assertEquals( // Padronizado
-            listMov[0].veiculo,
-            "GOL"
+        assertEquals( "GOL",
+            // Padronizado
+            listMov[0].veiculo
         )
-        assertEquals( // Padronizado
-            listMov,
-            list
+        assertEquals( list,
+            // Padronizado
+            listMov
         )
         
     }
@@ -107,16 +107,16 @@ class MovEquipResidenciaEditListViewModelTest {
             )
         )
         val viewModel = createViewModel()
-        viewModel.closeAllMov()
+        viewModel.onCloseAllMov()
         val state = viewModel.uiState.value
         // FORMATADO: Todos assertEquals em multi-linhas
-        assertEquals( // Padronizado
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagDialog
         )
-        assertEquals( // Padronizado
-            state.failure,
-            "MovEquipResidenciaEditListViewModel.closeAllMov -> CloseAllMovResidencia -> java.lang.Exception"
+        assertEquals( "MovEquipResidenciaEditListViewModel.closeAllMov -> CloseAllMovResidencia -> java.lang.Exception",
+            // Padronizado
+            state.status.failure
         )
     }
 
@@ -125,19 +125,19 @@ class MovEquipResidenciaEditListViewModelTest {
         whenever(
             closeAllMovResidencia()
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val viewModel = createViewModel()
-        viewModel.closeAllMov()
+        viewModel.onCloseAllMov()
         val state = viewModel.uiState.value
         // FORMATADO: Todos assertEquals em multi-linhas
-        assertEquals( // Padronizado
-            state.flagCloseAllMov,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.flagCloseAllMov
         )
-        assertEquals( // Padronizado
-            state.flagDialog,
-            false // Garante que não houve diálogo de erro
+        assertEquals( false, // Garante que não houve diálogo de erro
+            // Padronizado
+            state.status.flagDialog
         )
         
     }

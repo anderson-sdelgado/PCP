@@ -1,8 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.visitterc.detalhe
+package br.com.usinasantafe.pcp.presenter.view.veiculoVisitTerc.detalhe
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure // Import necessário
+import br.com.usinasantafe.pcp.utils.resultFailure // Import necessário
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.CloseMovVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.GetDetalheVisitTerc
 import br.com.usinasantafe.pcp.presenter.Args
@@ -14,6 +14,7 @@ import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
 
+import br.com.usinasantafe.pcp.presenter.model.*
 @ExperimentalCoroutinesApi
 class DetalheVisitTercViewModelTest {
 
@@ -58,18 +59,18 @@ class DetalheVisitTercViewModelTest {
         )
 
         // Act
-        viewModel.recoverDetalhe()
+        viewModel.recover()
         val state = viewModel.uiState.value
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
-        assertEquals( // actual, expected (boolean)
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // actual, expected (boolean)
+            state.status.flagDialog
         )
         assertEquals( // expected, actual (string multi-linha) - Formato da mensagem já estava padronizado
             "DetalheVisitTercViewModel.recoverDetalhe -> GetDetalheVisitTerc -> java.lang.Exception",
-            state.failure
+            state.status.failure
         )
     }
 
@@ -102,7 +103,7 @@ class DetalheVisitTercViewModelTest {
         )
 
         // Act
-        viewModel.recoverDetalhe()
+        viewModel.recover()
         val state = viewModel.uiState.value
 
         // Assert
@@ -143,9 +144,9 @@ class DetalheVisitTercViewModelTest {
             expectedModel.observ,
             state.observ
         )
-        assertEquals( // actual, expected (boolean) - Verificação de ausência de erro
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Verificação de ausência de erro
+            state.status.flagDialog
         )
         
     }
@@ -174,18 +175,18 @@ class DetalheVisitTercViewModelTest {
         )
 
         // Act
-        viewModel.closeMov()
+        viewModel.onCloseMov()
         val state = viewModel.uiState.value
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
-        assertEquals( // actual, expected (boolean)
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // actual, expected (boolean)
+            state.status.flagDialog
         )
         assertEquals( // expected, actual (string multi-linha) - Formato da mensagem já estava padronizado
             "DetalheVisitTercViewModel.closeMov -> CloseMovVisitTerc -> java.lang.Exception",
-            state.failure
+            state.status.failure
         )
     }
 
@@ -207,18 +208,18 @@ class DetalheVisitTercViewModelTest {
         )
 
         // Act
-        viewModel.closeMov()
+        viewModel.onCloseMov()
         val state = viewModel.uiState.value
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
-        assertEquals( // actual, expected (boolean)
-            state.flagCloseMov,
-            true
+        assertEquals( true,
+            // actual, expected (boolean)
+            state.flagCloseMov
         )
-        assertEquals( // actual, expected (boolean) - Verificação de ausência de erro
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Verificação de ausência de erro
+            state.status.flagDialog
         )
         
     }

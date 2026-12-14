@@ -46,12 +46,12 @@ class IRLocalFluxoRepositoryTest {
             )
             val result = repository.addAll(entityList)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IRLocalFluxoRepository.addAll -> Unknown Error"
+                "IRLocalFluxoRepository.addAll",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -75,16 +75,16 @@ class IRLocalFluxoRepositoryTest {
             whenever(
                 rLocalFluxoRoomDatasource.addAll(roomModelList)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.addAll(entityList)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result,
-                Result.success(true)
+                Result.success(Unit),
+                result
             )
         }
 
@@ -100,12 +100,12 @@ class IRLocalFluxoRepositoryTest {
             )
             val result = repository.deleteAll()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IRLocalFluxoRepository.deleteAll -> Unknown Error"
+                "IRLocalFluxoRepository.deleteAll",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -115,16 +115,16 @@ class IRLocalFluxoRepositoryTest {
             whenever(
                 rLocalFluxoRoomDatasource.deleteAll()
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.deleteAll()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result,
-                Result.success(true)
+                Result.success(Unit),
+                result
             )
         }
 
@@ -140,12 +140,12 @@ class IRLocalFluxoRepositoryTest {
             )
             val result = repository.listAll("token")
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IRLocalFluxoRepository.recoverAll -> Unknown Error"
+                "IRLocalFluxoRepository.listAll",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -175,12 +175,12 @@ class IRLocalFluxoRepositoryTest {
             )
             val result = repository.listAll("token")
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result,
-                Result.success(entityList)
+                Result.success(entityList),
+                result
             )
         }
 
@@ -196,12 +196,12 @@ class IRLocalFluxoRepositoryTest {
             )
             val result = repository.listByIdLocal(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IRLocalFluxoRepository.list -> Unknown Error"
+                "IRLocalFluxoRepository.listByIdLocal",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -231,13 +231,13 @@ class IRLocalFluxoRepositoryTest {
             )
             val result = repository.listByIdLocal(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val list = result.getOrNull()!!
             assertEquals(
-                list,
-                entityList
+                entityList,
+                list
             )
         }
 

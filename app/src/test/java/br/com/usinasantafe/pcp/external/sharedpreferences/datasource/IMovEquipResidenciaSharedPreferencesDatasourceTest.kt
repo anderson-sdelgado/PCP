@@ -33,12 +33,12 @@ class IMovEquipResidenciaSharedPreferencesDatasourceTest {
         )
         val result = iMovEquipResidenciaSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipResidencia,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipResidencia
         )
     }
 
@@ -50,16 +50,16 @@ class IMovEquipResidenciaSharedPreferencesDatasourceTest {
         iMovEquipResidenciaSharedPreferencesDatasource.setMotorista("MOTORISTA")
         val result = iMovEquipResidenciaSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipResidencia,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipResidencia
         )
         assertEquals(
-            result.getOrNull()!!.motoristaMovEquipResidencia,
-            "MOTORISTA"
+            "MOTORISTA",
+            result.getOrNull()!!.motoristaMovEquipResidencia
         )
     }
 
@@ -71,16 +71,16 @@ class IMovEquipResidenciaSharedPreferencesDatasourceTest {
         iMovEquipResidenciaSharedPreferencesDatasource.setObserv("OBSERV")
         val result = iMovEquipResidenciaSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipResidencia,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipResidencia
         )
         assertEquals(
-            result.getOrNull()!!.observMovEquipResidencia,
-            "OBSERV"
+            "OBSERV",
+            result.getOrNull()!!.observMovEquipResidencia
         )
     }
 
@@ -92,16 +92,16 @@ class IMovEquipResidenciaSharedPreferencesDatasourceTest {
         iMovEquipResidenciaSharedPreferencesDatasource.setObserv(null)
         val result = iMovEquipResidenciaSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipResidencia,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipResidencia
         )
         assertEquals(
-            result.getOrNull()!!.observMovEquipResidencia,
-            null
+            null,
+            result.getOrNull()!!.observMovEquipResidencia
         )
     }
 
@@ -113,20 +113,20 @@ class IMovEquipResidenciaSharedPreferencesDatasourceTest {
         iMovEquipResidenciaSharedPreferencesDatasource.setPlaca("PLACA")
         val result = iMovEquipResidenciaSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipResidencia,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipResidencia
         )
         assertEquals(
-            result.getOrNull()!!.placaMovEquipResidencia,
-            "PLACA"
+            "PLACA",
+            result.getOrNull()!!.placaMovEquipResidencia
         )
         assertEquals(
-            result.getOrNull()!!.observMovEquipResidencia,
-            null
+            null,
+            result.getOrNull()!!.observMovEquipResidencia
         )
     }
 
@@ -138,20 +138,20 @@ class IMovEquipResidenciaSharedPreferencesDatasourceTest {
         iMovEquipResidenciaSharedPreferencesDatasource.setVeiculo("VEICULO")
         val result = iMovEquipResidenciaSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipResidencia,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipResidencia
         )
         assertEquals(
-            result.getOrNull()!!.veiculoMovEquipResidencia,
-            "VEICULO"
+            "VEICULO",
+            result.getOrNull()!!.veiculoMovEquipResidencia
         )
         assertEquals(
-            result.getOrNull()!!.placaMovEquipResidencia,
-            null
+            null,
+            result.getOrNull()!!.placaMovEquipResidencia
         )
     }
 

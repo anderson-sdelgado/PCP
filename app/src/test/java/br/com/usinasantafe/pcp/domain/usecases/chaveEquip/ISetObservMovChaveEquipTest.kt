@@ -3,6 +3,7 @@ package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveEquipRepository
 import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
 import br.com.usinasantafe.pcp.lib.FlowApp
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.Mockito.mock
@@ -28,7 +29,9 @@ class ISetObservMovChaveEquipTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveEquipRepository.setObserv",
+                    "-",
                     Exception()
                 )
             )
@@ -38,12 +41,16 @@ class ISetObservMovChaveEquipTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetObservMovChaveEquip -> Unknown Error"
+                "ISetObservMovChaveEquip -> IMovChaveEquipRepository.setObserv",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -57,7 +64,7 @@ class ISetObservMovChaveEquipTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase(
                 observ = "teste",
@@ -65,12 +72,8 @@ class ISetObservMovChaveEquipTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 

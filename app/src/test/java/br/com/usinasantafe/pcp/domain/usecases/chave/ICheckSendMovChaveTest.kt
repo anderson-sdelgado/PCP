@@ -1,6 +1,7 @@
 package br.com.usinasantafe.pcp.domain.usecases.chave
 
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.Mockito.mock
@@ -18,18 +19,24 @@ class ICheckSendMovChaveTest {
             whenever(
                 movChaveRepository.hasSend()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveRepository.hasSend",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ICheckSendMovChave -> Unknown Error"
+                "ICheckSendMovChave -> IMovChaveRepository.hasSend",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -43,12 +50,12 @@ class ICheckSendMovChaveTest {
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
         }
 

@@ -1,8 +1,12 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.stable.TerceiroDao
 import br.com.usinasantafe.pcp.external.room.dao.stable.VisitanteDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.stable.TerceiroRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.stable.VisitanteRoomModel
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
@@ -11,26 +15,25 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class IGetMotoristaVisitTercTest : KoinTest {
+@HiltAndroidTest
+class IGetMotoristaVisitTercTest {
 
-    private val usecase: GetMotoristaVisitTerc by inject()
-    private val terceiroDao: TerceiroDao by inject()
-    private val visitanteDao: VisitanteDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("/").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: GetMotoristaVisitTerc
+    @Inject
+    lateinit var terceiroDao: TerceiroDao
+    @Inject
+    lateinit var visitanteDao: VisitanteDao
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data_in_visitante() =
@@ -40,16 +43,16 @@ class IGetMotoristaVisitTercTest : KoinTest {
                 idVisitTerc = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetMotoristaVisitTerc -> IVisitanteRepository.get"
+                "IGetMotoristaVisitTerc -> IVisitanteRepository.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -71,12 +74,12 @@ class IGetMotoristaVisitTercTest : KoinTest {
                 idVisitTerc = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                "326.949.728-88 - TESTE"
+                "326.949.728-88 - TESTE",
+                result.getOrNull()!!
             )
         }
 
@@ -88,16 +91,16 @@ class IGetMotoristaVisitTercTest : KoinTest {
                 idVisitTerc = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetMotoristaVisitTerc -> ITerceiroRepository.get"
+                "IGetMotoristaVisitTerc -> ITerceiroRepository.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.IndexOutOfBoundsException: Index: 0, Size: 0"
+                "java.lang.IndexOutOfBoundsException: Index: 0, Size: 0",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -120,12 +123,15 @@ class IGetMotoristaVisitTercTest : KoinTest {
                 idVisitTerc = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                "326.949.728-88 - TESTE"
+                "326.949.728-88 - TESTE",
+                result.getOrNull()!!
             )
         }
 }
+
+
+

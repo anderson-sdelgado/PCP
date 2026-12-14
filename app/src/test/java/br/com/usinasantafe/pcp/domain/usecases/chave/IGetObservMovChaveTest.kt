@@ -1,6 +1,7 @@
 package br.com.usinasantafe.pcp.domain.usecases.chave
 
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.Mockito.mock
@@ -20,18 +21,24 @@ class IGetObservMovChaveTest {
             whenever(
                 movChaveRepository.getObservById(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveRepository.getObservById",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetObservMovChave -> Unknown Error"
+                "IGetObservMovChave -> IMovChaveRepository.getObservById",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -45,12 +52,12 @@ class IGetObservMovChaveTest {
             )
             val result = usecase(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                "OBSERV"
+                "OBSERV",
+                result.getOrNull()!!
             )
         }
 

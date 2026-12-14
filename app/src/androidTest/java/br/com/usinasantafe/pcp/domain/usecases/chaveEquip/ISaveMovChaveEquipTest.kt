@@ -1,8 +1,13 @@
-package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
+﻿package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovChaveEquipDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovChaveEquipSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.sharedpreferences.MovChaveEquipSharedPreferencesModel
@@ -12,31 +17,29 @@ import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import java.util.Date
 import kotlin.test.assertEquals
 
-class ISaveMovChaveEquipTest : KoinTest {
+@HiltAndroidTest
+class ISaveMovChaveEquipTest {
 
-    private val usecase: SaveMovChaveEquip by inject()
-    private val configSharedPreferencesDatasource:
-            ConfigSharedPreferencesDatasource by inject()
-    private val movChaveEquipDao: MovChaveEquipDao by inject()
-    private val movChaveEquipSharedPreferencesDatasource:
-            MovChaveEquipSharedPreferencesDatasource by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: SaveMovChaveEquip
+    @Inject
+    lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
+    @Inject
+    lateinit var movChaveEquipDao: MovChaveEquipDao
+    @Inject
+    lateinit var movChaveEquipSharedPreferencesDatasource: MovChaveEquipSharedPreferencesDatasource
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data_in_config_receipt() =
@@ -46,16 +49,16 @@ class ISaveMovChaveEquipTest : KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovChaveEquip"
+                "ISaveMovChaveEquip",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause!!.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause!!.toString()
             )
         }
 
@@ -66,23 +69,23 @@ class ISaveMovChaveEquipTest : KoinTest {
                 Config(
                     matricVigia = 19035,
                     idLocal = 1
-                )
+                ).entityToSharedPreferencesModel()
             )
             val result = usecase(
                 typeMov = TypeMovKey.RECEIPT,
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovChaveEquip -> IMovChaveEquipRepository.save -> IMovChaveEquipSharedPreferencesDatasource.get"
+                "ISaveMovChaveEquip -> IMovChaveEquipRepository.save -> IMovChaveEquipSharedPreferencesDatasource.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause!!.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause!!.toString()
             )
         }
 
@@ -93,9 +96,9 @@ class ISaveMovChaveEquipTest : KoinTest {
                 Config(
                     matricVigia = 19035,
                     idLocal = 1
-                )
+                ).entityToSharedPreferencesModel()
             )
-            movChaveEquipSharedPreferencesDatasource.start(
+            movChaveEquipSharedPreferencesDatasource.save(
                 MovChaveEquipSharedPreferencesModel(
                     dthrMovChaveEquip = Date(),
                     tipoMovChaveEquip = TypeMovKey.RECEIPT,
@@ -106,30 +109,33 @@ class ISaveMovChaveEquipTest : KoinTest {
             )
             val listBefore = movChaveEquipDao.listByStatusForeigner(StatusForeigner.INSIDE)
             assertEquals(
-                listBefore.size,
-                0
+                0,
+                listBefore.size
             )
             val result = usecase(
                 typeMov = TypeMovKey.RECEIPT,
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val listAfter = movChaveEquipDao.listByStatusForeigner(StatusForeigner.INSIDE)
             assertEquals(
-                listAfter.size,
-                1
+                1,
+                listAfter.size
             )
             val movChaveEquip = listAfter[0]
             assertEquals(
-                movChaveEquip.idEquipMovChaveEquip,
-                1
+                1,
+                movChaveEquip.idEquipMovChaveEquip
             )
             assertEquals(
-                movChaveEquip.matricColabMovChaveEquip,
-                19759
+                19759,
+                movChaveEquip.matricColabMovChaveEquip
             )
         }
 }
+
+
+

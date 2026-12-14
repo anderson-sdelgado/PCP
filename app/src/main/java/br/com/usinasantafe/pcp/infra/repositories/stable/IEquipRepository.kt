@@ -20,7 +20,7 @@ class IEquipRepository @Inject constructor(
     override suspend fun addAll(list: List<Equip>): EmptyResult =
         call(getClassAndMethod()) {
             val equipModelList = list.map { it.entityToRoomModel() }
-            equipRoomDatasource.addAll(equipModelList)
+            equipRoomDatasource.addAll(equipModelList).getOrThrow()
         }
 
     override suspend fun hasNro(nroEquip: Long): Result<Boolean> =

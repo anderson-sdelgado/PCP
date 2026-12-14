@@ -1,7 +1,8 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface GetObservVisitTerc {
@@ -16,17 +17,9 @@ class IGetObservVisitTerc @Inject constructor(
 
     override suspend fun invoke(
         id: Int
-    ): Result<String?> {
-        val result = movEquipVisitTercRepository.getObservById(id = id)
-        if (result.isFailure) {
-            val e = result.exceptionOrNull()!!
-            return resultFailure(
-                context = "IGetObservVisitTerc",
-                message = e.message,
-                cause = e.cause
-            )
+    ): Result<String?> =
+        call(getClassAndMethod()) {
+            movEquipVisitTercRepository.getObservById(id = id).getOrThrow()
         }
-        return result
-    }
 
 }

@@ -1,6 +1,7 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
 
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -21,18 +22,24 @@ class GetPlacaVisitTercImplTest {
                 id = 1
             )
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipVisitTercRepository.getPlacaById",
+                "-",
                 Exception()
             )
         )
         val result = usecase(id = 1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetPlacaVisitTerc -> Unknown Error"
+            "IGetPlacaVisitTerc -> IMovEquipVisitTercRepository.getPlacaById",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -49,12 +56,12 @@ class GetPlacaVisitTercImplTest {
         )
         val result = usecase(id = 1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            "Placa"
+            "Placa",
+            result.getOrNull()!!
         )
     }
 }

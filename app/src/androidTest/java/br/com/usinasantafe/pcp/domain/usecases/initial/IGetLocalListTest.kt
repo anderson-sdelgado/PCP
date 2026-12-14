@@ -1,33 +1,37 @@
-package br.com.usinasantafe.pcp.domain.usecases.initial
+﻿package br.com.usinasantafe.pcp.domain.usecases.initial
 
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 import br.com.usinasantafe.pcp.domain.entities.stable.Local
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveLocal
-import br.com.usinasantafe.pcp.generateTestAppComponent
+import br.com.usinasantafe.pcp.external.room.dao.stable.LocalDao
+import br.com.usinasantafe.pcp.infra.models.room.stable.LocalRoomModel
+import dagger.hilt.android.testing.HiltAndroidRule
+import dagger.hilt.android.testing.HiltAndroidTest
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockWebServer
-import org.junit.Assert.*
+import org.junit.Assert.assertEquals
 import org.junit.Before
-
+import org.junit.Rule
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
+import javax.inject.Inject
 
-class IGetLocalListTest: KoinTest {
+@HiltAndroidTest
+class IGetLocalListTest {
 
-    private val usecase: GetLocalList by inject()
-    private val saveLocal: SaveLocal by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+
+    @Inject
+    lateinit var usecase: GetLocalList
+
+    @Inject
+    lateinit var localDao: LocalDao
+
+    
 
     @Test
     fun check_return_success() = runTest {
@@ -37,15 +41,15 @@ class IGetLocalListTest: KoinTest {
                 descrLocal = "USINA"
             ),
         )
-        saveLocal(locals)
+        localDao.insertAll(locals.map { LocalRoomModel(idLocal = it.idLocal!!, descrLocal = it.descrLocal!!) })
         val result = usecase()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            locals
+            locals,
+            result.getOrNull()!!
         )
     }
 
@@ -54,13 +58,15 @@ class IGetLocalListTest: KoinTest {
         val exception = try {
             usecase()
             null
-        } catch (exception: Exception){
+        } catch (exception: Exception) {
             exception
         }
         assertEquals(
-            exception,
-            null
+            null,
+            exception
         )
     }
-
 }
+
+
+

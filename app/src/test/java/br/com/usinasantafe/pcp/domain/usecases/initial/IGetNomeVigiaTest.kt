@@ -3,6 +3,7 @@ package br.com.usinasantafe.pcp.domain.usecases.initial
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
 import br.com.usinasantafe.pcp.domain.repositories.stable.ColabRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -24,18 +25,24 @@ class IGetNomeVigiaTest {
         whenever(
             configRepository.getConfig()
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IConfigRepository.getConfig",
+                "-",
                 Exception()
             )
         )
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetNomeVigia -> Unknown Error"
+            "IGetNomeVigia -> IConfigRepository.getConfig",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -52,18 +59,24 @@ class IGetNomeVigiaTest {
         whenever(
             colabRepository.getNomeByMatric(19759)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IColabRepository.getNomeByMatric",
+                "-",
                 Exception()
             )
         )
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetNomeVigia -> Unknown Error"
+            "IGetNomeVigia -> IColabRepository.getNomeByMatric",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -84,12 +97,12 @@ class IGetNomeVigiaTest {
         )
         val result = usecase()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            "ANDERSON DA SILVA DELGADO"
+            "ANDERSON DA SILVA DELGADO",
+            result.getOrNull()!!
         )
     }
 }

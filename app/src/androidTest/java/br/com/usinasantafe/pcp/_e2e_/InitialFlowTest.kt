@@ -1,4 +1,13 @@
-package br.com.usinasantafe.pcp
+﻿package br.com.usinasantafe.pcp._e2e_
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.ConfigSharedPreferencesModel
+import br.com.usinasantafe.pcp.infra.models.room.stable.entityToRoomModel
+import br.com.usinasantafe.pcp.external.room.dao.stable.*
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
+import org.junit.Before
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import android.util.Log
 import androidx.compose.ui.test.assertIsDisplayed
@@ -16,15 +25,6 @@ import br.com.usinasantafe.pcp.domain.entities.stable.RLocalFluxo
 import br.com.usinasantafe.pcp.domain.entities.stable.Terceiro
 import br.com.usinasantafe.pcp.domain.entities.stable.Visitante
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveChave
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveColab
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveEquip
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveFluxo
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveLocal
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveLocalTrab
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveRLocalFluxo
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveTerceiro
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveVisitante
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.presenter.MainActivity
 import br.com.usinasantafe.pcp.presenter.theme.TAG_BUTTON_YES_ALERT_DIALOG_CHECK
@@ -47,14 +47,40 @@ import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Rule
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class InitialFlowTest : KoinTest {
+@HiltAndroidTest
+class InitialFlowTest {
+    @Inject
+    lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
+    @Inject
+    lateinit var chaveDao: ChaveDao
+    @Inject
+    lateinit var colabDao: ColabDao
+    @Inject
+    lateinit var equipDao: EquipDao
+    @Inject
+    lateinit var fluxoDao: FluxoDao
+    @Inject
+    lateinit var localDao: LocalDao
+    @Inject
+    lateinit var localTrabDao: LocalTrabDao
+    @Inject
+    lateinit var rLocalFluxoDao: RLocalFluxoDao
+    @Inject
+    lateinit var terceiroDao: TerceiroDao
+    @Inject
+    lateinit var visitanteDao: VisitanteDao
+    @get:Rule(order = 0)
+    var hiltRule = HiltAndroidRule(this)
 
-    @get:Rule
+    @Before
+    fun setup() {
+        hiltRule.inject()
+    }
+
+    @get:Rule(order = 1)
     val composeTestRule = createAndroidComposeRule<MainActivity>()
+    
 
     @Test
     fun initial_usina_flow_veic_proprio() = runTest {
@@ -63,11 +89,6 @@ class InitialFlowTest : KoinTest {
         server.start()
         server.dispatcher =
             dispatcherSuccessFunctional
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
 
         initialRegister()
 
@@ -186,6 +207,7 @@ class InitialFlowTest : KoinTest {
         Log.d("TestDebug", "Position Finish")
 
     }
+    
 
     @Test
     fun initial_usina_flow_veic_visit_terc() = runTest {
@@ -194,11 +216,6 @@ class InitialFlowTest : KoinTest {
         server.start()
         server.dispatcher =
             dispatcherSuccessFunctional
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
 
         initialRegister()
 
@@ -298,6 +315,7 @@ class InitialFlowTest : KoinTest {
         Log.d("TestDebug", "Position Finish")
 
     }
+    
 
     @Test
     fun initial_usina_flow_veic_residencia() = runTest {
@@ -306,11 +324,6 @@ class InitialFlowTest : KoinTest {
         server.start()
         server.dispatcher =
             dispatcherSuccessFunctional
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
 
         initialRegister()
 
@@ -382,6 +395,7 @@ class InitialFlowTest : KoinTest {
         Log.d("TestDebug", "Position Finish")
 
     }
+    
 
     @Test
     fun initial_base_ibitinga_flow_veic_proprio() = runTest {
@@ -390,11 +404,6 @@ class InitialFlowTest : KoinTest {
         server.start()
         server.dispatcher =
             dispatcherSuccessFunctional
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
 
         initialRegister()
 
@@ -466,6 +475,7 @@ class InitialFlowTest : KoinTest {
         Log.d("TestDebug", "Position Finish")
 
     }
+    
 
     @Test
     fun initial_base_ibitinga_flow_controle_chave() = runTest {
@@ -474,11 +484,6 @@ class InitialFlowTest : KoinTest {
         server.start()
         server.dispatcher =
             dispatcherSuccessFunctional
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
 
         initialRegister()
 
@@ -551,13 +556,10 @@ class InitialFlowTest : KoinTest {
 
     }
 
-    private suspend fun initialRegister() {
-
+        private suspend fun initialRegister() {
         val gson = Gson()
-
-        val configSharedPreferences: ConfigSharedPreferencesDatasource by inject()
-        configSharedPreferences.save(
-            Config(
+        configSharedPreferencesDatasource.save(
+            ConfigSharedPreferencesModel(
                 password = "12345",
                 number = 16997417840,
                 version = VERSION,
@@ -565,53 +567,44 @@ class InitialFlowTest : KoinTest {
                 flagUpdate = FlagUpdate.UPDATED,
             )
         )
-
-        val saveChave: SaveChave by inject()
         val itemTypeChave = object : TypeToken<List<Chave>>() {}.type
         val chaveList = gson.fromJson<List<Chave>>(returnDataServerChave, itemTypeChave)
-        saveChave(chaveList)
+        chaveDao.insertAll(chaveList.map { it.entityToRoomModel() })
 
-        val saveColab: SaveColab by inject()
         val itemTypeColab = object : TypeToken<List<Colab>>() {}.type
         val colabList = gson.fromJson<List<Colab>>(returnDataServerColab, itemTypeColab)
-        saveColab(colabList)
+        colabDao.insertAll(colabList.map { it.entityToRoomModel() })
 
-        val saveEquip: SaveEquip by inject()
         val itemTypeEquip = object : TypeToken<List<Equip>>() {}.type
         val equipList = gson.fromJson<List<Equip>>(returnDataServerEquip, itemTypeEquip)
-        saveEquip(equipList)
+        equipDao.insertAll(equipList.map { it.entityToRoomModel() })
 
-        val saveFluxo: SaveFluxo by inject()
         val itemTypeFluxo = object : TypeToken<List<Fluxo>>() {}.type
         val fluxoList = gson.fromJson<List<Fluxo>>(returnDataServerFluxo, itemTypeFluxo)
-        saveFluxo(fluxoList)
+        fluxoDao.insertAll(fluxoList.map { it.entityToRoomModel() })
 
-        val saveLocal: SaveLocal by inject()
         val itemTypeLocal = object : TypeToken<List<Local>>() {}.type
         val localList = gson.fromJson<List<Local>>(returnDataServerLocal, itemTypeLocal)
-        saveLocal(localList)
+        localDao.insertAll(localList.map { it.entityToRoomModel() })
 
-        val saveLocalTrab: SaveLocalTrab by inject()
         val itemTypeLocalTrab = object : TypeToken<List<LocalTrab>>() {}.type
         val localTrabList = gson.fromJson<List<LocalTrab>>(returnDataServerLocalTrab, itemTypeLocalTrab)
-        saveLocalTrab(localTrabList)
+        localTrabDao.insertAll(localTrabList.map { it.entityToRoomModel() })
 
-        val saveRLocalFluxo: SaveRLocalFluxo by inject()
         val itemTypeRLocalFluxo = object : TypeToken<List<RLocalFluxo>>() {}.type
         val rLocalFluxoList = gson.fromJson<List<RLocalFluxo>>(returnDataServerRLocalFluxo, itemTypeRLocalFluxo)
-        saveRLocalFluxo(rLocalFluxoList)
+        rLocalFluxoDao.insertAll(rLocalFluxoList.map { it.entityToRoomModel() })
 
-        val saveTerceiro: SaveTerceiro by inject()
         val itemTypeTerceiro = object : TypeToken<List<Terceiro>>() {}.type
         val terceiroList = gson.fromJson<List<Terceiro>>(returnDataServerTerceiro, itemTypeTerceiro)
-        saveTerceiro(terceiroList)
+        terceiroDao.insertAll(terceiroList.map { it.entityToRoomModel() })
 
-        val saveVisitante: SaveVisitante by inject()
         val itemTypeVisitante = object : TypeToken<List<Visitante>>() {}.type
-        val visitanteList =
-            gson.fromJson<List<Visitante>>(returnDataServerVisitante, itemTypeVisitante)
-        saveVisitante(visitanteList)
-
+        val visitanteList = gson.fromJson<List<Visitante>>(returnDataServerVisitante, itemTypeVisitante)
+        visitanteDao.insertAll(visitanteList.map { it.entityToRoomModel() })
     }
-
 }
+
+
+
+

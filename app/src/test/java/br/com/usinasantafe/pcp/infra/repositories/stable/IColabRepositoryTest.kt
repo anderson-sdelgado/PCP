@@ -26,16 +26,16 @@ class IColabRepositoryTest {
         whenever(
             colabRoomDatasource.deleteAll()
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val result = repository.deleteAll()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            Unit,
+            result.getOrNull()!!
         )
     }
 
@@ -50,12 +50,12 @@ class IColabRepositoryTest {
         )
         val result = repository.deleteAll()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IColabRepository.deleteAll -> Unknown Error"
+            "IColabRepository.deleteAll",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -72,12 +72,12 @@ class IColabRepositoryTest {
         )
         val result = repository.listAll(token)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IColabRepository.recoverAll -> Unknown Error"
+            "IColabRepository.listAll",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -102,12 +102,12 @@ class IColabRepositoryTest {
         )
         val result = repository.listAll(token)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result,
-            Result.success(entityList)
+            Result.success(entityList),
+            result
         )
     }
 
@@ -129,17 +129,17 @@ class IColabRepositoryTest {
             colabRoomDatasource.addAll(colabRoomModelList)
         ).thenReturn(
             Result.success(
-                true
+                Unit
             )
         )
         val result = repository.addAll(colabList)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            Unit,
+            result.getOrNull()!!
         )
     }
 
@@ -166,12 +166,12 @@ class IColabRepositoryTest {
         )
         val result = repository.addAll(colabList)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IColabRepository.addAll -> Unknown Error"
+            "IColabRepository.addAll",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -184,12 +184,12 @@ class IColabRepositoryTest {
         )
         val result = repository.hasMatric(19759)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            false
+            false,
+            result.getOrNull()!!
         )
     }
 
@@ -202,12 +202,12 @@ class IColabRepositoryTest {
         )
         val result = repository.hasMatric(19759)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
@@ -222,12 +222,12 @@ class IColabRepositoryTest {
         )
         val result = repository.hasMatric(19759)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IColabRepository.checkMatric -> Unknown Error"
+            "IColabRepository.hasMatric",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -240,12 +240,12 @@ class IColabRepositoryTest {
         )
         val result = repository.getNomeByMatric(19759)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            "ANDERSON DA SILVA DELGADO"
+            "ANDERSON DA SILVA DELGADO",
+            result.getOrNull()!!
         )
     }
 
@@ -260,12 +260,12 @@ class IColabRepositoryTest {
         )
         val result = repository.getNomeByMatric(19759)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IColabRepository.getNome -> Unknown Error"
+            "IColabRepository.getNomeByMatric",
+            result.exceptionOrNull()!!.message
         )
     }
 

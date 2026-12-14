@@ -1,4 +1,4 @@
-package br.com.usinasantafe.pcp.presenter.residencia.observ
+package br.com.usinasantafe.pcp.presenter.view.veiculoResidencia.observ
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
@@ -11,7 +11,7 @@ import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
 import br.com.usinasantafe.pcp.presenter.Args.TYPE_MOV_ARGS
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
-import br.com.usinasantafe.pcp.domain.errors.resultFailure // Adicionado/Confirmado
+import br.com.usinasantafe.pcp.utils.resultFailure // Adicionado/Confirmado
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
@@ -28,7 +28,7 @@ class ObservResidenciaViewModelTest {
     val mainCoroutineRule = MainCoroutineRule()
 
     // PADRONIZADO: Mocks como propriedades da classe
-    private val setObservResidencia = mock<SetObservResidencia>()
+    private val setResidencia = mock<SetObservResidencia>()
     private val getObservResidencia = mock<GetObservResidencia>()
     private val startOutputMovEquipResidencia = mock<StartOutputMovEquipResidencia>()
     private val saveMovEquipResidencia = mock<SaveMovEquipResidencia>()
@@ -37,7 +37,7 @@ class ObservResidenciaViewModelTest {
     private fun createViewModel(savedStateHandle: SavedStateHandle) =
         ObservResidenciaViewModel(
             savedStateHandle,
-            setObservResidencia,
+            setResidencia,
             getObservResidencia,
             startOutputMovEquipResidencia,
             saveMovEquipResidencia
@@ -67,16 +67,16 @@ class ObservResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.recoverObserv()
+        viewModel.recover()
         val state = viewModel.uiState.value
         // FORMATADO: Todos assertEquals em multi-linhas
-        assertEquals( // Padronizado
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagDialog
         )
-        assertEquals( // Padronizado
-            state.failure,
-            "ObservResidenciaViewModel.recoverObserv -> GetObservResidencia -> java.lang.Exception"
+        assertEquals( "ObservResidenciaViewModel.recoverObserv -> GetObservResidencia -> java.lang.Exception",
+            // Padronizado
+            state.status.failure
         )
     }
 
@@ -99,16 +99,16 @@ class ObservResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.recoverObserv()
+        viewModel.recover()
         val state = viewModel.uiState.value
         // FORMATADO: Todos assertEquals em multi-linhas
-        assertEquals( // Padronizado
-            state.flagDialog,
-            false // Garante que não houve diálogo de erro
+        assertEquals( false, // Garante que não houve diálogo de erro
+            // Padronizado
+            state.status.flagDialog
         )
-        assertEquals( // Padronizado
-            state.observ,
-            "Observação"
+        assertEquals( "Observação",
+            // Padronizado
+            state.text
         )
         
     }
@@ -137,17 +137,17 @@ class ObservResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.onObservChanged("Observação")
-        viewModel.setObserv() // Método do ViewModel que dispara a lógica
+        viewModel.onChanged("Observação")
+        viewModel.set() // Método do ViewModel que dispara a lógica
         val state = viewModel.uiState.value
         // FORMATADO: Todos assertEquals em multi-linhas
-        assertEquals( // Padronizado
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagDialog
         )
-        assertEquals( // Padronizado
-            state.failure,
-            "ObservResidenciaViewModel.setObserv -> StartOutputMovEquipResidencia -> java.lang.Exception"
+        assertEquals( "ObservResidenciaViewModel.set -> StartOutputMovEquipResidencia -> java.lang.Exception",
+            // Padronizado
+            state.status.failure
         )
     }
 
@@ -160,10 +160,10 @@ class ObservResidenciaViewModelTest {
                 id = 0 // Usando ID 0 para o caso INPUT
             )
         ).thenReturn(
-            Result.success(true) // Simula sucesso, embora não seja chamado no fluxo INPUT
+            Result.success(Unit) // Simula sucesso, embora não seja chamado no fluxo INPUT
         )
         whenever(
-            setObservResidencia(
+            setResidencia(
                 observ = "Observação",
                 flowApp = FlowApp.ADD,
                 id = 0 // Usando ID 0 para o caso INPUT
@@ -186,17 +186,17 @@ class ObservResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.onObservChanged("Observação")
-        viewModel.setObserv() // Método do ViewModel que dispara a lógica
+        viewModel.onChanged("Observação")
+        viewModel.set() // Método do ViewModel que dispara a lógica
         val state = viewModel.uiState.value
         // FORMATADO: Todos assertEquals em multi-linhas
-        assertEquals( // Padronizado
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagDialog
         )
-        assertEquals( // Padronizado
-            state.failure,
-            "ObservResidenciaViewModel.setObserv -> SetObservResidencia -> java.lang.Exception"
+        assertEquals( "ObservResidenciaViewModel.set -> SetObservResidencia -> java.lang.Exception",
+            // Padronizado
+            state.status.failure
         )
     }
 
@@ -204,13 +204,13 @@ class ObservResidenciaViewModelTest {
     fun `Check return failure if have error in SaveMovEquipResidencia`() = runTest {
         // Mock para SetObservResidencia ter sucesso (necessário para chegar no Save)
         whenever(
-            setObservResidencia(
+            setResidencia(
                 observ = "Observação",
                 flowApp = FlowApp.ADD,
                 id = 1
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         // Mock para SaveMovEquipResidencia falhar
         whenever(
@@ -236,30 +236,30 @@ class ObservResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.onObservChanged("Observação")
-        viewModel.setObserv() // Método do ViewModel que dispara a lógica
+        viewModel.onChanged("Observação")
+        viewModel.set() // Método do ViewModel que dispara a lógica
         val state = viewModel.uiState.value
         // FORMATADO: Todos assertEquals em multi-linhas
-        assertEquals( // Padronizado
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagDialog
         )
-        assertEquals( // Padronizado
-            state.failure,
-            "ObservResidenciaViewModel.setObserv -> SaveMovEquipResidencia -> java.lang.Exception"
+        assertEquals( "ObservResidenciaViewModel.set -> SaveMovEquipResidencia -> java.lang.Exception",
+            // Padronizado
+            state.status.failure
         )
     }
 
     @Test
     fun `Check access true if SetObserv execute successfully for INPUT`() = runTest { // Nome mais específico
         whenever(
-            setObservResidencia(
+            setResidencia(
                 observ = "Observação",
                 flowApp = FlowApp.ADD,
                 id = 1
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         whenever(
             saveMovEquipResidencia(
@@ -267,7 +267,7 @@ class ObservResidenciaViewModelTest {
                 id = 1
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         // PADRONIZADO: Usando createViewModel
         val viewModel = createViewModel(
@@ -279,17 +279,17 @@ class ObservResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.onObservChanged("Observação")
-        viewModel.setObserv()
+        viewModel.onChanged("Observação")
+        viewModel.set()
         val state = viewModel.uiState.value
         // FORMATADO: Todos assertEquals em multi-linhas
-        assertEquals( // Padronizado
-            state.flagAccess,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagAccess
         )
-        assertEquals( // Padronizado
-            state.flagDialog,
-            false // Garante que não houve diálogo de erro
+        assertEquals( false, // Garante que não houve diálogo de erro
+            // Padronizado
+            state.status.flagDialog
         )
         
     }
@@ -301,16 +301,16 @@ class ObservResidenciaViewModelTest {
                 id = 1
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         whenever(
-            setObservResidencia(
+            setResidencia(
                 observ = "Observação",
                 flowApp = FlowApp.ADD, // FlowApp é ADD para OUTPUT também
                 id = 1
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         // PADRONIZADO: Usando createViewModel
         val viewModel = createViewModel(
@@ -322,17 +322,17 @@ class ObservResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.onObservChanged("Observação")
-        viewModel.setObserv()
+        viewModel.onChanged("Observação")
+        viewModel.set()
         val state = viewModel.uiState.value
         // FORMATADO: Todos assertEquals em multi-linhas
-        assertEquals( // Padronizado
-            state.flagAccess,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagAccess
         )
-        assertEquals( // Padronizado
-            state.flagDialog,
-            false // Garante que não houve diálogo de erro
+        assertEquals( false, // Garante que não houve diálogo de erro
+            // Padronizado
+            state.status.flagDialog
         )
         
     }

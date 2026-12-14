@@ -9,6 +9,6 @@ class CalcTest {
     @Test
     fun `Test calc`() {
         val result = percentage(1f, 3f)
-        assertEquals(result, 0.33333334f)
+        assertEquals(0.33333334f, result)
     }
 }

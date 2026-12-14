@@ -4,6 +4,7 @@ import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioPassa
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioEquipSegRepository
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -27,18 +28,24 @@ class IStartMovEquipProprioTest {
         whenever(
             movEquipProprioRepository.start(TypeMovEquip.INPUT)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipProprioRepository.start",
+                "-",
                 Exception()
             )
         )
         val result = usecase(TypeMovEquip.INPUT)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IStartMovEquipProprio -> Unknown Error"
+            "IStartMovEquipProprio -> IMovEquipProprioRepository.start",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -47,23 +54,29 @@ class IStartMovEquipProprioTest {
         whenever(
             movEquipProprioRepository.start(TypeMovEquip.INPUT)
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         whenever(
             movEquipProprioEquipSegRepository.clean()
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipProprioEquipSegRepository.clean",
+                "-",
                 Exception()
             )
         )
         val result = usecase(TypeMovEquip.INPUT)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IStartMovEquipProprio -> Unknown Error"
+            "IStartMovEquipProprio -> IMovEquipProprioEquipSegRepository.clean",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -72,28 +85,34 @@ class IStartMovEquipProprioTest {
         whenever(
             movEquipProprioRepository.start(TypeMovEquip.INPUT)
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         whenever(
             movEquipProprioEquipSegRepository.clean()
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         whenever(
             movEquipProprioPassagRepository.clean()
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipProprioPassagRepository.clean",
+                "-",
                 Exception()
             )
         )
         val result = usecase(TypeMovEquip.INPUT)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IStartMovEquipProprio -> Unknown Error"
+            "IStartMovEquipProprio -> IMovEquipProprioPassagRepository.clean",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -102,26 +121,22 @@ class IStartMovEquipProprioTest {
         whenever(
             movEquipProprioRepository.start(TypeMovEquip.INPUT)
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         whenever(
             movEquipProprioEquipSegRepository.clean()
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         whenever(
             movEquipProprioPassagRepository.clean()
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val result = usecase(TypeMovEquip.INPUT)
         assertEquals(
-            result.isSuccess,
-            true
-        )
-        assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.isSuccess
         )
     }
 }

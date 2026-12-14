@@ -12,6 +12,7 @@ import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.StatusData
 import br.com.usinasantafe.pcp.lib.StatusSend
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -40,18 +41,24 @@ class IGetDetalheProprioTest {
         whenever(
             movEquipProprioRepository.getById(1)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipProprioRepository.getById",
+                "-",
                 Exception()
             )
         )
         val result = usecase(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetDetalheProprio -> Unknown Error"
+            "IGetDetalheProprio -> IMovEquipProprioRepository.getById",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -80,18 +87,24 @@ class IGetDetalheProprioTest {
         whenever(
             equipRepository.getDescrById(10)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IEquipRepository.getDescrById",
+                "-",
                 Exception()
             )
         )
         val result = usecase(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetDetalheProprio -> Unknown Error"
+            "IGetDetalheProprio -> IEquipRepository.getDescrById",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -128,18 +141,24 @@ class IGetDetalheProprioTest {
                 id = 1
             )
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipProprioEquipSegRepository.list",
+                "-",
                 Exception()
             )
         )
         val result = usecase(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetDetalheProprio -> Unknown Error"
+            "IGetDetalheProprio -> IMovEquipProprioEquipSegRepository.list",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -205,18 +224,24 @@ class IGetDetalheProprioTest {
                 idEquip = 100
             )
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IEquipRepository.getNroById",
+                "-",
                 Exception()
             )
         )
         val result = usecase(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetDetalheProprio -> Unknown Error"
+            "IGetDetalheProprio -> IEquipRepository.getNroById",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -285,18 +310,24 @@ class IGetDetalheProprioTest {
         whenever(
             colabRepository.getNomeByMatric(19759)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IColabRepository.getNomeByMatric",
+                "-",
                 Exception()
             )
         )
         val result = usecase(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetDetalheProprio -> Unknown Error"
+            "IGetDetalheProprio -> IColabRepository.getNomeByMatric",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -373,18 +404,24 @@ class IGetDetalheProprioTest {
                 id = 1
             )
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipProprioPassagRepository.list",
+                "-",
                 Exception()
             )
         )
         val result = usecase(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetDetalheProprio -> Unknown Error"
+            "IGetDetalheProprio -> IMovEquipProprioPassagRepository.list",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -474,18 +511,24 @@ class IGetDetalheProprioTest {
         whenever(
             colabRepository.getNomeByMatric(19035)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IColabRepository.getNomeByMatric",
+                "-",
                 Exception()
             )
         )
         val result = usecase(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetDetalheProprio -> Unknown Error"
+            "IGetDetalheProprio -> IColabRepository.getNomeByMatric",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -579,17 +622,17 @@ class IGetDetalheProprioTest {
         )
         val result = usecase(1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         val model = result.getOrNull()!!
         assertEquals(
-            model.dthr,
-            "09/08/2024 11:21"
+            "09/08/2024 11:21",
+            model.dthr
         )
         assertEquals(
-            model.veiculoSec,
-            "200 - "
+            "200 - ",
+            model.veiculoSec
         )
     }
 
@@ -672,17 +715,17 @@ class IGetDetalheProprioTest {
         )
         val result = usecase(1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         val model = result.getOrNull()!!
         assertEquals(
-            model.dthr,
-            "09/08/2024 11:21"
+            "09/08/2024 11:21",
+            model.dthr
         )
         assertEquals(
-            model.veiculoSec,
-            ""
+            "",
+            model.veiculoSec
         )
     }
 }

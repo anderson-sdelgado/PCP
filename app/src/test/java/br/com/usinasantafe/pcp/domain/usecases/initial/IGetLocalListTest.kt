@@ -2,6 +2,7 @@ package br.com.usinasantafe.pcp.domain.usecases.initial
 
 import br.com.usinasantafe.pcp.domain.entities.stable.Local
 import br.com.usinasantafe.pcp.domain.repositories.stable.LocalRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -22,18 +23,24 @@ class IGetLocalListTest {
         whenever(
             localRepository.listAll()
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "ILocalRepository.listAll",
+                "-",
                 Exception()
             )
         )
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetLocalList -> Unknown Error"
+            "IGetLocalList -> ILocalRepository.listAll",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -53,13 +60,13 @@ class IGetLocalListTest {
         )
         val result = usecase()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         val locals = result.getOrNull()!!
         assertEquals(
-            locals[0].descrLocal,
-            "USINA"
+            "USINA",
+            locals[0].descrLocal
         )
     }
 }

@@ -52,16 +52,16 @@ class IRLocalIFluxoRoomDatasourceTest {
                 )
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IRLocalFluxoRoomDatasource.addAll"
+                "IRLocalFluxoRoomDatasource.addAll",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "android.database.sqlite.SQLiteConstraintException: Cannot execute for last inserted row ID"
+                "android.database.sqlite.SQLiteConstraintException: Cannot execute for last inserted row ID",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -84,26 +84,26 @@ class IRLocalIFluxoRoomDatasourceTest {
                 )
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val list = rLocalFluxoDao.listAll()
             assertEquals(
-                list.size,
-                2
+                2,
+                list.size
             )
             val roomModel = list[1]
             assertEquals(
-                roomModel.idFluxo,
-                2
+                2,
+                roomModel.idFluxo
             )
             assertEquals(
-                roomModel.idFluxo,
-                2
+                2,
+                roomModel.idFluxo
             )
         }
 
@@ -126,23 +126,23 @@ class IRLocalIFluxoRoomDatasourceTest {
                 )
             )
             assertEquals(
-                resultAdd.isSuccess,
-                true
+                true,
+                resultAdd.isSuccess
             )
             val listBefore = rLocalFluxoDao.listAll()
             assertEquals(
-                listBefore.size,
-                2
+                2,
+                listBefore.size
             )
             val resultDelete = datasource.deleteAll()
             assertEquals(
-                resultDelete.isSuccess,
-                true
+                true,
+                resultDelete.isSuccess
             )
             val listAfter = rLocalFluxoDao.listAll()
             assertEquals(
-                listAfter.size,
-                0
+                0,
+                listAfter.size
             )
         }
 
@@ -165,23 +165,23 @@ class IRLocalIFluxoRoomDatasourceTest {
                 )
             )
             assertEquals(
-                resultAdd.isSuccess,
-                true
+                true,
+                resultAdd.isSuccess
             )
             val result = datasource.list(1)
             val list = result.getOrNull()!!
             assertEquals(
-                list.size,
-                2
+                2,
+                list.size
             )
             val roomModel = list[1]
             assertEquals(
-                roomModel.idFluxo,
-                2
+                2,
+                roomModel.idFluxo
             )
             assertEquals(
-                roomModel.idLocal,
-                1
+                1,
+                roomModel.idLocal
             )
         }
 }

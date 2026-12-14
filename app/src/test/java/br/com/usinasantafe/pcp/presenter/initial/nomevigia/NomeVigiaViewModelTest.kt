@@ -1,7 +1,7 @@
-package br.com.usinasantafe.pcp.presenter.initial.nomevigia
+package br.com.usinasantafe.pcp.presenter.view.initial.nomevigia
 
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.initial.GetNomeVigia
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
@@ -12,6 +12,7 @@ import org.junit.Test
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 
+import br.com.usinasantafe.pcp.presenter.model.*
 @ExperimentalCoroutinesApi
 class NomeVigiaViewModelTest {
 
@@ -33,14 +34,14 @@ class NomeVigiaViewModelTest {
                 Exception()
             )
         )
-        viewModel.returnNomeVigia()
+        viewModel.recover()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "NomeVigiaViewModel.returnNomeVigia -> GetNomeVigia -> java.lang.Exception"
+            "NomeVigiaViewModel.returnNomeVigia -> GetNomeVigia -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -51,14 +52,14 @@ class NomeVigiaViewModelTest {
         ).thenReturn(
             Result.success("ANDERSON DA SILVA DELGADO")
         )
-        viewModel.returnNomeVigia()
+        viewModel.recover()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            false
+            false,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.nomeVigia,
-            "ANDERSON DA SILVA DELGADO"
+            "ANDERSON DA SILVA DELGADO",
+            viewModel.uiState.value.text
         )
     }
 }

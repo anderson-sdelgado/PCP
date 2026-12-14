@@ -1,8 +1,13 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipResidenciaDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipResidenciaSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipResidenciaRoomModel
@@ -16,30 +21,29 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import java.util.Date
 
-class ISaveMovEquipResidenciaTest : KoinTest {
+@HiltAndroidTest
+class ISaveMovEquipResidenciaTest {
 
-    private val usecase: SaveMovEquipResidencia by inject()
-    private val movEquipResidenciaDao: MovEquipResidenciaDao by inject()
-    private val configSharedPreferencesDatasource:
-            ConfigSharedPreferencesDatasource by inject()
-    private val movEquipResidenciaSharedPreferencesDatasource:
-            MovEquipResidenciaSharedPreferencesDatasource by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("/").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: SaveMovEquipResidencia
+    
+    @Inject
+    lateinit var movEquipResidenciaDao: MovEquipResidenciaDao
+    
+    @Inject
+    lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
+    
+    @Inject
+    lateinit var movEquipResidenciaSharedPreferencesDatasource: MovEquipResidenciaSharedPreferencesDatasource
 
     @Test
     fun check_return_failure_if_not_have_data_output() =
@@ -49,16 +53,16 @@ class ISaveMovEquipResidenciaTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovEquipResidencia -> IMovEquipResidenciaRepository.setOutside -> IMovEquipResidenciaRoomDatasource.setOutside"
+                "ISaveMovEquipResidencia -> IMovEquipResidenciaRepository.setOutside -> IMovEquipResidenciaRoomDatasource.setOutside",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException: Attempt to invoke virtual method 'void br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipResidenciaRoomModel.setStatusMovEquipForeignerResidencia(br.com.usinasantafe.pcp.utils.StatusForeigner)' on a null object reference"
+                "java.lang.NullPointerException: Attempt to invoke virtual method 'void br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipResidenciaRoomModel.setStatusMovEquipForeignerResidencia(br.com.usinasantafe.pcp.utils.StatusForeigner)' on a null object reference",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -85,16 +89,16 @@ class ISaveMovEquipResidenciaTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovEquipResidencia"
+                "ISaveMovEquipResidencia",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -120,23 +124,23 @@ class ISaveMovEquipResidenciaTest : KoinTest {
                 Config(
                     matricVigia = 19759,
                     idLocal = 1,
-                )
+                ).entityToSharedPreferencesModel()
             )
             val result = usecase(
                 typeMov = TypeMovEquip.OUTPUT,
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovEquipResidencia -> IMovEquipResidenciaRepository.save -> IMovEquipResidenciaSharedPreferencesDatasource.get"
+                "ISaveMovEquipResidencia -> IMovEquipResidenciaRepository.save -> IMovEquipResidenciaSharedPreferencesDatasource.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -162,7 +166,7 @@ class ISaveMovEquipResidenciaTest : KoinTest {
                 Config(
                     matricVigia = 19759,
                     idLocal = 1,
-                )
+                ).entityToSharedPreferencesModel()
             )
             movEquipResidenciaSharedPreferencesDatasource.save(
                 MovEquipResidenciaSharedPreferencesModel(
@@ -179,46 +183,46 @@ class ISaveMovEquipResidenciaTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val roomModel1 = movEquipResidenciaDao.getById(1)
             assertEquals(
-                roomModel1.idMovEquipResidencia,
-                1
+                1,
+                roomModel1.idMovEquipResidencia
             )
             assertEquals(
-                roomModel1.tipoMovEquipResidencia,
-                TypeMovEquip.INPUT
+                TypeMovEquip.INPUT,
+                roomModel1.tipoMovEquipResidencia
             )
             assertEquals(
-                roomModel1.observMovEquipResidencia,
-                "OBSERV TESTE"
+                "OBSERV TESTE",
+                roomModel1.observMovEquipResidencia
             )
             assertEquals(
-                roomModel1.statusMovEquipForeignerResidencia,
-                StatusForeigner.OUTSIDE
+                StatusForeigner.OUTSIDE,
+                roomModel1.statusMovEquipForeignerResidencia
             )
             val roomModel2 = movEquipResidenciaDao.getById(2)
             assertEquals(
-                roomModel2.idMovEquipResidencia,
-                2
+                2,
+                roomModel2.idMovEquipResidencia
             )
             assertEquals(
-                roomModel2.tipoMovEquipResidencia,
-                TypeMovEquip.OUTPUT
+                TypeMovEquip.OUTPUT,
+                roomModel2.tipoMovEquipResidencia
             )
             assertEquals(
-                roomModel2.observMovEquipResidencia,
-                null
+                null,
+                roomModel2.observMovEquipResidencia
             )
             assertEquals(
-                roomModel2.statusMovEquipForeignerResidencia,
-                StatusForeigner.OUTSIDE
+                StatusForeigner.OUTSIDE,
+                roomModel2.statusMovEquipForeignerResidencia
             )
         }
 
@@ -230,16 +234,16 @@ class ISaveMovEquipResidenciaTest : KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovEquipResidencia"
+                "ISaveMovEquipResidencia",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -250,23 +254,23 @@ class ISaveMovEquipResidenciaTest : KoinTest {
                 Config(
                     matricVigia = 19759,
                     idLocal = 1,
-                )
+                ).entityToSharedPreferencesModel()
             )
             val result = usecase(
                 typeMov = TypeMovEquip.INPUT,
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovEquipResidencia -> IMovEquipResidenciaRepository.save -> IMovEquipResidenciaSharedPreferencesDatasource.get"
+                "ISaveMovEquipResidencia -> IMovEquipResidenciaRepository.save -> IMovEquipResidenciaSharedPreferencesDatasource.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -277,7 +281,7 @@ class ISaveMovEquipResidenciaTest : KoinTest {
                 Config(
                     matricVigia = 19759,
                     idLocal = 1,
-                )
+                ).entityToSharedPreferencesModel()
             )
             movEquipResidenciaSharedPreferencesDatasource.save(
                 MovEquipResidenciaSharedPreferencesModel(
@@ -294,29 +298,32 @@ class ISaveMovEquipResidenciaTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val roomModel1 = movEquipResidenciaDao.getById(1)
             assertEquals(
-                roomModel1.idMovEquipResidencia,
-                1
+                1,
+                roomModel1.idMovEquipResidencia
             )
             assertEquals(
-                roomModel1.tipoMovEquipResidencia,
-                TypeMovEquip.INPUT
+                TypeMovEquip.INPUT,
+                roomModel1.tipoMovEquipResidencia
             )
             assertEquals(
-                roomModel1.observMovEquipResidencia,
-                "OBSERV TESTE"
+                "OBSERV TESTE",
+                roomModel1.observMovEquipResidencia
             )
             assertEquals(
-                roomModel1.statusMovEquipForeignerResidencia,
-                StatusForeigner.INSIDE
+                StatusForeigner.INSIDE,
+                roomModel1.statusMovEquipForeignerResidencia
             )
         }
 }
+
+
+

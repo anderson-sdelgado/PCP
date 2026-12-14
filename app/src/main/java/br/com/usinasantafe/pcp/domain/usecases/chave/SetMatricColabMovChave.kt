@@ -1,9 +1,11 @@
 package br.com.usinasantafe.pcp.domain.usecases.chave
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveRepository
 import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
 import br.com.usinasantafe.pcp.lib.FlowApp
+import br.com.usinasantafe.pcp.utils.EmptyResult
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface SetMatricColabMovChave {
@@ -11,7 +13,7 @@ interface SetMatricColabMovChave {
         matricColab: String,
         flowApp: FlowApp,
         id: Int
-    ): Result<Boolean>
+    ): EmptyResult
 }
 
 class ISetMatricColabMovChave @Inject constructor(
@@ -23,31 +25,10 @@ class ISetMatricColabMovChave @Inject constructor(
         matricColab: String,
         flowApp: FlowApp,
         id: Int
-    ): Result<Boolean> {
-        try {
-            val resultSet = movChaveRepository.setMatricColab(
-                matricColab = matricColab.toInt(),
-                flowApp = flowApp,
-                id = id
-            )
-            if (resultSet.isFailure) {
-                val e = resultSet.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ISetMatricColabMovChave",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            if(flowApp == FlowApp.CHANGE)
-                startProcessSendData()
-            return Result.success(true)
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "ISetMatricColabMovChave",
-                message = "-",
-                cause = e
-            )
+    ): EmptyResult =
+        call(getClassAndMethod()) {
+            movChaveRepository.setMatricColab(matricColab.toInt(), flowApp, id).getOrThrow()
+            if(flowApp == FlowApp.CHANGE) startProcessSendData()
         }
-    }
 
 }

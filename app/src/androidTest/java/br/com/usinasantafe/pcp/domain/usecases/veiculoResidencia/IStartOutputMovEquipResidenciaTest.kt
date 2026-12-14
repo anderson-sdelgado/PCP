@@ -1,7 +1,11 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipResidenciaDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipResidenciaSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipResidenciaRoomModel
 import br.com.usinasantafe.pcp.lib.StatusData
@@ -13,43 +17,41 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class IStartOutputMovEquipResidenciaTest : KoinTest {
+@HiltAndroidTest
+class IStartOutputMovEquipResidenciaTest {
 
-    private val usecase: StartOutputMovEquipResidencia by inject()
-    private val movEquipResidenciaDao: MovEquipResidenciaDao by inject()
-    private val movEquipResidenciaSharedPreferencesDatasource:
-            MovEquipResidenciaSharedPreferencesDatasource by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("/").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: StartOutputMovEquipResidencia
+    @Inject
+    lateinit var movEquipResidenciaDao: MovEquipResidenciaDao
+    @Inject
+    lateinit var movEquipResidenciaSharedPreferencesDatasource: MovEquipResidenciaSharedPreferencesDatasource
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data() =
         runTest {
             val result = usecase(id = 1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IStartOutputMovEquipResidencia -> IMovEquipResidenciaRepository.get"
+                "IStartOutputMovEquipResidencia -> IMovEquipResidenciaRepository.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -73,23 +75,26 @@ class IStartOutputMovEquipResidenciaTest : KoinTest {
             )
             val result = usecase(id = 1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val resultGet = movEquipResidenciaSharedPreferencesDatasource.get()
             assertEquals(
-                resultGet.isSuccess,
-                true
+                true,
+                resultGet.isSuccess
             )
             val entity = resultGet.getOrNull()!!
             assertEquals(
-                entity.motoristaMovEquipResidencia,
-                "MOTORISTA TESTE"
+                "MOTORISTA TESTE",
+                entity.motoristaMovEquipResidencia
             )
         }
 
 }
+
+
+

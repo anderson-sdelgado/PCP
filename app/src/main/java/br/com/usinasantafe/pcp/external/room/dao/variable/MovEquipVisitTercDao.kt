@@ -21,7 +21,7 @@ interface MovEquipVisitTercDao {
     suspend fun update(movEquipVisitTercRoomModel: MovEquipVisitTercRoomModel)
 
     @Query("DELETE FROM $TB_MOV_EQUIP_VISIT_TERC WHERE idMovEquipVisitTerc = :idMov")
-    suspend fun deleteById(idMov: Int): MovEquipVisitTercRoomModel
+    suspend fun deleteById(idMov: Int)
 
     @Query("SELECT EXISTS (SELECT * FROM $TB_MOV_EQUIP_VISIT_TERC WHERE statusMovEquipVisitTerc = :status)")
     suspend fun hasByStatusData(status: StatusData): Boolean

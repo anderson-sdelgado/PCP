@@ -50,12 +50,12 @@ class IMovEquipResidenciaRepositoryTest {
         )
         val result = repository.listOpen()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IMovEquipResidenciaRepository.listOpen -> Unknown Error"
+            "IMovEquipResidenciaRepository.listOpen",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -101,13 +101,13 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.listOpen()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val resultList = result.getOrNull()!!
             assertEquals(
-                resultList[0],
-                movEquipResidencia
+                movEquipResidencia,
+                resultList[0]
             )
         }
 
@@ -122,12 +122,12 @@ class IMovEquipResidenciaRepositoryTest {
         )
         val result = repository.setClose(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IMovEquipResidenciaRepository.setClose -> Unknown Error"
+            "IMovEquipResidenciaRepository.setClose",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -137,16 +137,16 @@ class IMovEquipResidenciaRepositoryTest {
             whenever(
                 movEquipResidenciaRoomDatasource.setClose(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.setClose(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -162,12 +162,12 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.getById(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.get -> Unknown Error"
+                "IMovEquipResidenciaRepository.getById",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -195,21 +195,21 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.getById(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val entity = result.getOrNull()!!
             assertEquals(
-                entity.placaMovEquipResidencia,
-                "PLACA TESTE"
+                "PLACA TESTE",
+                entity.placaMovEquipResidencia
             )
             assertEquals(
-                entity.motoristaMovEquipResidencia,
-                "MOTORISTA TESTE"
+                "MOTORISTA TESTE",
+                entity.motoristaMovEquipResidencia
             )
             assertEquals(
-                entity.veiculoMovEquipResidencia,
-                "VEICULO TESTE"
+                "VEICULO TESTE",
+                entity.veiculoMovEquipResidencia
             )
         }
 
@@ -225,12 +225,12 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.getMotoristaById(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.getMotorista -> Unknown Error"
+                "IMovEquipResidenciaRepository.getMotoristaById",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -258,12 +258,12 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.getMotoristaById(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                "MOTORISTA TESTE"
+                "MOTORISTA TESTE",
+                result.getOrNull()!!
             )
         }
 
@@ -279,12 +279,12 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.getObservById(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.getObserv -> Unknown Error"
+                "IMovEquipResidenciaRepository.getObservById",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -312,12 +312,12 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.getObservById(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                "OBSERV TESTE"
+                "OBSERV TESTE",
+                result.getOrNull()!!
             )
         }
 
@@ -333,12 +333,12 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.getPlacaById(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.getPlaca -> Unknown Error"
+                "IMovEquipResidenciaRepository.getPlacaById",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -366,11 +366,11 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.getPlacaById(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!, "PLACA TESTE"
+                "PLACA TESTE", result.getOrNull()!!
             )
         }
 
@@ -386,12 +386,12 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.getVeiculoById(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.getVeiculo -> Unknown Error"
+                "IMovEquipResidenciaRepository.getVeiculoById",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -419,11 +419,11 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.getVeiculoById(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!, "VEICULO TESTE"
+                "VEICULO TESTE", result.getOrNull()!!
             )
         }
 
@@ -439,12 +439,12 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.listInside()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.listInside -> Unknown Error"
+                "IMovEquipResidenciaRepository.listInside",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -476,21 +476,21 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.listOpen()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val resultList = result.getOrNull()!!
             assertEquals(
-                resultList[0].idMovEquipResidencia, 
-                1
+                1, 
+                resultList[0].idMovEquipResidencia
             )
             assertEquals(
-                resultList[0].matricVigiaMovEquipResidencia, 
-                19759
+                19759, 
+                resultList[0].matricVigiaMovEquipResidencia
             )
             assertEquals(
-                resultList[0].idLocalMovEquipResidencia, 
-                1
+                1, 
+                resultList[0].idLocalMovEquipResidencia
             )
         }
 
@@ -509,12 +509,12 @@ class IMovEquipResidenciaRepositoryTest {
                 idLocal = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.save -> Unknown Error"
+                "IMovEquipResidenciaRepository.save",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -552,12 +552,12 @@ class IMovEquipResidenciaRepositoryTest {
                 idLocal = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.save -> Unknown Error"
+                "IMovEquipResidenciaRepository.save",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -593,16 +593,16 @@ class IMovEquipResidenciaRepositoryTest {
                 idLocal = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.save"
+                "IMovEquipResidenciaRepository.save -> Id is 0",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.Exception: Id is 0"
+                "java.lang.Exception: Id is 0",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -645,12 +645,12 @@ class IMovEquipResidenciaRepositoryTest {
                 idLocal = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.save -> Unknown Error"
+                "IMovEquipResidenciaRepository.save",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -684,19 +684,19 @@ class IMovEquipResidenciaRepositoryTest {
             whenever(
                 movEquipResidenciaSharedPreferencesDatasource.clean()
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.save(
                 matricVigia = 19759,
                 idLocal = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                1
+                1,
+                result.getOrNull()!!
             )
         }
 
@@ -718,12 +718,12 @@ class IMovEquipResidenciaRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.setMotorista -> Unknown Error"
+                "IMovEquipResidenciaRepository.setMotorista",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -746,12 +746,12 @@ class IMovEquipResidenciaRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.setMotorista -> Unknown Error"
+                "IMovEquipResidenciaRepository.setMotorista",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -763,7 +763,7 @@ class IMovEquipResidenciaRepositoryTest {
                     motorista = "MOTORISTA TESTE"
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.setMotorista(
                 motorista = "MOTORISTA TESTE",
@@ -771,12 +771,12 @@ class IMovEquipResidenciaRepositoryTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -789,7 +789,7 @@ class IMovEquipResidenciaRepositoryTest {
                     id = 1
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.setMotorista(
                 motorista = "MOTORISTA TESTE",
@@ -797,12 +797,12 @@ class IMovEquipResidenciaRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -824,12 +824,12 @@ class IMovEquipResidenciaRepositoryTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.setObserv -> Unknown Error"
+                "IMovEquipResidenciaRepository.setObserv",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -852,12 +852,12 @@ class IMovEquipResidenciaRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.setObserv -> Unknown Error"
+                "IMovEquipResidenciaRepository.setObserv",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -869,7 +869,7 @@ class IMovEquipResidenciaRepositoryTest {
                     observ = "OBSERV TESTE"
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.setObserv(
                 observ = "OBSERV TESTE",
@@ -877,12 +877,12 @@ class IMovEquipResidenciaRepositoryTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -895,7 +895,7 @@ class IMovEquipResidenciaRepositoryTest {
                     id = 1
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.setObserv(
                 observ = "OBSERV TESTE",
@@ -903,12 +903,12 @@ class IMovEquipResidenciaRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -930,12 +930,12 @@ class IMovEquipResidenciaRepositoryTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.setPlaca -> Unknown Error"
+                "IMovEquipResidenciaRepository.setPlaca",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -958,12 +958,12 @@ class IMovEquipResidenciaRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.setPlaca -> Unknown Error"
+                "IMovEquipResidenciaRepository.setPlaca",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -975,7 +975,7 @@ class IMovEquipResidenciaRepositoryTest {
                     placa = "PLACA TESTE"
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.setPlaca(
                 placa = "PLACA TESTE",
@@ -983,12 +983,12 @@ class IMovEquipResidenciaRepositoryTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -1001,7 +1001,7 @@ class IMovEquipResidenciaRepositoryTest {
                     id = 1
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.setPlaca(
                 placa = "PLACA TESTE",
@@ -1009,12 +1009,12 @@ class IMovEquipResidenciaRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -1036,12 +1036,12 @@ class IMovEquipResidenciaRepositoryTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.setVeiculo -> Unknown Error"
+                "IMovEquipResidenciaRepository.setVeiculo",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -1064,12 +1064,12 @@ class IMovEquipResidenciaRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.setVeiculo -> Unknown Error"
+                "IMovEquipResidenciaRepository.setVeiculo",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -1081,7 +1081,7 @@ class IMovEquipResidenciaRepositoryTest {
                     veiculo = "VEICULO TESTE"
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.setVeiculo(
                 veiculo = "VEICULO TESTE",
@@ -1089,12 +1089,12 @@ class IMovEquipResidenciaRepositoryTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -1107,7 +1107,7 @@ class IMovEquipResidenciaRepositoryTest {
                     id = 1
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.setVeiculo(
                 veiculo = "VEICULO TESTE",
@@ -1115,12 +1115,12 @@ class IMovEquipResidenciaRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -1152,12 +1152,12 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.start(movEquipResidencia)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.start(OUTSIDE) -> Unknown Error"
+                "IMovEquipResidenciaRepository.start",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -1183,14 +1183,17 @@ class IMovEquipResidenciaRepositoryTest {
                     movEquipResidencia.sharedPreferencesModelToEntity()
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.start(movEquipResidencia)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
-            assertTrue(result.getOrNull()!!)
+            assertEquals(
+                Unit,
+                result.getOrNull()
+            )
         }
 
     @Test
@@ -1204,12 +1207,12 @@ class IMovEquipResidenciaRepositoryTest {
         )
         val result = repository.setOutside(1)
         assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IMovEquipResidenciaRepository.setOutside -> Unknown Error"
+            "IMovEquipResidenciaRepository.setOutside",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -1219,16 +1222,16 @@ class IMovEquipResidenciaRepositoryTest {
             whenever(
                 movEquipResidenciaRoomDatasource.setOutside(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.setOutside(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -1244,12 +1247,12 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.hasSend()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.checkSend -> Unknown Error"
+                "IMovEquipResidenciaRepository.hasSend",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -1263,12 +1266,12 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.hasSend()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                false
+                false,
+                result.getOrNull()!!
             )
         }
 
@@ -1282,12 +1285,12 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.hasSend()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
         }
 
@@ -1303,12 +1306,12 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.listSend()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.listSend -> Unknown Error"
+                "IMovEquipResidenciaRepository.listSend",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -1338,17 +1341,17 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.listSend()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val resultList = result.getOrNull()!!
             assertEquals(
-                resultList[0].idMovEquipResidencia,
-                1
+                1,
+                resultList[0].idMovEquipResidencia
             )
             assertEquals(
-                resultList[0].observMovEquipResidencia,
-                "OBSERV TESTE"
+                "OBSERV TESTE",
+                resultList[0].observMovEquipResidencia
             )
         }
 
@@ -1406,12 +1409,12 @@ class IMovEquipResidenciaRepositoryTest {
                 number = number
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.send -> Unknown Error"
+                "IMovEquipResidenciaRepository.send",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -1472,18 +1475,18 @@ class IMovEquipResidenciaRepositoryTest {
                 number = number
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val list = result.getOrNull()!!
             assertEquals(
-                list.size,
-                1
+                1,
+                list.size
             )
             val entityRet = list[0]
             assertEquals(
-                entityRet.idMovEquipResidencia,
-                1
+                1,
+                entityRet.idMovEquipResidencia
             )
         }
 
@@ -1506,12 +1509,12 @@ class IMovEquipResidenciaRepositoryTest {
                 )
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.setSent -> Unknown Error"
+                "IMovEquipResidenciaRepository.setSent",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -1527,7 +1530,7 @@ class IMovEquipResidenciaRepositoryTest {
             whenever(
                 movEquipResidenciaRoomDatasource.setSent(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipResidenciaRoomDatasource.setSent(2)
@@ -1543,12 +1546,12 @@ class IMovEquipResidenciaRepositoryTest {
                 )
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.setSent -> Unknown Error"
+                "IMovEquipResidenciaRepository.setSent",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -1564,12 +1567,12 @@ class IMovEquipResidenciaRepositoryTest {
             whenever(
                 movEquipResidenciaRoomDatasource.setSent(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipResidenciaRoomDatasource.setSent(2)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.setSent(
                 list = listOf(
@@ -1578,20 +1581,20 @@ class IMovEquipResidenciaRepositoryTest {
                 )
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
     @Test
-    fun `Check return failure if have error in movEquipResidenciaRoomDatasource get`() =
+    fun `Check return failure if have error in movEquipResidenciaRoomDatasource deleteById`() =
         runTest {
             whenever(
-                movEquipResidenciaRoomDatasource.get(1)
+                movEquipResidenciaRoomDatasource.deleteById(1)
             ).thenReturn(
                 Result.failure(
                     Exception()
@@ -1599,12 +1602,12 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.deleteById(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.delete -> Unknown Error"
+                "IMovEquipResidenciaRepository.deleteById",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -1631,7 +1634,7 @@ class IMovEquipResidenciaRepositoryTest {
                 Result.success(roomModel)
             )
             whenever(
-                movEquipResidenciaRoomDatasource.deleteById(roomModel)
+                movEquipResidenciaRoomDatasource.deleteById(1)
             ).thenReturn(
                 Result.failure(
                     Exception()
@@ -1639,12 +1642,12 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.deleteById(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.delete -> Unknown Error"
+                "IMovEquipResidenciaRepository.deleteById",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -1671,18 +1674,18 @@ class IMovEquipResidenciaRepositoryTest {
                 Result.success(roomModel)
             )
             whenever(
-                movEquipResidenciaRoomDatasource.deleteById(roomModel)
+                movEquipResidenciaRoomDatasource.deleteById(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.deleteById(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -1698,12 +1701,12 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.listSent()
                 assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.listSent -> Unknown Error"
+                "IMovEquipResidenciaRepository.listSent",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -1733,23 +1736,23 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.listSent()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val list = result.getOrNull()!!
-            assertEquals(list.size, 1)
+            assertEquals(1, list.size)
             val model = list[0]
             assertEquals(
-                model.idMovEquipResidencia,
-                1
+                1,
+                model.idMovEquipResidencia
             )
             assertEquals(
-                model.placaMovEquipResidencia,
-                "PLACA TESTE"
+                "PLACA TESTE",
+                model.placaMovEquipResidencia
             )
             assertEquals(
-                model.statusSendMovEquipResidencia,
-                StatusSend.SENT
+                StatusSend.SENT,
+                model.statusSendMovEquipResidencia
             )
         }
 
@@ -1765,12 +1768,12 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.hasOpen()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipResidenciaRepository.checkOpen -> Unknown Error"
+                "IMovEquipResidenciaRepository.hasOpen",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -1784,12 +1787,12 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.hasOpen()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                false
+                false,
+                result.getOrNull()!!
             )
         }
 
@@ -1803,12 +1806,12 @@ class IMovEquipResidenciaRepositoryTest {
             )
             val result = repository.hasOpen()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
         }
 

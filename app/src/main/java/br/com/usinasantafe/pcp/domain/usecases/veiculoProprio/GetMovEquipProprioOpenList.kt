@@ -1,11 +1,12 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.stable.ColabRepository
 import br.com.usinasantafe.pcp.domain.repositories.stable.EquipRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
 import br.com.usinasantafe.pcp.presenter.model.MovEquipProprioModel
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import java.text.SimpleDateFormat
 import java.util.Locale
 import javax.inject.Inject
@@ -20,39 +21,12 @@ class IGetMovEquipProprioOpenList @Inject constructor(
     private val colabRepository: ColabRepository
 ): GetMovEquipProprioOpenList {
 
-    override suspend fun invoke(): Result<List<MovEquipProprioModel>> {
-        try {
-            val resultList = movEquipProprioRepository.listOpen()
-            if (resultList.isFailure) {
-                val e = resultList.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetMovEquipProprioOpenList",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val list = resultList.getOrNull()!!
-            val modelList = list.map {
-                val resultNro = equipRepository.getDescrById(it.idEquipMovEquipProprio!!)
-                if (resultNro.isFailure) {
-                    val e = resultNro.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "IGetMovEquipProprioOpenList",
-                        message = e.message,
-                                cause = e.cause
-                            )
-                }
-                val descrEquip = resultNro.getOrNull()!!
-                val resultGetNome = colabRepository.getNomeByMatric(it.matricColabMovEquipProprio!!)
-                if (resultGetNome.isFailure) {
-                    val e = resultGetNome.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "IGetMovEquipProprioOpenList",
-                        message = e.message,
-                                cause = e.cause
-                            )
-                }
-                val nomeColab = resultGetNome.getOrNull()!!
+    override suspend fun invoke(): Result<List<MovEquipProprioModel>> =
+        call(getClassAndMethod()) {
+            val list = movEquipProprioRepository.listOpen().getOrThrow()
+            list.map {
+                val descrEquip = equipRepository.getDescrById(it.idEquipMovEquipProprio!!).getOrThrow()
+                val nomeColab = colabRepository.getNomeByMatric(it.matricColabMovEquipProprio!!).getOrThrow()
                 MovEquipProprioModel(
                     id = it.idMovEquipProprio!!,
                     dthr = SimpleDateFormat(
@@ -64,14 +38,6 @@ class IGetMovEquipProprioOpenList @Inject constructor(
                     colab = "${it.matricColabMovEquipProprio!!} - $nomeColab"
                 )
             }
-            return Result.success(modelList)
-        } catch (e: Exception){
-            return resultFailure(
-                context = "IGetMovEquipProprioOpenList",
-                message = "-",
-                cause = e
-            )
         }
-    }
 
 }

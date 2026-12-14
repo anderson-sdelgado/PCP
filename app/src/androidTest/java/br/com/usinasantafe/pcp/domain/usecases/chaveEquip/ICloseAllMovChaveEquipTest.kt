@@ -1,7 +1,11 @@
-package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
+﻿package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovChaveEquipDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveEquipRoomModel
 import br.com.usinasantafe.pcp.lib.StatusData
 import br.com.usinasantafe.pcp.lib.StatusForeigner
@@ -11,38 +15,36 @@ import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import kotlin.test.assertEquals
 
-class ICloseAllMovChaveEquipTest: KoinTest {
+@HiltAndroidTest
+class ICloseAllMovChaveEquipTest {
 
-    private val usecase: CloseAllMovChaveEquip by inject()
-    private val movChaveEquipDao: MovChaveEquipDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: CloseAllMovChaveEquip
+    @Inject
+    lateinit var movChaveEquipDao: MovChaveEquipDao
+
+    
 
     @Test
     fun check_return_true_if_not_have_mov_open() =
         runTest {
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()
             )
         }
 
@@ -84,36 +86,39 @@ class ICloseAllMovChaveEquipTest: KoinTest {
             val roomModelBefore1 =
                 movChaveEquipDao.getById(1)
             assertEquals(
-                roomModelBefore1.statusMovChaveEquip,
-                StatusData.OPEN
+                StatusData.OPEN,
+                roomModelBefore1.statusMovChaveEquip
             )
             val roomModelBefore2 =
                 movChaveEquipDao.getById(2)
             assertEquals(
-                roomModelBefore2.statusMovChaveEquip,
-                StatusData.OPEN
+                StatusData.OPEN,
+                roomModelBefore2.statusMovChaveEquip
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()
             )
             val roomModelAfter1 =
                 movChaveEquipDao.getById(1)
             assertEquals(
-                roomModelAfter1.statusMovChaveEquip,
-                StatusData.CLOSE
+                StatusData.CLOSE,
+                roomModelAfter1.statusMovChaveEquip
             )
             val roomModelAfter2 =
                 movChaveEquipDao.getById(2)
             assertEquals(
-                roomModelAfter2.statusMovChaveEquip,
-                StatusData.CLOSE
+                StatusData.CLOSE,
+                roomModelAfter2.statusMovChaveEquip
             )
         }
 
 }
+
+
+

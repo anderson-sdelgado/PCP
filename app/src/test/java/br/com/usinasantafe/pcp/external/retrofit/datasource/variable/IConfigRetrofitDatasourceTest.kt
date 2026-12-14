@@ -27,12 +27,12 @@ class IConfigRetrofitDatasourceTest {
         val datasource = IConfigRetrofitDatasource(service)
         val result = datasource.recoverToken(configRetrofitModelOutput)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull(),
-            ConfigRetrofitModelInput(idServ = 1)
+            ConfigRetrofitModelInput(idServ = 1),
+            result.getOrNull()
         )
     }
 
@@ -50,16 +50,16 @@ class IConfigRetrofitDatasourceTest {
         val datasource = IConfigRetrofitDatasource(service)
         val result = datasource.recoverToken(configRetrofitModelOutput)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IConfigRetrofitDatasource.recoverToken"
+            "IConfigRetrofitDatasource.recoverToken",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            NullPointerException().toString()
+            NullPointerException().toString(),
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -77,16 +77,16 @@ class IConfigRetrofitDatasourceTest {
         val datasource = IConfigRetrofitDatasource(service)
         val result = datasource.recoverToken(configRetrofitModelOutput)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IConfigRetrofitDatasource.recoverToken"
+            "IConfigRetrofitDatasource.recoverToken",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "com.google.gson.stream.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 1 column 1 path \$"
+            "com.google.gson.stream.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 1 column 1 path \$",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -104,16 +104,16 @@ class IConfigRetrofitDatasourceTest {
         val datasource = IConfigRetrofitDatasource(service)
         val result = datasource.recoverToken(configRetrofitModelOutput)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IConfigRetrofitDatasource.recoverToken"
+            "IConfigRetrofitDatasource.recoverToken",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "com.google.gson.stream.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 1 column 9 path \$.idBD"
+            "com.google.gson.stream.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 1 column 9 path \$.idBD",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 }

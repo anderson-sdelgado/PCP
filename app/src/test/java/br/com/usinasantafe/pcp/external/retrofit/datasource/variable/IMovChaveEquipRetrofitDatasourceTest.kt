@@ -54,18 +54,18 @@ class IMovChaveEquipRetrofitDatasourceTest {
                 , "123456"
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val retrofitModelInputList = result.getOrNull()!!
             assertEquals(
-                retrofitModelInputList.size,
-                1
+                1,
+                retrofitModelInputList.size
             )
             val retrofitModelInput = retrofitModelInputList[0]
             assertEquals(
-                retrofitModelInput.idMovChaveEquip,
-                1
+                1,
+                retrofitModelInput.idMovChaveEquip
             )
         }
 
@@ -106,16 +106,16 @@ class IMovChaveEquipRetrofitDatasourceTest {
                 , "123456"
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveEquipRetrofitDatasource.send"
+                "IMovChaveEquipRetrofitDatasource.send",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -156,16 +156,16 @@ class IMovChaveEquipRetrofitDatasourceTest {
                 , "123456"
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveEquipRetrofitDatasource.send"
+                "IMovChaveEquipRetrofitDatasource.send",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "com.google.gson.stream.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 1 column 1 path \$"
+                "com.google.gson.stream.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 1 column 1 path \$",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -208,16 +208,16 @@ class IMovChaveEquipRetrofitDatasourceTest {
                 , "123456"
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovChaveEquipRetrofitDatasource.send"
+                "IMovChaveEquipRetrofitDatasource.send",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "com.google.gson.stream.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 1 column 21 path \$[0].idMovChaveEquip"
+                "com.google.gson.stream.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 1 column 21 path \$[0].idMovChaveEquip",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 }

@@ -14,18 +14,18 @@ import java.util.Date
 @Entity(tableName = TB_MOV_CHAVE)
 data class MovChaveRoomModel(
     @PrimaryKey(autoGenerate = true)
-    val idMovChave: Int? = null,
+    var idMovChave: Int? = null,
     val uuidMainMovChave: String,
     val matricVigiaMovChave: Int,
     val idLocalMovChave: Int,
-    val tipoMovChave: TypeMovKey,
+    var tipoMovChave: TypeMovKey,
     val dthrMovChave: Long,
-    val idChaveMovChave: Int,
-    val matricColabMovChave: Int,
-    val observMovChave: String?,
-    val statusMovChave: StatusData,
-    val statusSendMovChave: StatusSend,
-    val statusForeignerMovChave: StatusForeigner
+    var idChaveMovChave: Int,
+    var matricColabMovChave: Int,
+    var observMovChave: String?,
+    var statusMovChave: StatusData,
+    var statusSendMovChave: StatusSend,
+    var statusForeignerMovChave: StatusForeigner
 )
 
 fun MovChaveRoomModel.roomModelToEntity(): MovChave {

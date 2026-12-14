@@ -6,6 +6,7 @@ import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepos
 import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeEquip
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -35,16 +36,16 @@ class ISetIdEquipProprioProprioTest {
             id = 0
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ISetIdEquipProprio"
+            "ISetIdEquipProprio -> For input string: \"10a\"",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.NumberFormatException: For input string: \"10a\""
+            "java.lang.NumberFormatException: For input string: \"10a\"",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -57,16 +58,16 @@ class ISetIdEquipProprioProprioTest {
             id = 0
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ISetIdEquipProprio"
+            "ISetIdEquipProprio -> For input string: \"10a\"",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.NumberFormatException: For input string: \"10a\""
+            "java.lang.NumberFormatException: For input string: \"10a\"",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -75,7 +76,9 @@ class ISetIdEquipProprioProprioTest {
         whenever(
             equipRepository.getIdByNro(100)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IEquipRepository.getIdByNro",
+                "-",
                 Exception()
             )
         )
@@ -86,16 +89,16 @@ class ISetIdEquipProprioProprioTest {
             id = 0
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ISetIdEquipProprio -> Unknown Error"
+            "ISetIdEquipProprio -> IEquipRepository.getIdByNro",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            Exception().toString()
+            Exception().toString(),
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -114,7 +117,9 @@ class ISetIdEquipProprioProprioTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipProprioRepository.setIdEquip",
+                    "-",
                     Exception()
                 )
             )
@@ -125,16 +130,16 @@ class ISetIdEquipProprioProprioTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdEquipProprio -> Unknown Error"
+                "ISetIdEquipProprio -> IMovEquipProprioRepository.setIdEquip",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                Exception().toString()
+                Exception().toString(),
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -151,7 +156,9 @@ class ISetIdEquipProprioProprioTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipProprioRepository.setIdEquip",
+                    "-",
                     Exception()
                 )
             )
@@ -162,16 +169,16 @@ class ISetIdEquipProprioProprioTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdEquipProprio -> Unknown Error"
+                "ISetIdEquipProprio -> IMovEquipProprioRepository.setIdEquip",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                Exception().toString()
+                Exception().toString(),
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -189,7 +196,7 @@ class ISetIdEquipProprioProprioTest {
                 id = 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val result = usecase(
             nroEquip = "100",
@@ -198,12 +205,8 @@ class ISetIdEquipProprioProprioTest {
             id = 0
         )
         assertEquals(
-            result.isSuccess,
-            true
-        )
-        assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.isSuccess
         )
     }
 
@@ -221,7 +224,7 @@ class ISetIdEquipProprioProprioTest {
                 id = 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val result = usecase(
             nroEquip = "100",
@@ -230,12 +233,8 @@ class ISetIdEquipProprioProprioTest {
             id = 0
         )
         assertEquals(
-            result.isSuccess,
-            true
-        )
-        assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.isSuccess
         )
     }
 
@@ -254,7 +253,9 @@ class ISetIdEquipProprioProprioTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipProprioEquipSegRepository.add",
+                    "-",
                     Exception()
                 )
             )
@@ -265,16 +266,16 @@ class ISetIdEquipProprioProprioTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdEquipProprio -> Unknown Error"
+                "ISetIdEquipProprio -> IMovEquipProprioEquipSegRepository.add",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                Exception().toString()
+                Exception().toString(),
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -293,7 +294,9 @@ class ISetIdEquipProprioProprioTest {
                     id = 1
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipProprioEquipSegRepository.add",
+                    "-",
                     Exception()
                 )
             )
@@ -304,16 +307,16 @@ class ISetIdEquipProprioProprioTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdEquipProprio -> Unknown Error"
+                "ISetIdEquipProprio -> IMovEquipProprioEquipSegRepository.add",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                Exception().toString()
+                Exception().toString(),
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -332,12 +335,14 @@ class ISetIdEquipProprioProprioTest {
                     id = 1
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioRepository.setSend(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipProprioRepository.setSend",
+                    "-",
                     Exception()
                 )
             )
@@ -348,16 +353,16 @@ class ISetIdEquipProprioProprioTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdEquipProprio -> Unknown Error"
+                "ISetIdEquipProprio -> IMovEquipProprioRepository.setSend",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                Exception().toString()
+                Exception().toString(),
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -375,7 +380,7 @@ class ISetIdEquipProprioProprioTest {
                 id = 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val result = usecase(
             nroEquip = "100",
@@ -384,12 +389,8 @@ class ISetIdEquipProprioProprioTest {
             id = 0
         )
         assertEquals(
-            result.isSuccess,
-            true
-        )
-        assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.isSuccess
         )
     }
 
@@ -407,10 +408,10 @@ class ISetIdEquipProprioProprioTest {
                 id = 1
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         whenever(movEquipProprioRepository.setSend(1)).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val result = usecase(
             nroEquip = "100",
@@ -419,12 +420,8 @@ class ISetIdEquipProprioProprioTest {
             id = 1
         )
         assertEquals(
-            result.isSuccess,
-            true
-        )
-        assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.isSuccess
         )
     }
 

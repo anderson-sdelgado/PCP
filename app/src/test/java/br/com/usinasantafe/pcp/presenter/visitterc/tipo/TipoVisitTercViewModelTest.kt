@@ -1,7 +1,7 @@
-package br.com.usinasantafe.pcp.presenter.visitterc.tipo
+package br.com.usinasantafe.pcp.presenter.view.veiculoVisitTerc.tipo
 
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.SetTipoVisitTerc
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -39,22 +39,22 @@ class TipoVisitTercViewModelTest {
         )
         val viewModel = getViewModel()
 
-        viewModel.setTypeVisitTerc(
+        viewModel.set(
             TypeVisitTerc.TERCEIRO
         )
         val state = viewModel.uiState.value
 
         assertEquals(
-            state.flagDialog,
-            true
+            true,
+            state.status.flagDialog
         )
         assertEquals(
             "TipoVisitTercViewModel.setTypeVisitTerc -> SetTipoVisitTerc -> java.lang.Exception",
-            state.failure
+            state.status.failure
         )
         assertEquals(
-            state.flagAccess,
-            false
+            false,
+            state.status.flagAccess
         )
     }
 
@@ -63,20 +63,20 @@ class TipoVisitTercViewModelTest {
         whenever(
             setTipoVisitTerc(TypeVisitTerc.TERCEIRO)
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val viewModel = getViewModel()
 
-        viewModel.setTypeVisitTerc(TypeVisitTerc.TERCEIRO)
+        viewModel.set(TypeVisitTerc.TERCEIRO)
         val state = viewModel.uiState.value
 
         assertEquals(
-            state.flagAccess,
-            true
+            true,
+            state.status.flagAccess
         )
         assertEquals(
-            state.flagDialog,
-            false
+            false,
+            state.status.flagDialog
         )
         
     }

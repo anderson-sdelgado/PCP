@@ -1,9 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.proprio.nroequip
+package br.com.usinasantafe.pcp.presenter.view.veiculoProprio.nroequip
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.entities.ResultUpdate
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.common.CheckNroEquip
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetNroEquipProprio
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.SetIdEquipProprio
@@ -25,6 +24,7 @@ import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
 
+import br.com.usinasantafe.pcp.utils.UiStatusStateUpdate
 class NroEquipProprioViewModelTest {
 
     @ExperimentalCoroutinesApi
@@ -56,13 +56,13 @@ class NroEquipProprioViewModelTest {
                 )
             )
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "19759",
             TypeButton.NUMERIC
         )
         assertEquals(
-            viewModel.uiState.value.nroEquip,
-            "19759"
+            "19759",
+            viewModel.uiState.value.text
         )
     }
 
@@ -77,29 +77,29 @@ class NroEquipProprioViewModelTest {
                 )
             )
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "19759",
             TypeButton.NUMERIC
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "APAGAR",
             TypeButton.CLEAN
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "APAGAR",
             TypeButton.CLEAN
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "APAGAR",
             TypeButton.CLEAN
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "1",
             TypeButton.NUMERIC
         )
         assertEquals(
-            viewModel.uiState.value.nroEquip,
-            "191"
+            "191",
+            viewModel.uiState.value.text
         )
     }
 
@@ -114,17 +114,17 @@ class NroEquipProprioViewModelTest {
                 )
             )
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "OK",
             TypeButton.OK
         )
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.errors,
-            Errors.FIELD_EMPTY
+            Errors.FIELD_EMPTY,
+            viewModel.uiState.value.status.errors
         )
     }
 
@@ -148,29 +148,29 @@ class NroEquipProprioViewModelTest {
                 )
             )
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "100",
             TypeButton.NUMERIC
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "OK",
             TypeButton.OK
         )
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.errors,
-            Errors.EXCEPTION
+            Errors.EXCEPTION,
+            viewModel.uiState.value.status.errors
         )
         assertEquals(
-            viewModel.uiState.value.flagFailure,
-            true
+            true,
+            viewModel.uiState.value.status.flagFailure
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "NroEquipProprioViewModel.setNroEquip -> CheckNroEquip -> java.lang.Exception"
+            "NroEquipProprioViewModel.setNroEquip -> CheckNroEquip -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -194,29 +194,29 @@ class NroEquipProprioViewModelTest {
                 )
             )
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "100",
             TypeButton.NUMERIC
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "OK",
             TypeButton.OK
         )
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.flagAccess,
-            false
+            false,
+            viewModel.uiState.value.status.flagAccess
         )
         assertEquals(
-            viewModel.uiState.value.flagFailure,
-            true
+            true,
+            viewModel.uiState.value.status.flagFailure
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "NroEquipProprioViewModel.setNroEquip -> CheckNroEquip -> java.lang.Exception"
+            "NroEquipProprioViewModel.setNroEquip -> CheckNroEquip -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -236,25 +236,25 @@ class NroEquipProprioViewModelTest {
                 )
             )
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "100",
             TypeButton.NUMERIC
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "OK",
             TypeButton.OK
         )
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            false
+            false,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.flagAccess,
-            true
+            true,
+            viewModel.uiState.value.status.flagAccess
         )
         assertEquals(
-            viewModel.uiState.value.flagFailure,
-            false
+            false,
+            viewModel.uiState.value.status.flagFailure
         )
     }
 
@@ -288,29 +288,29 @@ class NroEquipProprioViewModelTest {
                 )
             )
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "100",
             TypeButton.NUMERIC
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "OK",
             TypeButton.OK
         )
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.errors,
-            Errors.EXCEPTION
+            Errors.EXCEPTION,
+            viewModel.uiState.value.status.errors
         )
         assertEquals(
-            viewModel.uiState.value.flagFailure,
-            true
+            true,
+            viewModel.uiState.value.status.flagFailure
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "NroEquipProprioViewModel.setNroEquip -> SetIdEquipProprio -> java.lang.Exception"
+            "NroEquipProprioViewModel.setNroEquip -> SetIdEquipProprio -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -329,7 +329,7 @@ class NroEquipProprioViewModelTest {
                 id = 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val viewModel = getViewModel(
             SavedStateHandle(
@@ -340,25 +340,25 @@ class NroEquipProprioViewModelTest {
                 )
             )
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "100",
             TypeButton.NUMERIC
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "OK",
             TypeButton.OK
         )
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            false
+            false,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.flagAccess,
-            true
+            true,
+            viewModel.uiState.value.status.flagAccess
         )
         assertEquals(
-            viewModel.uiState.value.flagFailure,
-            false
+            false,
+            viewModel.uiState.value.status.flagFailure
         )
     }
 
@@ -372,17 +372,15 @@ class NroEquipProprioViewModelTest {
                 )
             ).thenReturn(
                 flowOf(
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Limpando a tabela tb_equip",
                         currentProgress = percentage(1f, 4f)
                     ),
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         errors = Errors.UPDATE,
                         flagDialog = true,
                         flagFailure = true,
                         failure = "CleanEquip -> java.lang.NullPointerException",
-                        msgProgress = "CleanEquip -> java.lang.NullPointerException",
                         currentProgress = 1f,
                     )
                 )
@@ -397,30 +395,19 @@ class NroEquipProprioViewModelTest {
                 )
             )
             val result = viewModel.updateAllDatabase().toList()
-            assertEquals(result.count(), 2)
+            assertEquals(2, result.count())
             assertEquals(
-                result[0],
-                NroEquipProprioState(
-                    flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_equip",
-                    currentProgress = percentage(1f, 4f)
-                )
+                NroEquipProprioState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(1f, 4f))),
+                result[0]
             )
             assertEquals(
-                result[1],
-                NroEquipProprioState(
-                    errors = Errors.UPDATE,
-                    flagDialog = true,
-                    flagFailure = true,
-                    failure = "NroEquipProprioViewModel.updateAllDatabase -> CleanEquip -> java.lang.NullPointerException",
-                    msgProgress = "NroEquipProprioViewModel.updateAllDatabase -> CleanEquip -> java.lang.NullPointerException",
-                    currentProgress = 1f,
-                )
+                NroEquipProprioState(status = UiStatusStateUpdate(errors = Errors.UPDATE, flagDialog = true, flagFailure = true, failure = "NroEquipProprioViewModel.updateAllDatabase -> CleanEquip -> java.lang.NullPointerException", currentProgress = 1f)),
+                result[1]
             )
         }
 
     @Test
-    fun `Check return failure usecase in setTextField if have error in usecase CleanEquip`() =
+    fun `Check return failure usecase in onChanged if have error in usecase CleanEquip`() =
         runTest {
             whenever(
                 updateTableEquip(
@@ -429,17 +416,15 @@ class NroEquipProprioViewModelTest {
                 )
             ).thenReturn(
                 flowOf(
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Limpando a tabela tb_equip",
                         currentProgress = percentage(1f, 4f)
                     ),
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         errors = Errors.UPDATE,
                         flagDialog = true,
                         flagFailure = true,
                         failure = "CleanEquip -> java.lang.NullPointerException",
-                        msgProgress = "CleanEquip -> java.lang.NullPointerException",
                         currentProgress = 1f,
                     )
                 )
@@ -454,30 +439,19 @@ class NroEquipProprioViewModelTest {
                 )
             )
             val result = viewModel.updateAllDatabase().toList()
-            assertEquals(result.count(), 2)
+            assertEquals(2, result.count())
             assertEquals(
-                result[0],
-                NroEquipProprioState(
-                    flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_equip",
-                    currentProgress = percentage(1f, 4f)
-                )
+                NroEquipProprioState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(1f, 4f))),
+                result[0]
             )
             assertEquals(
-                result[1],
-                NroEquipProprioState(
-                    errors = Errors.UPDATE,
-                    flagDialog = true,
-                    flagFailure = true,
-                    failure = "NroEquipProprioViewModel.updateAllDatabase -> CleanEquip -> java.lang.NullPointerException",
-                    msgProgress = "NroEquipProprioViewModel.updateAllDatabase -> CleanEquip -> java.lang.NullPointerException",
-                    currentProgress = 1f,
-                )
+                NroEquipProprioState(status = UiStatusStateUpdate(errors = Errors.UPDATE, flagDialog = true, flagFailure = true, failure = "NroEquipProprioViewModel.updateAllDatabase -> CleanEquip -> java.lang.NullPointerException", currentProgress = 1f)),
+                result[1]
             )
-            viewModel.setTextField("ATUALIZAR DADOS", TypeButton.UPDATE)
+            viewModel.onTextField("ATUALIZAR DADOS", TypeButton.UPDATE)
             assertEquals(
-                viewModel.uiState.value.msgProgress,
-                "NroEquipProprioViewModel.updateAllDatabase -> CleanEquip -> java.lang.NullPointerException"
+                "NroEquipProprioViewModel.updateAllDatabase -> CleanEquip -> java.lang.NullPointerException",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -490,19 +464,16 @@ class NroEquipProprioViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_equip",
                     currentProgress = percentage(1f, 4f)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_equip do Web Service",
                     currentProgress = percentage(2f, 4f)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_equip",
                     currentProgress = percentage(3f, 4f)
                 ),
             )
@@ -517,45 +488,27 @@ class NroEquipProprioViewModelTest {
             )
         )
         val result = viewModel.updateAllDatabase().toList()
-        assertEquals(result.count(), 4)
+        assertEquals(4, result.count())
         assertEquals(
-            result[0],
-            NroEquipProprioState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_equip",
-                currentProgress = percentage(1f, 4f)
-            )
+            NroEquipProprioState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(1f, 4f))),
+            result[0]
         )
         assertEquals(
-            result[1],
-            NroEquipProprioState(
-                flagProgress = true,
-                msgProgress = "Recuperando dados da tabela tb_equip do Web Service",
-                currentProgress = percentage(2f, 4f),
-            )
+            NroEquipProprioState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(2f, 4f))),
+            result[1]
         )
         assertEquals(
-            result[2],
-            NroEquipProprioState(
-                flagProgress = true,
-                msgProgress = "Salvando dados na tabela tb_equip",
-                currentProgress = percentage(3f, 4f),
-            )
+            NroEquipProprioState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(3f, 4f))),
+            result[2]
         )
         assertEquals(
-            result[3],
-            NroEquipProprioState(
-                flagDialog = true,
-                flagProgress = false,
-                flagFailure = false,
-                msgProgress = "Atualização de dados realizado com sucesso!",
-                currentProgress = 1f,
-            )
+            NroEquipProprioState(status = UiStatusStateUpdate(flagDialog = true, flagProgress = false, flagFailure = false, currentProgress = 1f)),
+            result[3]
         )
     }
 
     @Test
-    fun `Check return success if setTextField update is success`() = runTest {
+    fun `Check return success if onChanged update is success`() = runTest {
         whenever(
             updateTableEquip(
                 count = 1f,
@@ -563,19 +516,16 @@ class NroEquipProprioViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_equip",
                     currentProgress = percentage(1f, 4f)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_equip do Web Service",
                     currentProgress = percentage(2f, 4f)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_equip",
                     currentProgress = percentage(3f, 4f)
                 ),
             )
@@ -589,17 +539,17 @@ class NroEquipProprioViewModelTest {
                 )
             )
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "ATUALIZAR DADOS",
             TypeButton.UPDATE
         )
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.msgProgress,
-            "Atualização de dados realizado com sucesso!"
+            "Atualização de dados realizado com sucesso!",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -623,14 +573,14 @@ class NroEquipProprioViewModelTest {
                 )
             )
         )
-        viewModel.getNroEquip()
+        viewModel.recover()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "NroEquipProprioViewModel.getNroEquip -> GetNroEquip -> java.lang.Exception"
+            "NroEquipProprioViewModel.getNroEquip -> GetNroEquip -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -650,10 +600,10 @@ class NroEquipProprioViewModelTest {
                 )
             )
         )
-        viewModel.getNroEquip()
+        viewModel.recover()
         assertEquals(
-            viewModel.uiState.value.nroEquip,
-            "100"
+            "100",
+            viewModel.uiState.value.text
         )
     }
 }

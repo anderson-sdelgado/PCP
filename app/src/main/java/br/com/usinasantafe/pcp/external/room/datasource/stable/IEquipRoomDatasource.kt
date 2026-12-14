@@ -1,6 +1,5 @@
 package br.com.usinasantafe.pcp.external.room.datasource.stable
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.external.room.dao.stable.EquipDao
 import br.com.usinasantafe.pcp.infra.datasource.room.stable.EquipRoomDatasource
 import br.com.usinasantafe.pcp.infra.models.room.stable.EquipRoomModel

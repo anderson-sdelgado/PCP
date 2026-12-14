@@ -1,6 +1,10 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipResidenciaSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import kotlinx.coroutines.test.runTest
@@ -8,49 +12,49 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class IStartInputMovEquipResidenciaTest : KoinTest {
+@HiltAndroidTest
+class IStartInputMovEquipResidenciaTest {
 
-    private val usecase: StartInputMovEquipResidencia by inject()
-    private val movEquipResidenciaSharedPreferencesDatasource:
-            MovEquipResidenciaSharedPreferencesDatasource by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("/").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: StartInputMovEquipResidencia
+    @Inject
+    lateinit var movEquipResidenciaSharedPreferencesDatasource: MovEquipResidenciaSharedPreferencesDatasource
+
+    
 
     @Test
     fun check_return_true_if_start_input_execute_success() =
         runTest {
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val resultGet = movEquipResidenciaSharedPreferencesDatasource.get()
             assertEquals(
-                resultGet.isSuccess,
-                true
+                true,
+                resultGet.isSuccess
             )
             val entity = resultGet.getOrNull()!!
             assertEquals(
-                entity.tipoMovEquipResidencia,
-                TypeMovEquip.INPUT
+                TypeMovEquip.INPUT,
+                entity.tipoMovEquipResidencia
             )
         }
 
 }
+
+
+

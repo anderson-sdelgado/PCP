@@ -49,12 +49,12 @@ class IMovEquipVisitTercPassagRoomDatasourceTest {
             )
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
@@ -75,21 +75,21 @@ class IMovEquipVisitTercPassagRoomDatasourceTest {
         )
         val result = datasource.list(1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.size,
-            2
+            2,
+            result.getOrNull()!!.size
         )
         val model = result.getOrNull()!![1]
         assertEquals(
-            model.idMovEquipVisitTercPassag,
-            2
+            2,
+            model.idMovEquipVisitTercPassag
         )
         assertEquals(
-            model.idVisitTerc,
-            20
+            20,
+            model.idVisitTerc
         )
     }
 
@@ -98,30 +98,30 @@ class IMovEquipVisitTercPassagRoomDatasourceTest {
         val datasource = IMovEquipVisitTercPassagRoomDatasource(movEquipVisitTercPassagDao)
         val result = datasource.add(10, 1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
         val resultList = datasource.list(1)
         assertEquals(
-            resultList.isSuccess,
-            true
+            true,
+            resultList.isSuccess
         )
         assertEquals(
-            resultList.getOrNull()!!.size,
-            1
+            1,
+            resultList.getOrNull()!!.size
         )
         val model = resultList.getOrNull()!![0]
         assertEquals(
-            model.idMovEquipVisitTercPassag,
-            1
+            1,
+            model.idMovEquipVisitTercPassag
         )
         assertEquals(
-            model.idVisitTerc,
-            10
+            10,
+            model.idVisitTerc
         )
     }
 
@@ -146,44 +146,44 @@ class IMovEquipVisitTercPassagRoomDatasourceTest {
         )
         val result = datasource.list(1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.size,
-            3
+            3,
+            result.getOrNull()!!.size
         )
         val modelBefore = result.getOrNull()!![1]
         assertEquals(
-            modelBefore.idMovEquipVisitTercPassag,
-            2
+            2,
+            modelBefore.idMovEquipVisitTercPassag
         )
         assertEquals(
-            modelBefore.idVisitTerc,
-            20
+            20,
+            modelBefore.idVisitTerc
         )
         val resultDelete = datasource.delete(20, 1)
         assertEquals(
-            resultDelete.isSuccess,
-            true
+            true,
+            resultDelete.isSuccess
         )
         assertEquals(
-            resultDelete.getOrNull()!!,
-            true
+            true,
+            resultDelete.getOrNull()!!
         )
         val resultList = datasource.list(1)
         assertEquals(
-            resultList.getOrNull()!!.size,
-            2
+            2,
+            resultList.getOrNull()!!.size
         )
         val modelAfter = resultList.getOrNull()!![1]
         assertEquals(
-            modelAfter.idMovEquipVisitTercPassag,
-            3
+            3,
+            modelAfter.idMovEquipVisitTercPassag
         )
         assertEquals(
-            modelAfter.idVisitTerc,
-            30
+            30,
+            modelAfter.idVisitTerc
         )
     }
 
@@ -208,26 +208,26 @@ class IMovEquipVisitTercPassagRoomDatasourceTest {
         )
         val result = datasource.list(1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.size,
-            3
+            3,
+            result.getOrNull()!!.size
         )
         val resultDelete = datasource.delete(1)
         assertEquals(
-            resultDelete.isSuccess,
-            true
+            true,
+            resultDelete.isSuccess
         )
         assertEquals(
-            resultDelete.getOrNull()!!,
-            true
+            true,
+            resultDelete.getOrNull()!!
         )
         val resultList = datasource.list(1)
         assertEquals(
-            resultList.getOrNull()!!.size,
-            0
+            0,
+            resultList.getOrNull()!!.size
         )
     }
 }

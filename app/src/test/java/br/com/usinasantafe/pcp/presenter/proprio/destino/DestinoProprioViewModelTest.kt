@@ -1,8 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.proprio.destino
+package br.com.usinasantafe.pcp.presenter.view.veiculoProprio.destino
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetDestinoProprio
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetTypeMov
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.SetDestinoProprio
@@ -43,10 +43,10 @@ class DestinoProprioViewModelTest {
 
     @Test
     fun `Check view msg if field is empty`() {
-        viewModel.setDestino()
+        viewModel.set()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
     }
 
@@ -65,15 +65,15 @@ class DestinoProprioViewModelTest {
                 Exception()
             )
         )
-        viewModel.onDestinoChanged("Teste")
-        viewModel.setDestino()
+        viewModel.onChanged("Teste")
+        viewModel.set()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "DestinoProprioViewModel.setDestino -> SetDestinoProprio -> java.lang.Exception"
+            "DestinoProprioViewModel.setDestino -> SetDestinoProprio -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -86,7 +86,7 @@ class DestinoProprioViewModelTest {
                 id = 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         whenever(
             getTypeMov()
@@ -97,19 +97,19 @@ class DestinoProprioViewModelTest {
                 Exception()
             )
         )
-        viewModel.onDestinoChanged("Teste")
-        viewModel.setDestino()
+        viewModel.onChanged("Teste")
+        viewModel.set()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.flagAccess,
-            false
+            false,
+            viewModel.uiState.value.status.flagAccess
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "DestinoProprioViewModel.setDestino -> GetTypeMov -> java.lang.Exception"
+            "DestinoProprioViewModel.setDestino -> GetTypeMov -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -122,26 +122,26 @@ class DestinoProprioViewModelTest {
                 id = 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         whenever(
             getTypeMov()
         ).thenReturn(
             Result.success(TypeMovEquip.INPUT)
         )
-        viewModel.onDestinoChanged("Teste")
-        viewModel.setDestino()
+        viewModel.onChanged("Teste")
+        viewModel.set()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            false
+            false,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.flagAccess,
-            true
+            true,
+            viewModel.uiState.value.status.flagAccess
         )
         assertEquals(
-            viewModel.uiState.value.typeMov,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            viewModel.uiState.value.typeMov
         )
     }
 
@@ -169,15 +169,15 @@ class DestinoProprioViewModelTest {
             getDestinoProprio,
             getTypeMov
         )
-        viewModel.getDestino()
+        viewModel.recover()
         val state = viewModel.uiState.value
         assertEquals(
-            state.flagDialog,
-            true
+            true,
+            state.status.flagDialog
         )
         assertEquals(
-            state.failure,
-            "DestinoProprioViewModel.getDestino -> GetDestinoProprio -> java.lang.Exception"
+            "DestinoProprioViewModel.getDestino -> GetDestinoProprio -> java.lang.Exception",
+            state.status.failure
         )
     }
 
@@ -201,15 +201,11 @@ class DestinoProprioViewModelTest {
             getDestinoProprio,
             getTypeMov
         )
-        viewModel.getDestino()
+        viewModel.recover()
         val state = viewModel.uiState.value
         assertEquals(
-            state.flagGetDestino,
-            false
-        )
-        assertEquals(
-            state.destino,
-            "Destino"
+            "Destino",
+            state.text
         )
     }
 }

@@ -5,6 +5,7 @@ import br.com.usinasantafe.pcp.domain.repositories.stable.VisitanteRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -31,7 +32,9 @@ class GetNomeVisitTercImplTest {
                     id = 1
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercRepository.getTypeVisitTercByFlowAndId",
+                    "-",
                     Exception()
                 )
             )
@@ -41,12 +44,16 @@ class GetNomeVisitTercImplTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetNomeVisitTerc -> Unknown Error"
+                "IGetNomeVisitTerc -> IMovEquipVisitTercRepository.getTypeVisitTercByFlowAndId",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -66,7 +73,9 @@ class GetNomeVisitTercImplTest {
                     cpf = "123.456.789-00"
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IVisitanteRepository.getNomeByCpf",
+                    "-",
                     Exception()
                 )
             )
@@ -76,12 +85,16 @@ class GetNomeVisitTercImplTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetNomeVisitTerc -> Unknown Error"
+                "IGetNomeVisitTerc -> IVisitanteRepository.getNomeByCpf",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -101,7 +114,9 @@ class GetNomeVisitTercImplTest {
                     cpf = "123.456.789-00"
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "ITerceiroRepository.getNomeByCpf",
+                    "-",
                     Exception()
                 )
             )
@@ -111,12 +126,16 @@ class GetNomeVisitTercImplTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetNomeVisitTerc -> Unknown Error"
+                "IGetNomeVisitTerc -> ITerceiroRepository.getNomeByCpf",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -143,7 +162,9 @@ class GetNomeVisitTercImplTest {
                     cpf = "123.456.789-00"
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IVisitanteRepository.getEmpresasByCpf",
+                    "-",
                     Exception()
                 )
             )
@@ -153,12 +174,16 @@ class GetNomeVisitTercImplTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetNomeVisitTerc -> Unknown Error"
+                "IGetNomeVisitTerc -> IVisitanteRepository.getEmpresasByCpf",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -185,7 +210,9 @@ class GetNomeVisitTercImplTest {
                     cpf = "123.456.789-00"
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "ITerceiroRepository.getEmpresasByCpf",
+                    "-",
                     Exception()
                 )
             )
@@ -195,12 +222,16 @@ class GetNomeVisitTercImplTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetNomeVisitTerc -> Unknown Error"
+                "IGetNomeVisitTerc -> ITerceiroRepository.getEmpresasByCpf",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -235,21 +266,21 @@ class GetNomeVisitTercImplTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val model = result.getOrNull()!!
             assertEquals(
-                model.tipo,
-                "VISITANTE"
+                "VISITANTE",
+                model.tipo
             )
             assertEquals(
-                model.nome,
-                "Visitante"
+                "Visitante",
+                model.nome
             )
             assertEquals(
-                model.empresa,
-                "Empresas"
+                "Empresas",
+                model.empresa
             )
         }
 
@@ -286,16 +317,16 @@ class GetNomeVisitTercImplTest {
             assertTrue(result.isSuccess)
             val model = result.getOrNull()!!
             assertEquals(
-                model.tipo,
-                "TERCEIRO"
+                "TERCEIRO",
+                model.tipo
             )
             assertEquals(
-                model.nome,
-                "Terceiro"
+                "Terceiro",
+                model.nome
             )
             assertEquals(
-                model.empresa,
-                "Empresas"
+                "Empresas",
+                model.empresa
             )
         }
 

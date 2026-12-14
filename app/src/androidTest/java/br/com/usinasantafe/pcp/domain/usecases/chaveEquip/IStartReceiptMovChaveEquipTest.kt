@@ -1,69 +1,73 @@
-package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
+﻿package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovChaveEquipSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.lib.TypeMovKey
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import kotlin.test.assertEquals
 
-class IStartReceiptMovChaveEquipTest : KoinTest {
+@HiltAndroidTest
+class IStartReceiptMovChaveEquipTest {
 
-    private val usecase: StartReceiptMovChaveEquip by inject()
-    private val movChaveEquipSharedPreferencesDatasource:
-            MovChaveEquipSharedPreferencesDatasource by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: StartReceiptMovChaveEquip
+    @Inject
+    lateinit var movChaveEquipSharedPreferencesDatasource: MovChaveEquipSharedPreferencesDatasource
+
+    
 
     @Test
     fun check_return_true_and_data_returned() =
         runTest {
             val resultGetBefore = movChaveEquipSharedPreferencesDatasource.get()
             assertEquals(
-                resultGetBefore.isFailure,
-                true
+                true,
+                resultGetBefore.isFailure
             )
             assertEquals(
-                resultGetBefore.exceptionOrNull()!!.message,
-                "IMovChaveEquipSharedPreferencesDatasource.get"
+                "IMovChaveEquipSharedPreferencesDatasource.get",
+                resultGetBefore.exceptionOrNull()!!.message
             )
             assertEquals(
-                resultGetBefore.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                resultGetBefore.exceptionOrNull()!!.cause.toString()
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()
             )
             val resultGetAfter = movChaveEquipSharedPreferencesDatasource.get()
             assertEquals(
-                resultGetAfter.isSuccess,
-                true
+                true,
+                resultGetAfter.isSuccess
             )
             val entityAfter = resultGetAfter.getOrNull()!!
             assertEquals(
-                entityAfter.tipoMovChaveEquip,
-                TypeMovKey.RECEIPT
+                TypeMovKey.RECEIPT,
+                entityAfter.tipoMovChaveEquip
             )
         }
 
 }
+
+
+

@@ -1,9 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.chaveequip.nroequip
+package br.com.usinasantafe.pcp.presenter.view.chaveEquip.nroequip
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.entities.ResultUpdate
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.chaveEquip.GetNroEquipMovChaveEquip
 import br.com.usinasantafe.pcp.domain.usecases.chaveEquip.SetIdEquipMovChaveEquip
 import br.com.usinasantafe.pcp.domain.usecases.common.CheckNroEquip
@@ -24,6 +23,7 @@ import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
 import kotlin.test.assertEquals
 
+import br.com.usinasantafe.pcp.utils.UiStatusStateUpdate
 @ExperimentalCoroutinesApi
 class NroEquipChaveEquipViewModelTest {
 
@@ -55,14 +55,14 @@ class NroEquipChaveEquipViewModelTest {
     fun `Check add numeric with click in buttons`() =
         runTest {
             val viewModel = getViewModel()
-            viewModel.setTextField("1", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
-            viewModel.setTextField("7", TypeButton.NUMERIC)
-            viewModel.setTextField("5", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("1", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("7", TypeButton.NUMERIC)
+            viewModel.onTextField("5", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
             assertEquals(
-                viewModel.uiState.value.nroEquip,
-                "19759"
+                "19759",
+                viewModel.uiState.value.text
             )
         }
 
@@ -70,16 +70,16 @@ class NroEquipChaveEquipViewModelTest {
     fun `Check clean if click in button clear`() =
         runTest {
             val viewModel = getViewModel()
-            viewModel.setTextField("1", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
-            viewModel.setTextField("7", TypeButton.NUMERIC)
-            viewModel.setTextField("5", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
-            viewModel.setTextField("", TypeButton.CLEAN)
-            viewModel.setTextField("", TypeButton.CLEAN)
+            viewModel.onTextField("1", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("7", TypeButton.NUMERIC)
+            viewModel.onTextField("5", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("", TypeButton.CLEAN)
+            viewModel.onTextField("", TypeButton.CLEAN)
             assertEquals(
-                viewModel.uiState.value.nroEquip,
-                "197"
+                "197",
+                viewModel.uiState.value.text
             )
         }
 
@@ -87,23 +87,23 @@ class NroEquipChaveEquipViewModelTest {
     fun `Check return failure if click in button ok and nroEquip is empty`() =
         runTest {
             val viewModel = getViewModel()
-            viewModel.setTextField("", TypeButton.OK)
+            viewModel.onTextField("", TypeButton.OK)
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                true
+                true,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.flagFailure,
-                true
+                true,
+                viewModel.uiState.value.status.flagFailure
             )
             assertEquals(
-                viewModel.uiState.value.errors,
-                Errors.FIELD_EMPTY
+                Errors.FIELD_EMPTY,
+                viewModel.uiState.value.status.errors
             )
         }
 
     @Test
-    fun `Check return failure usecase in setTextField if have error in usecase UpdateEquip`() =
+    fun `Check return failure usecase in onChanged if have error in usecase UpdateEquip`() =
         runTest {
             whenever(
                 updateTableEquip(
@@ -112,17 +112,15 @@ class NroEquipChaveEquipViewModelTest {
                 )
             ).thenReturn(
                 flowOf(
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Limpando a tabela tb_equip",
                         currentProgress = percentage(1f, 4f)
                     ),
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         errors = Errors.UPDATE,
                         flagDialog = true,
                         flagFailure = true,
                         failure = "CleanEquip -> java.lang.NullPointerException",
-                        msgProgress = "CleanEquip -> java.lang.NullPointerException",
                         currentProgress = 1f,
                     )
                 )
@@ -130,34 +128,23 @@ class NroEquipChaveEquipViewModelTest {
             val viewModel = getViewModel()
             val result = viewModel.updateAllDatabase().toList()
             assertEquals(
-                result.count(), 2
+                2, result.count()
             )
             assertEquals(
-                result[0],
-                NroEquipChaveEquipState(
-                    flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_equip",
-                    currentProgress = percentage(1f, 4f)
-                )
+                NroEquipChaveEquipState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(1f, 4f))),
+                result[0]
             )
             assertEquals(
-                result[1],
-                NroEquipChaveEquipState(
-                    errors = Errors.UPDATE,
-                    flagDialog = true,
-                    flagFailure = true,
-                    failure = "NroEquipChaveEquipViewModel.updateAllDatabase -> CleanEquip -> java.lang.NullPointerException",
-                    msgProgress = "NroEquipChaveEquipViewModel.updateAllDatabase -> CleanEquip -> java.lang.NullPointerException",
-                    currentProgress = 1f,
-                )
+                NroEquipChaveEquipState(status = UiStatusStateUpdate(errors = Errors.UPDATE, flagDialog = true, flagFailure = true, failure = "NroEquipChaveEquipViewModel.updateAllDatabase -> CleanEquip -> java.lang.NullPointerException", currentProgress = 1f)),
+                result[1]
             )
-            viewModel.setTextField(
+            viewModel.onTextField(
                 "ATUALIZAR DADOS",
                 TypeButton.UPDATE
             )
             assertEquals(
-                viewModel.uiState.value.msgProgress,
-                "NroEquipChaveEquipViewModel.updateAllDatabase -> CleanEquip -> java.lang.NullPointerException"
+                "NroEquipChaveEquipViewModel.updateAllDatabase -> CleanEquip -> java.lang.NullPointerException",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -171,65 +158,44 @@ class NroEquipChaveEquipViewModelTest {
                 )
             ).thenReturn(
                 flowOf(
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Limpando a tabela tb_equip",
                         currentProgress = percentage(1f, 4f)
                     ),
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Recuperando dados da tabela tb_equip do Web Service",
                         currentProgress = percentage(2f, 4f)
                     ),
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Salvando dados na tabela tb_equip",
                         currentProgress = percentage(3f, 4f)
                     ),
                 )
             )
             val viewModel = getViewModel()
             val result = viewModel.updateAllDatabase().toList()
-            Assert.assertEquals(result.count(), 4)
+            Assert.assertEquals(4, result.count())
             Assert.assertEquals(
-                result[0],
-                NroEquipChaveEquipState(
-                    flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_equip",
-                    currentProgress = percentage(1f, 4f)
-                )
+                NroEquipChaveEquipState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(1f, 4f))),
+                result[0]
             )
             Assert.assertEquals(
-                result[1],
-                NroEquipChaveEquipState(
-                    flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_equip do Web Service",
-                    currentProgress = percentage(2f, 4f),
-                )
+                NroEquipChaveEquipState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(2f, 4f))),
+                result[1]
             )
             Assert.assertEquals(
-                result[2],
-                NroEquipChaveEquipState(
-                    flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_equip",
-                    currentProgress = percentage(3f, 4f),
-                )
+                NroEquipChaveEquipState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(3f, 4f))),
+                result[2]
             )
             Assert.assertEquals(
-                result[3],
-                NroEquipChaveEquipState(
-                    flagDialog = true,
-                    flagProgress = false,
-                    flagFailure = false,
-                    msgProgress = "Atualização de dados realizado com sucesso!",
-                    currentProgress = 1f,
-                )
+                NroEquipChaveEquipState(status = UiStatusStateUpdate(flagDialog = true, flagProgress = false, flagFailure = false, currentProgress = 1f)),
+                result[3]
             )
-            viewModel.setTextField("ATUALIZAR DADOS", TypeButton.UPDATE)
-            Assert.assertEquals(viewModel.uiState.value.flagDialog, true)
+            viewModel.onTextField("ATUALIZAR DADOS", TypeButton.UPDATE)
+            Assert.assertEquals(true, viewModel.uiState.value.status.flagDialog)
             Assert.assertEquals(
-                viewModel.uiState.value.msgProgress,
-                "Atualização de dados realizado com sucesso!"
+                "Atualização de dados realizado com sucesso!",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -246,27 +212,27 @@ class NroEquipChaveEquipViewModelTest {
                 )
             )
             val viewModel = getViewModel()
-            viewModel.setTextField("1", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
-            viewModel.setTextField("7", TypeButton.NUMERIC)
-            viewModel.setTextField("5", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
-            viewModel.setTextField("", TypeButton.OK)
+            viewModel.onTextField("1", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("7", TypeButton.NUMERIC)
+            viewModel.onTextField("5", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("", TypeButton.OK)
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                true
+                true,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.flagFailure,
-                true
+                true,
+                viewModel.uiState.value.status.flagFailure
             )
             assertEquals(
-                viewModel.uiState.value.errors,
-                Errors.EXCEPTION
+                Errors.EXCEPTION,
+                viewModel.uiState.value.status.errors
             )
             assertEquals(
-                viewModel.uiState.value.failure,
-                "NroEquipChaveEquipViewModel.setNroEquip -> CheckNroEquip -> java.lang.Exception"
+                "NroEquipChaveEquipViewModel.setNroEquip -> CheckNroEquip -> java.lang.Exception",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -279,27 +245,27 @@ class NroEquipChaveEquipViewModelTest {
                 Result.success(false)
             )
             val viewModel = getViewModel()
-            viewModel.setTextField("1", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
-            viewModel.setTextField("7", TypeButton.NUMERIC)
-            viewModel.setTextField("5", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
-            viewModel.setTextField("", TypeButton.OK)
+            viewModel.onTextField("1", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("7", TypeButton.NUMERIC)
+            viewModel.onTextField("5", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("", TypeButton.OK)
             assertEquals(
-                viewModel.uiState.value.flagAccess,
-                false
+                false,
+                viewModel.uiState.value.status.flagAccess
             )
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                true
+                true,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.flagFailure,
-                true
+                true,
+                viewModel.uiState.value.status.flagFailure
             )
             assertEquals(
-                viewModel.uiState.value.errors,
-                Errors.INVALID
+                Errors.INVALID,
+                viewModel.uiState.value.status.errors
             )
         }
 
@@ -325,27 +291,27 @@ class NroEquipChaveEquipViewModelTest {
                 )
             )
             val viewModel = getViewModel()
-            viewModel.setTextField("1", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
-            viewModel.setTextField("7", TypeButton.NUMERIC)
-            viewModel.setTextField("5", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
-            viewModel.setTextField("", TypeButton.OK)
+            viewModel.onTextField("1", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("7", TypeButton.NUMERIC)
+            viewModel.onTextField("5", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("", TypeButton.OK)
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                true
+                true,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.flagFailure,
-                true
+                true,
+                viewModel.uiState.value.status.flagFailure
             )
             assertEquals(
-                viewModel.uiState.value.errors,
-                Errors.EXCEPTION
+                Errors.EXCEPTION,
+                viewModel.uiState.value.status.errors
             )
             assertEquals(
-                viewModel.uiState.value.failure,
-                "NroEquipChaveEquipViewModel.setNroEquip -> SetIdEquipMovChaveEquip -> java.lang.Exception"
+                "NroEquipChaveEquipViewModel.setNroEquip -> SetIdEquipMovChaveEquip -> java.lang.Exception",
+                viewModel.uiState.value.status.failure
             )
         }
     @Test
@@ -363,26 +329,26 @@ class NroEquipChaveEquipViewModelTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val viewModel = getViewModel()
-            viewModel.setTextField("1", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
-            viewModel.setTextField("7", TypeButton.NUMERIC)
-            viewModel.setTextField("5", TypeButton.NUMERIC)
-            viewModel.setTextField("9", TypeButton.NUMERIC)
-            viewModel.setTextField("", TypeButton.OK)
+            viewModel.onTextField("1", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("7", TypeButton.NUMERIC)
+            viewModel.onTextField("5", TypeButton.NUMERIC)
+            viewModel.onTextField("9", TypeButton.NUMERIC)
+            viewModel.onTextField("", TypeButton.OK)
             assertEquals(
-                viewModel.uiState.value.flagAccess,
-                true
+                true,
+                viewModel.uiState.value.status.flagAccess
             )
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                false
+                false,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.flagFailure,
-                false
+                false,
+                viewModel.uiState.value.status.flagFailure
             )
         }
     @Test
@@ -405,22 +371,22 @@ class NroEquipChaveEquipViewModelTest {
                     )
                 )
             )
-            viewModel.getNroEquip()
+            viewModel.recover()
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                true
+                true,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.flagFailure,
-                true
+                true,
+                viewModel.uiState.value.status.flagFailure
             )
             assertEquals(
-                viewModel.uiState.value.errors,
-                Errors.EXCEPTION
+                Errors.EXCEPTION,
+                viewModel.uiState.value.status.errors
             )
             assertEquals(
-                viewModel.uiState.value.failure,
-                "NroEquipChaveEquipViewModel.getNroEquip -> GetMatricColabMovChave -> java.lang.Exception"
+                "NroEquipChaveEquipViewModel.getNroEquip -> GetMatricColabMovChave -> java.lang.Exception",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -440,14 +406,14 @@ class NroEquipChaveEquipViewModelTest {
                     )
                 )
             )
-            viewModel.getNroEquip()
+            viewModel.recover()
             assertEquals(
-                viewModel.uiState.value.nroEquip,
-                "19759"
+                "19759",
+                viewModel.uiState.value.text
             )
             assertEquals(
-                viewModel.uiState.value.checkGetMatricColab,
-                false
+                false,
+                viewModel.uiState.value.status.flagDialog
             )
         }
 }

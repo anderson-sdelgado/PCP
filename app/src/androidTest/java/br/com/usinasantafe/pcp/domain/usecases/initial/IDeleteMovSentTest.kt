@@ -1,4 +1,9 @@
-package br.com.usinasantafe.pcp.domain.usecases.initial
+﻿package br.com.usinasantafe.pcp.domain.usecases.initial
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioEquipSegDao
@@ -6,7 +11,6 @@ import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioPassagD
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipResidenciaDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipVisitTercDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipVisitTercPassagDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioEquipSegRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioPassagRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioRoomModel
@@ -23,43 +27,46 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class IDeleteMovSentTest : KoinTest {
+@HiltAndroidTest
+class IDeleteMovSentTest {
 
-    private val usecase: DeleteMovSent by inject()
-    private val movEquipProprioDao: MovEquipProprioDao by inject()
-    private val movEquipVisitTercDao: MovEquipVisitTercDao by inject()
-    private val movEquipResidenciaDao: MovEquipResidenciaDao by inject()
-    private val movEquipProprioPassagDao: MovEquipProprioPassagDao by inject()
-    private val movEquipProprioEquipSegDao: MovEquipProprioEquipSegDao by inject()
-    private val movEquipVisitTercPassagDao: MovEquipVisitTercPassagDao by inject()
-
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: DeleteMovSent
+    @Inject
+    lateinit var movEquipProprioDao: MovEquipProprioDao
+    @Inject
+    lateinit var movEquipVisitTercDao: MovEquipVisitTercDao
+    @Inject
+    lateinit var movEquipResidenciaDao: MovEquipResidenciaDao
+    @Inject
+    lateinit var movEquipProprioPassagDao: MovEquipProprioPassagDao
+    @Inject
+    lateinit var movEquipProprioEquipSegDao: MovEquipProprioEquipSegDao
+    @Inject
+    lateinit var movEquipVisitTercPassagDao: MovEquipVisitTercPassagDao
+
+
+    
 
     @Test
     fun check_return_true_if_not_have_data() =
         runTest {
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
         }
 
@@ -189,77 +196,80 @@ class IDeleteMovSentTest : KoinTest {
             )
             val movProprioListBefore = movEquipProprioDao.listByStatusData(StatusData.CLOSE)
             assertEquals(
-                movProprioListBefore.size,
-                2
+                2,
+                movProprioListBefore.size
             )
             val movVisitTercListBefore = movEquipVisitTercDao.listByStatusData(StatusData.CLOSE)
             assertEquals(
-                movVisitTercListBefore.size,
-                2
+                2,
+                movVisitTercListBefore.size
             )
             val movResidenciaListBefore = movEquipResidenciaDao.listByStatusData(StatusData.CLOSE)
             assertEquals(
-                movResidenciaListBefore.size,
-                2
+                2,
+                movResidenciaListBefore.size
             )
 
             val movProprioPassagListBefore = movEquipProprioPassagDao.listById(1)
             assertEquals(
-                movProprioPassagListBefore.size,
-                1
+                1,
+                movProprioPassagListBefore.size
             )
             val movProprioEquipSegListBefore = movEquipProprioEquipSegDao.listById(1)
             assertEquals(
-                movProprioEquipSegListBefore.size,
-                1
+                1,
+                movProprioEquipSegListBefore.size
             )
             val movVisitTercPassagListBefore = movEquipVisitTercPassagDao.list(1)
             assertEquals(
-                movVisitTercPassagListBefore.size,
-                1
+                1,
+                movVisitTercPassagListBefore.size
             )
 
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
 
             val movProprioListAfter = movEquipProprioDao.listByStatusData(StatusData.CLOSE)
             assertEquals(
-                movProprioListAfter.size,
-                1
+                1,
+                movProprioListAfter.size
             )
             val movVisitTercListAfter = movEquipVisitTercDao.listByStatusData(StatusData.CLOSE)
             assertEquals(
-                movVisitTercListAfter.size,
-                1
+                1,
+                movVisitTercListAfter.size
             )
             val movResidenciaListAfter = movEquipResidenciaDao.listByStatusData(StatusData.CLOSE)
             assertEquals(
-                movResidenciaListAfter.size,
-                1
+                1,
+                movResidenciaListAfter.size
             )
 
             val movProprioPassagListAfter = movEquipProprioPassagDao.listById(1)
             assertEquals(
-                movProprioPassagListAfter.size,
-                0
+                0,
+                movProprioPassagListAfter.size
             )
             val movProprioEquipSegListAfter = movEquipProprioEquipSegDao.listById(1)
             assertEquals(
-                movProprioEquipSegListAfter.size,
-                0
+                0,
+                movProprioEquipSegListAfter.size
             )
             val movVisitTercPassagListAfter = movEquipVisitTercPassagDao.list(1)
             assertEquals(
-                movVisitTercPassagListAfter.size,
-                0
+                0,
+                movVisitTercPassagListAfter.size
             )
         }
 
 }
+
+
+

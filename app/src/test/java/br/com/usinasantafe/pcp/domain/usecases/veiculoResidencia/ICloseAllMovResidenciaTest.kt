@@ -6,6 +6,7 @@ import br.com.usinasantafe.pcp.lib.StatusData
 import br.com.usinasantafe.pcp.lib.StatusForeigner
 import br.com.usinasantafe.pcp.lib.StatusSend
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -24,18 +25,24 @@ class ICloseAllMovResidenciaTest {
             whenever(
                 movEquipResidenciaRepository.listOpen()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipResidenciaRepository.listOpen",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ICloseAllMovResidencia -> Unknown Error"
+                "ICloseAllMovResidencia -> IMovEquipResidenciaRepository.listOpen",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -66,18 +73,24 @@ class ICloseAllMovResidenciaTest {
             whenever(
                 movEquipResidenciaRepository.setClose(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipResidenciaRepository.setClose",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ICloseAllMovResidencia -> Unknown Error"
+                "ICloseAllMovResidencia -> IMovEquipResidenciaRepository.setClose",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -109,19 +122,15 @@ class ICloseAllMovResidenciaTest {
             whenever(
                 movEquipResidenciaRepository.setClose(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val usecase = ICloseAllMovResidencia(
                 movEquipResidenciaRepository
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 }

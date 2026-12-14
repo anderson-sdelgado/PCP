@@ -15,6 +15,7 @@ import br.com.usinasantafe.pcp.utils.UiStatusStateUpdate
 import br.com.usinasantafe.pcp.utils.executeUpdateSteps
 import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import br.com.usinasantafe.pcp.utils.onFailureUpdate
+import br.com.usinasantafe.pcp.utils.onSuccessUpdateAccess
 import br.com.usinasantafe.pcp.utils.onSuccessUpdateCheckAccess
 import br.com.usinasantafe.pcp.utils.sizeUpdate
 import br.com.usinasantafe.pcp.utils.withFailure
@@ -79,7 +80,7 @@ class MatricVigiaViewModel @Inject constructor(
             }
             setMatricVigiaConfig(state.text).getOrThrow()
         }
-            .onSuccessUpdateCheckAccess(::updateState)
+            .onSuccessUpdateAccess(::updateState)
             .onFailureUpdate(::updateState)
     }
 

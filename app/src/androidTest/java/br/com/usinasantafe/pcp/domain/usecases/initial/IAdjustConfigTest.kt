@@ -1,44 +1,47 @@
-package br.com.usinasantafe.pcp.domain.usecases.initial
+﻿package br.com.usinasantafe.pcp.domain.usecases.initial
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class IAdjustConfigTest: KoinTest {
+@HiltAndroidTest
+class IAdjustConfigTest {
 
-    private val usecase: AdjustConfig by inject()
-    private val configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    
+    @Inject
+    lateinit var usecase: AdjustConfig
+    
+    @Inject
+    lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
 
     @Test
     fun check_return_true_if_not_have_data() =
         runTest {
             val result = usecase("1.00")
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
         }
 
@@ -48,25 +51,25 @@ class IAdjustConfigTest: KoinTest {
             configSharedPreferencesDatasource.save(
                 Config(
                     version = "5.30"
-                )
+                ).entityToSharedPreferencesModel()
             )
             val result = usecase("6.00")
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val resultHas = configSharedPreferencesDatasource.has()
             assertEquals(
-                resultHas.isSuccess,
-                true
+                true,
+                resultHas.isSuccess
             )
             assertEquals(
-                resultHas.getOrNull()!!,
-                false
+                false,
+                resultHas.getOrNull()!!
             )
         }
 
@@ -76,25 +79,28 @@ class IAdjustConfigTest: KoinTest {
             configSharedPreferencesDatasource.save(
                 Config(
                     version = "6.00"
-                )
+                ).entityToSharedPreferencesModel()
             )
             val result = usecase("6.00")
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val resultHas = configSharedPreferencesDatasource.has()
             assertEquals(
-                resultHas.isSuccess,
-                true
+                true,
+                resultHas.isSuccess
             )
             assertEquals(
-                resultHas.getOrNull()!!,
-                true
+                true,
+                resultHas.getOrNull()!!
             )
         }
 }
+
+
+

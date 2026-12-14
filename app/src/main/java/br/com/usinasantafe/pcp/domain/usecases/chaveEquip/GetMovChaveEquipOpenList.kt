@@ -1,12 +1,16 @@
 package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.stable.ColabRepository
 import br.com.usinasantafe.pcp.domain.repositories.stable.EquipRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveEquipRepository
+import br.com.usinasantafe.pcp.lib.RECEIPT
+import br.com.usinasantafe.pcp.lib.REMOVE
 import br.com.usinasantafe.pcp.presenter.model.ControleChaveEquipModel
 import br.com.usinasantafe.pcp.lib.TypeMovKey
-import java.text.SimpleDateFormat
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
+import br.com.usinasantafe.pcp.utils.dateToString
+import br.com.usinasantafe.pcp.utils.required
 import java.util.Locale
 import javax.inject.Inject
 
@@ -20,60 +24,22 @@ class IGetMovChaveEquipOpenList @Inject constructor(
     private val equipRepository: EquipRepository
 ): GetMovChaveEquipOpenList {
 
-    override suspend fun invoke(): Result<List<ControleChaveEquipModel>> {
-        try{
-            val resultList = movChaveEquipRepository.listOpen()
-            if (resultList.isFailure) {
-                val e = resultList.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetMovChaveEquipOpenList",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val entityList = resultList.getOrNull()!!.map {
-                val resultNomeColab = colabRepository.getNomeByMatric(it.matricColabMovChaveEquip!!)
-                if (resultNomeColab.isFailure) {
-                    val e = resultNomeColab.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "IGetMovChaveEquipOpenList",
-                        message = e.message,
-                                cause = e.cause
-                            )
-                }
-                val nomeColab = resultNomeColab.getOrNull()!!
-                val resultGetEquip = equipRepository.getDescrById(it.idEquipMovChaveEquip!!)
-                if (resultGetEquip.isFailure) {
-                    val e = resultGetEquip.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "IGetMovChaveEquipOpenList",
-                        message = e.message,
-                                cause = e.cause
-                            )
-                }
-                val descrEquip = resultGetEquip.getOrNull()!!
+    override suspend fun invoke(): Result<List<ControleChaveEquipModel>> =
+        call(getClassAndMethod()) {
+            movChaveEquipRepository.listOpen().getOrThrow().map {
+                val nomeColab = colabRepository.getNomeByMatric(it::matricColabMovChaveEquip.required()).getOrThrow()
+                val descrEquip = equipRepository.getDescrById(it::idEquipMovChaveEquip.required()).getOrThrow()
                 ControleChaveEquipModel(
-                    id = it.idMovChaveEquip!!,
-                    dthr = SimpleDateFormat(
-                        "dd/MM/yyyy HH:mm",
-                        Locale("pt", "BR")
-                    ).format(it.dthrMovChaveEquip),
-                    tipoMov = when (it.tipoMovChaveEquip!!) {
-                        TypeMovKey.REMOVE -> "RETIRADA"
-                        TypeMovKey.RECEIPT -> "RECEBIMENTO"
+                    id = it::idMovChaveEquip.required(),
+                    dthr = it.dthrMovChaveEquip.dateToString(),
+                    tipoMov = when (it::tipoMovChaveEquip.required()) {
+                        TypeMovKey.REMOVE -> REMOVE
+                        TypeMovKey.RECEIPT -> RECEIPT
                     },
                     equip = descrEquip,
-                    colab = "${it.matricColabMovChaveEquip} - $nomeColab"
+                    colab = "${it::matricColabMovChaveEquip.required()} - $nomeColab"
                 )
             }
-            return Result.success(entityList)
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "IGetMovChaveEquipOpenList",
-                message = "-",
-                cause = e
-            )
         }
-    }
 
 }

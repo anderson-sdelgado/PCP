@@ -1,6 +1,7 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
 
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -18,18 +19,24 @@ class CheckSendMovVisitTercImplTest {
             whenever(
                 movEquipVisitTercRepository.hasSend()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercRepository.hasSend",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ICheckSendMovResidencia -> Unknown Error"
+                "ICheckSendMovVisitTerc -> IMovEquipVisitTercRepository.hasSend",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -43,12 +50,12 @@ class CheckSendMovVisitTercImplTest {
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull(),
-                true
+                true,
+                result.getOrNull()
             )
         }
 
@@ -62,12 +69,12 @@ class CheckSendMovVisitTercImplTest {
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull(),
-                false
+                false,
+                result.getOrNull()
             )
         }
 }

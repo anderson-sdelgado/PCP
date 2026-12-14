@@ -25,16 +25,16 @@ class ILocalRepositoryTest {
         whenever(
             localRoomDatasource.deleteAll()
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val result = repository.deleteAll()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            Unit,
+            result.getOrNull()!!
         )
     }
 
@@ -49,12 +49,12 @@ class ILocalRepositoryTest {
         )
         val result = repository.deleteAll()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ILocalRepository.deleteAll -> Unknown Error"
+            "ILocalRepository.deleteAll",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -71,12 +71,12 @@ class ILocalRepositoryTest {
         )
         val result = repository.listAll(token)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ILocalRepository.recoverAll -> Unknown Error"
+            "ILocalRepository.listAll",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -101,12 +101,12 @@ class ILocalRepositoryTest {
         )
         val result = repository.listAll(token)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result,
-            Result.success(entityList)
+            Result.success(entityList),
+            result
         )
     }
 
@@ -128,17 +128,17 @@ class ILocalRepositoryTest {
             localRoomDatasource.addAll(localRoomModelList)
         ).thenReturn(
             Result.success(
-                true
+                Unit
             )
         )
         val result = repository.addAll(localList)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            Unit,
+            result.getOrNull()!!
         )
     }
 
@@ -165,12 +165,12 @@ class ILocalRepositoryTest {
         )
         val result = repository.addAll(localList)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ILocalRepository.addAll -> Unknown Error"
+            "ILocalRepository.addAll",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -185,12 +185,12 @@ class ILocalRepositoryTest {
         )
         val result = repository.listAll()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ILocalRepository.list -> Unknown Error"
+            "ILocalRepository.listAll",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -217,17 +217,17 @@ class ILocalRepositoryTest {
         )
         val result = repository.listAll()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         val localsResult = result.getOrNull()!!
         assertEquals(
-            localsResult,
-            locals
+            locals,
+            localsResult
         )
         assertEquals(
-            localsResult[0].descrLocal,
-            locals[0].descrLocal
+            locals[0].descrLocal,
+            localsResult[0].descrLocal
         )
     }
 
@@ -240,12 +240,12 @@ class ILocalRepositoryTest {
         )
         val result = repository.getDescrById(1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            "USINA"
+            "USINA",
+            result.getOrNull()!!
         )
     }
 
@@ -260,12 +260,12 @@ class ILocalRepositoryTest {
         )
         val result = repository.getDescrById(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ILocalRepository.getDescr -> Unknown Error"
+            "ILocalRepository.getDescrById",
+            result.exceptionOrNull()!!.message
         )
     }
 }

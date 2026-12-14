@@ -29,12 +29,12 @@ class IMovEquipVisitTercPassagSharedPreferencesDatasourceTest {
     fun `Check return list empty if not have data`() = runTest {
         val result = IMovEquipVisitTercPassagSharedPreferencesDatasource.list()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.isEmpty(),
-            true
+            true,
+            result.getOrNull()!!.isEmpty()
         )
     }
 
@@ -42,12 +42,12 @@ class IMovEquipVisitTercPassagSharedPreferencesDatasourceTest {
     fun `Check return true if save data execute successfully`() = runTest {
         val result = IMovEquipVisitTercPassagSharedPreferencesDatasource.add(1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
@@ -59,18 +59,18 @@ class IMovEquipVisitTercPassagSharedPreferencesDatasourceTest {
             null
         )
         assertEquals(
-            result,
-            "[1]"
+            "[1]",
+            result
         )
         val resultList = IMovEquipVisitTercPassagSharedPreferencesDatasource.list()
         assertEquals(
-            resultList.isSuccess,
-            true
+            true,
+            resultList.isSuccess
         )
         val list = resultList.getOrNull()!!
         assertEquals(
-            list.size,
-            1
+            1,
+            list.size
         )
     }
 
@@ -82,37 +82,37 @@ class IMovEquipVisitTercPassagSharedPreferencesDatasourceTest {
             null
         )
         assertEquals(
-            result,
-            "[1]"
+            "[1]",
+            result
         )
         val resultList = IMovEquipVisitTercPassagSharedPreferencesDatasource.list()
+        assertEquals(
+            true,
+            resultList.isSuccess
+        )
         val list = resultList.getOrNull()!!
         assertEquals(
-            resultList.isSuccess,
-            true
-        )
-        assertEquals(
-            list.size,
-            1
+            1,
+            list.size
         )
         val resultClean = IMovEquipVisitTercPassagSharedPreferencesDatasource.clean()
         assertEquals(
-            resultClean.isSuccess,
-            true
+            true,
+            resultClean.isSuccess
         )
         assertEquals(
-            resultClean.getOrNull()!!,
-            true
+            true,
+            resultClean.getOrNull()!!
         )
         val resultListClean = IMovEquipVisitTercPassagSharedPreferencesDatasource.list()
         assertEquals(
-            resultListClean.isSuccess,
-            true
+            true,
+            resultListClean.isSuccess
         )
         val listClean = resultListClean.getOrNull()!!
         assertEquals(
-            listClean.size,
-            0
+            0,
+            listClean.size
         )
     }
 
@@ -125,41 +125,41 @@ class IMovEquipVisitTercPassagSharedPreferencesDatasourceTest {
             null
         )
         assertEquals(
-            result,
-            "[10,20]"
+            "[10,20]",
+            result
         )
         val resultList = IMovEquipVisitTercPassagSharedPreferencesDatasource.list()
         assertEquals(
-            resultList.isSuccess,
-            true
+            true,
+            resultList.isSuccess
         )
         val list = resultList.getOrNull()!!
         assertEquals(
-            list.size,
-            2
+            2,
+            list.size
         )
         val resultClean = IMovEquipVisitTercPassagSharedPreferencesDatasource.delete(10)
         assertEquals(
-            resultClean.isSuccess,
-            true
+            true,
+            resultClean.isSuccess
         )
         assertEquals(
-            resultClean.getOrNull()!!,
-            true
+            true,
+            resultClean.getOrNull()!!
         )
         val resultListClean = IMovEquipVisitTercPassagSharedPreferencesDatasource.list()
         assertEquals(
-            resultListClean.isSuccess,
-            true
+            true,
+            resultListClean.isSuccess
         )
         val listClear = resultListClean.getOrNull()!!
         assertEquals(
-            listClear.size,
-            1
+            1,
+            listClear.size
         )
         assertEquals(
-            listClear[0],
-            20
+            20,
+            listClear[0]
         )
     }
 

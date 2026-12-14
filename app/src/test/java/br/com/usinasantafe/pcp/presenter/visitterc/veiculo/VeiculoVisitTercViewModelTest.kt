@@ -1,8 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.visitterc.veiculo
+package br.com.usinasantafe.pcp.presenter.view.veiculoVisitTerc.veiculo
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.GetVeiculoVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.SetVeiculoVisitTerc
 import br.com.usinasantafe.pcp.presenter.Args
@@ -24,7 +24,7 @@ class VeiculoVisitTercViewModelTest {
     val mainCoroutineRule = MainCoroutineRule()
 
     // Mocks como propriedades da classe
-    private val setVeiculoVisitTerc = mock<SetVeiculoVisitTerc>()
+    private val setVisitTerc = mock<SetVeiculoVisitTerc>()
     private val getVeiculoVisitTerc = mock<GetVeiculoVisitTerc>()
 
     // Helper function para criar ViewModel
@@ -32,7 +32,7 @@ class VeiculoVisitTercViewModelTest {
         savedStateHandle: SavedStateHandle
     ) = VeiculoVisitTercViewModel(
         savedStateHandle,
-        setVeiculoVisitTerc,
+        setVisitTerc,
         getVeiculoVisitTerc
     )
 
@@ -49,37 +49,37 @@ class VeiculoVisitTercViewModelTest {
         )
 
         // Act
-        viewModel.setVeiculo() // Tenta salvar com veículo vazio (estado inicial)
+        viewModel.set() // Tenta salvar com veículo vazio (estado inicial)
         val state = viewModel.uiState.value
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
-        assertEquals( // actual, expected (boolean)
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // actual, expected (boolean)
+            state.status.flagDialog
         )
         
         // PADRONIZADO: Verificar outros estados relevantes
-        assertEquals( // actual, expected (string) - Estado inicial/erro
-            state.veiculo,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial/erro
+            state.text
         )
-        assertEquals( // actual, expected (boolean) - Estado inicial/erro
-            state.checkGetVeiculo,
-            true
+        assertEquals( true,
+            // actual, expected (boolean) - Estado inicial/erro
+            state.text
         )
-        assertEquals( // actual, expected (boolean) - Estado inicial/erro
-            state.flagAccess,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Estado inicial/erro
+            state.status.flagAccess
         )
     }
 
     @Test
-    fun `Check return failure if have error in setVeiculo`() = runTest {
+    fun `Check return failure if have error in set`() = runTest {
         // Arrange
         // PADRONIZADO: whenever multi-linha
         whenever(
-            setVeiculoVisitTerc(
+            setVisitTerc(
                 veiculo = "GOL",
                 flowApp = FlowApp.ADD,
                 id = 0
@@ -101,47 +101,47 @@ class VeiculoVisitTercViewModelTest {
         )
 
         // Act
-        viewModel.onVeiculoChanged("GOL")
-        viewModel.setVeiculo()
+        viewModel.onChanged("GOL")
+        viewModel.set()
         val state = viewModel.uiState.value
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
-        assertEquals( // actual, expected (boolean)
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // actual, expected (boolean)
+            state.status.flagDialog
         )
         assertEquals( // expected, actual (string multi-linha) - Formato da mensagem padronizado
-            "VeiculoVisitTercViewModel.setVeiculo -> SetVeiculoVisitTerc -> java.lang.Exception",
-            state.failure
+            "VeiculoVisitTercViewModel.set -> SetVeiculoVisitTerc -> java.lang.Exception",
+            state.status.failure
         )
         // PADRONIZADO: Verificar outros estados relevantes
-        assertEquals( // actual, expected (string) - Estado atualizado, mas falhou
-            state.veiculo,
-            "GOL"
+        assertEquals( "GOL",
+            // actual, expected (string) - Estado atualizado, mas falhou
+            state.text
         )
-        assertEquals( // actual, expected (boolean) - Estado inicial/erro
-            state.checkGetVeiculo,
-            true
+        assertEquals( true,
+            // actual, expected (boolean) - Estado inicial/erro
+            state.text
         )
-        assertEquals( // actual, expected (boolean) - Estado inicial/erro
-            state.flagAccess,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Estado inicial/erro
+            state.status.flagAccess
         )
     }
 
     @Test
-    fun `Check return true if setVeiculo execute successfully`() = runTest {
+    fun `Check return true if set execute successfully`() = runTest {
         // Arrange
         // PADRONIZADO: whenever multi-linha
         whenever(
-            setVeiculoVisitTerc(
+            setVisitTerc(
                 veiculo = "GOL",
                 flowApp = FlowApp.ADD,
                 id = 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val viewModel = getViewModel(
             SavedStateHandle(
@@ -153,29 +153,29 @@ class VeiculoVisitTercViewModelTest {
         )
 
         // Act
-        viewModel.onVeiculoChanged("GOL")
-        viewModel.setVeiculo()
+        viewModel.onChanged("GOL")
+        viewModel.set()
         val state = viewModel.uiState.value
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
-        assertEquals( // actual, expected (boolean)
-            state.flagAccess,
-            true // Acesso/sucesso ocorreu
+        assertEquals( true, // Acesso/sucesso ocorreu
+            // actual, expected (boolean)
+            state.status.flagAccess
         )
-        assertEquals( // actual, expected (boolean) - Verificação de ausência de erro
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Verificação de ausência de erro
+            state.status.flagDialog
         )
         
         // PADRONIZADO: Verificar outros estados relevantes
-        assertEquals( // actual, expected (string) - Estado atualizado e salvo
-            state.veiculo,
-            "GOL"
+        assertEquals( "GOL",
+            // actual, expected (string) - Estado atualizado e salvo
+            state.text
         )
-        assertEquals( // actual, expected (boolean) - Estado inicial
-            state.checkGetVeiculo,
-            true
+        assertEquals( true,
+            // actual, expected (boolean) - Estado inicial
+            state.text
         )
     }
 
@@ -204,31 +204,31 @@ class VeiculoVisitTercViewModelTest {
         )
 
         // Act
-        viewModel.recoverVeiculo()
+        viewModel.recover()
         val state = viewModel.uiState.value
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
-        assertEquals( // actual, expected (boolean)
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // actual, expected (boolean)
+            state.status.flagDialog
         )
         assertEquals( // expected, actual (string multi-linha) - Formato da mensagem padronizado
             "VeiculoVisitTercViewModel.recoverVeiculo -> GetVeiculoVisitTerc -> java.lang.Exception",
-            state.failure
+            state.status.failure
         )
         // PADRONIZADO: Verificar outros estados relevantes
-        assertEquals( // actual, expected (string) - Estado inicial/erro
-            state.veiculo,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial/erro
+            state.text
         )
-        assertEquals( // actual, expected (boolean) - Estado inicial/erro
-            state.checkGetVeiculo,
-            true
+        assertEquals( true,
+            // actual, expected (boolean) - Estado inicial/erro
+            state.text
         )
-        assertEquals( // actual, expected (boolean) - Estado inicial/erro
-            state.flagAccess,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Estado inicial/erro
+            state.status.flagAccess
         )
     }
 
@@ -253,28 +253,28 @@ class VeiculoVisitTercViewModelTest {
         )
 
         // Act
-        viewModel.recoverVeiculo()
+        viewModel.recover()
         val state = viewModel.uiState.value
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
         assertEquals( // expected, actual (string)
             "GOL",
-            state.veiculo
+            state.text
         )
-        assertEquals( // actual, expected (boolean)
-            state.checkGetVeiculo,
-            false // Recuperou com sucesso
+        assertEquals( false, // Recuperou com sucesso
+            // actual, expected (boolean)
+            state.text
         )
-        assertEquals( // actual, expected (boolean) - Verificação de ausência de erro
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Verificação de ausência de erro
+            state.status.flagDialog
         )
         
         // PADRONIZADO: Verificar outros estados relevantes
-        assertEquals( // actual, expected (boolean) - Estado inicial
-            state.flagAccess,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Estado inicial
+            state.status.flagAccess
         )
     }
 }

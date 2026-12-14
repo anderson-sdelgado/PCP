@@ -1,8 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.visitterc.observ
+package br.com.usinasantafe.pcp.presenter.view.veiculoVisitTerc.observ
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.GetObservVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.SaveMovEquipVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.SetObservVisitTerc
@@ -29,7 +29,7 @@ class ObservVisitTercViewModelTest {
     val mainCoroutineRule = MainCoroutineRule()
 
     // Mocks como propriedades da classe
-    private val setObservVisitTerc = mock<SetObservVisitTerc>()
+    private val setVisitTerc = mock<SetObservVisitTerc>()
     private val getObservVisitTerc = mock<GetObservVisitTerc>()
     private val startOutputMovEquipVisitTerc = mock<StartOutputMovEquipVisitTerc>()
     private val saveMovEquipVisitTerc = mock<SaveMovEquipVisitTerc>()
@@ -38,7 +38,7 @@ class ObservVisitTercViewModelTest {
     private fun getViewModel(savedStateHandle: SavedStateHandle) =
         ObservVisitTercViewModel(
             savedStateHandle,
-            setObservVisitTerc,
+            setVisitTerc,
             getObservVisitTerc,
             startOutputMovEquipVisitTerc,
             saveMovEquipVisitTerc
@@ -67,24 +67,24 @@ class ObservVisitTercViewModelTest {
             )
         )
 
-        viewModel.recoverObserv()
+        viewModel.recover()
         val state = viewModel.uiState.value
 
         assertEquals(
-            state.flagDialog,
-            true
+            true,
+            state.status.flagDialog
         )
         assertEquals(
             "ObservVisitTercViewModel.recoverObserv -> GetObservVisitTerc -> java.lang.Exception",
-            state.failure
+            state.status.failure
         )
         assertEquals(
-            state.observ,
-            null
+            null,
+            state.text
         )
         assertEquals(
-            state.flagAccess,
-            false
+            false,
+            state.status.flagAccess
         )
     }
 
@@ -107,21 +107,21 @@ class ObservVisitTercViewModelTest {
             )
         )
 
-        viewModel.recoverObserv()
+        viewModel.recover()
         val state = viewModel.uiState.value
 
         assertEquals(
             "Observação",
-            state.observ
+            state.text
         )
         assertEquals(
-            state.flagDialog,
-            false
+            false,
+            state.status.flagDialog
         )
 
         assertEquals(
-            state.flagAccess,
-            false
+            false,
+            state.status.flagAccess
         )
     }
 
@@ -149,25 +149,25 @@ class ObservVisitTercViewModelTest {
         )
 
         // Act
-        viewModel.onObservChanged("Observação")
-        viewModel.setObserv()
+        viewModel.onChanged("Observação")
+        viewModel.set()
         val state = viewModel.uiState.value
 
         assertEquals(
-            state.flagDialog,
-            true
+            true,
+            state.status.flagDialog
         )
         assertEquals(
-            "ObservVisitTercViewModel.setObserv -> StartOutputMovEquipVisitTerc -> java.lang.Exception",
-            state.failure
+            "ObservVisitTercViewModel.set -> StartOutputMovEquipVisitTerc -> java.lang.Exception",
+            state.status.failure
         )
         assertEquals(
-            state.observ,
-            "Observação"
+            "Observação",
+            state.text
         )
         assertEquals(
-            state.flagAccess,
-            false
+            false,
+            state.status.flagAccess
         )
     }
 
@@ -178,11 +178,11 @@ class ObservVisitTercViewModelTest {
                 id = 1
             )
         ).thenReturn(
-            Result.success(true) // Simula sucesso no primeiro use case
+            Result.success(Unit) // Simula sucesso no primeiro use case
         )
         // PADRONIZADO: whenever multi-linha (falha no segundo)
         whenever(
-            setObservVisitTerc(
+            setVisitTerc(
                 observ = "Observação",
                 flowApp = FlowApp.ADD,
                 id = 1
@@ -205,28 +205,28 @@ class ObservVisitTercViewModelTest {
         )
 
         // Act
-        viewModel.onObservChanged("Observação")
-        viewModel.setObserv()
+        viewModel.onChanged("Observação")
+        viewModel.set()
         val state = viewModel.uiState.value
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
-        assertEquals( // actual, expected (boolean)
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // actual, expected (boolean)
+            state.status.flagDialog
         )
         assertEquals( // expected, actual (string multi-linha) - Formato da mensagem padronizado
-            "ObservVisitTercViewModel.setObserv -> SetObservVisitTerc -> java.lang.Exception",
-            state.failure
+            "ObservVisitTercViewModel.set -> SetObservVisitTerc -> java.lang.Exception",
+            state.status.failure
         )
         // PADRONIZADO: Verificar outros estados relevantes
-        assertEquals( // actual, expected (string) - Estado atualizado, mas falhou
-            state.observ,
-            "Observação"
+        assertEquals( "Observação",
+            // actual, expected (string) - Estado atualizado, mas falhou
+            state.text
         )
-        assertEquals( // actual, expected (boolean) - Estado inicial/erro
-            state.flagAccess,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Estado inicial/erro
+            state.status.flagAccess
         )
     }
 
@@ -235,13 +235,13 @@ class ObservVisitTercViewModelTest {
         // Arrange
         // PADRONIZADO: whenever multi-linha (sucesso no SetObservVisitTerc)
         whenever(
-            setObservVisitTerc(
+            setVisitTerc(
                 observ = "Observação",
                 flowApp = FlowApp.ADD,
                 id = 1
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         // PADRONIZADO: whenever multi-linha (falha no SaveMovEquipVisitTerc)
         whenever(
@@ -267,28 +267,28 @@ class ObservVisitTercViewModelTest {
         )
 
         // Act
-        viewModel.onObservChanged("Observação")
-        viewModel.setObserv()
+        viewModel.onChanged("Observação")
+        viewModel.set()
         val state = viewModel.uiState.value
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
-        assertEquals( // actual, expected (boolean)
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // actual, expected (boolean)
+            state.status.flagDialog
         )
         assertEquals( // expected, actual (string multi-linha) - Formato da mensagem padronizado
-            "ObservVisitTercViewModel.setObserv -> SaveMovEquipVisitTerc -> java.lang.Exception",
-            state.failure
+            "ObservVisitTercViewModel.set -> SaveMovEquipVisitTerc -> java.lang.Exception",
+            state.status.failure
         )
         // PADRONIZADO: Verificar outros estados relevantes
-        assertEquals( // actual, expected (string) - Estado atualizado, mas falhou
-            state.observ,
-            "Observação"
+        assertEquals( "Observação",
+            // actual, expected (string) - Estado atualizado, mas falhou
+            state.text
         )
-        assertEquals( // actual, expected (boolean) - Estado inicial/erro
-            state.flagAccess,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Estado inicial/erro
+            state.status.flagAccess
         )
     }
 
@@ -297,13 +297,13 @@ class ObservVisitTercViewModelTest {
         // Arrange
         // PADRONIZADO: whenever multi-linha (sucesso no SetObservVisitTerc)
         whenever(
-            setObservVisitTerc(
+            setVisitTerc(
                 observ = "Observação",
                 flowApp = FlowApp.ADD,
                 id = 1
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         // PADRONIZADO: whenever multi-linha (sucesso no SaveMovEquipVisitTerc)
         whenever(
@@ -312,7 +312,7 @@ class ObservVisitTercViewModelTest {
                 id = 1
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val viewModel = getViewModel(
             SavedStateHandle(
@@ -325,25 +325,25 @@ class ObservVisitTercViewModelTest {
         )
 
         // Act
-        viewModel.onObservChanged("Observação")
-        viewModel.setObserv()
+        viewModel.onChanged("Observação")
+        viewModel.set()
         val state = viewModel.uiState.value
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
-        assertEquals( // actual, expected (boolean)
-            state.flagAccess,
-            true // Acesso/sucesso ocorreu
+        assertEquals( true, // Acesso/sucesso ocorreu
+            // actual, expected (boolean)
+            state.status.flagAccess
         )
-        assertEquals( // actual, expected (boolean) - Verificação de ausência de erro
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Verificação de ausência de erro
+            state.status.flagDialog
         )
         
         // PADRONIZADO: Verificar outros estados relevantes
-        assertEquals( // actual, expected (string) - Estado atualizado e salvo
-            state.observ,
-            "Observação"
+        assertEquals( "Observação",
+            // actual, expected (string) - Estado atualizado e salvo
+            state.text
         )
     }
 
@@ -356,17 +356,17 @@ class ObservVisitTercViewModelTest {
                 id = 1
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         // PADRONIZADO: whenever multi-linha (sucesso no SetObservVisitTerc)
         whenever(
-            setObservVisitTerc(
+            setVisitTerc(
                 observ = "Observação",
                 flowApp = FlowApp.ADD,
                 id = 1
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val viewModel = getViewModel(
             SavedStateHandle(
@@ -379,25 +379,25 @@ class ObservVisitTercViewModelTest {
         )
 
         // Act
-        viewModel.onObservChanged("Observação")
-        viewModel.setObserv()
+        viewModel.onChanged("Observação")
+        viewModel.set()
         val state = viewModel.uiState.value
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
-        assertEquals( // actual, expected (boolean)
-            state.flagAccess,
-            true // Acesso/sucesso ocorreu
+        assertEquals( true, // Acesso/sucesso ocorreu
+            // actual, expected (boolean)
+            state.status.flagAccess
         )
-        assertEquals( // actual, expected (boolean) - Verificação de ausência de erro
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Verificação de ausência de erro
+            state.status.flagDialog
         )
         
         // PADRONIZADO: Verificar outros estados relevantes
-        assertEquals( // actual, expected (string) - Estado atualizado e salvo
-            state.observ,
-            "Observação"
+        assertEquals( "Observação",
+            // actual, expected (string) - Estado atualizado e salvo
+            state.text
         )
     }
 

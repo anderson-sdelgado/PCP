@@ -31,12 +31,12 @@ class IMovEquipProprioSharedPreferencesDatasourceTest {
         iMovEquipProprioSharedPreferencesDatasource.start(TypeMovEquip.INPUT)
         val result = iMovEquipProprioSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipProprio,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipProprio
         )
     }
 
@@ -46,16 +46,16 @@ class IMovEquipProprioSharedPreferencesDatasourceTest {
         iMovEquipProprioSharedPreferencesDatasource.setMatricColab(19759)
         val result = iMovEquipProprioSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipProprio,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipProprio
         )
         assertEquals(
-            result.getOrNull()!!.matricColabMovEquipProprio,
-            19759
+            19759,
+            result.getOrNull()!!.matricColabMovEquipProprio
         )
     }
 
@@ -65,16 +65,16 @@ class IMovEquipProprioSharedPreferencesDatasourceTest {
         iMovEquipProprioSharedPreferencesDatasource.setIdEquip(10)
         val result = iMovEquipProprioSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipProprio,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipProprio
         )
         assertEquals(
-            result.getOrNull()!!.idEquipMovEquipProprio,
-            10
+            10,
+            result.getOrNull()!!.idEquipMovEquipProprio
         )
     }
 
@@ -84,16 +84,16 @@ class IMovEquipProprioSharedPreferencesDatasourceTest {
         iMovEquipProprioSharedPreferencesDatasource.setDestino("Teste")
         val result = iMovEquipProprioSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipProprio,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipProprio
         )
         assertEquals(
-            result.getOrNull()!!.destinoMovEquipProprio,
-            "Teste"
+            "Teste",
+            result.getOrNull()!!.destinoMovEquipProprio
         )
     }
 
@@ -103,16 +103,16 @@ class IMovEquipProprioSharedPreferencesDatasourceTest {
         iMovEquipProprioSharedPreferencesDatasource.setNotaFiscal(123456)
         val result = iMovEquipProprioSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipProprio,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipProprio
         )
         assertEquals(
-            result.getOrNull()!!.notaFiscalMovEquipProprio,
-            123456
+            123456,
+            result.getOrNull()!!.notaFiscalMovEquipProprio
         )
     }
 
@@ -122,16 +122,16 @@ class IMovEquipProprioSharedPreferencesDatasourceTest {
         iMovEquipProprioSharedPreferencesDatasource.setNotaFiscal(null)
         val result = iMovEquipProprioSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipProprio,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipProprio
         )
         assertEquals(
-            result.getOrNull()!!.notaFiscalMovEquipProprio,
-            null
+            null,
+            result.getOrNull()!!.notaFiscalMovEquipProprio
         )
     }
 
@@ -141,16 +141,16 @@ class IMovEquipProprioSharedPreferencesDatasourceTest {
         iMovEquipProprioSharedPreferencesDatasource.setObserv("Teste")
         val result = iMovEquipProprioSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipProprio,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipProprio
         )
         assertEquals(
-            result.getOrNull()!!.observMovEquipProprio,
-            "Teste"
+            "Teste",
+            result.getOrNull()!!.observMovEquipProprio
         )
     }
 }

@@ -1,7 +1,7 @@
 package br.com.usinasantafe.pcp.domain.usecases.update
 
 import br.com.usinasantafe.pcp.domain.repositories.stable.VisitanteRepository
-import br.com.usinasantafe.pcp.domain.usecases.common.GetToken
+import br.com.usinasantafe.pcp.domain.usecases.common.Token
 import br.com.usinasantafe.pcp.lib.LevelUpdate
 import br.com.usinasantafe.pcp.lib.TB_VISITANTE
 import br.com.usinasantafe.pcp.utils.UiStatusStateUpdate
@@ -20,7 +20,7 @@ interface UpdateTableVisitante {
 }
 
 class IUpdateTableVisitante @Inject constructor(
-    private val getToken: GetToken,
+    private val token: Token,
     private val visitanteRepository: VisitanteRepository
 ): UpdateTableVisitante {
 
@@ -31,7 +31,7 @@ class IUpdateTableVisitante @Inject constructor(
         flowCall(getClassAndMethod()) {
 
             emitProgress(count, sizeAll, LevelUpdate.RECOVERY, TB_VISITANTE)
-            val token = getToken().getOrThrow()
+            val token = token().getOrThrow()
             val entityList = visitanteRepository.listAll(token).getOrThrow()
 
             emitProgress(count, sizeAll, LevelUpdate.CLEAN, TB_VISITANTE)

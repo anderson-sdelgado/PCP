@@ -37,7 +37,7 @@ interface CommonModule {
 
     @Binds
     @Singleton
-    fun bindGetToken(usecase: IGetToken): GetToken
+    fun bindGetToken(usecase: IToken): Token
 
     @Binds
     @Singleton

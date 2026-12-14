@@ -1,12 +1,16 @@
 package br.com.usinasantafe.pcp.domain.usecases.chave
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.stable.ColabRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveRepository
+import br.com.usinasantafe.pcp.lib.RECEIPT
+import br.com.usinasantafe.pcp.lib.REMOVE
 import br.com.usinasantafe.pcp.presenter.model.DetalheChaveModel
 import br.com.usinasantafe.pcp.lib.TypeMovKey
 import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.dateToString
 import br.com.usinasantafe.pcp.utils.getClassAndMethod
+import br.com.usinasantafe.pcp.utils.required
+import br.com.usinasantafe.pcp.utils.resultFailure
 import java.text.SimpleDateFormat
 import java.util.Locale
 import javax.inject.Inject
@@ -24,31 +28,17 @@ class IGetDetalheMovChave @Inject constructor(
     override suspend fun invoke(id: Int): Result<DetalheChaveModel> =
         call(getClassAndMethod()) {
             val entity = movChaveRepository.getById(id).getOrThrow()
-            val nomeColab = colabRepository.getNomeByMatric(entity.matricColabMovChave!!).getOrThrow()
-            val resultGetDescrFullChave = getDescrFullChave(entity.idChaveMovChave!!)
-            if (resultGetDescrFullChave.isFailure) {
-                val e = resultGetDescrFullChave.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetDetalheMovChave",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val descrFullChave = resultGetDescrFullChave.getOrNull()!!
-            return Result.success(
-                DetalheChaveModel(
-                    dthr = SimpleDateFormat(
-                        "dd/MM/yyyy HH:mm",
-                        Locale("pt", "BR")
-                    ).format(entity.dthrMovChave),
-                    tipoMov = when (entity.tipoMovChave!!) {
-                        TypeMovKey.REMOVE -> "RETIRADA"
-                        TypeMovKey.RECEIPT -> "DEVOLUÇÃO"
-                    },
-                    chave = descrFullChave,
-                    colab = "${entity.matricColabMovChave} - $nomeColab",
-                    observ = entity.observMovChave
-                )
+            val nomeColab = colabRepository.getNomeByMatric(entity::matricColabMovChave.required()).getOrThrow()
+            val descrFullChave = getDescrFullChave(entity::idChaveMovChave.required()).getOrThrow()
+            DetalheChaveModel(
+                dthr = entity.dthrMovChave.dateToString(),
+                tipoMov = when (entity::tipoMovChave.required()) {
+                    TypeMovKey.REMOVE -> REMOVE
+                    TypeMovKey.RECEIPT -> RECEIPT
+                },
+                chave = descrFullChave,
+                colab = "${entity.matricColabMovChave} - $nomeColab",
+                observ = entity.observMovChave
             )
         }
 

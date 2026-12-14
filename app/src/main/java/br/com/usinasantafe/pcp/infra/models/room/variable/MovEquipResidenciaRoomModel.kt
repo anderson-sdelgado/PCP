@@ -19,13 +19,13 @@ data class MovEquipResidenciaRoomModel(
     val idLocalMovEquipResidencia: Int,
     val tipoMovEquipResidencia: TypeMovEquip,
     val dthrMovEquipResidencia: Long,
-    val motoristaMovEquipResidencia: String,
-    val veiculoMovEquipResidencia: String,
-    val placaMovEquipResidencia: String,
-    val observMovEquipResidencia: String?,
-    val statusMovEquipResidencia: StatusData,
-    val statusSendMovEquipResidencia: StatusSend,
-    val statusMovEquipForeignerResidencia: StatusForeigner,
+    var motoristaMovEquipResidencia: String,
+    var veiculoMovEquipResidencia: String,
+    var placaMovEquipResidencia: String,
+    var observMovEquipResidencia: String?,
+    var statusMovEquipResidencia: StatusData,
+    var statusSendMovEquipResidencia: StatusSend,
+    var statusMovEquipForeignerResidencia: StatusForeigner,
 )
 
 fun MovEquipResidenciaRoomModel.roomModelToEntity(): MovEquipResidencia {

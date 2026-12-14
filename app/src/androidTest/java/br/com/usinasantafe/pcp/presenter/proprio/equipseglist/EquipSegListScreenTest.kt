@@ -1,4 +1,14 @@
-package br.com.usinasantafe.pcp.presenter.proprio.equipseglist
+﻿package br.com.usinasantafe.pcp.presenter.proprio.equipseglist
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.ConfigSharedPreferencesModel
+import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
+import br.com.usinasantafe.pcp.infra.models.room.stable.entityToRoomModel
+import br.com.usinasantafe.pcp.external.room.dao.stable.*
+import br.com.usinasantafe.pcp.presenter.view.veiculoProprio.equipseglist.*
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
@@ -12,7 +22,6 @@ import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.CleanEquipSeg
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.DeleteEquipSeg
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetEquipSegList
 import br.com.usinasantafe.pcp.external.room.dao.stable.EquipDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipProprioEquipSegSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.stable.EquipRoomModel
 import br.com.usinasantafe.pcp.presenter.Args
@@ -24,29 +33,50 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
 
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class EquipSegListScreenTest: KoinTest {
-
-    private val cleanEquipSeg: CleanEquipSeg by inject()
-    private val getEquipSegList: GetEquipSegList by inject()
-    private val deleteEquipSeg: DeleteEquipSeg by inject()
-
-    private val movEquipProprioEquipSegSharedPreferencesDatasource: MovEquipProprioEquipSegSharedPreferencesDatasource by inject()
-    private val equipDao: EquipDao by inject()
-
-    @get:Rule
-    val composeTestRule = createComposeRule()
+@HiltAndroidTest
+class EquipSegListScreenTest {
+    @Inject
+    lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
+    @Inject
+    lateinit var chaveDao: ChaveDao
+    @Inject
+    lateinit var colabDao: ColabDao
+    @Inject
+    lateinit var equipDao: EquipDao
+    @Inject
+    lateinit var fluxoDao: FluxoDao
+    @Inject
+    lateinit var localDao: LocalDao
+    @Inject
+    lateinit var localTrabDao: LocalTrabDao
+    @Inject
+    lateinit var rLocalFluxoDao: RLocalFluxoDao
+    @Inject
+    lateinit var terceiroDao: TerceiroDao
+    @Inject
+    lateinit var visitanteDao: VisitanteDao
+    @Inject
+    lateinit var cleanEquipSeg: CleanEquipSeg
+    @Inject
+    lateinit var getEquipSegList: GetEquipSegList
+    @Inject
+    lateinit var deleteEquipSeg: DeleteEquipSeg
+    @Inject
+    lateinit var movEquipProprioEquipSegSharedPreferencesDatasource: MovEquipProprioEquipSegSharedPreferencesDatasource
+    @get:Rule(order = 0)
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(generateTestAppComponent(server.url("").toString()))
+    fun setup() {
+        hiltRule.inject()
     }
+
+    @get:Rule(order = 1)
+    val composeTestRule = createComposeRule()
+
+    
 
     @Test
     fun check_return_list_clean() = runTest {
@@ -144,3 +174,8 @@ class EquipSegListScreenTest: KoinTest {
     }
 
 }
+
+
+
+
+

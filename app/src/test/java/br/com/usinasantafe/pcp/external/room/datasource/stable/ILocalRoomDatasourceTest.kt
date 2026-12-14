@@ -39,8 +39,8 @@ class ILocalRoomDatasourceTest {
         val datasource = ILocalRoomDatasource(localDao)
         val result = datasource.deleteAll()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
     }
 
@@ -60,16 +60,16 @@ class ILocalRoomDatasourceTest {
             )
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ILocalRoomDatasource.addAll"
+            "ILocalRoomDatasource.addAll",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "android.database.sqlite.SQLiteConstraintException: Cannot execute for last inserted row ID"
+            "android.database.sqlite.SQLiteConstraintException: Cannot execute for last inserted row ID",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -89,12 +89,12 @@ class ILocalRoomDatasourceTest {
             )
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
@@ -116,12 +116,12 @@ class ILocalRoomDatasourceTest {
         )
         val result = datasource.listAll()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            localRooms
+            localRooms,
+            result.getOrNull()!!
         )
     }
 
@@ -138,12 +138,12 @@ class ILocalRoomDatasourceTest {
         )
         val result = datasource.getDescrById(1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            "USINA"
+            "USINA",
+            result.getOrNull()!!
         )
     }
 }

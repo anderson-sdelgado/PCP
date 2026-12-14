@@ -1,6 +1,10 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipProprioPassagSharedPreferencesDatasource
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockWebServer
@@ -8,25 +12,23 @@ import org.junit.Assert.*
 import org.junit.Before
 
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class ICleanPassagColabTest: KoinTest {
+@HiltAndroidTest
+class ICleanPassagColabTest {
 
-    private val usecase: CleanPassagColab by inject()
-    private val movEquipProprioPassagSharedPreferencesDatasource: MovEquipProprioPassagSharedPreferencesDatasource by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: CleanPassagColab
+    @Inject
+    lateinit var movEquipProprioPassagSharedPreferencesDatasource: MovEquipProprioPassagSharedPreferencesDatasource
+
+    
 
     @Test
     fun check_clear_passag_if_process_is_success() = runTest {
@@ -35,19 +37,22 @@ class ICleanPassagColabTest: KoinTest {
         val resultListBefore = movEquipProprioPassagSharedPreferencesDatasource.list()
         val passagListBefore = resultListBefore.getOrNull()!!
         assertEquals(
-            passagListBefore.size,
-            2
+            2,
+            passagListBefore.size
         )
         val result = usecase()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         val resultListAfter = movEquipProprioPassagSharedPreferencesDatasource.list()
         val passagListAfter = resultListAfter.getOrNull()!!
         assertEquals(
-            passagListAfter.size,
-            0
+            0,
+            passagListAfter.size
         )
     }
 }
+
+
+

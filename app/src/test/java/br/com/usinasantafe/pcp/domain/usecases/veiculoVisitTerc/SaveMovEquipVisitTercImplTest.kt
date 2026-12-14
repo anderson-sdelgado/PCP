@@ -6,6 +6,7 @@ import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercPas
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
 import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -31,7 +32,9 @@ class SaveMovEquipVisitTercImplTest {
             whenever(
                 movEquipVisitTercRepository.setOutside(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercRepository.setOutside",
+                    "-",
                     Exception()
                 )
             )
@@ -40,12 +43,16 @@ class SaveMovEquipVisitTercImplTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovEquipVisitTerc -> Unknown Error"
+                "ISaveMovEquipVisitTerc -> IMovEquipVisitTercRepository.setOutside",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -55,7 +62,9 @@ class SaveMovEquipVisitTercImplTest {
             whenever(
                 configRepository.getConfig()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IConfigRepository.getConfig",
+                    "-",
                     Exception()
                 )
             )
@@ -64,12 +73,16 @@ class SaveMovEquipVisitTercImplTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovEquipVisitTerc -> Unknown Error"
+                "ISaveMovEquipVisitTerc -> IConfigRepository.getConfig",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -89,7 +102,9 @@ class SaveMovEquipVisitTercImplTest {
             whenever(
                 movEquipVisitTercRepository.save(19759, 1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercRepository.save",
+                    "-",
                     Exception()
                 )
             )
@@ -98,12 +113,16 @@ class SaveMovEquipVisitTercImplTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovEquipVisitTerc -> Unknown Error"
+                "ISaveMovEquipVisitTerc -> IMovEquipVisitTercRepository.save",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -128,7 +147,9 @@ class SaveMovEquipVisitTercImplTest {
             whenever(
                 movEquipVisitTercPassagRepository.save(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercPassagRepository.save",
+                    "-",
                     Exception()
                 )
             )
@@ -137,12 +158,16 @@ class SaveMovEquipVisitTercImplTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovEquipVisitTerc -> Unknown Error"
+                "ISaveMovEquipVisitTerc -> IMovEquipVisitTercPassagRepository.save",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -167,19 +192,19 @@ class SaveMovEquipVisitTercImplTest {
             whenever(
                 movEquipVisitTercPassagRepository.save(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase(
                 typeMov = TypeMovEquip.OUTPUT,
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
         }
 }

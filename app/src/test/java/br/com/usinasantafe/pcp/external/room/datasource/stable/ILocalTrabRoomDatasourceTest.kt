@@ -39,8 +39,8 @@ class ILocalTrabRoomDatasourceTest {
         runTest {
             val qtdBefore = localTrabDao.listAll().size
             assertEquals(
-                qtdBefore,
-                0
+                0,
+                qtdBefore
             )
             val datasource = ILocalTrabRoomDatasource(localTrabDao)
             val result = datasource.addAll(
@@ -56,21 +56,21 @@ class ILocalTrabRoomDatasourceTest {
                 )
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ILocalTrabRoomDatasource.addAll"
+                "ILocalTrabRoomDatasource.addAll",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "android.database.sqlite.SQLiteConstraintException: Cannot execute for last inserted row ID"
+                "android.database.sqlite.SQLiteConstraintException: Cannot execute for last inserted row ID",
+                result.exceptionOrNull()!!.cause.toString()
             )
             val qtdAfter = localTrabDao.listAll().size
             assertEquals(
-                qtdAfter,
-                0
+                0,
+                qtdAfter
             )
         }
 
@@ -79,8 +79,8 @@ class ILocalTrabRoomDatasourceTest {
         runTest {
             val qtdBefore = localTrabDao.listAll().size
             assertEquals(
-                qtdBefore,
-                0
+                0,
+                qtdBefore
             )
             val datasource = ILocalTrabRoomDatasource(localTrabDao)
             val result = datasource.addAll(
@@ -96,17 +96,13 @@ class ILocalTrabRoomDatasourceTest {
                 )
             )
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result,
-                Result.success(true)
+                true,
+                result.isSuccess
             )
             val qtdAfter = localTrabDao.listAll().size
             assertEquals(
-                qtdAfter,
-                2
+                2,
+                qtdAfter
             )
         }
 
@@ -123,19 +119,19 @@ class ILocalTrabRoomDatasourceTest {
             )
             val qtdBefore = localTrabDao.listAll().size
             assertEquals(
-                qtdBefore,
-                1
+                1,
+                qtdBefore
             )
             val datasource = ILocalTrabRoomDatasource(localTrabDao)
             val result = datasource.deleteAll()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val qtdAfter = localTrabDao.listAll().size
             assertEquals(
-                qtdAfter,
-                0
+                0,
+                qtdAfter
             )
         }
 
@@ -153,12 +149,12 @@ class ILocalTrabRoomDatasourceTest {
             val datasource = ILocalTrabRoomDatasource(localTrabDao)
             val result = datasource.getDescrById(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                "TI"
+                "TI",
+                result.getOrNull()!!
             )
         }
 

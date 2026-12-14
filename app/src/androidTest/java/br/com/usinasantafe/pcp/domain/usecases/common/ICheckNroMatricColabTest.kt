@@ -1,7 +1,11 @@
-package br.com.usinasantafe.pcp.domain.usecases.common
+﻿package br.com.usinasantafe.pcp.domain.usecases.common
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.stable.ColabDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.stable.ColabRoomModel
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockWebServer
@@ -9,32 +13,34 @@ import org.junit.Assert.*
 import org.junit.Before
 
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class ICheckNroMatricColabTest: KoinTest {
+@HiltAndroidTest
+class ICheckNroMatricColabTest {
 
-    private val usecase: CheckMatricColab by inject()
-    private val colabDao: ColabDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(generateTestAppComponent(server.url("").toString()))
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: CheckMatricColab
+    @Inject
+    lateinit var colabDao: ColabDao
+
+    
 
     @Test
     fun check_return_false_if_matric_is_invalid() = runTest {
         val result = usecase("19759")
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            false
+            false,
+            result.getOrNull()!!
         )
     }
 
@@ -49,12 +55,15 @@ class ICheckNroMatricColabTest: KoinTest {
         colabDao.insertAll(colabList)
         val result = usecase("19759")
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 }
+
+
+

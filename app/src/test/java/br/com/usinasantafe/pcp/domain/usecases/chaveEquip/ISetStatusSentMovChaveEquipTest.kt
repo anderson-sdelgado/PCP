@@ -2,6 +2,7 @@ package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
 
 import br.com.usinasantafe.pcp.domain.entities.variable.MovChaveEquip
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveEquipRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.Mockito.mock
@@ -24,18 +25,24 @@ class ISetStatusSentMovChaveEquipTest {
             whenever(
                 movChaveEquipRepository.setSent(list)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveEquipRepository.setSent",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase(list)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetStatusSentMovChaveEquip -> Unknown Error"
+                "ISetStatusSentMovChaveEquip -> IMovChaveEquipRepository.setSent",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -50,16 +57,12 @@ class ISetStatusSentMovChaveEquipTest {
             whenever(
                 movChaveEquipRepository.setSent(list)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase(list)
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 

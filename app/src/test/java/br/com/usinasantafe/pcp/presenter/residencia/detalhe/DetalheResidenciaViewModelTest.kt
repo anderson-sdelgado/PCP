@@ -1,11 +1,11 @@
-package br.com.usinasantafe.pcp.presenter.residencia.detalhe
+package br.com.usinasantafe.pcp.presenter.view.veiculoResidencia.detalhe
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
 import br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia.CloseMovResidencia
 import br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia.GetDetalheResidencia
 import br.com.usinasantafe.pcp.presenter.Args
-import br.com.usinasantafe.pcp.domain.errors.resultFailure // Adicionado/Confirmado como a importação correta
+import br.com.usinasantafe.pcp.utils.resultFailure // Adicionado/Confirmado como a importação correta
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
@@ -14,6 +14,7 @@ import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
 
+import br.com.usinasantafe.pcp.presenter.model.*
 @ExperimentalCoroutinesApi
 class DetalheResidenciaViewModelTest {
 
@@ -50,16 +51,13 @@ class DetalheResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.recoverDetalhe()
+        viewModel.recover()
         val state = viewModel.uiState.value
-        // FORMATADO: Todos assertEquals em multi-linhas
-        assertEquals( // Padronizado
-            state.flagDialog,
-            true
+        assertEquals( true,
+            state.status.flagDialog
         )
-        assertEquals( // Padronizado
-            state.failure,
-            "DetalheResidenciaViewModel.recoverDetalhe -> GetDetalheResidencia -> java.lang.Exception"
+        assertEquals( "DetalheResidenciaViewModel.recoverDetalhe -> GetDetalheResidencia -> java.lang.Exception",
+            state.status.failure
         )
     }
 
@@ -84,36 +82,34 @@ class DetalheResidenciaViewModelTest {
                 ),
             )
         )
-        viewModel.recoverDetalhe()
+        viewModel.recover()
         val state = viewModel.uiState.value
-        // FORMATADO: Todos assertEquals em multi-linhas
-        assertEquals( // Padronizado
-            state.flagDialog,
-            false // Garante que não houve diálogo de erro
+        assertEquals( false,
+            state.status.flagDialog
         )
-        assertEquals( // Padronizado
-            state.dthr,
-            "08/08/2024 12:00"
+        assertEquals( "08/08/2024 12:00",
+            // Padronizado
+            state.dthr
         )
-        assertEquals( // Padronizado
-            state.tipoMov,
-            "ENTRADA"
+        assertEquals( "ENTRADA",
+            // Padronizado
+            state.tipoMov
         )
-        assertEquals( // Padronizado
-            state.veiculo,
-            "GOL"
+        assertEquals( "GOL",
+            // Padronizado
+            state.veiculo
         )
-        assertEquals( // Padronizado
-            state.placa,
-            "AAA-0000"
+        assertEquals( "AAA-0000",
+            // Padronizado
+            state.placa
         )
-        assertEquals( // Padronizado
-            state.motorista,
-            "19759 - ANDERSON DA SILVA DELGADO"
+        assertEquals( "19759 - ANDERSON DA SILVA DELGADO",
+            // Padronizado
+            state.motorista
         )
-        assertEquals( // Padronizado
-            state.observ,
-            "Teste Observ"
+        assertEquals( "Teste Observ",
+            // Padronizado
+            state.observ
         )
         
     }
@@ -136,16 +132,16 @@ class DetalheResidenciaViewModelTest {
                 ),
             )
         )
-        viewModel.closeMov()
+        viewModel.onCloseMov()
         val state = viewModel.uiState.value
         // FORMATADO: Todos assertEquals em multi-linhas
-        assertEquals( // Padronizado
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagDialog
         )
-        assertEquals( // Padronizado
-            state.failure,
-            "DetalheResidenciaViewModel.closeMov -> CloseMovResidencia -> java.lang.Exception"
+        assertEquals( "DetalheResidenciaViewModel.closeMov -> CloseMovResidencia -> java.lang.Exception",
+            // Padronizado
+            state.status.failure
         )
     }
 
@@ -161,16 +157,16 @@ class DetalheResidenciaViewModelTest {
                 ),
             )
         )
-        viewModel.closeMov()
+        viewModel.onCloseMov()
         val state = viewModel.uiState.value
         // FORMATADO: Todos assertEquals em multi-linhas
-        assertEquals( // Padronizado
-            state.flagDialog,
-            false // Garante que não houve diálogo de erro
+        assertEquals( false, // Garante que não houve diálogo de erro
+            // Padronizado
+            state.status.flagDialog
         )
-        assertEquals( // Padronizado
-            state.flagCloseMov,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.flagCloseMov
         )
         
     }

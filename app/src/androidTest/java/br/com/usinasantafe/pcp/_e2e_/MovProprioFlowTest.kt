@@ -1,4 +1,13 @@
-package br.com.usinasantafe.pcp
+﻿package br.com.usinasantafe.pcp._e2e_
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.ConfigSharedPreferencesModel
+import br.com.usinasantafe.pcp.infra.models.room.stable.entityToRoomModel
+import br.com.usinasantafe.pcp.external.room.dao.stable.*
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
+import org.junit.Before
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import android.util.Log
 import androidx.compose.ui.test.assertIsDisplayed
@@ -8,27 +17,22 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.performTextInput
+import br.com.usinasantafe.pcp.domain.entities.stable.Chave
 import br.com.usinasantafe.pcp.domain.entities.stable.Colab
 import br.com.usinasantafe.pcp.domain.entities.stable.Equip
 import br.com.usinasantafe.pcp.domain.entities.stable.Fluxo
 import br.com.usinasantafe.pcp.domain.entities.stable.Local
+import br.com.usinasantafe.pcp.domain.entities.stable.LocalTrab
 import br.com.usinasantafe.pcp.domain.entities.stable.RLocalFluxo
 import br.com.usinasantafe.pcp.domain.entities.stable.Terceiro
 import br.com.usinasantafe.pcp.domain.entities.stable.Visitante
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveColab
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveEquip
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveFluxo
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveLocal
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveRLocalFluxo
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveTerceiro
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveVisitante
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioDao
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioRoomModel
 import br.com.usinasantafe.pcp.presenter.MainActivity
-import br.com.usinasantafe.pcp.presenter.proprio.destino.TAG_DESTINO_TEXT_FIELD_PROPRIO
-import br.com.usinasantafe.pcp.presenter.proprio.observ.TAG_OBSERV_TEXT_FIELD_PROPRIO
+import br.com.usinasantafe.pcp.presenter.view.veiculoProprio.destino.TAG_DESTINO_TEXT_FIELD_PROPRIO
+import br.com.usinasantafe.pcp.presenter.view.veiculoProprio.observ.TAG_OBSERV_TEXT_FIELD_PROPRIO
 import br.com.usinasantafe.pcp.presenter.theme.TAG_BUTTON_YES_ALERT_DIALOG_CHECK
 import br.com.usinasantafe.pcp.lib.FlagUpdate
 import br.com.usinasantafe.pcp.lib.StatusData
@@ -36,10 +40,12 @@ import br.com.usinasantafe.pcp.lib.StatusSend
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.lib.VERSION
 import br.com.usinasantafe.pcp.utils.dispatcherSuccessFunctional
+import br.com.usinasantafe.pcp.utils.returnDataServerChave
 import br.com.usinasantafe.pcp.utils.returnDataServerColab
 import br.com.usinasantafe.pcp.utils.returnDataServerEquip
 import br.com.usinasantafe.pcp.utils.returnDataServerFluxo
 import br.com.usinasantafe.pcp.utils.returnDataServerLocal
+import br.com.usinasantafe.pcp.utils.returnDataServerLocalTrab
 import br.com.usinasantafe.pcp.utils.returnDataServerRLocalFluxo
 import br.com.usinasantafe.pcp.utils.returnDataServerTerceiro
 import br.com.usinasantafe.pcp.utils.returnDataServerVisitante
@@ -50,15 +56,41 @@ import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Rule
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import java.util.Date
 
-class MovProprioFlowTest : KoinTest {
+@HiltAndroidTest
+class MovProprioFlowTest {
+    @Inject
+    lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
+    @Inject
+    lateinit var chaveDao: ChaveDao
+    @Inject
+    lateinit var colabDao: ColabDao
+    @Inject
+    lateinit var equipDao: EquipDao
+    @Inject
+    lateinit var fluxoDao: FluxoDao
+    @Inject
+    lateinit var localDao: LocalDao
+    @Inject
+    lateinit var localTrabDao: LocalTrabDao
+    @Inject
+    lateinit var rLocalFluxoDao: RLocalFluxoDao
+    @Inject
+    lateinit var terceiroDao: TerceiroDao
+    @Inject
+    lateinit var visitanteDao: VisitanteDao
+    @get:Rule(order = 0)
+    var hiltRule = HiltAndroidRule(this)
 
-    @get:Rule
+    @Before
+    fun setup() {
+        hiltRule.inject()
+    }
+
+    @get:Rule(order = 1)
     val composeTestRule = createAndroidComposeRule<MainActivity>()
+    
 
     @Test
     fun mov_proprio_flow() = runTest {
@@ -67,11 +99,7 @@ class MovProprioFlowTest : KoinTest {
         server.start()
         server.dispatcher =
             dispatcherSuccessFunctional
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+        TestBaseUrl.url = server.url("").toString()
 
         initialRegister()
 
@@ -862,77 +890,57 @@ class MovProprioFlowTest : KoinTest {
 
     }
 
-    private suspend fun initialRegister() {
-
+        private suspend fun initialRegister() {
         val gson = Gson()
-
-        val configSharedPreferences: ConfigSharedPreferencesDatasource by inject()
-        configSharedPreferences.save(
-            Config(
+        configSharedPreferencesDatasource.save(
+            ConfigSharedPreferencesModel(
                 password = "12345",
                 number = 16997417840,
                 version = VERSION,
                 idServ = 1,
                 flagUpdate = FlagUpdate.UPDATED,
-                matricVigia = 19759,
-                idLocal = 1,
             )
         )
+        val itemTypeChave = object : TypeToken<List<Chave>>() {}.type
+        val chaveList = gson.fromJson<List<Chave>>(returnDataServerChave, itemTypeChave)
+        chaveDao.insertAll(chaveList.map { it.entityToRoomModel() })
 
-        val saveColab: SaveColab by inject()
         val itemTypeColab = object : TypeToken<List<Colab>>() {}.type
         val colabList = gson.fromJson<List<Colab>>(returnDataServerColab, itemTypeColab)
-        saveColab(colabList)
+        colabDao.insertAll(colabList.map { it.entityToRoomModel() })
 
-        val saveEquip: SaveEquip by inject()
         val itemTypeEquip = object : TypeToken<List<Equip>>() {}.type
         val equipList = gson.fromJson<List<Equip>>(returnDataServerEquip, itemTypeEquip)
-        saveEquip(equipList)
+        equipDao.insertAll(equipList.map { it.entityToRoomModel() })
 
-        val saveFluxo: SaveFluxo by inject()
         val itemTypeFluxo = object : TypeToken<List<Fluxo>>() {}.type
         val fluxoList = gson.fromJson<List<Fluxo>>(returnDataServerFluxo, itemTypeFluxo)
-        saveFluxo(fluxoList)
+        fluxoDao.insertAll(fluxoList.map { it.entityToRoomModel() })
 
-        val saveLocal: SaveLocal by inject()
         val itemTypeLocal = object : TypeToken<List<Local>>() {}.type
         val localList = gson.fromJson<List<Local>>(returnDataServerLocal, itemTypeLocal)
-        saveLocal(localList)
+        localDao.insertAll(localList.map { it.entityToRoomModel() })
 
-        val saveRLocalFluxo: SaveRLocalFluxo by inject()
+        val itemTypeLocalTrab = object : TypeToken<List<LocalTrab>>() {}.type
+        val localTrabList = gson.fromJson<List<LocalTrab>>(returnDataServerLocalTrab, itemTypeLocalTrab)
+        localTrabDao.insertAll(localTrabList.map { it.entityToRoomModel() })
+
         val itemTypeRLocalFluxo = object : TypeToken<List<RLocalFluxo>>() {}.type
         val rLocalFluxoList = gson.fromJson<List<RLocalFluxo>>(returnDataServerRLocalFluxo, itemTypeRLocalFluxo)
-        saveRLocalFluxo(rLocalFluxoList)
+        rLocalFluxoDao.insertAll(rLocalFluxoList.map { it.entityToRoomModel() })
 
-        val saveTerceiro: SaveTerceiro by inject()
         val itemTypeTerceiro = object : TypeToken<List<Terceiro>>() {}.type
         val terceiroList = gson.fromJson<List<Terceiro>>(returnDataServerTerceiro, itemTypeTerceiro)
-        saveTerceiro(terceiroList)
+        terceiroDao.insertAll(terceiroList.map { it.entityToRoomModel() })
 
-        val saveVisitante: SaveVisitante by inject()
         val itemTypeVisitante = object : TypeToken<List<Visitante>>() {}.type
-        val visitanteList =
-            gson.fromJson<List<Visitante>>(returnDataServerVisitante, itemTypeVisitante)
-        saveVisitante(visitanteList)
-
-        val movEquipProprioDao: MovEquipProprioDao by inject()
-        movEquipProprioDao.insert(
-            MovEquipProprioRoomModel(
-                matricVigiaMovEquipProprio = 19759,
-                idLocalMovEquipProprio = 1,
-                tipoMovEquipProprio = TypeMovEquip.INPUT,
-                dthrMovEquipProprio = Date().time,
-                idEquipMovEquipProprio = 300,
-                matricColabMovEquipProprio = 19759,
-                destinoMovEquipProprio = "TESTE DESTINO",
-                notaFiscalMovEquipProprio = 123456789,
-                observMovEquipProprio = "TESTE OBSERV",
-                statusMovEquipProprio = StatusData.OPEN,
-                statusSendMovEquipProprio = StatusSend.SENT
-            )
-        )
-
+        val visitanteList = gson.fromJson<List<Visitante>>(returnDataServerVisitante, itemTypeVisitante)
+        visitanteDao.insertAll(visitanteList.map { it.entityToRoomModel() })
     }
-
 }
+
+
+
+
+
 

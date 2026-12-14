@@ -1,6 +1,7 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
 
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioEquipSegRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -20,22 +21,24 @@ class ICleanEquipSegTest {
         whenever(
             movEquipProprioEquipSegRepository.clean()
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipProprioEquipSegRepository.clean",
+                "-",
                 Exception()
             )
         )
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICleanEquipSeg -> Unknown Error"
+            "ICleanEquipSeg -> IMovEquipProprioEquipSegRepository.clean",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            Exception().toString()
+            Exception().toString(),
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -44,16 +47,12 @@ class ICleanEquipSegTest {
         whenever(
             movEquipProprioEquipSegRepository.clean()
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val result = usecase()
         assertEquals(
-            result.isSuccess,
-            true
-        )
-        assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.isSuccess
         )
     }
 

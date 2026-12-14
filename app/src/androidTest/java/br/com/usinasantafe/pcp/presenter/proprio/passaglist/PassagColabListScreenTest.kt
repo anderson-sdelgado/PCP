@@ -1,4 +1,14 @@
-package br.com.usinasantafe.pcp.presenter.proprio.passaglist
+﻿package br.com.usinasantafe.pcp.presenter.proprio.passaglist
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.ConfigSharedPreferencesModel
+import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
+import br.com.usinasantafe.pcp.infra.models.room.stable.entityToRoomModel
+import br.com.usinasantafe.pcp.external.room.dao.stable.*
+import br.com.usinasantafe.pcp.presenter.view.veiculoProprio.passaglist.*
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
@@ -12,7 +22,6 @@ import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.CleanPassagColab
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.DeletePassagColab
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetPassagColabList
 import br.com.usinasantafe.pcp.external.room.dao.stable.ColabDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipProprioPassagSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.stable.ColabRoomModel
 import br.com.usinasantafe.pcp.presenter.Args
@@ -25,28 +34,49 @@ import org.junit.Before
 import org.junit.Rule
 
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class PassagColabListScreenTest: KoinTest {
-
-    @get:Rule
-    val composeTestRule = createComposeRule()
-
-    private val cleanPassagColab: CleanPassagColab by inject()
-    private val getPassagColabList: GetPassagColabList by inject()
-    private val deletePassagColab: DeletePassagColab by inject()
-
-    private val movEquipProprioPassagSharedPreferencesDatasource: MovEquipProprioPassagSharedPreferencesDatasource by inject()
-    private val colabDao: ColabDao by inject()
+@HiltAndroidTest
+class PassagColabListScreenTest {
+    @Inject
+    lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
+    @Inject
+    lateinit var chaveDao: ChaveDao
+    @Inject
+    lateinit var colabDao: ColabDao
+    @Inject
+    lateinit var equipDao: EquipDao
+    @Inject
+    lateinit var fluxoDao: FluxoDao
+    @Inject
+    lateinit var localDao: LocalDao
+    @Inject
+    lateinit var localTrabDao: LocalTrabDao
+    @Inject
+    lateinit var rLocalFluxoDao: RLocalFluxoDao
+    @Inject
+    lateinit var terceiroDao: TerceiroDao
+    @Inject
+    lateinit var visitanteDao: VisitanteDao
+    @get:Rule(order = 0)
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(generateTestAppComponent(server.url("").toString()))
+    fun setup() {
+        hiltRule.inject()
     }
+
+    @get:Rule(order = 1)
+    val composeTestRule = createComposeRule()
+    @Inject
+    lateinit var cleanPassagColab: CleanPassagColab
+    @Inject
+    lateinit var getPassagColabList: GetPassagColabList
+    @Inject
+    lateinit var deletePassagColab: DeletePassagColab
+    @Inject
+    lateinit var movEquipProprioPassagSharedPreferencesDatasource: MovEquipProprioPassagSharedPreferencesDatasource
+
+    
 
     @Test
     fun check_return_list_clean() = runTest {
@@ -140,3 +170,8 @@ class PassagColabListScreenTest: KoinTest {
     }
 
 }
+
+
+
+
+

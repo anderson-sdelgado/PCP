@@ -53,8 +53,8 @@ class IMovEquipVisitTercRetrofitDatasourceTest {
             , "123456"
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
     }
 
@@ -93,16 +93,16 @@ class IMovEquipVisitTercRetrofitDatasourceTest {
             , "123456"
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IMovEquipVisitTercRetrofitDatasource.send"
+            "IMovEquipVisitTercRetrofitDatasource.send",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            NullPointerException().toString()
+            NullPointerException().toString(),
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -143,16 +143,16 @@ class IMovEquipVisitTercRetrofitDatasourceTest {
             , "123456"
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IMovEquipVisitTercRetrofitDatasource.send"
+            "IMovEquipVisitTercRetrofitDatasource.send",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "com.google.gson.stream.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 1 column 1 path \$"
+            "com.google.gson.stream.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 1 column 1 path \$",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -191,16 +191,16 @@ class IMovEquipVisitTercRetrofitDatasourceTest {
             , "123456"
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IMovEquipVisitTercRetrofitDatasource.send"
+            "IMovEquipVisitTercRetrofitDatasource.send",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "com.google.gson.stream.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 1 column 25 path \$[0].idMovEquipVisitTerc"
+            "com.google.gson.stream.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 1 column 25 path \$[0].idMovEquipVisitTerc",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 }

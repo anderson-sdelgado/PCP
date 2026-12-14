@@ -1,4 +1,4 @@
-package br.com.usinasantafe.pcp.presenter.proprio.observ
+package br.com.usinasantafe.pcp.presenter.view.veiculoProprio.observ
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
@@ -9,7 +9,7 @@ import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.SetObservProprio
 import br.com.usinasantafe.pcp.presenter.Args
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
-import br.com.usinasantafe.pcp.domain.errors.resultFailure // Ou use esta importação
+import br.com.usinasantafe.pcp.utils.resultFailure // Ou use esta importação
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
@@ -26,14 +26,14 @@ class ObservProprioViewModelTest {
     @get:Rule
     val mainCoroutineRule = MainCoroutineRule()
 
-    private val setObservProprio = mock<SetObservProprio>()
+    private val setProprio = mock<SetObservProprio>()
     private val getObservProprio = mock<GetObservProprio>()
     private val saveMovEquipProprio = mock<SaveMovEquipProprio>()
     private val getTypeMov = mock<GetTypeMov>()
 
     private fun createViewModel(savedStateHandle: SavedStateHandle) = ObservProprioViewModel(
         savedStateHandle,
-        setObservProprio,
+        setProprio,
         getObservProprio,
         saveMovEquipProprio,
         getTypeMov
@@ -58,15 +58,15 @@ class ObservProprioViewModelTest {
                 )
             )
         )
-        viewModel.setReturn()
+        viewModel.set()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         // PADRONIZADO
         assertEquals(
-            viewModel.uiState.value.failure,
-            "ObservProprioViewModel.setReturn -> GetTypeMov -> java.lang.Exception"
+            "ObservProprioViewModel.setReturn -> GetTypeMov -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -85,16 +85,16 @@ class ObservProprioViewModelTest {
                 )
             )
         )
-        viewModel.setReturn()
-        assertEquals(viewModel.uiState.value.flagReturn, true)
-        assertEquals(viewModel.uiState.value.typeMov, TypeMovEquip.INPUT)
+        viewModel.set()
+        assertEquals(true, viewModel.uiState.value.flagReturn)
+        assertEquals(TypeMovEquip.INPUT, viewModel.uiState.value.typeMov)
     }
 
     @Test
     fun `Check return access if execute SetObservProprio with field empty`() = runTest {
         // Mock para SaveMovEquipProprio retornar sucesso, pois é chamado mesmo com observ vazio
         whenever(
-            saveMovEquipProprio()).thenReturn(Result.success(true))
+            saveMovEquipProprio()).thenReturn(Result.success(Unit))
         val viewModel = createViewModel(
             SavedStateHandle(
                 mapOf(
@@ -103,15 +103,15 @@ class ObservProprioViewModelTest {
                 )
             )
         )
-        viewModel.setObserv()
-        assertEquals(viewModel.uiState.value.flagAccess, true)
-        assertFalse(viewModel.uiState.value.flagDialog) // Garante que não houve diálogo de erro
+        viewModel.set()
+        assertEquals(true, viewModel.uiState.value.status.flagAccess)
+        assertFalse(viewModel.uiState.value.status.flagDialog) // Garante que não houve diálogo de erro
     }
 
     @Test
     fun `Check return failure if have errors in SetObservProprio`() = runTest {
         whenever(
-            setObservProprio(
+            setProprio(
                 observ = "Teste",
                 flowApp = FlowApp.ADD,
                 id = 0
@@ -131,13 +131,13 @@ class ObservProprioViewModelTest {
                 )
             )
         )
-        viewModel.onObservChanged("Teste")
-        viewModel.setObserv()
-        assertEquals(viewModel.uiState.value.flagDialog, true)
+        viewModel.onChanged("Teste")
+        viewModel.set()
+        assertEquals(true, viewModel.uiState.value.status.flagDialog)
         // PADRONIZADO
         assertEquals(
-            viewModel.uiState.value.failure,
-            "ObservProprioViewModel.setObserv -> SetObservProprio -> java.lang.Exception"
+            "ObservProprioViewModel.set -> SetObservProprio -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -162,12 +162,12 @@ class ObservProprioViewModelTest {
                 )
             )
         )
-        viewModel.setObserv() // Chama com observ vazio
-        assertEquals(viewModel.uiState.value.flagDialog, true)
+        viewModel.set() // Chama com observ vazio
+        assertEquals(true, viewModel.uiState.value.status.flagDialog)
         // PADRONIZADO
         assertEquals(
-            viewModel.uiState.value.failure,
-            "ObservProprioViewModel.setObserv -> SaveMovEquipProprio -> java.lang.Exception"
+            "ObservProprioViewModel.set -> SaveMovEquipProprio -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -175,13 +175,13 @@ class ObservProprioViewModelTest {
     fun `Check return failure if have errors in SaveMovEquipProprio`() = runTest {
         // Mock para SetObservProprio retornar sucesso
         whenever(
-            setObservProprio(
+            setProprio(
                 observ = "Teste",
                 flowApp = FlowApp.ADD,
                 id = 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         // Mock para SaveMovEquipProprio retornar falha
         whenever(
@@ -201,29 +201,29 @@ class ObservProprioViewModelTest {
                 )
             )
         )
-        viewModel.onObservChanged("Teste")
-        viewModel.setObserv()
-        assertEquals(viewModel.uiState.value.flagDialog, true)
+        viewModel.onChanged("Teste")
+        viewModel.set()
+        assertEquals(true, viewModel.uiState.value.status.flagDialog)
         // PADRONIZADO
         assertEquals(
-            viewModel.uiState.value.failure,
-            "ObservProprioViewModel.setObserv -> SaveMovEquipProprio -> java.lang.Exception"
+            "ObservProprioViewModel.set -> SaveMovEquipProprio -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
     @Test
     fun `Check return access if SetObservProprio execute success`() = runTest {
         whenever(
-            setObservProprio(
+            setProprio(
                 observ = "Teste",
                 flowApp = FlowApp.ADD,
                 id = 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         whenever(saveMovEquipProprio()).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val viewModel = createViewModel(
             SavedStateHandle(
@@ -233,10 +233,10 @@ class ObservProprioViewModelTest {
                 )
             )
         )
-        viewModel.onObservChanged("Teste")
-        viewModel.setObserv()
-        assertEquals(viewModel.uiState.value.flagAccess, true)
-        assertFalse(viewModel.uiState.value.flagDialog) // Garante que não houve diálogo de erro
+        viewModel.onChanged("Teste")
+        viewModel.set()
+        assertEquals(true, viewModel.uiState.value.status.flagAccess)
+        assertFalse(viewModel.uiState.value.status.flagDialog) // Garante que não houve diálogo de erro
     }
 
     @Test
@@ -244,7 +244,7 @@ class ObservProprioViewModelTest {
         // Mock para SetObservProprio não ser chamado ou retornar sucesso (não relevante aqui)
         // O importante é o sucesso no SaveMovEquipProprio
         whenever(saveMovEquipProprio()).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val viewModel = createViewModel(
             SavedStateHandle(
@@ -254,9 +254,9 @@ class ObservProprioViewModelTest {
                 )
             )
         )
-        viewModel.setObserv() // Chama com observ vazio
-        assertEquals(viewModel.uiState.value.flagAccess, true)
-        assertFalse(viewModel.uiState.value.flagDialog) // Garante que não houve diálogo de erro
+        viewModel.set() // Chama com observ vazio
+        assertEquals(true, viewModel.uiState.value.status.flagAccess)
+        assertFalse(viewModel.uiState.value.status.flagDialog) // Garante que não houve diálogo de erro
     }
 
     @Test
@@ -280,12 +280,12 @@ class ObservProprioViewModelTest {
                 )
             )
         )
-        viewModel.getObserv()
-        assertTrue(viewModel.uiState.value.flagDialog)
+        viewModel.recover()
+        assertTrue(viewModel.uiState.value.status.flagDialog)
         // PADRONIZADO
         assertEquals(
-            viewModel.uiState.value.failure,
-            "ObservProprioViewModel.getObserv -> GetObservProprio -> java.lang.Exception"
+            "ObservProprioViewModel.getObserv -> GetObservProprio -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -306,9 +306,9 @@ class ObservProprioViewModelTest {
                 )
             )
         )
-        viewModel.getObserv()
+        viewModel.recover()
         val state = viewModel.uiState.value
-        assertFalse(state.flagDialog) // Garante que não houve diálogo de erro
-        assertEquals(state.observ, "Observação")
+        assertFalse(state.status.flagDialog) // Garante que não houve diálogo de erro
+        assertEquals("Observação", state.text)
     }
 }

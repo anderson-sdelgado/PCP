@@ -1,9 +1,10 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.stable.TerceiroRepository
 import br.com.usinasantafe.pcp.domain.repositories.stable.VisitanteRepository
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface GetMotoristaVisitTerc {
@@ -21,38 +22,19 @@ class IGetMotoristaVisitTerc @Inject constructor(
     override suspend fun invoke(
         typeVisitTerc: TypeVisitTerc,
         idVisitTerc: Int
-    ): Result<String> {
-        when (typeVisitTerc) {
-            TypeVisitTerc.VISITANTE -> {
-                val resultGetVisit =
-                    visitanteRepository.get(idVisitTerc)
-                if (resultGetVisit.isFailure) {
-                    val e = resultGetVisit.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "IGetMotoristaVisitTerc",
-                        message = e.message,
-                                cause = e.cause
-                            )
+    ): Result<String> =
+        call(getClassAndMethod()) {
+            when (typeVisitTerc) {
+                TypeVisitTerc.VISITANTE -> {
+                    val visitante = visitanteRepository.get(idVisitTerc).getOrThrow()
+                    "${visitante.cpfVisitante} - ${visitante.nomeVisitante}"
                 }
-                val visitante = resultGetVisit.getOrNull()!!
-                return Result.success("${visitante.cpfVisitante} - ${visitante.nomeVisitante}")
-            }
 
-            TypeVisitTerc.TERCEIRO -> {
-                val resultGetTerc =
-                    terceiroRepository.getById(idVisitTerc)
-                if (resultGetTerc.isFailure) {
-                    val e = resultGetTerc.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "IGetMotoristaVisitTerc",
-                        message = e.message,
-                                cause = e.cause
-                            )
+                TypeVisitTerc.TERCEIRO -> {
+                    val terceiro = terceiroRepository.getById(idVisitTerc).getOrThrow()
+                    "${terceiro.cpfTerceiro} - ${terceiro.nomeTerceiro}"
                 }
-                val terceiro = resultGetTerc.getOrNull()!!
-                return Result.success("${terceiro.cpfTerceiro} - ${terceiro.nomeTerceiro}")
             }
         }
-    }
 
 }

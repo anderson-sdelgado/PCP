@@ -26,16 +26,16 @@ class IVisitanteRepositoryTest {
         whenever(
             visitanteRoomDatasource.deleteAll()
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val result = repository.deleteAll()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            Unit,
+            result.getOrNull()!!
         )
     }
 
@@ -50,12 +50,12 @@ class IVisitanteRepositoryTest {
         )
         val result = repository.deleteAll()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IVisitanteRepository.deleteAll -> Unknown Error"
+            "IVisitanteRepository.deleteAll",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -72,12 +72,12 @@ class IVisitanteRepositoryTest {
         )
         val result = repository.listAll(token)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IVisitanteRepository.listAll -> Unknown Error"
+            "IVisitanteRepository.listAll",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -98,18 +98,18 @@ class IVisitanteRepositoryTest {
         )
         val result = repository.listAll(token)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         val resultList = result.getOrNull()!!
         assertEquals(
-            resultList.isNotEmpty(),
-            true
+            true,
+            resultList.isNotEmpty()
         )
         val entity = resultList[0]
         assertEquals(
-            entity.nomeVisitante,
-            "Visitante"
+            "Visitante",
+            entity.nomeVisitante
         )
     }
 
@@ -135,17 +135,17 @@ class IVisitanteRepositoryTest {
             visitanteRoomDatasource.addAll(visitanteRoomModelList)
         ).thenReturn(
             Result.success(
-                true
+                Unit
             )
         )
         val result = repository.addAll(visitanteList)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            Unit,
+            result.getOrNull()!!
         )
     }
 
@@ -176,12 +176,12 @@ class IVisitanteRepositoryTest {
         )
         val result = repository.addAll(visitanteList)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IVisitanteRepository.addAll -> Unknown Error"
+            "IVisitanteRepository.addAll",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -197,12 +197,12 @@ class IVisitanteRepositoryTest {
             )
             val result = repository.hasCPF("123.456.789-00")
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IVisitanteRepository.hasCPF -> Unknown Error"
+                "IVisitanteRepository.hasCPF",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -229,12 +229,12 @@ class IVisitanteRepositoryTest {
             )
             val result = repository.hasCPF("123.456.789-00")
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                false
+                false,
+                result.getOrNull()!!
             )
         }
 
@@ -250,12 +250,12 @@ class IVisitanteRepositoryTest {
             )
             val result = repository.get(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IVisitanteRepository.get -> Unknown Error"
+                "IVisitanteRepository.get",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -275,13 +275,13 @@ class IVisitanteRepositoryTest {
             )
             val result = repository.get(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val resultRoomModel = result.getOrNull()!!
             assertEquals(
-                resultRoomModel.nomeVisitante,
-                "Visitante"
+                "Visitante",
+                resultRoomModel.nomeVisitante
             )
         }
 
@@ -297,12 +297,12 @@ class IVisitanteRepositoryTest {
             )
             val result = repository.getCpfById(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IVisitanteRepository.getCpfById -> Unknown Error"
+                "IVisitanteRepository.getCpfById",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -322,12 +322,12 @@ class IVisitanteRepositoryTest {
             )
             val result = repository.getCpfById(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                "123.456.789-00"
+                "123.456.789-00",
+                result.getOrNull()!!
             )
         }
 
@@ -343,12 +343,12 @@ class IVisitanteRepositoryTest {
             )
             val result = repository.getIdByCpf("123.456.789-00")
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IVisitanteRepository.getIdByCpf -> Unknown Error"
+                "IVisitanteRepository.getIdByCpf",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -368,12 +368,12 @@ class IVisitanteRepositoryTest {
             )
             val result = repository.getIdByCpf("123.456.789-00")
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                1
+                1,
+                result.getOrNull()!!
             )
         }
 
@@ -389,12 +389,12 @@ class IVisitanteRepositoryTest {
             )
             val result = repository.getNomeByCpf("123.456.789-00")
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IVisitanteRepository.getNomeByCpf -> Unknown Error"
+                "IVisitanteRepository.getNomeByCpf",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -414,12 +414,12 @@ class IVisitanteRepositoryTest {
             )
             val result = repository.getNomeByCpf("123.456.789-00")
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                "Visitante"
+                "Visitante",
+                result.getOrNull()!!
             )
         }
 
@@ -435,12 +435,12 @@ class IVisitanteRepositoryTest {
             )
             val result = repository.getEmpresasByCpf("123.456.789-00")
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IVisitanteRepository.getEmpresasByCpf -> Unknown Error"
+                "IVisitanteRepository.getEmpresasByCpf",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -460,12 +460,12 @@ class IVisitanteRepositoryTest {
             )
             val result = repository.getEmpresasByCpf("123.456.789-00")
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                "Empresa Visitante"
+                "Empresa Visitante",
+                result.getOrNull()!!
             )
         }
 }

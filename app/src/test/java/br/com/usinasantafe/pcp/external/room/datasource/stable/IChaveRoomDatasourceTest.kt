@@ -40,8 +40,8 @@ class IChaveRoomDatasourceTest {
         runTest {
             val qtdBefore = chaveDao.listAll().size
             assertEquals(
-                qtdBefore,
-                0
+                0,
+                qtdBefore
             )
             val datasource = IChaveRoomDatasource(chaveDao)
             val result = datasource.addAll(
@@ -59,21 +59,21 @@ class IChaveRoomDatasourceTest {
                 )
             )
             Assert.assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IChaveRoomDatasource.addAll"
+                "IChaveRoomDatasource.addAll",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "android.database.sqlite.SQLiteConstraintException: Cannot execute for last inserted row ID"
+                "android.database.sqlite.SQLiteConstraintException: Cannot execute for last inserted row ID",
+                result.exceptionOrNull()!!.cause.toString()
             )
             val qtdAfter = chaveDao.listAll().size
             assertEquals(
-                qtdAfter,
-                0
+                0,
+                qtdAfter
             )
         }
 
@@ -82,8 +82,8 @@ class IChaveRoomDatasourceTest {
         runTest {
             val qtdBefore = chaveDao.listAll().size
             assertEquals(
-                qtdBefore,
-                0
+                0,
+                qtdBefore
             )
             val datasource = IChaveRoomDatasource(chaveDao)
             val result = datasource.addAll(
@@ -101,17 +101,13 @@ class IChaveRoomDatasourceTest {
                 )
             )
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
             val qtdAfter = chaveDao.listAll().size
             assertEquals(
-                qtdAfter,
-                2
+                2,
+                qtdAfter
             )
         }
 
@@ -129,19 +125,19 @@ class IChaveRoomDatasourceTest {
             )
             val qtdBefore = chaveDao.listAll().size
             assertEquals(
-                qtdBefore,
-                1
+                1,
+                qtdBefore
             )
             val datasource = IChaveRoomDatasource(chaveDao)
             val result = datasource.deleteAll()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val qtdAfter = chaveDao.listAll().size
             assertEquals(
-                qtdAfter,
-                0
+                0,
+                qtdAfter
             )
         }
 
@@ -165,17 +161,17 @@ class IChaveRoomDatasourceTest {
             val datasource = IChaveRoomDatasource(chaveDao)
             val result = datasource.get(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val entity = result.getOrNull()!!
             assertEquals(
-                entity.idChave,
-                1
+                1,
+                entity.idChave
             )
             assertEquals(
-                entity.descrChave,
-                "01 - TI"
+                "01 - TI",
+                entity.descrChave
             )
         }
 
@@ -199,22 +195,22 @@ class IChaveRoomDatasourceTest {
             val datasource = IChaveRoomDatasource(chaveDao)
             val result = datasource.listAll()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val entityList = result.getOrNull()!!
             assertEquals(
-                entityList.size,
-                2
+                2,
+                entityList.size
             )
             val entity = entityList[0]
             assertEquals(
-                entity.idChave,
-                1
+                1,
+                entity.idChave
             )
             assertEquals(
-                entity.descrChave,
-                "01 - TI"
+                "01 - TI",
+                entity.descrChave
             )
         }
 }

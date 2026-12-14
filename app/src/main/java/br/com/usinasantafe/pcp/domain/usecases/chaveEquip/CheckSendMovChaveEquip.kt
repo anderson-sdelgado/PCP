@@ -1,7 +1,8 @@
 package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveEquipRepository
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface CheckSendMovChaveEquip {
@@ -12,17 +13,9 @@ class ICheckSendMovChaveEquip @Inject constructor(
     private val movChaveEquipRepository: MovChaveEquipRepository
 ): CheckSendMovChaveEquip {
 
-    override suspend fun invoke(): Result<Boolean> {
-        val result = movChaveEquipRepository.hasSend()
-        if (result.isFailure) {
-            val e = result.exceptionOrNull()!!
-            return resultFailure(
-                context = "ICheckSendMovChaveEquip",
-                message = e.message,
-                cause = e.cause
-            )
+    override suspend fun invoke(): Result<Boolean> =
+        call(getClassAndMethod()) {
+            movChaveEquipRepository.hasSend().getOrThrow()
         }
-        return result
-    }
 
 }

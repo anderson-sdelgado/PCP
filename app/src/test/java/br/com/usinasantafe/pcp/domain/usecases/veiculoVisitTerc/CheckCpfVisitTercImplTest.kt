@@ -5,6 +5,7 @@ import br.com.usinasantafe.pcp.domain.repositories.stable.VisitanteRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -30,7 +31,9 @@ class CheckCpfVisitTercImplTest {
                 id = 0
             )
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipVisitTercRepository.getTypeVisitTercByFlowAndId",
+                "-",
                 Exception()
             )
         )
@@ -40,12 +43,16 @@ class CheckCpfVisitTercImplTest {
             0
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICheckCpfVisitTerc -> Unknown Error"
+            "ICheckCpfVisitTerc -> IMovEquipVisitTercRepository.getTypeVisitTercByFlowAndId",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -64,7 +71,9 @@ class CheckCpfVisitTercImplTest {
                 cpf = "326.949.728-88"
             )
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IVisitanteRepository.hasCPF",
+                "-",
                 Exception()
             )
         )
@@ -74,12 +83,16 @@ class CheckCpfVisitTercImplTest {
             0
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICheckCpfVisitTerc -> Unknown Error"
+            "ICheckCpfVisitTerc -> IVisitanteRepository.hasCPF",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -98,7 +111,9 @@ class CheckCpfVisitTercImplTest {
                 cpf = "326.949.728-88"
             )
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "ITerceiroRepository.hasCPF",
+                "-",
                 Exception()
             )
         )
@@ -108,12 +123,16 @@ class CheckCpfVisitTercImplTest {
             0
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message
-            , "ICheckCpfVisitTerc -> Unknown Error"
+            "ICheckCpfVisitTerc -> ITerceiroRepository.hasCPF"
+            , result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -140,12 +159,12 @@ class CheckCpfVisitTercImplTest {
             0
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull(),
-            false
+            false,
+            result.getOrNull()
         )
     }
 
@@ -172,12 +191,12 @@ class CheckCpfVisitTercImplTest {
             0
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull(),
-            true
+            true,
+            result.getOrNull()
         )
     }
 }

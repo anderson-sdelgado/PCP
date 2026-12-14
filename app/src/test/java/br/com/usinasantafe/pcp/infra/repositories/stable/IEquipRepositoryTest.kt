@@ -25,16 +25,16 @@ class IEquipRepositoryTest {
         whenever(
             equipRoomDatasource.deleteAll()
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val result = repository.deleteAll()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            Unit,
+            result.getOrNull()!!
         )
     }
 
@@ -49,12 +49,12 @@ class IEquipRepositoryTest {
         )
         val result = repository.deleteAll()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IEquipRepository.deleteAll -> Unknown Error"
+            "IEquipRepository.deleteAll",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -71,12 +71,12 @@ class IEquipRepositoryTest {
         )
         val result = repository.listAll(token)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IEquipRepository.recoverAll -> Unknown Error"
+            "IEquipRepository.listAll",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -103,12 +103,12 @@ class IEquipRepositoryTest {
         )
         val result = repository.listAll(token)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result,
-            Result.success(entityList)
+            Result.success(entityList),
+            result
         )
     }
 
@@ -132,17 +132,17 @@ class IEquipRepositoryTest {
             equipRoomDatasource.addAll(equipRoomModelList)
         ).thenReturn(
             Result.success(
-                true
+                Unit
             )
         )
         val result = repository.addAll(equipList)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            Unit,
+            result.getOrNull()!!
         )
     }
 
@@ -171,12 +171,12 @@ class IEquipRepositoryTest {
         )
         val result = repository.addAll(equipList)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IEquipRepository.addAll -> Unknown Error"
+            "IEquipRepository.addAll",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -189,12 +189,12 @@ class IEquipRepositoryTest {
         )
         val result = repository.hasNro(100)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            false
+            false,
+            result.getOrNull()!!
         )
     }
 
@@ -207,12 +207,12 @@ class IEquipRepositoryTest {
         )
         val result = repository.hasNro(100)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
@@ -227,12 +227,12 @@ class IEquipRepositoryTest {
         )
         val result = repository.hasNro(100)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IEquipRepository.checkNro -> Unknown Error"
+            "IEquipRepository.hasNro",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -247,12 +247,12 @@ class IEquipRepositoryTest {
         )
         val result = repository.getNroById(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IEquipRepository.getNro -> Unknown Error"
+            "IEquipRepository.getNroById",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -265,14 +265,14 @@ class IEquipRepositoryTest {
         )
         val result = repository.getNroById(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IEquipRepository.getNro"
+            "IEquipRepository.getNroById -> Nro is 0",
+            result.exceptionOrNull()!!.message
         )
-        assertEquals(result.exceptionOrNull()!!.cause.toString(), "java.lang.Exception: Nro is 0")
+        assertEquals("java.lang.Exception: Nro is 0", result.exceptionOrNull()!!.cause.toString())
     }
 
     @Test
@@ -284,12 +284,12 @@ class IEquipRepositoryTest {
         )
         val result = repository.getNroById(1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            100
+            100,
+            result.getOrNull()!!
         )
     }
 
@@ -305,12 +305,12 @@ class IEquipRepositoryTest {
         )
         val result = repository.getIdByNro(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IEquipRepository.getId -> Unknown Error"
+            "IEquipRepository.getIdByNro",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -323,14 +323,14 @@ class IEquipRepositoryTest {
         )
         val result = repository.getIdByNro(100)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IEquipRepository.getId"
+            "IEquipRepository.getIdByNro -> Id is 0",
+            result.exceptionOrNull()!!.message
         )
-        assertEquals(result.exceptionOrNull()!!.cause.toString(), "java.lang.Exception: Id is 0")
+        assertEquals("java.lang.Exception: Id is 0", result.exceptionOrNull()!!.cause.toString())
     }
 
     @Test
@@ -342,12 +342,12 @@ class IEquipRepositoryTest {
         )
         val result = repository.getIdByNro(100)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            10
+            10,
+            result.getOrNull()!!
         )
     }
 

@@ -3,6 +3,7 @@ package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
 import br.com.usinasantafe.pcp.domain.entities.variable.MovChaveEquip
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveEquipRepository
 import br.com.usinasantafe.pcp.lib.TypeMovKey
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.Mockito.mock
@@ -23,18 +24,24 @@ class ICloseAllMovChaveEquipTest {
             whenever(
                 movChaveEquipRepository.listOpen()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveEquipRepository.listOpen",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ICloseAllMovChaveEquip -> Unknown Error"
+                "ICloseAllMovChaveEquip -> IMovChaveEquipRepository.listOpen",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -63,18 +70,24 @@ class ICloseAllMovChaveEquipTest {
             whenever(
                 movChaveEquipRepository.setClose(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveEquipRepository.setClose",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ICloseAllMovChaveEquip -> Unknown Error"
+                "ICloseAllMovChaveEquip -> IMovChaveEquipRepository.setClose",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -103,16 +116,12 @@ class ICloseAllMovChaveEquipTest {
             whenever(
                 movChaveEquipRepository.setClose(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 

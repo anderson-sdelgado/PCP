@@ -1,6 +1,7 @@
 package br.com.usinasantafe.pcp.domain.usecases.config
 
 import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -16,19 +17,25 @@ class ICheckPasswordTest {
         whenever(
             configRepository.hasConfig()
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IConfigRepository.hasConfig",
+                "-",
                 Exception()
             )
         )
         val usecase = ICheckPassword(configRepository)
         val result = usecase("")
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICheckPassword -> Unknown Error"
+            "ICheckPassword -> IConfigRepository.hasConfig",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -43,12 +50,12 @@ class ICheckPasswordTest {
         val usecase = ICheckPassword(configRepository)
         val result = usecase("")
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
@@ -63,19 +70,25 @@ class ICheckPasswordTest {
         whenever(
             configRepository.getPassword()
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IConfigRepository.getPassword",
+                "-",
                 Exception()
             )
         )
         val usecase = ICheckPassword(configRepository)
         val result = usecase("")
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICheckPassword -> Unknown Error"
+            "ICheckPassword -> IConfigRepository.getPassword",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -90,12 +103,12 @@ class ICheckPasswordTest {
         val usecase = ICheckPassword(configRepository)
         val result = usecase("")
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            false
+            false,
+            result.getOrNull()!!
         )
     }
 
@@ -115,12 +128,12 @@ class ICheckPasswordTest {
         val usecase = ICheckPassword(configRepository)
         val result = usecase("12345")
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
@@ -140,12 +153,12 @@ class ICheckPasswordTest {
         val usecase = ICheckPassword(configRepository)
         val result = usecase("12345")
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            false
+            false,
+            result.getOrNull()!!
         )
     }
 }

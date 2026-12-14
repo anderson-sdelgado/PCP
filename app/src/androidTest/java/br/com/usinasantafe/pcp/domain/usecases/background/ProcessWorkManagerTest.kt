@@ -1,4 +1,4 @@
-package br.com.usinasantafe.pcp.domain.usecases.background
+﻿package br.com.usinasantafe.pcp.domain.usecases.background
 
 import android.content.Context
 import android.util.Log
@@ -23,17 +23,7 @@ class ProcessWorkManagerTest {
 
     private lateinit var context: Context
 
-    @Before
-    fun setup() {
-        context = getApplicationContext()
-
-        val config = Configuration.Builder()
-            .setMinimumLoggingLevel(Log.DEBUG)
-            .setExecutor(SynchronousExecutor())
-            .build()
-
-        WorkManagerTestInitHelper.initializeTestWorkManager(context, config)
-    }
+    
 
     @Test
     fun doWork() {
@@ -50,7 +40,7 @@ class ProcessWorkManagerTest {
         val workInfo = workManager.getWorkInfoById(request.id).get()
 
         // Assert
-        assertEquals(workInfo?.state, WorkInfo.State.ENQUEUED)
+        assertEquals(WorkInfo.State.ENQUEUED, workInfo?.state)
 
     }
 
@@ -76,7 +66,9 @@ class ProcessWorkManagerTest {
         val workInfo = workManager.getWorkInfoById(request.id).get()
 
         // Assert
-        assertEquals(workInfo?.state, WorkInfo.State.SUCCEEDED)
+        assertEquals(WorkInfo.State.SUCCEEDED, workInfo?.state)
 
     }
 }
+
+

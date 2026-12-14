@@ -1,6 +1,7 @@
 package br.com.usinasantafe.pcp.domain.usecases.common
 
 import br.com.usinasantafe.pcp.domain.repositories.stable.ColabRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -16,16 +17,16 @@ class ICheckMatricColabTest {
         val usecase = ICheckMatricColab(colabRepository)
         val result = usecase("19759a")
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICheckMatricColab"
+            "ICheckMatricColab -> For input string: \"19759a\"",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.NumberFormatException: For input string: \"19759a\""
+            "java.lang.NumberFormatException: For input string: \"19759a\"",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -35,19 +36,25 @@ class ICheckMatricColabTest {
         whenever(
             colabRepository.hasMatric(19759)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IColabRepository.hasMatric",
+                "-",
                 Exception()
             )
         )
         val usecase = ICheckMatricColab(colabRepository)
         val result = usecase("19759")
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICheckMatricColab -> Unknown Error"
+            "ICheckMatricColab -> IColabRepository.hasMatric",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -60,7 +67,7 @@ class ICheckMatricColabTest {
         val usecase = ICheckMatricColab(colabRepository)
         val result = usecase("19759")
         assertTrue(result.isSuccess)
-        assertEquals(result.getOrNull()!!, true)
+        assertEquals(true, result.getOrNull()!!)
     }
 
     @Test
@@ -74,12 +81,12 @@ class ICheckMatricColabTest {
         val usecase = ICheckMatricColab(colabRepository)
         val result = usecase("19759")
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            false
+            false,
+            result.getOrNull()!!
         )
     }
 }

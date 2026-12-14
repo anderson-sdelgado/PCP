@@ -1,10 +1,14 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.stable.TerceiroDao
 import br.com.usinasantafe.pcp.external.room.dao.stable.VisitanteDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipVisitTercDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipVisitTercPassagDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.stable.TerceiroRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.stable.VisitanteRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipVisitTercPassagRoomModel
@@ -19,28 +23,29 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class IGetDetalheVisitTercTest : KoinTest {
+@HiltAndroidTest
+class IGetDetalheVisitTercTest {
 
-    private val usecase: GetDetalheVisitTerc by inject()
-    private val movEquipVisitTercDao: MovEquipVisitTercDao by inject()
-    private val movEquipVisitTercPassagDao: MovEquipVisitTercPassagDao by inject()
-    private val visitanteDao: VisitanteDao by inject()
-    private val terceiroDao: TerceiroDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("/").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: GetDetalheVisitTerc
+    @Inject
+    lateinit var movEquipVisitTercDao: MovEquipVisitTercDao
+    @Inject
+    lateinit var movEquipVisitTercPassagDao: MovEquipVisitTercPassagDao
+    @Inject
+    lateinit var visitanteDao: VisitanteDao
+    @Inject
+    lateinit var terceiroDao: TerceiroDao
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data() = runTest {
@@ -48,16 +53,16 @@ class IGetDetalheVisitTercTest : KoinTest {
             id = 1
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetDetalheVisitTerc -> IMovEquipVisitTercRepository.get"
+            "IGetDetalheVisitTerc -> IMovEquipVisitTercRepository.get",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.NullPointerException"
+            "java.lang.NullPointerException",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -84,16 +89,16 @@ class IGetDetalheVisitTercTest : KoinTest {
             id = 1
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetDetalheVisitTerc -> IGetMotoristaVisitTerc -> ITerceiroRepository.get"
+            "IGetDetalheVisitTerc -> IGetMotoristaVisitTerc -> ITerceiroRepository.get",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.IndexOutOfBoundsException: Index: 0, Size: 0"
+            "java.lang.IndexOutOfBoundsException: Index: 0, Size: 0",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -131,16 +136,16 @@ class IGetDetalheVisitTercTest : KoinTest {
             assertTrue(result.isSuccess)
             val entity = result.getOrNull()!!
             assertEquals(
-                entity.placa,
-                "PLACA TESTE"
+                "PLACA TESTE",
+                entity.placa
             )
             assertEquals(
-                entity.passageiro,
-                ""
+                "",
+                entity.passageiro
             )
             assertEquals(
-                entity.motorista,
-                "326.949.728-88 - TESTE"
+                "326.949.728-88 - TESTE",
+                entity.motorista
             )
         }
 
@@ -220,16 +225,16 @@ class IGetDetalheVisitTercTest : KoinTest {
             assertTrue(result.isSuccess)
             val entity = result.getOrNull()!!
             assertEquals(
-                entity.placa,
-                "PLACA TESTE"
+                "PLACA TESTE",
+                entity.placa
             )
             assertEquals(
-                entity.passageiro,
-                "123.456.789-00 - TESTE 2; 123.456.789-99 - TESTE 3;"
+                "123.456.789-00 - TESTE 2; 123.456.789-99 - TESTE 3;",
+                entity.passageiro
             )
             assertEquals(
-                entity.motorista,
-                "326.949.728-88 - TESTE"
+                "326.949.728-88 - TESTE",
+                entity.motorista
             )
         }
 
@@ -256,16 +261,16 @@ class IGetDetalheVisitTercTest : KoinTest {
             id = 1
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetDetalheVisitTerc -> IGetMotoristaVisitTerc -> IVisitanteRepository.get"
+            "IGetDetalheVisitTerc -> IGetMotoristaVisitTerc -> IVisitanteRepository.get",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.NullPointerException"
+            "java.lang.NullPointerException",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -302,16 +307,16 @@ class IGetDetalheVisitTercTest : KoinTest {
             assertTrue(result.isSuccess)
             val entity = result.getOrNull()!!
             assertEquals(
-                entity.placa,
-                "PLACA TESTE"
+                "PLACA TESTE",
+                entity.placa
             )
             assertEquals(
-                entity.passageiro,
-                ""
+                "",
+                entity.passageiro
             )
             assertEquals(
-                entity.motorista,
-                "326.949.728-88 - TESTE"
+                "326.949.728-88 - TESTE",
+                entity.motorista
             )
         }
 
@@ -380,16 +385,19 @@ class IGetDetalheVisitTercTest : KoinTest {
             assertTrue(result.isSuccess)
             val entity = result.getOrNull()!!
             assertEquals(
-                entity.placa,
-                "PLACA TESTE"
+                "PLACA TESTE",
+                entity.placa
             )
             assertEquals(
-                entity.passageiro,
-                "123.456.789-99 - TESTE 2; 123.456.789-00 - TESTE 3;"
+                "123.456.789-99 - TESTE 2; 123.456.789-00 - TESTE 3;",
+                entity.passageiro
             )
             assertEquals(
-                entity.motorista,
-                "326.949.728-88 - TESTE"
+                "326.949.728-88 - TESTE",
+                entity.motorista
             )
         }
 }
+
+
+

@@ -5,6 +5,7 @@ import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepos
 import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeOcupante
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -32,16 +33,16 @@ class ISetMatricColabTest {
             id = 0
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ISetMatricColab"
+            "ISetMatricColab -> For input string: \"19759a\"",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.NumberFormatException: For input string: \"19759a\""
+            "java.lang.NumberFormatException: For input string: \"19759a\"",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -55,7 +56,9 @@ class ISetMatricColabTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipProprioRepository.setMatricColab",
+                    "-",
                     Exception()
                 )
             )
@@ -66,16 +69,16 @@ class ISetMatricColabTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetMatricColab -> Unknown Error"
+                "ISetMatricColab -> IMovEquipProprioRepository.setMatricColab",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                Exception().toString()
+                Exception().toString(),
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -89,7 +92,9 @@ class ISetMatricColabTest {
                     id = 1
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipProprioRepository.setMatricColab",
+                    "-",
                     Exception()
                 )
             )
@@ -100,16 +105,16 @@ class ISetMatricColabTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetMatricColab -> Unknown Error"
+                "ISetMatricColab -> IMovEquipProprioRepository.setMatricColab",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                Exception().toString()
+                Exception().toString(),
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -123,7 +128,7 @@ class ISetMatricColabTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase(
                 matricColab = "19759",
@@ -132,12 +137,8 @@ class ISetMatricColabTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 
@@ -151,7 +152,7 @@ class ISetMatricColabTest {
                     id = 1
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val usecase = ISetMatricColab(
                 movEquipProprioRepository,
@@ -165,12 +166,8 @@ class ISetMatricColabTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 
@@ -184,7 +181,9 @@ class ISetMatricColabTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipProprioPassagRepository.add",
+                    "-",
                     Exception()
                 )
             )
@@ -195,16 +194,16 @@ class ISetMatricColabTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetMatricColab -> Unknown Error"
+                "ISetMatricColab -> IMovEquipProprioPassagRepository.add",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                Exception().toString()
+                Exception().toString(),
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -218,7 +217,9 @@ class ISetMatricColabTest {
                     id = 1
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipProprioPassagRepository.add",
+                    "-",
                     Exception()
                 )
             )
@@ -234,16 +235,16 @@ class ISetMatricColabTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetMatricColab -> Unknown Error"
+                "ISetMatricColab -> IMovEquipProprioPassagRepository.add",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                Exception().toString()
+                Exception().toString(),
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -257,12 +258,14 @@ class ISetMatricColabTest {
                     id = 1
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipProprioRepository.setSend(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipProprioRepository.setSend",
+                    "-",
                     Exception()
                 )
             )
@@ -273,16 +276,16 @@ class ISetMatricColabTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetMatricColab -> Unknown Error"
+                "ISetMatricColab -> IMovEquipProprioRepository.setSend",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                Exception().toString()
+                Exception().toString(),
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -295,7 +298,7 @@ class ISetMatricColabTest {
                 id = 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val usecase = ISetMatricColab(
             movEquipProprioRepository,
@@ -309,12 +312,8 @@ class ISetMatricColabTest {
             id = 0
         )
         assertEquals(
-            result.isSuccess,
-            true
-        )
-        assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.isSuccess
         )
     }
 
@@ -327,12 +326,12 @@ class ISetMatricColabTest {
                 id = 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         whenever(
             movEquipProprioRepository.setSend(1)
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val result = usecase(
             matricColab = "19759",
@@ -341,12 +340,8 @@ class ISetMatricColabTest {
             id = 0
         )
         assertEquals(
-            result.isSuccess,
-            true
-        )
-        assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.isSuccess
         )
     }
 

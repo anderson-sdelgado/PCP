@@ -1,11 +1,13 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioPassagRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
 import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeOcupante
+import br.com.usinasantafe.pcp.utils.EmptyResult
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface SetMatricColab {
@@ -14,7 +16,7 @@ interface SetMatricColab {
         flowApp: FlowApp,
         typeOcupante: TypeOcupante,
         id: Int
-    ): Result<Boolean>
+    ): EmptyResult
 }
 
 class ISetMatricColab @Inject constructor(
@@ -28,63 +30,31 @@ class ISetMatricColab @Inject constructor(
         flowApp: FlowApp,
         typeOcupante: TypeOcupante,
         id: Int
-    ): Result<Boolean> {
-        try {
+    ): EmptyResult =
+        call(getClassAndMethod()) {
             when (typeOcupante) {
                 TypeOcupante.MOTORISTA -> {
-                    val resultSet = movEquipProprioRepository.setMatricColab(
+                    movEquipProprioRepository.setMatricColab(
                         matricColab = matricColab.toInt(),
                         flowApp = flowApp,
                         id = id
-                    )
-                    if (resultSet.isFailure) {
-                        val e = resultSet.exceptionOrNull()!!
-                        return resultFailure(
-                            context = "ISetMatricColab",
-                            message = e.message,
-                            cause = e.cause
-                        )
-                    }
+                    ).getOrThrow()
                 }
 
                 TypeOcupante.PASSAGEIRO -> {
-                    val resultAdd = movEquipProprioPassagRepository.add(
+                    movEquipProprioPassagRepository.add(
                         matricColab = matricColab.toInt(),
                         flowApp = flowApp,
                         id = id
-                    )
-                    if (resultAdd.isFailure) {
-                        val e = resultAdd.exceptionOrNull()!!
-                        return resultFailure(
-                            context = "ISetMatricColab",
-                            message = e.message,
-                            cause = e.cause
-                        )
-                    }
+                    ).getOrThrow()
                     if (flowApp == FlowApp.CHANGE) {
-                        val resultSend = movEquipProprioRepository.setSend(id)
-                        if (resultSend.isFailure) {
-                            val e = resultSend.exceptionOrNull()!!
-                            return resultFailure(
-                                context = "ISetMatricColab",
-                                message = e.message,
-                                cause = e.cause
-                            )
-                        }
+                        movEquipProprioRepository.setSend(id).getOrThrow()
                     }
                 }
             }
             if (flowApp == FlowApp.CHANGE) {
                 startProcessSendData()
             }
-            return Result.success(true)
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "ISetMatricColab",
-                message = "-",
-                cause = e
-            )
         }
-    }
 
 }

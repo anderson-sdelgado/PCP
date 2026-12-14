@@ -1,6 +1,7 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia
 
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipResidenciaRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -20,18 +21,24 @@ class IStartInputMovEquipResidenciaTest {
             whenever(
                 movEquipResidenciaRepository.start()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipResidenciaRepository.start",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IStartInputMovEquipResidencia -> Unknown Error"
+                "IStartInputMovEquipResidencia -> IMovEquipResidenciaRepository.start",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -41,16 +48,12 @@ class IStartInputMovEquipResidenciaTest {
             whenever(
                 movEquipResidenciaRepository.start()
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 

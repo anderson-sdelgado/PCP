@@ -1,8 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.residencia.veiculo
+package br.com.usinasantafe.pcp.presenter.view.veiculoResidencia.veiculo
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure // Já presente
+import br.com.usinasantafe.pcp.utils.resultFailure // Já presente
 import br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia.GetVeiculoResidencia
 import br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia.SetVeiculoResidencia
 import br.com.usinasantafe.pcp.presenter.Args
@@ -24,7 +24,7 @@ class VeiculoResidenciaViewModelTest {
 
     // PADRONIZADO: Mocks declarados como propriedades da classe
     private val getVeiculoResidencia = mock<GetVeiculoResidencia>()
-    private val setVeiculoResidencia = mock<SetVeiculoResidencia>()
+    private val setResidencia = mock<SetVeiculoResidencia>()
 
     // PADRONIZADO: Helper function usa os mocks da classe
     private fun createViewModel(
@@ -32,7 +32,7 @@ class VeiculoResidenciaViewModelTest {
     ) = VeiculoResidenciaViewModel(
         savedStateHandle,
         getVeiculoResidencia, // Usa o mock da classe
-        setVeiculoResidencia  // Usa o mock da classe
+        setResidencia  // Usa o mock da classe
     )
 
     @Test
@@ -46,20 +46,20 @@ class VeiculoResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.setVeiculo()
+        viewModel.set()
         val state = viewModel.uiState.value
         // FORMATADO: assertEquals em multi-linhas
         // PADRONIZADO: Verificações de falha (adaptado para validação interna)
-        assertEquals( // Padronizado
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagDialog
         )
     }
 
     @Test
-    fun `Check return failure if have error in setVeiculo`() = runTest {
+    fun `Check return failure if have error in set`() = runTest {
         whenever(
-            setVeiculoResidencia(
+            setResidencia(
                 veiculo = "GOL",
                 flowApp = FlowApp.ADD,
                 id = 0
@@ -81,31 +81,31 @@ class VeiculoResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.onVeiculoChanged("GOL")
-        viewModel.setVeiculo()
+        viewModel.onChanged("GOL")
+        viewModel.set()
         val state = viewModel.uiState.value
         // FORMATADO: assertEquals em multi-linhas
         // PADRONIZADO: Verificações completas de falha
-        assertEquals( // Padronizado
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagDialog
         )
-        assertEquals( // Padronizado
-            state.failure,
-            "VeiculoResidenciaViewModel.setVeiculo -> SetVeiculoResidencia -> java.lang.Exception"
+        assertEquals( "VeiculoResidenciaViewModel.set -> SetVeiculoResidencia -> java.lang.Exception",
+            // Padronizado
+            state.status.failure
         )
     }
 
     @Test
-    fun `Check access true if setVeiculo execute successfully`() = runTest { // Nome ajustado para clareza
+    fun `Check access true if set execute successfully`() = runTest { // Nome ajustado para clareza
         whenever(
-            setVeiculoResidencia(
+            setResidencia(
                 veiculo = "GOL",
                 flowApp = FlowApp.ADD,
                 id = 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         // PADRONIZADO: Chamada simplificada para createViewModel
         val viewModel = createViewModel(
@@ -116,18 +116,18 @@ class VeiculoResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.onVeiculoChanged("GOL")
-        viewModel.setVeiculo()
+        viewModel.onChanged("GOL")
+        viewModel.set()
         val state = viewModel.uiState.value
         // FORMATADO: assertEquals em multi-linhas
         // PADRONIZADO: Verificações completas de sucesso
-        assertEquals( // Padronizado
-            state.flagAccess,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagAccess
         )
-        assertEquals( // Padronizado
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // Padronizado
+            state.status.flagDialog
         )
         
     }
@@ -155,17 +155,17 @@ class VeiculoResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.recoverVeiculo()
+        viewModel.recover()
         val state = viewModel.uiState.value
         // FORMATADO: assertEquals em multi-linhas
         // PADRONIZADO: Verificações completas de falha
-        assertEquals( // Padronizado
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagDialog
         )
-        assertEquals( // Padronizado
-            state.failure,
-            "VeiculoResidenciaViewModel.recoverVeiculo -> GetVeiculoResidencia -> java.lang.Exception"
+        assertEquals( "VeiculoResidenciaViewModel.recoverVeiculo -> GetVeiculoResidencia -> java.lang.Exception",
+            // Padronizado
+            state.status.failure
         )
     }
 
@@ -187,17 +187,17 @@ class VeiculoResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.recoverVeiculo()
+        viewModel.recover()
         val state = viewModel.uiState.value
         // FORMATADO: assertEquals em multi-linhas
         // PADRONIZADO: Verificações completas de sucesso (adaptado para recuperação de dados)
-        assertEquals( // Padronizado
-            state.veiculo,
-            "GOL"
+        assertEquals( "GOL",
+            // Padronizado
+            state.text
         )
-        assertEquals( // Padronizado
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // Padronizado
+            state.status.flagDialog
         )
         
     }

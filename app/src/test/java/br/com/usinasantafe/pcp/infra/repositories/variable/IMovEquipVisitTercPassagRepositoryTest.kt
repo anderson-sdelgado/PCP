@@ -38,12 +38,12 @@ class IMovEquipVisitTercPassagRepositoryTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipVisitTercPassagRepository.add -> Unknown Error"
+                "IMovEquipVisitTercPassagRepository.add",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -63,12 +63,12 @@ class IMovEquipVisitTercPassagRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipVisitTercPassagRepository.add -> Unknown Error"
+                "IMovEquipVisitTercPassagRepository.add",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -78,7 +78,7 @@ class IMovEquipVisitTercPassagRepositoryTest {
             whenever(
                 movEquipVisitTercPassagSharedPreferencesDatasource.add(10)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.add(
                 idVisitTerc = 10,
@@ -86,12 +86,12 @@ class IMovEquipVisitTercPassagRepositoryTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -101,7 +101,7 @@ class IMovEquipVisitTercPassagRepositoryTest {
             whenever(
                 movEquipVisitTercPassagRoomDatasource.add(10, 1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.add(
                 idVisitTerc = 10,
@@ -109,12 +109,12 @@ class IMovEquipVisitTercPassagRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -130,12 +130,12 @@ class IMovEquipVisitTercPassagRepositoryTest {
             )
             val result = repository.clean()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipVisitTercPassagRepository.clean -> Unknown Error"
+                "IMovEquipVisitTercPassagRepository.clean",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -145,16 +145,16 @@ class IMovEquipVisitTercPassagRepositoryTest {
             whenever(
                 movEquipVisitTercPassagSharedPreferencesDatasource.clean()
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.clean()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -174,12 +174,12 @@ class IMovEquipVisitTercPassagRepositoryTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipVisitTercPassagRepository.delete -> Unknown Error"
+                "IMovEquipVisitTercPassagRepository.delete",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -199,12 +199,12 @@ class IMovEquipVisitTercPassagRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipVisitTercPassagRepository.delete -> Unknown Error"
+                "IMovEquipVisitTercPassagRepository.delete",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -214,7 +214,7 @@ class IMovEquipVisitTercPassagRepositoryTest {
             whenever(
                 movEquipVisitTercPassagSharedPreferencesDatasource.delete(10)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.delete(
                 idVisitTerc = 10,
@@ -222,12 +222,12 @@ class IMovEquipVisitTercPassagRepositoryTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -237,7 +237,7 @@ class IMovEquipVisitTercPassagRepositoryTest {
             whenever(
                 movEquipVisitTercPassagRoomDatasource.delete(10, 1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.delete(
                 idVisitTerc = 10,
@@ -245,12 +245,12 @@ class IMovEquipVisitTercPassagRepositoryTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -269,12 +269,12 @@ class IMovEquipVisitTercPassagRepositoryTest {
                 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipVisitTercPassagRepository.list -> Unknown Error"
+                "IMovEquipVisitTercPassagRepository.list",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -293,12 +293,12 @@ class IMovEquipVisitTercPassagRepositoryTest {
                 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipVisitTercPassagRepository.list -> Unknown Error"
+                "IMovEquipVisitTercPassagRepository.list",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -317,16 +317,16 @@ class IMovEquipVisitTercPassagRepositoryTest {
                 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!.size,
-                1
+                1,
+                result.getOrNull()!!.size
             )
             assertEquals(
-                result.getOrNull()!![0].idVisitTerc,
-                10
+                10,
+                result.getOrNull()!![0].idVisitTerc
             )
         }
 
@@ -351,16 +351,16 @@ class IMovEquipVisitTercPassagRepositoryTest {
                 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!.size,
-                1
+                1,
+                result.getOrNull()!!.size
             )
             assertEquals(
-                result.getOrNull()!![0].idVisitTerc,
-                10
+                10,
+                result.getOrNull()!![0].idVisitTerc
             )
         }
 
@@ -375,12 +375,12 @@ class IMovEquipVisitTercPassagRepositoryTest {
         )
         val result = repository.save(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IMovEquipVisitTercPassagRepository.save -> Unknown Error"
+            "IMovEquipVisitTercPassagRepository.save",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -408,12 +408,12 @@ class IMovEquipVisitTercPassagRepositoryTest {
             )
             val result = repository.save(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipVisitTercPassagRepository.save -> Unknown Error"
+                "IMovEquipVisitTercPassagRepository.save",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -435,16 +435,16 @@ class IMovEquipVisitTercPassagRepositoryTest {
             whenever(
                 movEquipVisitTercPassagRoomDatasource.addAll(modelList)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.save(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 
@@ -460,12 +460,12 @@ class IMovEquipVisitTercPassagRepositoryTest {
             )
             val result = repository.delete(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IMovEquipVisitTercPassagRepository.delete -> Unknown Error"
+                "IMovEquipVisitTercPassagRepository.delete",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -475,16 +475,16 @@ class IMovEquipVisitTercPassagRepositoryTest {
             whenever(
                 movEquipVisitTercPassagRoomDatasource.delete(1)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.delete(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 }

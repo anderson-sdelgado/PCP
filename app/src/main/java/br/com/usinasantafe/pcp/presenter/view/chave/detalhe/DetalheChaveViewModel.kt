@@ -51,7 +51,7 @@ class DetalheChaveViewModel @Inject constructor(
         _uiState.update(block)
     }
 
-    init { updateState { copy(id = id) } }
+    init { updateState { copy(id = this@DetalheChaveViewModel.id) } }
 
     fun onCloseDialog() = updateState { copy(status = status.copy(flagDialog = false, flagFailure = false)) }
 

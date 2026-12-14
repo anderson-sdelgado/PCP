@@ -1,8 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.initial.menuapont
+package br.com.usinasantafe.pcp.presenter.view.initial.menuapont
 
 import br.com.usinasantafe.pcp.MainCoroutineRule
 import br.com.usinasantafe.pcp.domain.entities.stable.Fluxo
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.common.GetHeader
 import br.com.usinasantafe.pcp.domain.usecases.common.CloseAllMov
 import br.com.usinasantafe.pcp.domain.usecases.common.GetStatusSend
@@ -45,14 +45,14 @@ class MenuApontViewModelTest {
                 Exception()
             )
         )
-        viewModel.returnHeader()
+        viewModel.recover()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "MenuApontViewModel.returnHeader -> GetHeader -> java.lang.Exception"
+            "MenuApontViewModel.returnHeader -> GetHeader -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -67,14 +67,14 @@ class MenuApontViewModelTest {
                 Exception()
             )
         )
-        viewModel.closeAllMovOpen()
+        viewModel.onCloseAllMovOpen()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "MenuApontViewModel.closeAllMovOpen -> CloseAllMovOpen -> java.lang.Exception"
+            "MenuApontViewModel.closeAllMovOpen -> CloseAllMovOpen -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -83,16 +83,16 @@ class MenuApontViewModelTest {
         whenever(
             closeAllMov()
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
-        viewModel.closeAllMovOpen()
+        viewModel.onCloseAllMovOpen()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            false
+            false,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.flagReturn,
-            true
+            true,
+            viewModel.uiState.value.flagReturn
         )
     }
 
@@ -110,12 +110,12 @@ class MenuApontViewModelTest {
             )
             viewModel.flowList()
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                true
+                true,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.failure,
-                "MenuApontViewModel.flowList -> GetFlowList -> java.lang.Exception"
+                "MenuApontViewModel.flowList -> GetFlowList -> java.lang.Exception",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -137,13 +137,13 @@ class MenuApontViewModelTest {
             viewModel.flowList()
             val list = viewModel.uiState.value.flows
             assertEquals(
-                list.size,
-                1
+                1,
+                list.size
             )
             val entity = list[0]
             assertEquals(
-                entity.descrFluxo,
-                "MOV. EQUIP. PRÓPRIO"
+                "MOV. EQUIP. PRÓPRIO",
+                entity.descrFluxo
             )
         }
 

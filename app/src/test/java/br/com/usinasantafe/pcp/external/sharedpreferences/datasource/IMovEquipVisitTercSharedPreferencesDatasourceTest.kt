@@ -34,12 +34,12 @@ class IMovEquipVisitTercSharedPreferencesDatasourceTest {
         )
         val result = iMovEquipVisitTercSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipVisitTerc,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipVisitTerc
         )
     }
 
@@ -51,16 +51,16 @@ class IMovEquipVisitTercSharedPreferencesDatasourceTest {
         iMovEquipVisitTercSharedPreferencesDatasource.setDestino("DESTINO")
         val result = iMovEquipVisitTercSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipVisitTerc,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipVisitTerc
         )
         assertEquals(
-            result.getOrNull()!!.destinoMovEquipVisitTerc,
-            "DESTINO"
+            "DESTINO",
+            result.getOrNull()!!.destinoMovEquipVisitTerc
         )
     }
 
@@ -72,16 +72,16 @@ class IMovEquipVisitTercSharedPreferencesDatasourceTest {
         iMovEquipVisitTercSharedPreferencesDatasource.setIdVisitTerc(10)
         val result = iMovEquipVisitTercSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipVisitTerc,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipVisitTerc
         )
         assertEquals(
-            result.getOrNull()!!.idVisitTercMovEquipVisitTerc,
-            10
+            10,
+            result.getOrNull()!!.idVisitTercMovEquipVisitTerc
         )
     }
 
@@ -93,16 +93,16 @@ class IMovEquipVisitTercSharedPreferencesDatasourceTest {
         iMovEquipVisitTercSharedPreferencesDatasource.setObserv(null)
         val result = iMovEquipVisitTercSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipVisitTerc,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipVisitTerc
         )
         assertEquals(
-            result.getOrNull()!!.observMovEquipVisitTerc,
-            null
+            null,
+            result.getOrNull()!!.observMovEquipVisitTerc
         )
     }
 
@@ -114,16 +114,16 @@ class IMovEquipVisitTercSharedPreferencesDatasourceTest {
         iMovEquipVisitTercSharedPreferencesDatasource.setObserv("OBSERV")
         val result = iMovEquipVisitTercSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipVisitTerc,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipVisitTerc
         )
         assertEquals(
-            result.getOrNull()!!.observMovEquipVisitTerc,
-            "OBSERV"
+            "OBSERV",
+            result.getOrNull()!!.observMovEquipVisitTerc
         )
     }
 
@@ -135,16 +135,16 @@ class IMovEquipVisitTercSharedPreferencesDatasourceTest {
         iMovEquipVisitTercSharedPreferencesDatasource.setPlaca("PLACA")
         val result = iMovEquipVisitTercSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipVisitTerc,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipVisitTerc
         )
         assertEquals(
-            result.getOrNull()!!.placaMovEquipVisitTerc,
-            "PLACA"
+            "PLACA",
+            result.getOrNull()!!.placaMovEquipVisitTerc
         )
     }
 
@@ -156,20 +156,20 @@ class IMovEquipVisitTercSharedPreferencesDatasourceTest {
         iMovEquipVisitTercSharedPreferencesDatasource.setTipoVisitTerc(TypeVisitTerc.TERCEIRO)
         val result = iMovEquipVisitTercSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipVisitTerc,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipVisitTerc
         )
         assertEquals(
-            result.getOrNull()!!.tipoVisitTercMovEquipVisitTerc,
-            TypeVisitTerc.TERCEIRO
+            TypeVisitTerc.TERCEIRO,
+            result.getOrNull()!!.tipoVisitTercMovEquipVisitTerc
         )
         assertEquals(
-            result.getOrNull()!!.observMovEquipVisitTerc,
-            null
+            null,
+            result.getOrNull()!!.observMovEquipVisitTerc
         )
     }
 
@@ -181,20 +181,20 @@ class IMovEquipVisitTercSharedPreferencesDatasourceTest {
         iMovEquipVisitTercSharedPreferencesDatasource.setVeiculo("VEICULO")
         val result = iMovEquipVisitTercSharedPreferencesDatasource.get()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.tipoMovEquipVisitTerc,
-            TypeMovEquip.INPUT
+            TypeMovEquip.INPUT,
+            result.getOrNull()!!.tipoMovEquipVisitTerc
         )
         assertEquals(
-            result.getOrNull()!!.veiculoMovEquipVisitTerc,
-            "VEICULO"
+            "VEICULO",
+            result.getOrNull()!!.veiculoMovEquipVisitTerc
         )
         assertEquals(
-            result.getOrNull()!!.placaMovEquipVisitTerc,
-            null
+            null,
+            result.getOrNull()!!.placaMovEquipVisitTerc
         )
     }
 }

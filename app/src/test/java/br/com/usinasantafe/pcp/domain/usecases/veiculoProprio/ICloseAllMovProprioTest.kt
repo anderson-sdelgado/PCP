@@ -2,6 +2,7 @@ package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
 
 import br.com.usinasantafe.pcp.domain.entities.variable.MovEquipProprio
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -21,18 +22,24 @@ class ICloseAllMovProprioTest {
         whenever(
             movEquipProprioRepository.listOpen()
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipProprioRepository.listOpen",
+                "-",
                 Exception()
             )
         )
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICloseAllMovProprio -> Unknown Error"
+            "ICloseAllMovProprio -> IMovEquipProprioRepository.listOpen",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -55,18 +62,24 @@ class ICloseAllMovProprioTest {
                 1
             )
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipProprioRepository.setClose",
+                "-",
                 Exception()
             )
         )
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICloseAllMovProprio -> Unknown Error"
+            "ICloseAllMovProprio -> IMovEquipProprioRepository.setClose",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -89,16 +102,12 @@ class ICloseAllMovProprioTest {
                 1
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val result = usecase()
         assertEquals(
-            result.isSuccess,
-            true
-        )
-        assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.isSuccess
         )
     }
 }

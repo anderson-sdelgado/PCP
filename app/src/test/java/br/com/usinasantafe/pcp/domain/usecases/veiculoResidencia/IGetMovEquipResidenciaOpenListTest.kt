@@ -6,6 +6,7 @@ import br.com.usinasantafe.pcp.lib.StatusData
 import br.com.usinasantafe.pcp.lib.StatusForeigner
 import br.com.usinasantafe.pcp.lib.StatusSend
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -26,18 +27,24 @@ class IGetMovEquipResidenciaOpenListTest {
             whenever(
                 movEquipResidenciaRepository.listOpen()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipResidenciaRepository.listOpen",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetMovEquipResidenciaOpenList -> Unknown Error"
+                "IGetMovEquipResidenciaOpenList -> IMovEquipResidenciaRepository.listOpen",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -66,37 +73,37 @@ class IGetMovEquipResidenciaOpenListTest {
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val modelList = result.getOrNull()!!
             assertEquals(
-                modelList.size,
-                1
+                1,
+                modelList.size
             )
             assertEquals(
-                modelList[0].id,
-                1
+                1,
+                modelList[0].id
             )
             assertEquals(
-                modelList[0].dthr,
-                "09/08/2024 11:21"
+                "09/08/2024 11:21",
+                modelList[0].dthr
             )
             assertEquals(
-                modelList[0].veiculo,
-                "VEICULO TESTE"
+                "VEICULO TESTE",
+                modelList[0].veiculo
             )
             assertEquals(
-                modelList[0].placa,
-                "PLACA TESTE"
+                "PLACA TESTE",
+                modelList[0].placa
             )
             assertEquals(
-                modelList[0].motorista,
-                "MOTORISTA TESTE"
+                "MOTORISTA TESTE",
+                modelList[0].motorista
             )
             assertEquals(
-                modelList[0].tipoMov,
-                "ENTRADA"
+                "ENTRADA",
+                modelList[0].tipoMov
             )
         }
 }

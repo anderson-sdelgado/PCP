@@ -1,12 +1,11 @@
-package br.com.usinasantafe.pcp.presenter.visitterc.movlist
+package br.com.usinasantafe.pcp.presenter.view.veiculoVisitTerc.movlist
 
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.common.GetHeader
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.GetMovEquipVisitTercInsideList
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.StartInputMovEquipVisitTerc
 import br.com.usinasantafe.pcp.presenter.model.HeaderModel
-import br.com.usinasantafe.pcp.presenter.visitterc.model.MovEquipVisitTercModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
@@ -16,6 +15,7 @@ import org.junit.Test
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 
+import br.com.usinasantafe.pcp.presenter.model.*
 @ExperimentalCoroutinesApi
 class MovEquipVisitTercListViewModelTest {
 
@@ -52,35 +52,35 @@ class MovEquipVisitTercListViewModelTest {
         val viewModel = getViewModel()
 
         // Act
-        viewModel.returnHeader()
+        viewModel.recover()
         val state = viewModel.uiState.value
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
-        assertEquals( // actual, expected (boolean)
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // actual, expected (boolean)
+            state.status.flagDialog
         )
         assertEquals( // expected, actual (string multi-linha) - Formato da mensagem padronizado
             "MovEquipVisitTercListViewModel.returnHeader -> GetHeader -> java.lang.Exception",
-            state.failure
+            state.status.failure
         )
         // PADRONIZADO: Verificar outros estados relevantes
-        assertEquals( // actual, expected (string) - Estado inicial/erro
-            state.descrVigia,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial/erro
+            state.descrVigia
         )
-        assertEquals( // actual, expected (string) - Estado inicial/erro
-            state.descrLocal,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial/erro
+            state.descrLocal
         )
-        assertEquals( // actual, expected (list) - Estado inicial/erro
-            state.movEquipVisitTercModelList,
-            emptyList<MovEquipVisitTercModel>()
+        assertEquals( emptyList<MovEquipVisitTercModel>(),
+            // actual, expected (list) - Estado inicial/erro
+            state.list
         )
-        assertEquals( // actual, expected (boolean) - Estado inicial/erro
-            state.flagAccess,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Estado inicial/erro
+            state.status.flagAccess
         )
     }
 
@@ -101,7 +101,7 @@ class MovEquipVisitTercListViewModelTest {
         val viewModel = getViewModel()
 
         // Act
-        viewModel.returnHeader()
+        viewModel.recover()
         val state = viewModel.uiState.value
 
         // Assert
@@ -114,19 +114,19 @@ class MovEquipVisitTercListViewModelTest {
             expectedHeader.descrLocal,
             state.descrLocal
         )
-        assertEquals( // actual, expected (boolean) - Verificação de ausência de erro
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Verificação de ausência de erro
+            state.status.flagDialog
         )
         
         // PADRONIZADO: Verificar outros estados relevantes
-        assertEquals( // actual, expected (list) - Estado inicial
-            state.movEquipVisitTercModelList,
-            emptyList<MovEquipVisitTercModel>()
+        assertEquals( emptyList<MovEquipVisitTercModel>(),
+            // actual, expected (list) - Estado inicial
+            state.list
         )
-        assertEquals( // actual, expected (boolean) - Estado inicial
-            state.flagAccess,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Estado inicial
+            state.status.flagAccess
         )
     }
 
@@ -147,35 +147,35 @@ class MovEquipVisitTercListViewModelTest {
         val viewModel = getViewModel()
 
         // Act
-        viewModel.recoverMovEquipList()
+        viewModel.list()
         val state = viewModel.uiState.value
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
-        assertEquals( // actual, expected (boolean)
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // actual, expected (boolean)
+            state.status.flagDialog
         )
         assertEquals( // expected, actual (string multi-linha) - Formato da mensagem padronizado
             "MovEquipVisitTercListViewModel.recoverMovEquipList -> GetMovEquipVisitTercInsideList -> java.lang.Exception",
-            state.failure
+            state.status.failure
         )
         // PADRONIZADO: Verificar outros estados relevantes
-        assertEquals( // actual, expected (string) - Estado inicial/erro
-            state.descrVigia,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial/erro
+            state.descrVigia
         )
-        assertEquals( // actual, expected (string) - Estado inicial/erro
-            state.descrLocal,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial/erro
+            state.descrLocal
         )
-        assertEquals( // actual, expected (list) - Estado inicial/erro
-            state.movEquipVisitTercModelList,
-            emptyList<MovEquipVisitTercModel>()
+        assertEquals( emptyList<MovEquipVisitTercModel>(),
+            // actual, expected (list) - Estado inicial/erro
+            state.list
         )
-        assertEquals( // actual, expected (boolean) - Estado inicial/erro
-            state.flagAccess,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Estado inicial/erro
+            state.status.flagAccess
         )
     }
 
@@ -202,32 +202,32 @@ class MovEquipVisitTercListViewModelTest {
         val viewModel = getViewModel()
 
         // Act
-        viewModel.recoverMovEquipList()
+        viewModel.list()
         val state = viewModel.uiState.value
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
         assertEquals( // expected, actual (list) - Comparar a lista inteira
             expectedList,
-            state.movEquipVisitTercModelList
+            state.list
         )
-        assertEquals( // actual, expected (boolean) - Verificação de ausência de erro
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Verificação de ausência de erro
+            state.status.flagDialog
         )
         
         // PADRONIZADO: Verificar outros estados relevantes
-        assertEquals( // actual, expected (string) - Estado inicial
-            state.descrVigia,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial
+            state.descrVigia
         )
-        assertEquals( // actual, expected (string) - Estado inicial
-            state.descrLocal,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial
+            state.descrLocal
         )
-        assertEquals( // actual, expected (boolean) - Estado inicial
-            state.flagAccess,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Estado inicial
+            state.status.flagAccess
         )
     }
 
@@ -248,35 +248,35 @@ class MovEquipVisitTercListViewModelTest {
         val viewModel = getViewModel()
 
         // Act
-        viewModel.startMov()
+        viewModel.onStartMov()
         val state = viewModel.uiState.value
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
-        assertEquals( // actual, expected (boolean)
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // actual, expected (boolean)
+            state.status.flagDialog
         )
         assertEquals( // expected, actual (string multi-linha) - Formato da mensagem padronizado
             "MovEquipVisitTercListViewModel.startMov -> StartInputMovEquipVisitTerc -> java.lang.Exception",
-            state.failure
+            state.status.failure
         )
         // PADRONIZADO: Verificar outros estados relevantes
-        assertEquals( // actual, expected (string) - Estado inicial/erro
-            state.descrVigia,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial/erro
+            state.descrVigia
         )
-        assertEquals( // actual, expected (string) - Estado inicial/erro
-            state.descrLocal,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial/erro
+            state.descrLocal
         )
-        assertEquals( // actual, expected (list) - Estado inicial/erro
-            state.movEquipVisitTercModelList,
-            emptyList<MovEquipVisitTercModel>()
+        assertEquals( emptyList<MovEquipVisitTercModel>(),
+            // actual, expected (list) - Estado inicial/erro
+            state.list
         )
-        assertEquals( // actual, expected (boolean) - Estado inicial/erro
-            state.flagAccess,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Estado inicial/erro
+            state.status.flagAccess
         )
     }
 
@@ -287,38 +287,38 @@ class MovEquipVisitTercListViewModelTest {
         whenever(
             startInputMovEquipVisitTerc()
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         // PADRONIZADO: Usando getViewModel
         val viewModel = getViewModel()
 
         // Act
-        viewModel.startMov()
+        viewModel.onStartMov()
         val state = viewModel.uiState.value
 
         // Assert
         // PADRONIZADO: Asserts individuais multi-linha com comentários
-        assertEquals( // actual, expected (boolean)
-            state.flagAccess,
-            true // Acesso/sucesso ocorreu
+        assertEquals( true, // Acesso/sucesso ocorreu
+            // actual, expected (boolean)
+            state.status.flagAccess
         )
-        assertEquals( // actual, expected (boolean) - Verificação de ausência de erro
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // actual, expected (boolean) - Verificação de ausência de erro
+            state.status.flagDialog
         )
         
         // PADRONIZADO: Verificar outros estados relevantes
-        assertEquals( // actual, expected (string) - Estado inicial
-            state.descrVigia,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial
+            state.descrVigia
         )
-        assertEquals( // actual, expected (string) - Estado inicial
-            state.descrLocal,
-            ""
+        assertEquals( "",
+            // actual, expected (string) - Estado inicial
+            state.descrLocal
         )
-        assertEquals( // actual, expected (list) - Estado inicial
-            state.movEquipVisitTercModelList,
-            emptyList<MovEquipVisitTercModel>()
+        assertEquals( emptyList<MovEquipVisitTercModel>(),
+            // actual, expected (list) - Estado inicial
+            state.list
         )
     }
 }

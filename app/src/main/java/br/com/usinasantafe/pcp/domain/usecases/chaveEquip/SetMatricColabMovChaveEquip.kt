@@ -1,9 +1,11 @@
 package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveEquipRepository
 import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
 import br.com.usinasantafe.pcp.lib.FlowApp
+import br.com.usinasantafe.pcp.utils.EmptyResult
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface SetMatricColabMovChaveEquip {
@@ -11,7 +13,7 @@ interface SetMatricColabMovChaveEquip {
         matricColab: String,
         flowApp: FlowApp,
         id: Int
-    ): Result<Boolean>
+    ): EmptyResult
 }
 
 class ISetMatricColabMovChaveEquip @Inject constructor(
@@ -23,31 +25,10 @@ class ISetMatricColabMovChaveEquip @Inject constructor(
         matricColab: String,
         flowApp: FlowApp,
         id: Int
-    ): Result<Boolean> {
-        try {
-            val resultSet = movChaveEquipRepository.setMatricColab(
-                matricColab = matricColab.toInt(),
-                flowApp = flowApp,
-                id = id
-            )
-            if (resultSet.isFailure) {
-                val e = resultSet.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ISetMatricColabMovChaveEquip",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            if(flowApp == FlowApp.CHANGE)
-                startProcessSendData()
-            return Result.success(true)
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "ISetMatricColabMovChaveEquip",
-                message = "-",
-                cause = e
-            )
+    ): EmptyResult =
+        call(getClassAndMethod()) {
+            movChaveEquipRepository.setMatricColab(matricColab.toInt(), flowApp, id).getOrThrow()
+            if(flowApp == FlowApp.CHANGE) startProcessSendData()
         }
-    }
 
 }

@@ -1,7 +1,11 @@
-package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
+﻿package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovChaveEquipDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveEquipRoomModel
 import br.com.usinasantafe.pcp.lib.StatusData
 import br.com.usinasantafe.pcp.lib.StatusForeigner
@@ -11,42 +15,40 @@ import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import kotlin.test.assertEquals
 
-class ICloseMovChaveEquipTest : KoinTest {
+@HiltAndroidTest
+class ICloseMovChaveEquipTest {
 
-    private val usecase: CloseMovChaveEquip by inject()
-    private val movChaveEquipDao: MovChaveEquipDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: CloseMovChaveEquip
+    @Inject
+    lateinit var movChaveEquipDao: MovChaveEquipDao
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data() =
         runTest {
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ICloseMovChaveEquip -> IMovChaveEquipRepository.setClose -> IMovChaveEquipRoomDatasource.setClose"
+                "ICloseMovChaveEquip -> IMovChaveEquipRepository.setClose -> IMovChaveEquipRoomDatasource.setClose",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException: Attempt to invoke virtual method 'void br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveEquipRoomModel.setStatusMovChaveEquip(br.com.usinasantafe.pcp.utils.StatusData)' on a null object reference"
+                "java.lang.NullPointerException: Attempt to invoke virtual method 'void br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveEquipRoomModel.setStatusMovChaveEquip(br.com.usinasantafe.pcp.utils.StatusData)' on a null object reference",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -72,24 +74,27 @@ class ICloseMovChaveEquipTest : KoinTest {
             val roomModelBefore1 =
                 movChaveEquipDao.getById(1)
             assertEquals(
-                roomModelBefore1.statusMovChaveEquip,
-                StatusData.OPEN
+                StatusData.OPEN,
+                roomModelBefore1.statusMovChaveEquip
             )
             val result = usecase(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()
             )
             val roomModelAfter1 =
                 movChaveEquipDao.getById(1)
             assertEquals(
-                roomModelAfter1.statusMovChaveEquip,
-                StatusData.CLOSE
+                StatusData.CLOSE,
+                roomModelAfter1.statusMovChaveEquip
             )
         }
 
 }
+
+
+

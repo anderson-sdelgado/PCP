@@ -1,6 +1,5 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.stable.TerceiroRepository
 import br.com.usinasantafe.pcp.domain.repositories.stable.VisitanteRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercPassagRepository
@@ -8,6 +7,8 @@ import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRep
 import br.com.usinasantafe.pcp.presenter.model.PassagVisitTercModel
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface GetPassagVisitTercList {
@@ -27,57 +28,20 @@ class IGetPassagVisitTercList @Inject constructor(
     override suspend fun invoke(
         flowApp: FlowApp,
         id: Int
-    ): Result<List<PassagVisitTercModel>> {
-        try {
-            val resultList = movEquipVisitTercPassagRepository.list(flowApp, id)
-            if (resultList.isFailure) {
-                val e = resultList.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetPassagVisitTercList",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val passagList = resultList.getOrNull()!!
+    ): Result<List<PassagVisitTercModel>> =
+        call(getClassAndMethod()) {
+            val passagList = movEquipVisitTercPassagRepository.list(flowApp, id).getOrThrow()
             if (passagList.isEmpty())
-                return Result.success(emptyList())
-            val resultTypeVisitTerc = movEquipVisitTercRepository.getTypeVisitTercByFlowAndId(
+                return@call emptyList()
+            val typeVisitTerc = movEquipVisitTercRepository.getTypeVisitTercByFlowAndId(
                 flowApp = flowApp,
                 id = id
-            )
-            if (resultTypeVisitTerc.isFailure) {
-                val e = resultTypeVisitTerc.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetPassagVisitTercList",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val typeVisitTerc = resultTypeVisitTerc.getOrNull()!!
-            val passagColabList = passagList.map {
+            ).getOrThrow()
+            passagList.map {
                 when (typeVisitTerc) {
                     TypeVisitTerc.VISITANTE -> {
-                        val resultCPF =
-                            visitanteRepository.getCpfById(it.idVisitTerc!!)
-                        if (resultCPF.isFailure) {
-                            val e = resultCPF.exceptionOrNull()!!
-                            return resultFailure(
-                                context = "IGetPassagVisitTercList",
-                                message = e.message,
-                                cause = e.cause
-                            )
-                        }
-                        val cpf = resultCPF.getOrNull()!!
-                        val resultNome = visitanteRepository.getNomeByCpf(cpf)
-                        if (resultNome.isFailure) {
-                            val e = resultNome.exceptionOrNull()!!
-                            return resultFailure(
-                                context = "IGetPassagVisitTercList",
-                                message = e.message,
-                                cause = e.cause
-                            )
-                        }
-                        val nome = resultNome.getOrNull()!!
+                        val cpf = visitanteRepository.getCpfById(it.idVisitTerc!!).getOrThrow()
+                        val nome = visitanteRepository.getNomeByCpf(cpf).getOrThrow()
                         PassagVisitTercModel(
                             id = it.idVisitTerc!!,
                             cpf = cpf,
@@ -86,27 +50,8 @@ class IGetPassagVisitTercList @Inject constructor(
                     }
 
                     TypeVisitTerc.TERCEIRO -> {
-                        val resultCPF =
-                            terceiroRepository.getCpfById(it.idVisitTerc!!)
-                        if (resultCPF.isFailure) {
-                            val e = resultCPF.exceptionOrNull()!!
-                            return resultFailure(
-                                context = "IGetPassagVisitTercList",
-                                message = e.message,
-                                cause = e.cause
-                            )
-                        }
-                        val cpf = resultCPF.getOrNull()!!
-                        val resultNome = terceiroRepository.getNomeByCpf(cpf)
-                        if (resultNome.isFailure) {
-                            val e = resultNome.exceptionOrNull()!!
-                            return resultFailure(
-                                context = "IGetPassagVisitTercList",
-                                message = e.message,
-                                cause = e.cause
-                            )
-                        }
-                        val nome = resultNome.getOrNull()!!
+                        val cpf = terceiroRepository.getCpfById(it.idVisitTerc!!).getOrThrow()
+                        val nome = terceiroRepository.getNomeByCpf(cpf).getOrThrow()
                         PassagVisitTercModel(
                             id = it.idVisitTerc!!,
                             cpf = cpf,
@@ -115,14 +60,6 @@ class IGetPassagVisitTercList @Inject constructor(
                     }
                 }
             }
-            return Result.success(passagColabList)
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "IGetPassagVisitTercList",
-                message = "-",
-                cause = e
-            )
         }
-    }
 
 }

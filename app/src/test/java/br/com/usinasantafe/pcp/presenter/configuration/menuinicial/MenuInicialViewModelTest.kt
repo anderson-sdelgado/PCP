@@ -1,7 +1,7 @@
-package br.com.usinasantafe.pcp.presenter.configuration.menuinicial
+package br.com.usinasantafe.pcp.presenter.view.configuration.menuinicial
 
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.common.GetStatusSend
 import br.com.usinasantafe.pcp.domain.usecases.config.CheckAccessMain
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -39,22 +39,22 @@ class MenuInicialViewModelTest {
                 Exception()
             )
         )
-        viewModel.checkAccess()
+        viewModel.onCheckAccess()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.flagFailure,
-            true
+            true,
+            viewModel.uiState.value.status.flagFailure
         )
         assertEquals(
-            viewModel.uiState.value.flagAccess,
-            false
+            false,
+            viewModel.uiState.value.status.flagAccess
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "MenuInicialViewModel.checkAccess -> CheckAccessMain -> java.lang.Exception"
+            "MenuInicialViewModel.checkAccess -> CheckAccessMain -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -65,18 +65,18 @@ class MenuInicialViewModelTest {
         ).thenReturn(
             Result.success(false)
         )
-        viewModel.checkAccess()
+        viewModel.onCheckAccess()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.flagFailure,
-            false
+            false,
+            viewModel.uiState.value.status.flagFailure
         )
         assertEquals(
-            viewModel.uiState.value.flagAccess,
-            false
+            false,
+            viewModel.uiState.value.status.flagAccess
         )
     }
 
@@ -87,18 +87,18 @@ class MenuInicialViewModelTest {
         ).thenReturn(
             Result.success(true)
         )
-        viewModel.checkAccess()
+        viewModel.onCheckAccess()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            false
+            false,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.flagFailure,
-            false
+            false,
+            viewModel.uiState.value.status.flagFailure
         )
         assertEquals(
-            viewModel.uiState.value.flagAccess,
-            true
+            true,
+            viewModel.uiState.value.status.flagAccess
         )
     }
 

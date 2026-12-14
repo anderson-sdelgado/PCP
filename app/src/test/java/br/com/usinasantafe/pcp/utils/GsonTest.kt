@@ -14,7 +14,7 @@ class GsonTest {
         val gson = Gson()
         val itemType = object : TypeToken<List<Colab>>() {}.type
         val colabList = gson.fromJson<List<Colab>>(returnDataServerColab, itemType)
-        assertEquals(colabList.size, 2447)
+        assertEquals(2447, colabList.size)
     }
 
 }

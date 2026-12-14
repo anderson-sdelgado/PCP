@@ -1,18 +1,20 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercPassagRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
 import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
+import br.com.usinasantafe.pcp.utils.EmptyResult
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface SaveMovEquipVisitTerc {
     suspend operator fun invoke(
         typeMov: TypeMovEquip,
         id: Int
-    ): Result<Boolean>
+    ): EmptyResult
 }
 
 class ISaveMovEquipVisitTerc @Inject constructor(
@@ -25,71 +27,21 @@ class ISaveMovEquipVisitTerc @Inject constructor(
     override suspend fun invoke(
         typeMov: TypeMovEquip,
         id: Int
-    ): Result<Boolean> {
-        try {
+    ): EmptyResult =
+        call(getClassAndMethod()) {
             if (typeMov == TypeMovEquip.OUTPUT) {
-                val resultClose = movEquipVisitTercRepository.setOutside(id)
-                if (resultClose.isFailure) {
-                    val e = resultClose.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "ISaveMovEquipVisitTerc",
-                        message = e.message,
-                                cause = e.cause
-                            )
-                }
+                movEquipVisitTercRepository.setOutside(id).getOrThrow()
             }
-            val resultConfig = configRepository.getConfig()
-            if (resultConfig.isFailure) {
-                val e = resultConfig.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ISaveMovEquipVisitTerc",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val config = resultConfig.getOrNull()!!
-            val resultSave = movEquipVisitTercRepository.save(
+            val config = configRepository.getConfig().getOrThrow()
+            val idSave = movEquipVisitTercRepository.save(
                 config.matricVigia!!,
                 config.idLocal!!
-            )
-            if (resultSave.isFailure) {
-                val e = resultSave.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ISaveMovEquipVisitTerc",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val idSave = resultSave.getOrNull()!!
-            val resultSavePassag = movEquipVisitTercPassagRepository.save(idSave)
-            if (resultSavePassag.isFailure) {
-                val e = resultSavePassag.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ISaveMovEquipVisitTerc",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
+            ).getOrThrow()
+            movEquipVisitTercPassagRepository.save(idSave).getOrThrow()
             if (typeMov == TypeMovEquip.OUTPUT) {
-                val resultClose = movEquipVisitTercRepository.setOutside(idSave)
-                if (resultClose.isFailure) {
-                    val e = resultClose.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "ISaveMovEquipVisitTerc",
-                        message = e.message,
-                                cause = e.cause
-                            )
-                }
+                movEquipVisitTercRepository.setOutside(idSave).getOrThrow()
             }
             startProcessSendData()
-            return Result.success(true)
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "ISaveMovEquipVisitTerc",
-                message = "-",
-                cause = e
-            )
         }
-    }
 
 }

@@ -1,11 +1,12 @@
 package br.com.usinasantafe.pcp.domain.usecases.initial
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveEquipRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipResidenciaRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface CheckMovOpen {
@@ -20,67 +21,14 @@ class ICheckMovOpen @Inject constructor(
     private val movChaveEquipRepository: MovChaveEquipRepository
 ): CheckMovOpen {
 
-    override suspend fun invoke(): Result<Boolean> {
-        try {
-
-            val resultCheckProprio = movEquipProprioRepository.hasOpen()
-            if (resultCheckProprio.isFailure) {
-                val e = resultCheckProprio.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ICheckMovOpen",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            if(resultCheckProprio.getOrNull()!!) return Result.success(true)
-            val resultCheckVisitTerc = movEquipVisitTercRepository.hasOpen()
-            if (resultCheckVisitTerc.isFailure) {
-                val e = resultCheckVisitTerc.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ICheckMovOpen",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            if(resultCheckVisitTerc.getOrNull()!!) return Result.success(true)
-            val resultCheckResidencia = movEquipResidenciaRepository.hasOpen()
-            if (resultCheckResidencia.isFailure) {
-                val e = resultCheckResidencia.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ICheckMovOpen",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            if(resultCheckResidencia.getOrNull()!!) return Result.success(true)
-            val resultCheckChave = movChaveRepository.hasOpen()
-            if (resultCheckChave.isFailure) {
-                val e = resultCheckChave.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ICheckMovOpen",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            if(resultCheckChave.getOrNull()!!) return Result.success(true)
-            val resultCheckChaveEquip = movChaveEquipRepository.hasOpen()
-            if (resultCheckChaveEquip.isFailure) {
-                val e = resultCheckChaveEquip.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ICheckMovOpen",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            if(resultCheckChaveEquip.getOrNull()!!) return Result.success(true)
-            return Result.success(false)
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "ICheckMovOpen",
-                message = "-",
-                cause = e
-            )
+    override suspend fun invoke(): Result<Boolean> =
+        call(getClassAndMethod()) {
+            if (movEquipProprioRepository.hasOpen().getOrThrow()) return@call true
+            if (movEquipVisitTercRepository.hasOpen().getOrThrow()) return@call true
+            if (movEquipResidenciaRepository.hasOpen().getOrThrow()) return@call true
+            if (movChaveRepository.hasOpen().getOrThrow()) return@call true
+            if (movChaveEquipRepository.hasOpen().getOrThrow()) return@call true
+            false
         }
-    }
 
 }

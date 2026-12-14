@@ -1,8 +1,12 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.domain.entities.variable.MovEquipProprio
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioRoomModel
 import br.com.usinasantafe.pcp.lib.StatusData
 import br.com.usinasantafe.pcp.lib.StatusSend
@@ -13,25 +17,23 @@ import org.junit.Assert.*
 import org.junit.Before
 
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class ISetStatusSentMovEquipProprioTest: KoinTest {
+@HiltAndroidTest
+class ISetStatusSentMovEquipProprioTest {
 
-    private val usecase: SetStatusSentMovProprio by inject()
-    private val movEquipProprioDao: MovEquipProprioDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("/").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: SetStatusSentMovProprio
+    @Inject
+    lateinit var movEquipProprioDao: MovEquipProprioDao
+
+    
 
     @Test
     fun verify_return_true() = runTest {
@@ -59,12 +61,12 @@ class ISetStatusSentMovEquipProprioTest: KoinTest {
             )
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
@@ -78,16 +80,19 @@ class ISetStatusSentMovEquipProprioTest: KoinTest {
             )
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ISetStatusSentMovProprio -> IMovEquipProprioRepository.setSent -> IMovEquipProprioRoomDatasource.setSent"
+            "ISetStatusSentMovProprio -> IMovEquipProprioRepository.setSent -> IMovEquipProprioRoomDatasource.setSent",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.NullPointerException: Attempt to invoke virtual method 'void br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioRoomModel.setStatusSendMovEquipProprio(br.com.usinasantafe.pcp.utils.StatusSend)' on a null object reference"
+            "java.lang.NullPointerException: Attempt to invoke virtual method 'void br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioRoomModel.setStatusSendMovEquipProprio(br.com.usinasantafe.pcp.utils.StatusSend)' on a null object reference",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 }
+
+
+

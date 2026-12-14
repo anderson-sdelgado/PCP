@@ -1,9 +1,11 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipResidenciaRepository
 import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
 import br.com.usinasantafe.pcp.lib.FlowApp
+import br.com.usinasantafe.pcp.utils.EmptyResult
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface SetObservResidencia {
@@ -11,7 +13,7 @@ interface SetObservResidencia {
         observ: String?,
         flowApp: FlowApp,
         id: Int
-    ): Result<Boolean>
+    ): EmptyResult
 }
 
 class ISetObservResidencia @Inject constructor(
@@ -23,31 +25,15 @@ class ISetObservResidencia @Inject constructor(
         observ: String?,
         flowApp: FlowApp,
         id: Int
-    ): Result<Boolean> {
-        try {
-            val result = movEquipResidenciaRepository.setObserv(
+    ): EmptyResult =
+        call(getClassAndMethod()) {
+            movEquipResidenciaRepository.setObserv(
                 observ = observ,
                 flowApp = flowApp,
                 id = id
-            )
-            if (result.isFailure) {
-                val e = result.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ISetObservResidencia",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
+            ).getOrThrow()
             if(flowApp == FlowApp.CHANGE)
                 startProcessSendData()
-            return result
-        } catch (e: Exception){
-            return resultFailure(
-                context = "ISetObservResidencia",
-                message = "-",
-                cause = e
-            )
         }
-    }
 
 }

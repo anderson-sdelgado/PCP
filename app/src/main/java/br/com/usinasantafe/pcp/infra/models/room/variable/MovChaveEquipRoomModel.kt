@@ -14,15 +14,15 @@ import java.util.Date
 @Entity(tableName = TB_MOV_CHAVE_EQUIP)
 data class MovChaveEquipRoomModel(
     @PrimaryKey(autoGenerate = true)
-    val idMovChaveEquip: Int? = null,
+    var idMovChaveEquip: Int? = null,
     val uuidMainMovChaveEquip: String,
     val matricVigiaMovChaveEquip: Int,
     val idLocalMovChaveEquip: Int,
     val dthrMovChaveEquip: Long,
-    val tipoMovChaveEquip: TypeMovKey,
-    val idEquipMovChaveEquip: Int,
-    val matricColabMovChaveEquip: Int,
-    val observMovChaveEquip: String?,
+    var tipoMovChaveEquip: TypeMovKey,
+    var idEquipMovChaveEquip: Int,
+    var matricColabMovChaveEquip: Int,
+    var observMovChaveEquip: String?,
     var statusMovChaveEquip: StatusData,
     var statusSendMovChaveEquip: StatusSend,
     var statusForeignerMovChaveEquip: StatusForeigner,

@@ -1,34 +1,35 @@
-package br.com.usinasantafe.pcp.domain.usecases.chave
+﻿package br.com.usinasantafe.pcp.domain.usecases.chave
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.sharedpreferences.datasource.IMovChaveSharedPreferencesDatasource
-import br.com.usinasantafe.pcp.generateTestAppComponent
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.MovChaveSharedPreferencesModel
 import br.com.usinasantafe.pcp.lib.FlowApp
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.component.inject
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import kotlin.test.assertEquals
 
-class ISetObservMovChaveTest: KoinTest {
+@HiltAndroidTest
+class ISetObservMovChaveTest {
 
-    private val usecase: SetObservMovChave by inject()
-    private val movChaveSharedPreferencesDatasource:
-            IMovChaveSharedPreferencesDatasource by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: SetObservMovChave
+    @Inject
+    lateinit var movChaveSharedPreferencesDatasource: IMovChaveSharedPreferencesDatasource
+
+    
 
     @Test
     fun check_return_failure_if_not_have_started_mov_chave() =
@@ -39,67 +40,70 @@ class ISetObservMovChaveTest: KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetObservMovChave -> IMovChaveRepository.setObserv -> IMovChaveSharedPreferencesDatasource.get"
+                "ISetObservMovChave -> IMovChaveRepository.setObserv -> IMovChaveSharedPreferencesDatasource.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause!!.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause!!.toString()
             )
         }
 
     @Test
     fun check_return_true_and_data_returned_and_value_is_null() =
         runTest {
-            movChaveSharedPreferencesDatasource.save()
+            movChaveSharedPreferencesDatasource.save(MovChaveSharedPreferencesModel())
             val result = usecase(
                 observ = null,
                 flowApp = FlowApp.ADD,
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val resultGet = movChaveSharedPreferencesDatasource.get()
             assertEquals(
-                resultGet.isSuccess,
-                true
+                true,
+                resultGet.isSuccess
             )
             val movChave = resultGet.getOrNull()!!
             assertEquals(
-                movChave.observMovChave,
-                null
+                null,
+                movChave.observMovChave
             )
         }
 
     @Test
     fun check_return_true_and_data_returned() =
         runTest {
-            movChaveSharedPreferencesDatasource.save()
+            movChaveSharedPreferencesDatasource.save(MovChaveSharedPreferencesModel())
             val result = usecase(
                 observ = "TESTE",
                 flowApp = FlowApp.ADD,
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val resultGet = movChaveSharedPreferencesDatasource.get()
             assertEquals(
-                resultGet.isSuccess,
-                true
+                true,
+                resultGet.isSuccess
             )
             val movChave = resultGet.getOrNull()!!
             assertEquals(
-                movChave.observMovChave,
-                "TESTE"
+                "TESTE",
+                movChave.observMovChave
             )
         }
 
 }
+
+
+

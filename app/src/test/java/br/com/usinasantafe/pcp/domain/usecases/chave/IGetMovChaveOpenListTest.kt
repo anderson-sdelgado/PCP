@@ -4,6 +4,7 @@ import br.com.usinasantafe.pcp.domain.entities.variable.MovChave
 import br.com.usinasantafe.pcp.domain.repositories.stable.ColabRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveRepository
 import br.com.usinasantafe.pcp.lib.TypeMovKey
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.Mockito.mock
@@ -28,18 +29,24 @@ class IGetMovChaveOpenListTest {
             whenever(
                 movChaveRepository.listOpen()
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveRepository.listOpen",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetMovChaveOpenList -> Unknown Error"
+                "IGetMovChaveOpenList -> IMovChaveRepository.listOpen",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -69,18 +76,24 @@ class IGetMovChaveOpenListTest {
                     matric = 19759
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IColabRepository.getNomeByMatric",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetMovChaveOpenList -> Unknown Error"
+                "IGetMovChaveOpenList -> IColabRepository.getNomeByMatric",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -117,18 +130,24 @@ class IGetMovChaveOpenListTest {
             whenever(
                 getDescrFullChave(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IGetDescrFullChave",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetMovChaveOpenList -> Unknown Error"
+                "IGetMovChaveOpenList -> IGetDescrFullChave",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -171,30 +190,30 @@ class IGetMovChaveOpenListTest {
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val list = result.getOrNull()!!
             assertEquals(
-                list.size,
-                1
+                1,
+                list.size
             )
             val entity = list[0]
             assertEquals(
-                entity.id,
-                1
+                1,
+                entity.id
             )
             assertEquals(
-                entity.colab,
-                "19759 - ANDERSON DA SILVA DELGADO"
+                "19759 - ANDERSON DA SILVA DELGADO",
+                entity.colab
             )
             assertEquals(
-                entity.chave,
-                "01 - SALA TI - TI"
+                "01 - SALA TI - TI",
+                entity.chave
             )
             assertEquals(
-                entity.tipoMov,
-                "RETIRADA"
+                "RETIRADA",
+                entity.tipoMov
             )
         }
 

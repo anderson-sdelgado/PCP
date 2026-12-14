@@ -1,7 +1,7 @@
 package br.com.usinasantafe.pcp.domain.usecases.update
 
 import br.com.usinasantafe.pcp.domain.repositories.stable.RLocalFluxoRepository
-import br.com.usinasantafe.pcp.domain.usecases.common.GetToken
+import br.com.usinasantafe.pcp.domain.usecases.common.Token
 import br.com.usinasantafe.pcp.lib.LevelUpdate
 import br.com.usinasantafe.pcp.lib.TB_R_LOCAL_FLUXO
 import br.com.usinasantafe.pcp.utils.UiStatusStateUpdate
@@ -20,7 +20,7 @@ interface UpdateTableRLocalFluxo {
 }
 
 class IUpdateTableRLocalFluxo @Inject constructor(
-    private val getToken: GetToken,
+    private val token: Token,
     private val rLocalFluxoRepository: RLocalFluxoRepository
 ): UpdateTableRLocalFluxo {
 
@@ -31,7 +31,7 @@ class IUpdateTableRLocalFluxo @Inject constructor(
         flowCall(getClassAndMethod()) {
 
             emitProgress(count, sizeAll, LevelUpdate.RECOVERY, TB_R_LOCAL_FLUXO)
-            val token = getToken().getOrThrow()
+            val token = token().getOrThrow()
             val entityList = rLocalFluxoRepository.listAll(token).getOrThrow()
 
             emitProgress(count, sizeAll, LevelUpdate.CLEAN, TB_R_LOCAL_FLUXO)

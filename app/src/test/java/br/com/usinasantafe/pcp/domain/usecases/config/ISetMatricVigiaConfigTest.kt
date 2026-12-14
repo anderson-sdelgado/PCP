@@ -1,6 +1,7 @@
 package br.com.usinasantafe.pcp.domain.usecases.config
 
 import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -17,23 +18,25 @@ class ISetMatricVigiaConfigTest {
             whenever(
                 configRepository.setMatricVigia(19759)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IConfigRepository.setMatricVigia",
+                    "-",
                     Exception()
                 )
             )
             val usecase = ISetMatricVigiaConfig(configRepository)
             val result = usecase("19759")
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetMatricVigiaConfig -> Unknown Error"
+                "ISetMatricVigiaConfig -> IConfigRepository.setMatricVigia",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                Exception().toString()
+                Exception().toString(),
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -43,17 +46,13 @@ class ISetMatricVigiaConfigTest {
             whenever(
                 configRepository.setMatricVigia(19759)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val usecase = ISetMatricVigiaConfig(configRepository)
             val result = usecase("19759")
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
     }
 }

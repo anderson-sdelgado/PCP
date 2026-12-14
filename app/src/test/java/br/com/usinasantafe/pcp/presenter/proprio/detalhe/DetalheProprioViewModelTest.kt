@@ -1,8 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.proprio.detalhe
+package br.com.usinasantafe.pcp.presenter.view.veiculoProprio.detalhe
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.CloseMovProprio
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetDetalheProprio
 import br.com.usinasantafe.pcp.presenter.Args
@@ -15,6 +15,7 @@ import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
 
+import br.com.usinasantafe.pcp.presenter.model.*
 @ExperimentalCoroutinesApi
 class DetalheProprioViewModelTest {
 
@@ -45,15 +46,15 @@ class DetalheProprioViewModelTest {
                 Exception()
             )
         )
-        viewModel.recoverDetalhe()
+        viewModel.recover()
         val state = viewModel.uiState.value
         assertEquals(
-            state.flagDialog,
-            true
+            true,
+            state.status.flagDialog
         )
         assertEquals(
-            state.failure,
-            "DetalheProprioViewModel.recoverDetalhe -> GetDetalheProprio -> java.lang.Exception"
+            "DetalheProprioViewModel.recoverDetalhe -> GetDetalheProprio -> java.lang.Exception",
+            state.status.failure
         )
     }
 
@@ -76,15 +77,15 @@ class DetalheProprioViewModelTest {
                 )
             )
         )
-        viewModel.recoverDetalhe()
+        viewModel.recover()
         val state = viewModel.uiState.value
         assertEquals(
-            state.dthr,
-            "08/08/2024 12:00"
+            "08/08/2024 12:00",
+            state.dthr
         )
         assertEquals(
-            state.tipoMov,
-            "ENTRADA"
+            "ENTRADA",
+            state.tipoMov
         )
     }
 
@@ -99,15 +100,15 @@ class DetalheProprioViewModelTest {
                 Exception()
             )
         )
-        viewModel.closeMov()
+        viewModel.onCloseMov()
         val state = viewModel.uiState.value
         assertEquals(
-            state.flagDialog,
-            true
+            true,
+            state.status.flagDialog
         )
         assertEquals(
-            state.failure,
-            "DetalheProprioViewModel.closeMov -> CloseMovProprio -> java.lang.Exception"
+            "DetalheProprioViewModel.closeMov -> CloseMovProprio -> java.lang.Exception",
+            state.status.failure
         )
     }
 
@@ -118,11 +119,11 @@ class DetalheProprioViewModelTest {
         ).thenReturn(
             Result.success(true)
         )
-        viewModel.closeMov()
+        viewModel.onCloseMov()
         val state = viewModel.uiState.value
         assertEquals(
-            state.flagCloseMov,
-            true
+            true,
+            state.flagCloseMov
         )
     }
 }

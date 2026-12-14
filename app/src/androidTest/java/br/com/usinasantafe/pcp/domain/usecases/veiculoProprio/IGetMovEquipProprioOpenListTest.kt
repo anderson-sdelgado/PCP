@@ -1,9 +1,13 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.stable.ColabDao
 import br.com.usinasantafe.pcp.external.room.dao.stable.EquipDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.stable.ColabRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.stable.EquipRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioRoomModel
@@ -16,38 +20,38 @@ import org.junit.Assert.*
 import org.junit.Before
 
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class IGetMovEquipProprioOpenListTest : KoinTest {
+@HiltAndroidTest
+class IGetMovEquipProprioOpenListTest {
 
-    private val usecase: GetMovEquipProprioOpenList by inject()
-    private val movEquipProprioDao: MovEquipProprioDao by inject()
-    private val equipDao: EquipDao by inject()
-    private val colabDao: ColabDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: GetMovEquipProprioOpenList
+    @Inject
+    lateinit var movEquipProprioDao: MovEquipProprioDao
+    @Inject
+    lateinit var equipDao: EquipDao
+    @Inject
+    lateinit var colabDao: ColabDao
+
+    
 
     @Test
     fun check_return_list_empty_if_data_is_empty() = runTest {
         val result = usecase()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.size,
-            0
+            0,
+            result.getOrNull()!!.size
         )
     }
 
@@ -70,16 +74,16 @@ class IGetMovEquipProprioOpenListTest : KoinTest {
         )
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetMovEquipProprioOpenList -> IEquipRepository.getDescr"
+            "IGetMovEquipProprioOpenList -> IEquipRepository.getDescr",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.NullPointerException"
+            "java.lang.NullPointerException",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -119,30 +123,33 @@ class IGetMovEquipProprioOpenListTest : KoinTest {
         )
         val result = usecase()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         val list = result.getOrNull()!!
         assertEquals(
-            list.size,
-            1
+            1,
+            list.size
         )
         val entity = list[0]
         assertEquals(
-            entity.id,
-            1
+            1,
+            entity.id
         )
         assertEquals(
-            entity.equip,
-            "100 - teste"
+            "100 - teste",
+            entity.equip
         )
         assertEquals(
-            entity.colab,
-            "19759 - ANDERSON DA SILVA DELGADO"
+            "19759 - ANDERSON DA SILVA DELGADO",
+            entity.colab
         )
         assertEquals(
-            entity.dthr,
-            "09/08/2024 11:21"
+            "09/08/2024 11:21",
+            entity.dthr
         )
     }
 }
+
+
+

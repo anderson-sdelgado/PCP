@@ -22,16 +22,16 @@ class ILocalRetrofitDatasourceTest {
         val datasource = ILocalRetrofitDatasource(service)
         val result = datasource.listAll("12345")
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ILocalRetrofitDatasource.recoverAll"
+            "ILocalRetrofitDatasource.recoverAll",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.IllegalStateException: Expected BEGIN_ARRAY but was BEGIN_OBJECT at line 1 column 2 path \$"
+            "java.lang.IllegalStateException: Expected BEGIN_ARRAY but was BEGIN_OBJECT at line 1 column 2 path \$",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -45,16 +45,16 @@ class ILocalRetrofitDatasourceTest {
         val datasource = ILocalRetrofitDatasource(service)
         val result = datasource.listAll("12345")
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ILocalRetrofitDatasource.recoverAll"
+            "ILocalRetrofitDatasource.recoverAll",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            NullPointerException().toString()
+            NullPointerException().toString(),
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -68,18 +68,18 @@ class ILocalRetrofitDatasourceTest {
         val datasource = ILocalRetrofitDatasource(service)
         val result = datasource.listAll("12345")
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
-        assertEquals(result,
-            Result.success(
+        assertEquals(Result.success(
                 listOf(
                     LocalRetrofitModel(
                         idLocal = 1,
                         descrLocal = "Usina"
                     )
                 )
-            )
+            ),
+            result
         )
     }
 

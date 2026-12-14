@@ -1,8 +1,12 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.stable.EquipDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.stable.EquipRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioRoomModel
 import br.com.usinasantafe.pcp.lib.StatusData
@@ -14,26 +18,25 @@ import org.junit.Assert.*
 import org.junit.Before
 
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class IGetNroEquipProprioTest: KoinTest {
+@HiltAndroidTest
+class IGetNroEquipProprioTest {
 
-    private val getNroEquipProprio: GetNroEquipProprio by inject()
-    private val movEquipProprioDao: MovEquipProprioDao by inject()
-    private val equipDao: EquipDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var getNroEquipProprio: GetNroEquipProprio
+    @Inject
+    lateinit var movEquipProprioDao: MovEquipProprioDao
+    @Inject
+    lateinit var equipDao: EquipDao
+
+    
 
     @Test
     fun check_return_success_if_get_nro_equip_execute_with_success() = runTest {
@@ -64,12 +67,12 @@ class IGetNroEquipProprioTest: KoinTest {
         )
         val result = getNroEquipProprio(id = 1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            "100"
+            "100",
+            result.getOrNull()!!
         )
     }
 
@@ -93,16 +96,19 @@ class IGetNroEquipProprioTest: KoinTest {
         )
         val result = getNroEquipProprio(id = 1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetNroEquipProprio -> IEquipRepository.getNro"
+            "IGetNroEquipProprio -> IEquipRepository.getNro",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.Exception: Nro is 0"
+            "java.lang.Exception: Nro is 0",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 }
+
+
+

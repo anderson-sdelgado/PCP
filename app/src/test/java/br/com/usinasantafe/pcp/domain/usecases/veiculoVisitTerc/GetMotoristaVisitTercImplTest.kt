@@ -5,6 +5,7 @@ import br.com.usinasantafe.pcp.domain.entities.stable.Visitante
 import br.com.usinasantafe.pcp.domain.repositories.stable.TerceiroRepository
 import br.com.usinasantafe.pcp.domain.repositories.stable.VisitanteRepository
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -25,7 +26,9 @@ class GetMotoristaVisitTercImplTest {
         whenever(
             visitanteRepository.get(1)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IVisitanteRepository.get",
+                "-",
                 Exception()
             )
         )
@@ -34,12 +37,16 @@ class GetMotoristaVisitTercImplTest {
             idVisitTerc = 1
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetMotoristaVisitTerc -> Unknown Error"
+            "IGetMotoristaVisitTerc -> IVisitanteRepository.get",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -48,7 +55,9 @@ class GetMotoristaVisitTercImplTest {
         whenever(
             terceiroRepository.getById(1)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "ITerceiroRepository.getById",
+                "-",
                 Exception()
             )
         )
@@ -57,12 +66,16 @@ class GetMotoristaVisitTercImplTest {
             idVisitTerc = 1
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetMotoristaVisitTerc -> Unknown Error"
+            "IGetMotoristaVisitTerc -> ITerceiroRepository.getById",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -85,12 +98,12 @@ class GetMotoristaVisitTercImplTest {
             idVisitTerc = 1
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            "123.456.789-00 - Anderson"
+            "123.456.789-00 - Anderson",
+            result.getOrNull()!!
         )
     }
 
@@ -120,12 +133,12 @@ class GetMotoristaVisitTercImplTest {
             idVisitTerc = 1
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            "123.456.789-00 - Anderson"
+            "123.456.789-00 - Anderson",
+            result.getOrNull()!!
         )
     }
 }

@@ -1,7 +1,7 @@
 package br.com.usinasantafe.pcp.domain.usecases.update
 
 import br.com.usinasantafe.pcp.domain.repositories.stable.LocalRepository
-import br.com.usinasantafe.pcp.domain.usecases.common.GetToken
+import br.com.usinasantafe.pcp.domain.usecases.common.Token
 import br.com.usinasantafe.pcp.lib.LevelUpdate
 import br.com.usinasantafe.pcp.lib.TB_LOCAL
 import br.com.usinasantafe.pcp.utils.UiStatusStateUpdate
@@ -20,7 +20,7 @@ interface UpdateTableLocal {
 }
 
 class IUpdateLocal @Inject constructor(
-    private val getToken: GetToken,
+    private val token: Token,
     private val localRepository: LocalRepository
 ): UpdateTableLocal {
 
@@ -30,7 +30,7 @@ class IUpdateLocal @Inject constructor(
     ): Flow<UiStatusStateUpdate> = flow {
         flowCall(getClassAndMethod()) {
             emitProgress(count, sizeAll, LevelUpdate.RECOVERY, TB_LOCAL)
-            val token = getToken().getOrThrow()
+            val token = token().getOrThrow()
             val entityList = localRepository.listAll(token).getOrThrow()
 
             emitProgress(count, sizeAll, LevelUpdate.CLEAN, TB_LOCAL)

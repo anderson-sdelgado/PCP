@@ -1,8 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.chave.detalhe
+package br.com.usinasantafe.pcp.presenter.view.chave.detalhe
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.chave.CloseMovChave
 import br.com.usinasantafe.pcp.domain.usecases.chave.GetDetalheMovChave
 import br.com.usinasantafe.pcp.presenter.Args
@@ -12,8 +12,10 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.mockito.Mockito.mock
+import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 
+import br.com.usinasantafe.pcp.presenter.model.*
 @ExperimentalCoroutinesApi
 class DetalheChaveViewModelTest {
 
@@ -49,15 +51,15 @@ class DetalheChaveViewModelTest {
                 )
             )
             val viewModel = getViewModel()
-            viewModel.recoverDetalhe()
+            viewModel.recover().join()
             val state = viewModel.uiState.value
             assertEquals(
-                state.flagDialog,
-                true
+                true,
+                state.status.flagDialog
             )
             assertEquals(
-                state.failure,
-                "DetalheChaveViewModel.recoverDetalhe -> GetDetalheMovChave -> java.lang.Exception"
+                "DetalheChaveViewModel.recover -> GetDetalheMovChave -> java.lang.Exception",
+                state.status.failure
             )
         }
 
@@ -78,31 +80,32 @@ class DetalheChaveViewModelTest {
                 )
             )
             val viewModel = getViewModel()
-            viewModel.recoverDetalhe()
+            viewModel.recover().join()
+            verify(getDetalheMovChave).invoke(1)
             val state = viewModel.uiState.value
             assertEquals(
-                state.flagDialog,
-                false
+                false,
+                state.status.flagDialog
             )
             assertEquals(
-                state.dthr,
-                "08/08/2024 12:00"
+                "08/08/2024 12:00",
+                state.dthr
             )
             assertEquals(
-                state.tipoMov,
-                "ENTRADA"
+                "ENTRADA",
+                state.tipoMov
             )
             assertEquals(
-                state.chave,
-                "123456"
+                "123456",
+                state.chave
             )
             assertEquals(
-                state.colab,
-                "19759 - ANDERSON DA SILVA DELGADO"
+                "19759 - ANDERSON DA SILVA DELGADO",
+                state.colab
             )
             assertEquals(
-                state.observ,
-                "Teste Observ"
+                "Teste Observ",
+                state.observ
             )
         }
 
@@ -119,15 +122,15 @@ class DetalheChaveViewModelTest {
                 )
             )
             val viewModel = getViewModel()
-            viewModel.closeMov()
+            viewModel.onCloseMov().join()
             val state = viewModel.uiState.value
             assertEquals(
-                state.flagDialog,
-                true
+                true,
+                state.status.flagDialog
             )
             assertEquals(
-                state.failure,
-                "DetalheChaveViewModel.closeMov -> CloseMovChave -> java.lang.Exception"
+                "DetalheChaveViewModel.onCloseMov -> CloseMovChave -> java.lang.Exception",
+                state.status.failure
             )
         }
 
@@ -137,20 +140,18 @@ class DetalheChaveViewModelTest {
             whenever(
                 closeMovChave(1)
             ).thenReturn(
-                Result.success(
-                    true
-                )
+                Result.success(Unit)
             )
             val viewModel = getViewModel()
-            viewModel.closeMov()
+            viewModel.onCloseMov().join()
             val state = viewModel.uiState.value
             assertEquals(
-                state.flagDialogCheck,
-                false
+                false,
+                state.flagDialogCheck
             )
             assertEquals(
-                state.flagCloseMov,
-                true
+                true,
+                state.flagCloseMov
             )
         }
 

@@ -1,9 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.visitterc.cpf
+package br.com.usinasantafe.pcp.presenter.view.veiculoVisitTerc.cpf
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.entities.ResultUpdate
-import br.com.usinasantafe.pcp.domain.errors.resultFailure // <<<--- IMPORT ADICIONADO
+import br.com.usinasantafe.pcp.utils.resultFailure // <<<--- IMPORT ADICIONADO
 import br.com.usinasantafe.pcp.domain.usecases.update.UpdateTableTerceiro
 import br.com.usinasantafe.pcp.domain.usecases.update.UpdateTableVisitante
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.CheckCpfVisitTerc
@@ -26,6 +25,7 @@ import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
 
+import br.com.usinasantafe.pcp.utils.UiStatusStateUpdate
 @ExperimentalCoroutinesApi
 class CpfVisitTercViewModelTest {
 
@@ -65,20 +65,20 @@ class CpfVisitTercViewModelTest {
                 )
             )
         )
-        viewModel.setTextField("", TypeButton.OK)
+        viewModel.onTextField("", TypeButton.OK)
         val state = viewModel.uiState.value
         // FORMATADO: assertEquals em multi-linhas e ordem invertida (state, expected)
-        assertEquals( // Convertido de assertTrue
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // Convertido de assertTrue
+            state.status.flagDialog
         )
-        assertEquals( // Convertido de assertTrue
-            state.flagFailure,
-            true
+        assertEquals( true,
+            // Convertido de assertTrue
+            state.status.flagFailure
         )
         assertEquals(
             Errors.FIELD_EMPTY,
-            state.errors
+            state.status.errors
         )
         
     }
@@ -95,22 +95,22 @@ class CpfVisitTercViewModelTest {
                 )
             )
         )
-        viewModel.setTextField("1", TypeButton.NUMERIC)
-        viewModel.setTextField("2", TypeButton.NUMERIC)
-        viewModel.setTextField("3", TypeButton.NUMERIC)
-        viewModel.setTextField("4", TypeButton.NUMERIC)
-        viewModel.setTextField("5", TypeButton.NUMERIC)
-        viewModel.setTextField("6", TypeButton.NUMERIC)
-        viewModel.setTextField("7", TypeButton.NUMERIC)
-        viewModel.setTextField("8", TypeButton.NUMERIC)
-        viewModel.setTextField("9", TypeButton.NUMERIC)
-        viewModel.setTextField("0", TypeButton.NUMERIC)
-        viewModel.setTextField("0", TypeButton.NUMERIC)
+        viewModel.onTextField("1", TypeButton.NUMERIC)
+        viewModel.onTextField("2", TypeButton.NUMERIC)
+        viewModel.onTextField("3", TypeButton.NUMERIC)
+        viewModel.onTextField("4", TypeButton.NUMERIC)
+        viewModel.onTextField("5", TypeButton.NUMERIC)
+        viewModel.onTextField("6", TypeButton.NUMERIC)
+        viewModel.onTextField("7", TypeButton.NUMERIC)
+        viewModel.onTextField("8", TypeButton.NUMERIC)
+        viewModel.onTextField("9", TypeButton.NUMERIC)
+        viewModel.onTextField("0", TypeButton.NUMERIC)
+        viewModel.onTextField("0", TypeButton.NUMERIC)
         val state = viewModel.uiState.value
         // FORMATADO: assertEquals em multi-linhas (ordem mantida para não booleanos/null)
         assertEquals(
             "123.456.789-00",
-            state.cpf
+            state.text
         )
     }
 
@@ -126,17 +126,15 @@ class CpfVisitTercViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_terceiro",
                     currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     errors = Errors.UPDATE,
                     flagDialog = true,
                     flagFailure = true,
                     failure = "CleanTerceiro -> java.lang.NullPointerException", // Falha do use case
-                    msgProgress = "CleanTerceiro -> java.lang.NullPointerException",
                     currentProgress = 1f,
                 )
             )
@@ -151,7 +149,7 @@ class CpfVisitTercViewModelTest {
                 )
             )
         )
-        viewModel.setTextField("", TypeButton.UPDATE)
+        viewModel.onTextField("", TypeButton.UPDATE)
         val result = viewModel.updateAllDatabase().toList()
         // FORMATADO: assertEquals em multi-linhas (ordem mantida para não booleanos/null)
         assertEquals(
@@ -159,47 +157,36 @@ class CpfVisitTercViewModelTest {
             result.count()
         )
         assertEquals(
-            CpfVisitTercState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_terceiro",
-                currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll)
-            ),
+            CpfVisitTercState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(((qtdBefore * 3) + 1), sizeAll))),
             result[0]
         )
         // PADRONIZADO: Asserção no estado emitido espera a string completa (ViewModel + UseCase)
         assertEquals(
-            CpfVisitTercState(
-                errors = Errors.UPDATE,
-                flagDialog = true,
-                flagFailure = true,
-                failure = "CpfVisitTercViewModel.updateAllDatabase -> CleanTerceiro -> java.lang.NullPointerException",
-                msgProgress = "CpfVisitTercViewModel.updateAllDatabase -> CleanTerceiro -> java.lang.NullPointerException",
-                currentProgress = 1f,
-            ),
+            CpfVisitTercState(status = UiStatusStateUpdate(errors = Errors.UPDATE, flagDialog = true, flagFailure = true, failure = "CpfVisitTercViewModel.updateAllDatabase -> CleanTerceiro -> java.lang.NullPointerException", currentProgress = 1f)),
             result[1]
         )
         // PADRONIZADO: Asserção no estado final do ViewModel
         val finalState = viewModel.uiState.value
         // FORMATADO: assertEquals em multi-linhas e ordem invertida (state, expected)
-        assertEquals( // Convertido de assertTrue
-            finalState.flagDialog,
-            true
+        assertEquals( true,
+            // Convertido de assertTrue
+            finalState.status.flagDialog
         )
-        assertEquals( // Convertido de assertTrue
-            finalState.flagFailure,
-            true
+        assertEquals( true,
+            // Convertido de assertTrue
+            finalState.status.flagFailure
         )
         assertEquals( // Ordem mantida para não booleanos/null
             Errors.UPDATE,
-            finalState.errors
+            finalState.status.errors
         )
         assertEquals( // Ordem mantida para não booleanos/null
             "CpfVisitTercViewModel.updateAllDatabase -> CleanTerceiro -> java.lang.NullPointerException",
-            finalState.failure
+            finalState.status.failure
         )
         assertEquals( // Verifica msgProgress final também (Ordem mantida)
             "CpfVisitTercViewModel.updateAllDatabase -> CleanTerceiro -> java.lang.NullPointerException",
-            finalState.msgProgress
+            finalState.status.failure
         )
     }
 
@@ -213,19 +200,16 @@ class CpfVisitTercViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_terceiro",
                     currentProgress = percentage(1f, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_terceiro do Web Service",
                     currentProgress = percentage(2f, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_terceiro",
                     currentProgress = percentage(3f, sizeAll)
                 ),
             )
@@ -238,17 +222,15 @@ class CpfVisitTercViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_visitante",
                     currentProgress = percentage(4f, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     errors = Errors.UPDATE,
                     flagDialog = true,
                     flagFailure = true,
                     failure = "CleanVisitante -> java.lang.NullPointerException", // Falha do use case
-                    msgProgress = "CleanVisitante -> java.lang.NullPointerException",
                     currentProgress = 1f,
                 )
             )
@@ -263,7 +245,7 @@ class CpfVisitTercViewModelTest {
                 )
             )
         )
-        viewModel.setTextField("", TypeButton.UPDATE)
+        viewModel.onTextField("", TypeButton.UPDATE)
         val result = viewModel.updateAllDatabase().toList()
         // FORMATADO: assertEquals em multi-linhas (ordem mantida para não booleanos/null)
         assertEquals(
@@ -271,71 +253,48 @@ class CpfVisitTercViewModelTest {
             result.count()
         )
         assertEquals(
-            CpfVisitTercState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_terceiro",
-                currentProgress = percentage(1f, 7f)
-            ),
+            CpfVisitTercState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(1f, 7f))),
             result[0]
         )
         assertEquals(
-            CpfVisitTercState(
-                flagProgress = true,
-                msgProgress = "Recuperando dados da tabela tb_terceiro do Web Service",
-                currentProgress = percentage(2f, 7f)
-            ),
+            CpfVisitTercState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(2f, 7f))),
             result[1]
         )
         assertEquals(
-            CpfVisitTercState(
-                flagProgress = true,
-                msgProgress = "Salvando dados na tabela tb_terceiro",
-                currentProgress = percentage(3f, 7f)
-            ),
+            CpfVisitTercState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(3f, 7f))),
             result[2]
         )
         assertEquals(
-            CpfVisitTercState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_visitante",
-                currentProgress = percentage(4f, 7f)
-            ),
+            CpfVisitTercState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(4f, 7f))),
             result[3]
         )
         // PADRONIZADO: Asserção no estado emitido espera a string completa (ViewModel + UseCase)
         assertEquals(
-            CpfVisitTercState(
-                errors = Errors.UPDATE,
-                flagDialog = true,
-                flagFailure = true,
-                failure = "CpfVisitTercViewModel.updateAllDatabase -> CleanVisitante -> java.lang.NullPointerException",
-                msgProgress = "CpfVisitTercViewModel.updateAllDatabase -> CleanVisitante -> java.lang.NullPointerException",
-                currentProgress = 1f,
-            ),
+            CpfVisitTercState(status = UiStatusStateUpdate(errors = Errors.UPDATE, flagDialog = true, flagFailure = true, failure = "CpfVisitTercViewModel.updateAllDatabase -> CleanVisitante -> java.lang.NullPointerException", currentProgress = 1f)),
             result[4]
         )
         // PADRONIZADO: Asserção no estado final do ViewModel
         val finalState = viewModel.uiState.value
         // FORMATADO: assertEquals em multi-linhas e ordem invertida (state, expected)
-        assertEquals( // Convertido de assertTrue
-            finalState.flagDialog,
-            true
+        assertEquals( true,
+            // Convertido de assertTrue
+            finalState.status.flagDialog
         )
-        assertEquals( // Convertido de assertTrue
-            finalState.flagFailure,
-            true
+        assertEquals( true,
+            // Convertido de assertTrue
+            finalState.status.flagFailure
         )
         assertEquals( // Ordem mantida para não booleanos/null
             Errors.UPDATE,
-            finalState.errors
+            finalState.status.errors
         )
         assertEquals( // Ordem mantida para não booleanos/null
             "CpfVisitTercViewModel.updateAllDatabase -> CleanVisitante -> java.lang.NullPointerException",
-            finalState.failure
+            finalState.status.failure
         )
         assertEquals( // Verifica msgProgress final também (Ordem mantida)
             "CpfVisitTercViewModel.updateAllDatabase -> CleanVisitante -> java.lang.NullPointerException",
-            finalState.msgProgress
+            finalState.status.failure
         )
     }
 
@@ -349,19 +308,16 @@ class CpfVisitTercViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_terceiro",
                     currentProgress = percentage(1f, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_terceiro do Web Service",
                     currentProgress = percentage(2f, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_terceiro",
                     currentProgress = percentage(3f, sizeAll)
                 ),
             )
@@ -373,19 +329,16 @@ class CpfVisitTercViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_visitante",
                     currentProgress = percentage(4f, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_visitante do Web Service",
                     currentProgress = percentage(5f, sizeAll)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_visitante",
                     currentProgress = percentage(6f, sizeAll)
                 ),
             )
@@ -400,7 +353,7 @@ class CpfVisitTercViewModelTest {
                 )
             )
         )
-        viewModel.setTextField("", TypeButton.UPDATE)
+        viewModel.onTextField("", TypeButton.UPDATE)
         val result = viewModel.updateAllDatabase().toList()
         // FORMATADO: assertEquals em multi-linhas (ordem mantida para não booleanos/null)
         assertEquals(
@@ -408,75 +361,45 @@ class CpfVisitTercViewModelTest {
             result.count()
         )
         assertEquals(
-            CpfVisitTercState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_terceiro",
-                currentProgress = percentage(1f, 7f)
-            ),
+            CpfVisitTercState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(1f, 7f))),
             result[0]
         )
         assertEquals(
-            CpfVisitTercState(
-                flagProgress = true,
-                msgProgress = "Recuperando dados da tabela tb_terceiro do Web Service",
-                currentProgress = percentage(2f, 7f)
-            ),
+            CpfVisitTercState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(2f, 7f))),
             result[1]
         )
         assertEquals(
-            CpfVisitTercState(
-                flagProgress = true,
-                msgProgress = "Salvando dados na tabela tb_terceiro",
-                currentProgress = percentage(3f, 7f)
-            ),
+            CpfVisitTercState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(3f, 7f))),
             result[2]
         )
         assertEquals(
-            CpfVisitTercState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_visitante",
-                currentProgress = percentage(4f, 7f)
-            ),
+            CpfVisitTercState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(4f, 7f))),
             result[3]
         )
         assertEquals(
-            CpfVisitTercState(
-                flagProgress = true,
-                msgProgress = "Recuperando dados da tabela tb_visitante do Web Service",
-                currentProgress = percentage(5f, 7f)
-            ),
+            CpfVisitTercState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(5f, 7f))),
             result[4]
         )
         assertEquals(
-            CpfVisitTercState(
-                flagProgress = true,
-                msgProgress = "Salvando dados na tabela tb_visitante",
-                currentProgress = percentage(6f, 7f)
-            ),
+            CpfVisitTercState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(6f, 7f))),
             result[5]
         )
         assertEquals(
-            CpfVisitTercState(
-                flagDialog = true, // Dialogo de sucesso
-                flagProgress = false,
-                flagFailure = false,
-                msgProgress = "Atualização de dados realizado com sucesso!",
-                currentProgress = 1f,
-            ),
+            CpfVisitTercState(status = UiStatusStateUpdate(flagDialog = true, flagFailure = false, currentProgress = 1f, flagProgress = false)),
             result[6]
         )
         val finalState = viewModel.uiState.value
-        assertEquals( // Convertido de assertTrue
-            finalState.flagDialog, // Dialogo de sucesso
-            true
+        assertEquals( // Dialogo de sucesso
+            true, // Convertido de assertTrue
+            finalState.status.flagDialog
         )
-        assertEquals( // Convertido de assertFalse
-            finalState.flagFailure,
-            false
+        assertEquals( false,
+            // Convertido de assertFalse
+            finalState.status.flagFailure
         )
         assertEquals( // Ordem mantida para não booleanos/null
             "Atualização de dados realizado com sucesso!",
-            finalState.msgProgress
+            finalState.status.failure
         )
     }
 
@@ -504,30 +427,30 @@ class CpfVisitTercViewModelTest {
                 )
             )
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "123.456.789-00",
             TypeButton.NUMERIC
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "",
             TypeButton.OK
         )
         val state = viewModel.uiState.value
         assertEquals(
-            state.flagDialog,
-            true
+            true,
+            state.status.flagDialog
         )
         assertEquals(
-            state.flagFailure,
-            true
+            true,
+            state.status.flagFailure
         )
         assertEquals(
             Errors.EXCEPTION,
-            state.errors
+            state.status.errors
         )
         assertEquals(
             "CpfVisitTercViewModel.checkCpf -> CheckCpfVisitTerc -> java.lang.Exception",
-            state.failure
+            state.status.failure
         )
     }
 
@@ -553,22 +476,22 @@ class CpfVisitTercViewModelTest {
                 )
             )
         )
-        viewModel.setTextField("123.456.789-00", TypeButton.NUMERIC)
-        viewModel.setTextField("", TypeButton.OK)
+        viewModel.onTextField("123.456.789-00", TypeButton.NUMERIC)
+        viewModel.onTextField("", TypeButton.OK)
         val state = viewModel.uiState.value
         // FORMATADO: assertEquals em multi-linhas e ordem invertida (state, expected)
-        assertEquals( // Convertido de assertTrue
-            state.flagAccess,
-            true
+        assertEquals( true,
+            // Convertido de assertTrue
+            state.status.flagAccess
         )
         // PADRONIZADO: Verificar ausência de erro
-        assertEquals( // Convertido de assertFalse
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // Convertido de assertFalse
+            state.status.flagDialog
         )
-        assertEquals( // Convertido de assertFalse
-            state.flagFailure,
-            false
+        assertEquals( false,
+            // Convertido de assertFalse
+            state.status.flagFailure
         )
 
         
@@ -596,21 +519,21 @@ class CpfVisitTercViewModelTest {
                 )
             )
         )
-        viewModel.setTextField("123.456.789-00", TypeButton.NUMERIC)
-        viewModel.setTextField("", TypeButton.OK)
+        viewModel.onTextField("123.456.789-00", TypeButton.NUMERIC)
+        viewModel.onTextField("", TypeButton.OK)
         val state = viewModel.uiState.value
         // FORMATADO: assertEquals em multi-linhas e ordem invertida (state, expected)
-        assertEquals( // Convertido de assertFalse
-            state.flagAccess,
-            false
+        assertEquals( false,
+            // Convertido de assertFalse
+            state.status.flagAccess
         )
-        assertEquals( // Convertido de assertTrue
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // Convertido de assertTrue
+            state.status.flagDialog
         )
-        assertEquals( // Convertido de assertTrue
-            state.flagFailure,
-            true
+        assertEquals( true,
+            // Convertido de assertTrue
+            state.status.flagFailure
         )
 
     }
@@ -640,25 +563,25 @@ class CpfVisitTercViewModelTest {
                 )
             )
         )
-        viewModel.getCpf()
+        viewModel.recover()
         val state = viewModel.uiState.value
         // FORMATADO: assertEquals em multi-linhas e ordem invertida (state, expected)
-        assertEquals( // Convertido de assertTrue
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // Convertido de assertTrue
+            state.status.flagDialog
         )
-        assertEquals( // Convertido de assertTrue
-            state.flagFailure,
-            true
+        assertEquals( true,
+            // Convertido de assertTrue
+            state.status.flagFailure
         )
         assertEquals( // Ordem mantida para não booleanos/null
             Errors.EXCEPTION,
-            state.errors
+            state.status.errors
         )
         // PADRONIZADO: Formato da mensagem de erro (Ordem mantida)
         assertEquals(
             "CpfVisitTercViewModel.getCpf -> GetCpfVisitTerc -> java.lang.Exception",
-            state.failure
+            state.status.failure
         )
     }
 
@@ -682,25 +605,25 @@ class CpfVisitTercViewModelTest {
                 )
             )
         )
-        viewModel.getCpf()
+        viewModel.recover()
         val state = viewModel.uiState.value
         // FORMATADO: assertEquals em multi-linhas e ordem invertida (state, expected)
         assertEquals( // Ordem mantida para não booleanos/null
             "123.456.789-00",
-            state.cpf
+            state.text
         )
-        assertEquals( // Convertido de assertFalse
-            state.checkGetCpf, // Flag interna do ViewModel
-            false
+        assertEquals( // Flag interna do ViewModel
+            false, // Convertido de assertFalse
+            state.text
         )
         // PADRONIZADO: Verificar ausência de erro
-        assertEquals( // Convertido de assertFalse
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // Convertido de assertFalse
+            state.status.flagDialog
         )
-        assertEquals( // Convertido de assertFalse
-            state.flagFailure,
-            false
+        assertEquals( false,
+            // Convertido de assertFalse
+            state.status.flagFailure
         )
 
         
@@ -732,25 +655,25 @@ class CpfVisitTercViewModelTest {
                 )
             )
         )
-        viewModel.recoverTitle()
+        viewModel.recover()
         val state = viewModel.uiState.value
         // FORMATADO: assertEquals em multi-linhas e ordem invertida (state, expected)
-        assertEquals( // Convertido de assertTrue
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // Convertido de assertTrue
+            state.status.flagDialog
         )
-        assertEquals( // Convertido de assertTrue
-            state.flagFailure,
-            true
+        assertEquals( true,
+            // Convertido de assertTrue
+            state.status.flagFailure
         )
         assertEquals( // Ordem mantida para não booleanos/null
             Errors.EXCEPTION,
-            state.errors
+            state.status.errors
         )
         // PADRONIZADO: Formato da mensagem de erro (Ordem mantida)
         assertEquals(
             "CpfVisitTercViewModel.recoverTitle -> GetTitleCpfVisitTerc -> java.lang.Exception",
-            state.failure
+            state.status.failure
         )
     }
 
@@ -775,7 +698,7 @@ class CpfVisitTercViewModelTest {
                 )
             )
         )
-        viewModel.recoverTitle()
+        viewModel.recover()
         val state = viewModel.uiState.value
         // FORMATADO: assertEquals em multi-linhas e ordem invertida (state, expected)
         assertEquals( // Ordem mantida para não booleanos/null
@@ -783,13 +706,13 @@ class CpfVisitTercViewModelTest {
             state.title
         )
         // PADRONIZADO: Verificar ausência de erro
-        assertEquals( // Convertido de assertFalse
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // Convertido de assertFalse
+            state.status.flagDialog
         )
-        assertEquals( // Convertido de assertFalse
-            state.flagFailure,
-            false
+        assertEquals( false,
+            // Convertido de assertFalse
+            state.status.flagFailure
         )
     }
 }

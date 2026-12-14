@@ -5,6 +5,7 @@ import br.com.usinasantafe.pcp.infra.datasource.retrofit.variable.ConfigRetrofit
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.retrofit.variable.ConfigRetrofitModelInput
 import br.com.usinasantafe.pcp.infra.models.retrofit.variable.entityToRetrofitModel
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
 import br.com.usinasantafe.pcp.lib.FlagUpdate
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
@@ -34,12 +35,12 @@ class IConfigRepositoryTest {
         )
         val result = repository.hasConfig()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
@@ -52,12 +53,12 @@ class IConfigRepositoryTest {
         )
         val result = repository.hasConfig()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            false
+            false,
+            result.getOrNull()!!
         )
     }
 
@@ -72,12 +73,12 @@ class IConfigRepositoryTest {
         )
         val result = repository.hasConfig()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IConfigRepository.hasConfig -> Unknown Error"
+            "IConfigRepository.hasConfig",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -87,17 +88,17 @@ class IConfigRepositoryTest {
             configSharedPreferencesDatasource.get()
         ).thenReturn(
             Result.success(
-                Config(password = "12345")
+                Config(password = "12345").entityToSharedPreferencesModel()
             )
         )
         val result = repository.getPassword()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            "12345"
+            "12345",
+            result.getOrNull()!!
         )
     }
 
@@ -112,12 +113,12 @@ class IConfigRepositoryTest {
         )
         val result = repository.getPassword()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IConfigRepository.getPassword -> Unknown Error"
+            "IConfigRepository.getPassword",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -127,17 +128,17 @@ class IConfigRepositoryTest {
             configSharedPreferencesDatasource.get()
         ).thenReturn(
             Result.success(
-                Config(flagUpdate = FlagUpdate.UPDATED)
+                Config(flagUpdate = FlagUpdate.UPDATED).entityToSharedPreferencesModel()
             )
         )
         val result = repository.getFlagUpdate()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            FlagUpdate.UPDATED
+            FlagUpdate.UPDATED,
+            result.getOrNull()!!
         )
     }
 
@@ -152,12 +153,12 @@ class IConfigRepositoryTest {
         )
         val result = repository.getFlagUpdate()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IConfigRepository.getFlagUpdate -> Unknown Error"
+            "IConfigRepository.getFlagUpdate",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -170,16 +171,16 @@ class IConfigRepositoryTest {
         whenever(
             configSharedPreferencesDatasource.get()
         ).thenReturn(
-            Result.success(config)
+            Result.success(config.entityToSharedPreferencesModel())
         )
         val result = repository.getConfig()
         assertEquals(
-            result.getOrNull()!!.number,
-            16997417840
+            16997417840,
+            result.getOrNull()!!.number
         )
         assertEquals(
-            result.getOrNull()!!.password,
-            "12345"
+            "12345",
+            result.getOrNull()!!.password
         )
     }
 
@@ -189,16 +190,16 @@ class IConfigRepositoryTest {
             Config()
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IConfigRepository.send"
+            "IConfigRepository.send -> number is required",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            NullPointerException().toString()
+            true,
+            result.exceptionOrNull()!!.cause.toString().contains("NullPointerException")
         )
     }
 
@@ -219,16 +220,16 @@ class IConfigRepositoryTest {
         )
         val result = repository.send(config)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IConfigRepository.send -> Unknown Error"
+            "IConfigRepository.send",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.Exception"
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -250,12 +251,12 @@ class IConfigRepositoryTest {
         )
         val result = repository.send(config)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result,
-            Result.success(1)
+            1,
+            result.getOrNull()!!.idServ
         )
     }
 
@@ -271,12 +272,12 @@ class IConfigRepositoryTest {
             )
             val result = repository.clean()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IConfigRepository.clean -> Unknown Error"
+                "IConfigRepository.clean",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -286,16 +287,16 @@ class IConfigRepositoryTest {
             whenever(
                 configSharedPreferencesDatasource.clean()
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = repository.clean()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                Unit,
+                result.getOrNull()!!
             )
         }
 

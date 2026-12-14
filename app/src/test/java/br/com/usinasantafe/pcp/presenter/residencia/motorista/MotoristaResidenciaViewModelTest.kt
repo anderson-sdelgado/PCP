@@ -1,4 +1,4 @@
-package br.com.usinasantafe.pcp.presenter.residencia.motorista
+package br.com.usinasantafe.pcp.presenter.view.veiculoResidencia.motorista
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
@@ -6,7 +6,7 @@ import br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia.GetMotoristaRes
 import br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia.SetMotoristaResidencia
 import br.com.usinasantafe.pcp.presenter.Args
 import br.com.usinasantafe.pcp.lib.FlowApp
-import br.com.usinasantafe.pcp.domain.errors.resultFailure // Adicionado/Confirmado
+import br.com.usinasantafe.pcp.utils.resultFailure // Adicionado/Confirmado
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
@@ -43,12 +43,12 @@ class MotoristaResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.setMotorista() // Chama com campo vazio
+        viewModel.set() // Chama com campo vazio
         val state = viewModel.uiState.value
         // FORMATADO: Todos assertEquals em multi-linhas
-        assertEquals( // Padronizado
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagDialog
         )
         
     }
@@ -77,17 +77,17 @@ class MotoristaResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.onMotoristaChanged("Anderson")
-        viewModel.setMotorista()
+        viewModel.onChanged("Anderson")
+        viewModel.set()
         val state = viewModel.uiState.value
         // FORMATADO: Todos assertEquals em multi-linhas
-        assertEquals( // Padronizado
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagDialog
         )
-        assertEquals( // Padronizado
-            state.failure,
-            "MotoristaResidenciaViewModel.setMotorista -> SetMotoristaResidencia -> java.lang.Exception"
+        assertEquals( "MotoristaResidenciaViewModel.setMotorista -> SetMotoristaResidencia -> java.lang.Exception",
+            // Padronizado
+            state.status.failure
         )
     }
 
@@ -100,7 +100,7 @@ class MotoristaResidenciaViewModelTest {
                 id = 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val viewModel = createViewModel(
             SavedStateHandle(
@@ -110,17 +110,17 @@ class MotoristaResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.onMotoristaChanged("Anderson")
-        viewModel.setMotorista()
+        viewModel.onChanged("Anderson")
+        viewModel.set()
         val state = viewModel.uiState.value
         // FORMATADO: Todos assertEquals em multi-linhas
-        assertEquals( // Padronizado
-            state.flagAccess,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagAccess
         )
-        assertEquals( // Padronizado
-            state.flagDialog,
-            false // Garante que não houve diálogo de erro
+        assertEquals( false, // Garante que não houve diálogo de erro
+            // Padronizado
+            state.status.flagDialog
         )
         // PADRONIZADO: Verificar ausência de erro
         
@@ -148,16 +148,16 @@ class MotoristaResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.recoverMotorista()
+        viewModel.recover()
         val state = viewModel.uiState.value
         // FORMATADO: Todos assertEquals em multi-linhas
-        assertEquals( // Padronizado
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagDialog
         )
-        assertEquals( // Padronizado
-            state.failure,
-            "MotoristaResidenciaViewModel.recoverMotorista -> GetMotoristaResidencia -> java.lang.Exception"
+        assertEquals( "MotoristaResidenciaViewModel.recoverMotorista -> GetMotoristaResidencia -> java.lang.Exception",
+            // Padronizado
+            state.status.failure
         )
     }
 
@@ -178,16 +178,16 @@ class MotoristaResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.recoverMotorista()
+        viewModel.recover()
         val state = viewModel.uiState.value
         // FORMATADO: Todos assertEquals em multi-linhas
-        assertEquals( // Padronizado
-            state.motorista,
-            "Anderson"
+        assertEquals( "Anderson",
+            // Padronizado
+            state.text
         )
-        assertEquals( // Padronizado
-            state.flagDialog,
-            false // Garante que não houve diálogo de erro
+        assertEquals( false, // Garante que não houve diálogo de erro
+            // Padronizado
+            state.status.flagDialog
         )
         // PADRONIZADO: Verificar ausência de erro
 

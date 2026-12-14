@@ -7,6 +7,7 @@ import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercPas
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -35,7 +36,9 @@ class GetPassagVisitTercListImplTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercPassagRepository.list",
+                    "-",
                     Exception()
                 )
             )
@@ -44,12 +47,16 @@ class GetPassagVisitTercListImplTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetPassagVisitTercList -> Unknown Error"
+                "IGetPassagVisitTercList -> IMovEquipVisitTercPassagRepository.list",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -76,7 +83,9 @@ class GetPassagVisitTercListImplTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercRepository.getTypeVisitTercByFlowAndId",
+                    "-",
                     Exception()
                 )
             )
@@ -85,12 +94,16 @@ class GetPassagVisitTercListImplTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetPassagVisitTercList -> Unknown Error"
+                "IGetPassagVisitTercList -> IMovEquipVisitTercRepository.getTypeVisitTercByFlowAndId",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -126,7 +139,9 @@ class GetPassagVisitTercListImplTest {
                     id = 1
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IVisitanteRepository.getCpfById",
+                    "-",
                     Exception()
                 )
             )
@@ -135,12 +150,16 @@ class GetPassagVisitTercListImplTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetPassagVisitTercList -> Unknown Error"
+                "IGetPassagVisitTercList -> IVisitanteRepository.getCpfById",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -183,7 +202,9 @@ class GetPassagVisitTercListImplTest {
                     cpf = "123.456.789-00"
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IVisitanteRepository.getNomeByCpf",
+                    "-",
                     Exception()
                 )
             )
@@ -192,12 +213,16 @@ class GetPassagVisitTercListImplTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetPassagVisitTercList -> Unknown Error"
+                "IGetPassagVisitTercList -> IVisitanteRepository.getNomeByCpf",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -249,25 +274,25 @@ class GetPassagVisitTercListImplTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val ret = result.getOrNull()!!
             assertEquals(
-                ret.size,
-                1
+                1,
+                ret.size
             )
             assertEquals(
-                ret[0].id,
-                1
+                1,
+                ret[0].id
             )
             assertEquals(
-                ret[0].cpf,
-                "123.456.789-00"
+                "123.456.789-00",
+                ret[0].cpf
             )
             assertEquals(
-                ret[0].nome,
-                "ANDERSON DA SILVA DELGADO"
+                "ANDERSON DA SILVA DELGADO",
+                ret[0].nome
             )
         }
 
@@ -290,7 +315,9 @@ class GetPassagVisitTercListImplTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercPassagRepository.list",
+                    "-",
                     Exception()
                 )
             )
@@ -299,12 +326,16 @@ class GetPassagVisitTercListImplTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetPassagVisitTercList -> Unknown Error"
+                "IGetPassagVisitTercList -> IMovEquipVisitTercPassagRepository.list",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -340,7 +371,9 @@ class GetPassagVisitTercListImplTest {
                     id = 1
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "ITerceiroRepository.getCpfById",
+                    "-",
                     Exception()
                 )
             )
@@ -349,12 +382,16 @@ class GetPassagVisitTercListImplTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetPassagVisitTercList -> Unknown Error"
+                "IGetPassagVisitTercList -> ITerceiroRepository.getCpfById",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -397,7 +434,9 @@ class GetPassagVisitTercListImplTest {
                     cpf = "123.456.789-00"
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "ITerceiroRepository.getNomeByCpf",
+                    "-",
                     Exception()
                 )
             )
@@ -406,12 +445,16 @@ class GetPassagVisitTercListImplTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetPassagVisitTercList -> Unknown Error"
+                "IGetPassagVisitTercList -> ITerceiroRepository.getNomeByCpf",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -463,25 +506,25 @@ class GetPassagVisitTercListImplTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val ret = result.getOrNull()!!
             assertEquals(
-                ret.size, 
-                1
+                1,
+                ret.size
             )
             assertEquals(
-                ret[0].id, 
-                1
+                1,
+                ret[0].id
             )
             assertEquals(
-                ret[0].cpf, 
-                "123.456.789-00"
+                "123.456.789-00",
+                ret[0].cpf
             )
             assertEquals(
-                ret[0].nome, 
-                "ANDERSON DA SILVA DELGADO"
+                "ANDERSON DA SILVA DELGADO",
+                ret[0].nome
             )
         }
 }

@@ -2,6 +2,7 @@ package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
 
 import br.com.usinasantafe.pcp.domain.entities.variable.MovEquipVisitTerc
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -24,18 +25,24 @@ class SetStatusSentMovVisitTercImplTest {
             whenever(
                 movEquipVisitTercRepository.setSent(list)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercRepository.setSent",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase(list)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetStatusSentMovVisitTerc -> Unknown Error"
+                "ISetStatusSentMovVisitTerc -> IMovEquipVisitTercRepository.setSent",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -50,16 +57,12 @@ class SetStatusSentMovVisitTercImplTest {
             whenever(
                 movEquipVisitTercRepository.setSent(list)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase(list)
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 }

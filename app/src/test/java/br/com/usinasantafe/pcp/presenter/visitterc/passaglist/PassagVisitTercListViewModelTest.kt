@@ -1,8 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.visitterc.passaglist
+package br.com.usinasantafe.pcp.presenter.view.veiculoVisitTerc.passaglist
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.CleanPassagVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.DeletePassagVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.GetPassagVisitTercList
@@ -18,6 +18,7 @@ import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
 
+import br.com.usinasantafe.pcp.presenter.model.*
 @ExperimentalCoroutinesApi
 class PassagVisitTercListViewModelTest {
 
@@ -59,28 +60,28 @@ class PassagVisitTercListViewModelTest {
             )
         )
 
-        viewModel.cleanPassag()
+        viewModel.recover(true)
         val state = viewModel.uiState.value
 
         assertEquals(
-            state.flagDialog,
-            true
+            true,
+            state.status.flagDialog
         )
         assertEquals(
             "PassagVisitTercListViewModel.cleanPassag -> CleanPassagVisitTerc -> java.lang.Exception",
-            state.failure
+            state.status.failure
         )
         assertEquals(
-            state.flagClean,
-            true
+            true,
+            state.list.isEmpty()
         )
         assertEquals(
-            state.flagDialogCheck,
-            false
+            false,
+            state.flagDialogCheck
         )
         assertEquals(
-            state.passagList,
-            emptyList<PassagVisitTercModel>()
+            emptyList<PassagVisitTercModel>(),
+            state.list
         )
     }
 
@@ -89,7 +90,7 @@ class PassagVisitTercListViewModelTest {
         whenever(
             cleanPassagVisitTerc()
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val viewModel = getViewModel(
             SavedStateHandle(
@@ -101,25 +102,25 @@ class PassagVisitTercListViewModelTest {
             )
         )
 
-        viewModel.cleanPassag()
+        viewModel.recover(true)
         val state = viewModel.uiState.value
 
         assertEquals(
-            state.flagClean,
-            false
+            false,
+            state.list.isEmpty()
         )
         assertEquals(
-            state.flagDialog,
-            false
+            false,
+            state.status.flagDialog
         )
 
         assertEquals(
-            state.flagDialogCheck,
-            false
+            false,
+            state.flagDialogCheck
         )
         assertEquals(
-            state.passagList,
-            emptyList<PassagVisitTercModel>()
+            emptyList<PassagVisitTercModel>(),
+            state.list
         )
     }
 
@@ -147,28 +148,28 @@ class PassagVisitTercListViewModelTest {
             )
         )
 
-        viewModel.recoverPassag()
+        viewModel.recover(true)
         val state = viewModel.uiState.value
 
         assertEquals(
-            state.flagDialog,
-            true
+            true,
+            state.status.flagDialog
         )
         assertEquals(
             "PassagVisitTercListViewModel.recoverPassag -> GetPassagVisitTercList -> java.lang.Exception",
-            state.failure
+            state.status.failure
         )
         assertEquals(
-            state.flagClean,
-            true
+            true,
+            state.list.isEmpty()
         )
         assertEquals(
-            state.flagDialogCheck,
-            false
+            false,
+            state.flagDialogCheck
         )
         assertEquals(
-            state.passagList,
-            emptyList<PassagVisitTercModel>()
+            emptyList<PassagVisitTercModel>(),
+            state.list
         )
     }
 
@@ -199,24 +200,24 @@ class PassagVisitTercListViewModelTest {
             )
         )
 
-        viewModel.recoverPassag()
+        viewModel.recover(true)
         val state = viewModel.uiState.value
 
         assertEquals(
             expectedList,
-            state.passagList
+            state.list
         )
         assertEquals(
-            state.flagDialog,
-            false
+            false,
+            state.status.flagDialog
         )
         assertEquals(
-            state.flagClean,
-            true
+            true,
+            state.list.isEmpty()
         )
         assertEquals(
-            state.flagDialogCheck,
-            false
+            false,
+            state.flagDialogCheck
         )
     }
 
@@ -246,28 +247,28 @@ class PassagVisitTercListViewModelTest {
         )
 
         viewModel.setDelete(1)
-        viewModel.deletePassag()
+        viewModel.onDelete()
         val state = viewModel.uiState.value
 
         assertEquals(
-            state.flagDialog,
-            true
+            true,
+            state.status.flagDialog
         )
         assertEquals(
             "PassagVisitTercListViewModel.deletePassag -> DeletePassagVisitTerc -> java.lang.Exception",
-            state.failure
+            state.status.failure
         )
         assertEquals(
-            state.flagClean,
-            true
+            true,
+            state.list.isEmpty()
         )
         assertEquals(
-            state.flagDialogCheck,
-            true
+            true,
+            state.flagDialogCheck
         )
         assertEquals(
-            state.passagList,
-            emptyList<PassagVisitTercModel>()
+            emptyList<PassagVisitTercModel>(),
+            state.list
         )
     }
 
@@ -287,7 +288,7 @@ class PassagVisitTercListViewModelTest {
                 id = 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         whenever(
             getPassagVisitTercList(
@@ -308,24 +309,24 @@ class PassagVisitTercListViewModelTest {
         )
 
         viewModel.setDelete(1)
-        viewModel.deletePassag()
+        viewModel.onDelete()
         val state = viewModel.uiState.value
 
         assertEquals(
             expectedListAfterDelete,
-            state.passagList
+            state.list
         )
         assertEquals(
-            state.flagDialogCheck,
-            false
+            false,
+            state.flagDialogCheck
         )
         assertEquals(
-            state.flagDialog,
-            false
+            false,
+            state.status.flagDialog
         )
         assertEquals(
-            state.flagClean,
-            true
+            true,
+            state.list.isEmpty()
         )
     }
 }

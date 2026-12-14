@@ -1,9 +1,11 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
 import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
 import br.com.usinasantafe.pcp.lib.FlowApp
+import br.com.usinasantafe.pcp.utils.EmptyResult
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface SetObservProprio {
@@ -11,7 +13,7 @@ interface SetObservProprio {
         observ: String?,
         flowApp: FlowApp,
         id: Int
-    ): Result<Boolean>
+    ): EmptyResult
 }
 
 class ISetObservProprio @Inject constructor(
@@ -23,24 +25,10 @@ class ISetObservProprio @Inject constructor(
         observ: String?,
         flowApp: FlowApp,
         id: Int
-    ): Result<Boolean> {
-        val result = movEquipProprioRepository.setObserv(
-            observ = observ,
-            flowApp = flowApp,
-            id = id
-        )
-        if (result.isFailure) {
-            val e = result.exceptionOrNull()!!
-            return resultFailure(
-                context = "ISetObservProprio",
-                message = e.message,
-                cause = e.cause
-            )
+    ): EmptyResult =
+        call(getClassAndMethod()) {
+            movEquipProprioRepository.setObserv(observ, flowApp, id).getOrThrow()
+            if(flowApp == FlowApp.CHANGE) startProcessSendData()
         }
-        if(flowApp == FlowApp.CHANGE){
-            startProcessSendData()
-        }
-        return result
-    }
 
 }

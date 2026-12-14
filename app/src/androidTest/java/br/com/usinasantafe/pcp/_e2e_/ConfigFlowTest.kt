@@ -1,4 +1,4 @@
-package br.com.usinasantafe.pcp
+﻿package br.com.usinasantafe.pcp._e2e_
 
 import android.util.Log
 import androidx.compose.ui.test.assertIsDisplayed
@@ -7,29 +7,45 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
-import br.com.usinasantafe.pcp.domain.entities.variable.Config
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.ConfigSharedPreferencesModel
+import br.com.usinasantafe.pcp.lib.VERSION
 import br.com.usinasantafe.pcp.presenter.MainActivity
 import br.com.usinasantafe.pcp.presenter.view.configuration.config.TAG_NUMBER_TEXT_FIELD_CONFIG_SCREEN
 import br.com.usinasantafe.pcp.presenter.view.configuration.config.TAG_PASSWORD_TEXT_FIELD_CONFIG_SCREEN
 import br.com.usinasantafe.pcp.presenter.view.configuration.senha.TAG_PASSWORD_TEXT_FIELD_SENHA_SCREEN
-import br.com.usinasantafe.pcp.lib.VERSION
 import br.com.usinasantafe.pcp.utils.waitUntilTimeout
+import dagger.hilt.android.testing.HiltAndroidRule
+import dagger.hilt.android.testing.HiltAndroidTest
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
+import javax.inject.Inject
 
-class ConfigFlowTest: KoinTest {
+@HiltAndroidTest
+class ConfigFlowTest {
 
-    @get:Rule
+    @get:Rule(order = 0)
+    var hiltRule = HiltAndroidRule(this)
+
+    @Before
+    fun setup() {
+        hiltRule.inject()
+    }
+
+    @get:Rule(order = 1)
     val composeTestRule = createAndroidComposeRule<MainActivity>()
+
+    @Inject
+    lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
+
+    
 
     @Test
     fun verify_flow_configuration_initial() = runTest {
@@ -37,11 +53,7 @@ class ConfigFlowTest: KoinTest {
         val server = MockWebServer()
         server.start()
         server.dispatcher = dispatcherSuccess
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+        TestBaseUrl.url = server.url("").toString()
 
         Log.d("TestDebug", "Position 1")
 
@@ -138,11 +150,10 @@ class ConfigFlowTest: KoinTest {
         val server = MockWebServer()
         server.start()
         server.dispatcher = dispatcherSuccess
-        loadKoinModules(generateTestAppComponent(server.url("").toString()))
+        TestBaseUrl.url = server.url("").toString()
 
-        val configSharedPreferences: ConfigSharedPreferencesDatasource by inject()
-        configSharedPreferences.save(
-            Config(
+        configSharedPreferencesDatasource.save(
+            ConfigSharedPreferencesModel(
                 password = "12345",
                 number = 16997417840,
                 version = VERSION,
@@ -202,8 +213,6 @@ class ConfigFlowTest: KoinTest {
         Log.d("TestDebug", "Position Finish")
 
     }
-
-
 }
 
 val dispatcherSuccess: Dispatcher = object : Dispatcher() {
@@ -322,3 +331,5 @@ val resultFailureTerceiroRetrofit = """
 val resultVisitanteRetrofit = """
     [{"idVisitante":1,"cpfVisitante":"123.456.789-00","nomeVisitante":"Visitante","empresaVisitante":"Empresa Visitante"}]
 """.trimIndent()
+
+

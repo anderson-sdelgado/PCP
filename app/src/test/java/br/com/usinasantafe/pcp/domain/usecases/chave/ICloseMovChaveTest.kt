@@ -1,9 +1,12 @@
 package br.com.usinasantafe.pcp.domain.usecases.chave
 
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.Mockito.mock
+import org.mockito.kotlin.atLeastOnce
+import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
 import kotlin.test.assertEquals
 
@@ -20,37 +23,35 @@ class ICloseMovChaveTest {
             whenever(
                 movChaveRepository.setClose(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveRepository.setClose",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ICloseMovChave -> Unknown Error"
+                "ICloseMovChave -> IMovChaveRepository.setClose",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
     @Test
     fun `Check return correct if function execute successfully`() =
         runTest {
-            whenever(
-                movChaveRepository.setClose(1)
-            ).thenReturn(
-                Result.success(true)
-            )
             val result = usecase(1)
+            verify(movChaveRepository, atLeastOnce()).setClose(1)
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 }

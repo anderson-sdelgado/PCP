@@ -1,14 +1,17 @@
 package br.com.usinasantafe.pcp.domain.usecases.common
 
-import br.com.usinasantafe.pcp.domain.entities.variable.Config
 import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
 import br.com.usinasantafe.pcp.lib.StatusSend
+import br.com.usinasantafe.pcp.utils.AppError
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 
 class IGetStatusSendTest {
 
@@ -18,53 +21,32 @@ class IGetStatusSendTest {
     )
 
     @Test
-    fun `Check return failure if have error in ConfigRepository getConfig`() =
+    fun `Check throw failure if status flow fails`() =
         runTest {
             whenever(
-                configRepository.getConfig()
+                configRepository.getStatusSend()
             ).thenReturn(
-                Result.failure(
-                    Exception()
-                )
+                flow { throw Exception() }
             )
-            val resultFlow = usecase()
-            val list = resultFlow.toList()
-            assertEquals(list.count(), 1)
-            val result = list[0]
-            assertEquals(
-                result.isFailure,
-                true
-            )
-            assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetStatusSend -> Unknown Error"
-            )
+            val error = assertFailsWith<AppError> {
+                usecase().toList()
+            }
+            assertEquals("IGetStatusSend", error.message)
+            assertEquals("java.lang.Exception", error.cause.toString())
         }
 
     @Test
     fun `Check return correct if function execute successfully`() =
         runTest {
             whenever(
-                configRepository.getConfig()
+                configRepository.getStatusSend()
             ).thenReturn(
-                Result.success(
-                    Config(
-                        statusSend = StatusSend.SEND
-                    )
-                )
+                flowOf(StatusSend.SEND)
             )
             val resultFlow = usecase()
             val list = resultFlow.toList()
-            assertEquals(list.count(), 1)
-            val result = list[0]
-            assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                StatusSend.SEND
-            )
+            assertEquals(1, list.count())
+            assertEquals(StatusSend.SEND, list[0])
         }
 
 }

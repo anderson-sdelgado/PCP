@@ -1,6 +1,10 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipVisitTercPassagSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.lib.FlowApp
 import kotlinx.coroutines.test.runTest
@@ -8,25 +12,23 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class IDeletePassagVisitTercTest: KoinTest {
+@HiltAndroidTest
+class IDeletePassagVisitTercTest {
 
-    private val usecase: DeletePassagVisitTerc by inject()
-    private val movEquipVisitTercPassagSharedPreferencesDatasource: MovEquipVisitTercPassagSharedPreferencesDatasource by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("/").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: DeletePassagVisitTerc
+    @Inject
+    lateinit var movEquipVisitTercPassagSharedPreferencesDatasource: MovEquipVisitTercPassagSharedPreferencesDatasource
+
+    
 
     @Test
     fun check_delete_passag_if_process_is_success() = runTest {
@@ -35,12 +37,12 @@ class IDeletePassagVisitTercTest: KoinTest {
         val resultListBefore = movEquipVisitTercPassagSharedPreferencesDatasource.list()
         val passagListBefore = resultListBefore.getOrNull()!!
         assertEquals(
-            passagListBefore.size,
-            2
+            2,
+            passagListBefore.size
         )
         assertEquals(
-            passagListBefore[0],
-            10
+            10,
+            passagListBefore[0]
         )
         val result = usecase(
             idVisitTerc = 10,
@@ -48,22 +50,25 @@ class IDeletePassagVisitTercTest: KoinTest {
             id = 0
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
         val resultListAfter = movEquipVisitTercPassagSharedPreferencesDatasource.list()
         val passagListAfter = resultListAfter.getOrNull()!!
         assertEquals(
-            passagListAfter.size,
-            1
+            1,
+            passagListAfter.size
         )
         assertEquals(
-            passagListAfter[0],
-            20
+            20,
+            passagListAfter[0]
         )
     }
 }
+
+
+

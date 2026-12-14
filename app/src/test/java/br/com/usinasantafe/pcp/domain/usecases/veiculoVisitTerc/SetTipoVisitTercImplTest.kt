@@ -2,6 +2,7 @@ package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
 
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -23,7 +24,9 @@ class SetTipoVisitTercImplTest {
                     typeVisitTerc = TypeVisitTerc.TERCEIRO
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercRepository.setTipoVisitTerc",
+                    "-",
                     Exception()
                 )
             )
@@ -31,12 +34,16 @@ class SetTipoVisitTercImplTest {
                 typeVisitTerc = TypeVisitTerc.TERCEIRO
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetTipoVisitTerc -> Unknown Error"
+                "ISetTipoVisitTerc -> IMovEquipVisitTercRepository.setTipoVisitTerc",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -48,18 +55,14 @@ class SetTipoVisitTercImplTest {
                     typeVisitTerc = TypeVisitTerc.TERCEIRO
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase(
                 typeVisitTerc = TypeVisitTerc.TERCEIRO
             )
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 

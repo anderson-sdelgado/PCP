@@ -1,10 +1,14 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.stable.TerceiroDao
 import br.com.usinasantafe.pcp.external.room.dao.stable.VisitanteDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipVisitTercDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipVisitTercPassagDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipVisitTercPassagSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipVisitTercSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.stable.TerceiroRoomModel
@@ -24,32 +28,33 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class ISetIdVisitTercTest : KoinTest {
-    
-    private val usecase : SetIdVisitTerc by inject()
-    private val movEquipVisitTercSharedPreferencesDatasource:
-            MovEquipVisitTercSharedPreferencesDatasource by inject()
-    private val movEquipVisitTercPassagSharedPreferencesDatasource:
-            MovEquipVisitTercPassagSharedPreferencesDatasource by inject()
-    private val movEquipVisitTercDao: MovEquipVisitTercDao by inject()
-    private val movEquipVisitTercPassagDao: MovEquipVisitTercPassagDao by inject()
-    private val visitanteDao: VisitanteDao by inject()
-    private val terceiroDao: TerceiroDao by inject()
+@HiltAndroidTest
+class ISetIdVisitTercTest {
+
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("/").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: SetIdVisitTerc
+    @Inject
+    lateinit var movEquipVisitTercSharedPreferencesDatasource: MovEquipVisitTercSharedPreferencesDatasource
+    @Inject
+    lateinit var movEquipVisitTercPassagSharedPreferencesDatasource: MovEquipVisitTercPassagSharedPreferencesDatasource
+    @Inject
+    lateinit var movEquipVisitTercDao: MovEquipVisitTercDao
+    @Inject
+    lateinit var movEquipVisitTercPassagDao: MovEquipVisitTercPassagDao
+    @Inject
+    lateinit var visitanteDao: VisitanteDao
+    @Inject
+    lateinit var terceiroDao: TerceiroDao
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data_and_flow_add_and_type_motorista() =
@@ -61,16 +66,16 @@ class ISetIdVisitTercTest : KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdVisitTerc -> IMovEquipVisitTercRepository.getTypeVisitTerc -> IMovEquipVisitTercSharedPreferencesDatasource.get"
+                "ISetIdVisitTerc -> IMovEquipVisitTercRepository.getTypeVisitTerc -> IMovEquipVisitTercSharedPreferencesDatasource.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -89,16 +94,16 @@ class ISetIdVisitTercTest : KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdVisitTerc -> IVisitanteRepository.getId"
+                "ISetIdVisitTerc -> IVisitanteRepository.getId",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -117,16 +122,16 @@ class ISetIdVisitTercTest : KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdVisitTerc -> ITerceiroRepository.getId"
+                "ISetIdVisitTerc -> ITerceiroRepository.getId",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0"
+                "java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -151,13 +156,13 @@ class ISetIdVisitTercTest : KoinTest {
             )
             val resultGetBefore = movEquipVisitTercSharedPreferencesDatasource.get()
             assertEquals(
-                resultGetBefore.isSuccess,
-                true
+                true,
+                resultGetBefore.isSuccess
             )
             val entityBefore = resultGetBefore.getOrNull()!!
             assertEquals(
-                entityBefore.idVisitTercMovEquipVisitTerc,
-                10
+                10,
+                entityBefore.idVisitTercMovEquipVisitTerc
             )
             val result = usecase(
                 cpf = "123.456.789-00",
@@ -166,22 +171,22 @@ class ISetIdVisitTercTest : KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val resultGetAfter = movEquipVisitTercSharedPreferencesDatasource.get()
             assertEquals(
-                resultGetAfter.isSuccess,
-                true
+                true,
+                resultGetAfter.isSuccess
             )
             val entityAfter = resultGetAfter.getOrNull()!!
             assertEquals(
-                entityAfter.idVisitTercMovEquipVisitTerc,
-                20
+                20,
+                entityAfter.idVisitTercMovEquipVisitTerc
             )
         }
 
@@ -207,13 +212,13 @@ class ISetIdVisitTercTest : KoinTest {
             )
             val resultGetBefore = movEquipVisitTercSharedPreferencesDatasource.get()
             assertEquals(
-                resultGetBefore.isSuccess,
-                true
+                true,
+                resultGetBefore.isSuccess
             )
             val entityBefore = resultGetBefore.getOrNull()!!
             assertEquals(
-                entityBefore.idVisitTercMovEquipVisitTerc,
-                10
+                10,
+                entityBefore.idVisitTercMovEquipVisitTerc
             )
             val result = usecase(
                 cpf = "123.456.789-00",
@@ -222,22 +227,22 @@ class ISetIdVisitTercTest : KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val resultGetAfter = movEquipVisitTercSharedPreferencesDatasource.get()
             assertEquals(
-                resultGetAfter.isSuccess,
-                true
+                true,
+                resultGetAfter.isSuccess
             )
             val entityAfter = resultGetAfter.getOrNull()!!
             assertEquals(
-                entityAfter.idVisitTercMovEquipVisitTerc,
-                20
+                20,
+                entityAfter.idVisitTercMovEquipVisitTerc
             )
         }
 
@@ -251,16 +256,16 @@ class ISetIdVisitTercTest : KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdVisitTerc -> IMovEquipVisitTercRepository.getTypeVisitTerc -> IMovEquipVisitTercSharedPreferencesDatasource.get"
+                "ISetIdVisitTerc -> IMovEquipVisitTercRepository.getTypeVisitTerc -> IMovEquipVisitTercSharedPreferencesDatasource.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -279,16 +284,16 @@ class ISetIdVisitTercTest : KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdVisitTerc -> IVisitanteRepository.getId"
+                "ISetIdVisitTerc -> IVisitanteRepository.getId",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -307,16 +312,16 @@ class ISetIdVisitTercTest : KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdVisitTerc -> ITerceiroRepository.getId"
+                "ISetIdVisitTerc -> ITerceiroRepository.getId",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0"
+                "java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -342,17 +347,17 @@ class ISetIdVisitTercTest : KoinTest {
             )
             val resultListBefore = movEquipVisitTercPassagSharedPreferencesDatasource.list()
             assertEquals(
-                resultListBefore.isSuccess,
-                true
+                true,
+                resultListBefore.isSuccess
             )
             val listBefore = resultListBefore.getOrNull()!!
             assertEquals(
-                listBefore.size,
-                1
+                1,
+                listBefore.size
             )
             assertEquals(
-                listBefore[0],
-                20
+                20,
+                listBefore[0]
             )
             val result = usecase(
                 cpf = "123.456.789-00",
@@ -361,30 +366,30 @@ class ISetIdVisitTercTest : KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val resultListAfter = movEquipVisitTercPassagSharedPreferencesDatasource.list()
             assertEquals(
-                resultListAfter.isSuccess,
-                true
+                true,
+                resultListAfter.isSuccess
             )
             val listAfter = resultListAfter.getOrNull()!!
             assertEquals(
-                listAfter.size,
-                2
+                2,
+                listAfter.size
             )
             assertEquals(
-                listAfter[0],
-                20
+                20,
+                listAfter[0]
             )
             assertEquals(
-                listAfter[1],
-                30
+                30,
+                listAfter[1]
             )
         }
 
@@ -411,17 +416,17 @@ class ISetIdVisitTercTest : KoinTest {
             )
             val resultListBefore = movEquipVisitTercPassagSharedPreferencesDatasource.list()
             assertEquals(
-                resultListBefore.isSuccess,
-                true
+                true,
+                resultListBefore.isSuccess
             )
             val listBefore = resultListBefore.getOrNull()!!
             assertEquals(
-                listBefore.size,
-                1
+                1,
+                listBefore.size
             )
             assertEquals(
-                listBefore[0],
-                20
+                20,
+                listBefore[0]
             )
             val result = usecase(
                 cpf = "123.456.789-00",
@@ -430,30 +435,30 @@ class ISetIdVisitTercTest : KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val resultListAfter = movEquipVisitTercPassagSharedPreferencesDatasource.list()
             assertEquals(
-                resultListAfter.isSuccess,
-                true
+                true,
+                resultListAfter.isSuccess
             )
             val listAfter = resultListAfter.getOrNull()!!
             assertEquals(
-                listAfter.size,
-                2
+                2,
+                listAfter.size
             )
             assertEquals(
-                listAfter[0],
-                20
+                20,
+                listAfter[0]
             )
             assertEquals(
-                listAfter[1],
-                30
+                30,
+                listAfter[1]
             )
         }
 
@@ -467,16 +472,16 @@ class ISetIdVisitTercTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdVisitTerc"
+                "ISetIdVisitTerc",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -508,16 +513,16 @@ class ISetIdVisitTercTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdVisitTerc -> IVisitanteRepository.getId"
+                "ISetIdVisitTerc -> IVisitanteRepository.getId",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -549,16 +554,16 @@ class ISetIdVisitTercTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdVisitTerc -> ITerceiroRepository.getId"
+                "ISetIdVisitTerc -> ITerceiroRepository.getId",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0"
+                "java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -595,8 +600,8 @@ class ISetIdVisitTercTest : KoinTest {
             )
             val entityBefore = movEquipVisitTercDao.getById(1)
             assertEquals(
-                entityBefore.idVisitTercMovEquipVisitTerc,
-                10
+                10,
+                entityBefore.idVisitTercMovEquipVisitTerc
             )
             val result = usecase(
                 cpf = "123.456.789-00",
@@ -605,17 +610,17 @@ class ISetIdVisitTercTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val entityAfter = movEquipVisitTercDao.getById(1)
             assertEquals(
-                entityAfter.idVisitTercMovEquipVisitTerc,
-                20
+                20,
+                entityAfter.idVisitTercMovEquipVisitTerc
             )
         }
 
@@ -653,8 +658,8 @@ class ISetIdVisitTercTest : KoinTest {
             )
             val entityBefore = movEquipVisitTercDao.getById(1)
             assertEquals(
-                entityBefore.idVisitTercMovEquipVisitTerc,
-                10
+                10,
+                entityBefore.idVisitTercMovEquipVisitTerc
             )
             val result = usecase(
                 cpf = "123.456.789-00",
@@ -663,17 +668,17 @@ class ISetIdVisitTercTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val entityAfter = movEquipVisitTercDao.getById(1)
             assertEquals(
-                entityAfter.idVisitTercMovEquipVisitTerc,
-                20
+                20,
+                entityAfter.idVisitTercMovEquipVisitTerc
             )
         }
 
@@ -687,16 +692,16 @@ class ISetIdVisitTercTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdVisitTerc"
+                "ISetIdVisitTerc",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -728,16 +733,16 @@ class ISetIdVisitTercTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetIdVisitTerc -> IVisitanteRepository.getId"
+                "ISetIdVisitTerc -> IVisitanteRepository.getId",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -769,16 +774,16 @@ class ISetIdVisitTercTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "Failure Repository -> TerceiroRepositoryImpl.getId"
+                "Failure Repository -> TerceiroRepositoryImpl.getId",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -822,12 +827,12 @@ class ISetIdVisitTercTest : KoinTest {
             )
             val listBefore = movEquipVisitTercPassagDao.list(1)
             assertEquals(
-                listBefore.size,
-                1
+                1,
+                listBefore.size
             )
             assertEquals(
-                listBefore[0].idVisitTerc,
-                20
+                20,
+                listBefore[0].idVisitTerc
             )
             val result = usecase(
                 cpf = "123.456.789-00",
@@ -836,25 +841,25 @@ class ISetIdVisitTercTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val listAfter = movEquipVisitTercPassagDao.list(1)
             assertEquals(
-                listAfter.size,
-                2
+                2,
+                listAfter.size
             )
             assertEquals(
-                listAfter[0].idVisitTerc,
-                20
+                20,
+                listAfter[0].idVisitTerc
             )
             assertEquals(
-                listAfter[1].idVisitTerc,
-                30
+                30,
+                listAfter[1].idVisitTerc
             )
         }
 
@@ -899,11 +904,11 @@ class ISetIdVisitTercTest : KoinTest {
             )
             val listBefore = movEquipVisitTercPassagDao.list(1)
             assertEquals(
-                listBefore.size,
-                1)
+                1,
+                listBefore.size)
             assertEquals(
-                listBefore[0].idVisitTerc,
-                20
+                20,
+                listBefore[0].idVisitTerc
             )
             val result = usecase(
                 cpf = "123.456.789-00",
@@ -912,26 +917,29 @@ class ISetIdVisitTercTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val listAfter = movEquipVisitTercPassagDao.list(1)
             assertEquals(
-                listAfter.size,
-                2
+                2,
+                listAfter.size
             )
             assertEquals(
-                listAfter[0].idVisitTerc,
-                20
+                20,
+                listAfter[0].idVisitTerc
             )
             assertEquals(
-                listAfter[1].idVisitTerc,
-                30
+                30,
+                listAfter[1].idVisitTerc
             )
         }
 
 }
+
+
+

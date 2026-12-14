@@ -26,16 +26,16 @@ class ILocalTrabRetrofitDatasourceTest {
             val datasource = ILocalTrabRetrofitDatasource(service)
             val result = datasource.listAll("12345")
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ILocalTrabRetrofitDatasource.recoverAll"
+                "ILocalTrabRetrofitDatasource.recoverAll",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.IllegalStateException: Expected BEGIN_ARRAY but was BEGIN_OBJECT at line 1 column 2 path \$"
+                "java.lang.IllegalStateException: Expected BEGIN_ARRAY but was BEGIN_OBJECT at line 1 column 2 path \$",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -54,16 +54,16 @@ class ILocalTrabRetrofitDatasourceTest {
             val datasource = ILocalTrabRetrofitDatasource(service)
             val result = datasource.listAll("12345")
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ILocalTrabRetrofitDatasource.recoverAll"
+                "ILocalTrabRetrofitDatasource.recoverAll",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                NullPointerException().toString()
+                NullPointerException().toString(),
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -82,11 +82,10 @@ class ILocalTrabRetrofitDatasourceTest {
             val datasource = ILocalTrabRetrofitDatasource(service)
             val result = datasource.listAll("12345")
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result,
                 Result.success(
                     listOf(
                         LocalTrabRetrofitModel(
@@ -94,7 +93,8 @@ class ILocalTrabRetrofitDatasourceTest {
                             descrLocalTrab = "TI"
                         )
                     )
-                )
+                ),
+                result
             )
         }
 }

@@ -1,10 +1,11 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
 
 import br.com.usinasantafe.pcp.domain.entities.stable.Colab
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.stable.ColabRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioPassagRepository
 import br.com.usinasantafe.pcp.lib.FlowApp
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface GetPassagColabList {
@@ -22,41 +23,16 @@ class IGetPassagColabList @Inject constructor(
     override suspend fun invoke(
         flowApp: FlowApp,
         id: Int
-    ): Result<List<Colab>> {
-        try {
-            val resultList = movEquipProprioPassagRepository.list(flowApp, id)
-            if (resultList.isFailure) {
-                val e = resultList.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetPassagColabList",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val passagList = resultList.getOrNull()!!
-            val passagColabList = passagList.map {
-                val resultNomeColab = colabRepository.getNomeByMatric(it.matricColab!!)
-                if (resultNomeColab.isFailure) {
-                    val e = resultNomeColab.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "IGetPassagColabList",
-                        message = e.message,
-                                cause = e.cause
-                            )
-                }
+    ): Result<List<Colab>> =
+        call(getClassAndMethod()) {
+            val passagList = movEquipProprioPassagRepository.list(flowApp, id).getOrThrow()
+            passagList.map {
+                val nomeColab = colabRepository.getNomeByMatric(it.matricColab!!).getOrThrow()
                 Colab(
                     matricColab = it.matricColab!!,
-                    nomeColab = resultNomeColab.getOrNull()!!
+                    nomeColab = nomeColab
                 )
             }
-            return Result.success(passagColabList)
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "IGetPassagColabList",
-                message = "-",
-                cause = e
-            )
         }
-    }
 
 }

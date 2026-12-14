@@ -1,4 +1,13 @@
-package br.com.usinasantafe.pcp
+﻿package br.com.usinasantafe.pcp._e2e_
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.ConfigSharedPreferencesModel
+import br.com.usinasantafe.pcp.infra.models.room.stable.entityToRoomModel
+import br.com.usinasantafe.pcp.external.room.dao.stable.*
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
+import org.junit.Before
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import android.util.Log
 import androidx.compose.ui.test.assertIsDisplayed
@@ -18,20 +27,12 @@ import br.com.usinasantafe.pcp.domain.entities.stable.RLocalFluxo
 import br.com.usinasantafe.pcp.domain.entities.stable.Terceiro
 import br.com.usinasantafe.pcp.domain.entities.stable.Visitante
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveChave
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveColab
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveEquip
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveFluxo
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveLocal
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveLocalTrab
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveRLocalFluxo
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveTerceiro
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveVisitante
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioDao
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioRoomModel
 import br.com.usinasantafe.pcp.presenter.MainActivity
-import br.com.usinasantafe.pcp.presenter.chave.observ.TAG_OBSERV_TEXT_FIELD_CHAVE
+import br.com.usinasantafe.pcp.presenter.view.chave.chavelist.TAG_FILTER_TEXT_FIELD_CHAVE_LIST_SCREEN
+import br.com.usinasantafe.pcp.presenter.view.chave.observ.TAG_OBSERV_TEXT_FIELD_CHAVE
 import br.com.usinasantafe.pcp.presenter.theme.TAG_BUTTON_YES_ALERT_DIALOG_CHECK
 import br.com.usinasantafe.pcp.lib.FlagUpdate
 import br.com.usinasantafe.pcp.lib.StatusData
@@ -55,15 +56,41 @@ import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Rule
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import java.util.Date
 
-class MovChaveEquipFlowTest : KoinTest {
+@HiltAndroidTest
+class MovChaveFlowTest {
+    @Inject
+    lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
+    @Inject
+    lateinit var chaveDao: ChaveDao
+    @Inject
+    lateinit var colabDao: ColabDao
+    @Inject
+    lateinit var equipDao: EquipDao
+    @Inject
+    lateinit var fluxoDao: FluxoDao
+    @Inject
+    lateinit var localDao: LocalDao
+    @Inject
+    lateinit var localTrabDao: LocalTrabDao
+    @Inject
+    lateinit var rLocalFluxoDao: RLocalFluxoDao
+    @Inject
+    lateinit var terceiroDao: TerceiroDao
+    @Inject
+    lateinit var visitanteDao: VisitanteDao
+    @get:Rule(order = 0)
+    var hiltRule = HiltAndroidRule(this)
 
-    @get:Rule
+    @Before
+    fun setup() {
+        hiltRule.inject()
+    }
+
+    @get:Rule(order = 1)
     val composeTestRule = createAndroidComposeRule<MainActivity>()
+    
 
     @Test
     fun main_flow() = runTest {
@@ -72,11 +99,7 @@ class MovChaveEquipFlowTest : KoinTest {
         server.start()
         server.dispatcher =
             dispatcherSuccessFunctional
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+        TestBaseUrl.url = server.url("").toString()
 
         initialRegister()
 
@@ -92,40 +115,35 @@ class MovChaveEquipFlowTest : KoinTest {
 
         composeTestRule.waitUntilTimeout(3_000)
 
-        composeTestRule.onNodeWithText("CONTROLE DE CHAVE DE EQUIPAMENTO").performClick()
+        composeTestRule.onNodeWithText("CONTROLE DE CHAVE").performClick()
 
         Log.d("TestDebug", "Position 3")
 
         composeTestRule.waitUntilTimeout(3_000)
 
-        composeTestRule.onNodeWithText("CONTROLE DE CHAVE DE EQUIPAMENTO").assertIsDisplayed()
-        composeTestRule.onNodeWithText("RECEBIMENTO DE CHAVE").performClick()
+        composeTestRule.onNodeWithText("CONTROLE DE CHAVE").assertIsDisplayed()
+        composeTestRule.onNodeWithText("RETIRADA DE CHAVE").performClick()
 
         Log.d("TestDebug", "Position 4")
 
         composeTestRule.waitUntilTimeout(3_000)
 
-        composeTestRule.activityRule.scenario.onActivity { activity ->
-            activity.onBackPressedDispatcher.onBackPressed()
-        }
+        composeTestRule.onNodeWithText("RETORNAR").performClick()
 
         Log.d("TestDebug", "Position 5")
 
         composeTestRule.waitUntilTimeout(3_000)
 
-        composeTestRule.onNodeWithText("CONTROLE DE CHAVE DE EQUIPAMENTO").assertIsDisplayed()
-        composeTestRule.onNodeWithText("RECEBIMENTO DE CHAVE").performClick()
+        composeTestRule.onNodeWithText("CONTROLE DE CHAVE").assertIsDisplayed()
+        composeTestRule.onNodeWithText("RETIRADA DE CHAVE").performClick()
 
         Log.d("TestDebug", "Position 6")
 
         composeTestRule.waitUntilTimeout(3_000)
 
-        composeTestRule.onNodeWithText("NUMERO DO EQUIPAMENTO").assertIsDisplayed()
-        composeTestRule.onNodeWithText("6").performClick()
-        composeTestRule.onNodeWithText("0").performClick()
-        composeTestRule.onNodeWithText("8").performClick()
-        composeTestRule.onNodeWithText("6").performClick()
-        composeTestRule.onNodeWithText("OK").performClick()
+        composeTestRule.onNodeWithText("LISTA DE CHAVE").assertIsDisplayed()
+        composeTestRule.onNodeWithTag(TAG_FILTER_TEXT_FIELD_CHAVE_LIST_SCREEN).performTextInput("TECNOLOGIA")
+        composeTestRule.onNodeWithTag("item_list_82").performClick()
 
         Log.d("TestDebug", "Position 7")
 
@@ -139,12 +157,9 @@ class MovChaveEquipFlowTest : KoinTest {
 
         composeTestRule.waitUntilTimeout(3_000)
 
-        composeTestRule.onNodeWithText("NUMERO DO EQUIPAMENTO").assertIsDisplayed()
-        composeTestRule.onNodeWithText("6").performClick()
-        composeTestRule.onNodeWithText("0").performClick()
-        composeTestRule.onNodeWithText("8").performClick()
-        composeTestRule.onNodeWithText("6").performClick()
-        composeTestRule.onNodeWithText("OK").performClick()
+        composeTestRule.onNodeWithText("LISTA DE CHAVE").assertIsDisplayed()
+        composeTestRule.onNodeWithTag(TAG_FILTER_TEXT_FIELD_CHAVE_LIST_SCREEN).performTextInput("TECNOLOGIA")
+        composeTestRule.onNodeWithTag("item_list_82").performClick()
 
         Log.d("TestDebug", "Position 9")
 
@@ -215,14 +230,14 @@ class MovChaveEquipFlowTest : KoinTest {
         composeTestRule.waitUntilTimeout(3_000)
 
         composeTestRule.onNodeWithText("OBSERVAÇÃO").assertIsDisplayed()
-        composeTestRule.onNodeWithTag(TAG_OBSERV_TEXT_FIELD_CHAVE).performTextInput("TESTE RECEBIMENTO")
+        composeTestRule.onNodeWithTag(TAG_OBSERV_TEXT_FIELD_CHAVE).performTextInput("TESTE ENTREGA")
         composeTestRule.onNodeWithText("OK").performClick()
 
         Log.d("TestDebug", "Position 17")
 
         composeTestRule.waitUntilTimeout(3_000)
 
-        composeTestRule.onNodeWithText("CONTROLE DE CHAVE DE EQUIPAMENTO").performClick()
+        composeTestRule.onNodeWithText("CONTROLE DE CHAVE").performClick()
         composeTestRule.onNodeWithTag("item_list_1").performClick()
 
         Log.d("TestDebug", "Position 18")
@@ -237,7 +252,7 @@ class MovChaveEquipFlowTest : KoinTest {
 
         composeTestRule.waitUntilTimeout(3_000)
 
-        composeTestRule.onNodeWithText("CONTROLE DE CHAVE DE EQUIPAMENTO").performClick()
+        composeTestRule.onNodeWithText("CONTROLE DE CHAVE").performClick()
         composeTestRule.onNodeWithTag("item_list_1").performClick()
 
         Log.d("TestDebug", "Position 20")
@@ -265,14 +280,15 @@ class MovChaveEquipFlowTest : KoinTest {
         composeTestRule.waitUntilTimeout(3_000)
 
         composeTestRule.onNodeWithText("OBSERVAÇÃO").assertIsDisplayed()
-        composeTestRule.onNodeWithTag(TAG_OBSERV_TEXT_FIELD_CHAVE).performTextInput("TESTE ENTREGA")
+        composeTestRule.onNodeWithTag(TAG_OBSERV_TEXT_FIELD_CHAVE)
+            .performTextInput("TESTE RECEBIMENTO")
         composeTestRule.onNodeWithText("OK").performClick()
 
         Log.d("TestDebug", "Position 23")
 
         composeTestRule.waitUntilTimeout(3_000)
 
-        composeTestRule.onNodeWithText("CONTROLE DE CHAVE DE EQUIPAMENTO").assertIsDisplayed()
+        composeTestRule.onNodeWithText("CONTROLE DE CHAVE").performClick()
         composeTestRule.onNodeWithText("EDITAR MOVIMENTO(S)").performClick()
 
         Log.d("TestDebug", "Position 24")
@@ -285,7 +301,7 @@ class MovChaveEquipFlowTest : KoinTest {
 
         composeTestRule.waitUntilTimeout(3_000)
 
-        composeTestRule.onNodeWithText("CONTROLE DE CHAVE DE EQUIPAMENTO").assertIsDisplayed()
+        composeTestRule.onNodeWithText("CONTROLE DE CHAVE").performClick()
         composeTestRule.onNodeWithText("EDITAR MOVIMENTO(S)").performClick()
 
         Log.d("TestDebug", "Position 26")
@@ -312,7 +328,7 @@ class MovChaveEquipFlowTest : KoinTest {
 
         composeTestRule.waitUntilTimeout(3_000)
 
-        composeTestRule.onNodeWithText("MOVIMENTO").performClick()
+        composeTestRule.onNodeWithText("MOVIMENTO").assertIsDisplayed()
         composeTestRule.onNodeWithTag("item_list_1").performClick()
 
         Log.d("TestDebug", "Position 30")
@@ -327,7 +343,7 @@ class MovChaveEquipFlowTest : KoinTest {
 
         composeTestRule.waitUntilTimeout(3_000)
 
-        composeTestRule.onNodeWithText("MOVIMENTO").performClick()
+        composeTestRule.onNodeWithText("MOVIMENTO").assertIsDisplayed()
         composeTestRule.onNodeWithTag("item_list_1").performClick()
 
         Log.d("TestDebug", "Position 32")
@@ -359,7 +375,7 @@ class MovChaveEquipFlowTest : KoinTest {
 
         composeTestRule.waitUntilTimeout(3_000)
 
-        composeTestRule.onNodeWithText("MOVIMENTO").performClick()
+        composeTestRule.onNodeWithText("MOVIMENTO").assertIsDisplayed()
         composeTestRule.onNodeWithTag("item_list_2").performClick()
 
         Log.d("TestDebug", "Position 35")
@@ -372,7 +388,7 @@ class MovChaveEquipFlowTest : KoinTest {
 
         composeTestRule.waitUntilTimeout(3_000)
 
-        composeTestRule.onNodeWithText("MOVIMENTO").performClick()
+        composeTestRule.onNodeWithText("MOVIMENTO").assertIsDisplayed()
         composeTestRule.onNodeWithTag("item_list_2").performClick()
 
         Log.d("TestDebug", "Position 37")
@@ -381,7 +397,7 @@ class MovChaveEquipFlowTest : KoinTest {
 
         composeTestRule.onNodeWithText("OBSERVAÇÃO").assertIsDisplayed()
         composeTestRule.onNodeWithTag(TAG_OBSERV_TEXT_FIELD_CHAVE).performTextClearance()
-        composeTestRule.onNodeWithTag(TAG_OBSERV_TEXT_FIELD_CHAVE).performTextInput("TESTE ALTERAÇÃO")
+        composeTestRule.onNodeWithTag(TAG_OBSERV_TEXT_FIELD_CHAVE).performTextInput("TESTE RETORNO alterado")
         composeTestRule.onNodeWithText("OK").performClick()
 
         Log.d("TestDebug", "Position 38")
@@ -423,85 +439,55 @@ class MovChaveEquipFlowTest : KoinTest {
 
     }
 
-    private suspend fun initialRegister() {
-
+        private suspend fun initialRegister() {
         val gson = Gson()
-
-        val configSharedPreferences: ConfigSharedPreferencesDatasource by inject()
-        configSharedPreferences.save(
-            Config(
+        configSharedPreferencesDatasource.save(
+            ConfigSharedPreferencesModel(
                 password = "12345",
                 number = 16997417840,
                 version = VERSION,
                 idServ = 1,
                 flagUpdate = FlagUpdate.UPDATED,
-                matricVigia = 19759,
-                idLocal = 4,
             )
         )
-
-        val saveChave: SaveChave by inject()
         val itemTypeChave = object : TypeToken<List<Chave>>() {}.type
         val chaveList = gson.fromJson<List<Chave>>(returnDataServerChave, itemTypeChave)
-        saveChave(chaveList)
+        chaveDao.insertAll(chaveList.map { it.entityToRoomModel() })
 
-        val saveColab: SaveColab by inject()
         val itemTypeColab = object : TypeToken<List<Colab>>() {}.type
         val colabList = gson.fromJson<List<Colab>>(returnDataServerColab, itemTypeColab)
-        saveColab(colabList)
+        colabDao.insertAll(colabList.map { it.entityToRoomModel() })
 
-        val saveEquip: SaveEquip by inject()
         val itemTypeEquip = object : TypeToken<List<Equip>>() {}.type
         val equipList = gson.fromJson<List<Equip>>(returnDataServerEquip, itemTypeEquip)
-        saveEquip(equipList)
+        equipDao.insertAll(equipList.map { it.entityToRoomModel() })
 
-        val saveFluxo: SaveFluxo by inject()
         val itemTypeFluxo = object : TypeToken<List<Fluxo>>() {}.type
         val fluxoList = gson.fromJson<List<Fluxo>>(returnDataServerFluxo, itemTypeFluxo)
-        saveFluxo(fluxoList)
+        fluxoDao.insertAll(fluxoList.map { it.entityToRoomModel() })
 
-        val saveLocal: SaveLocal by inject()
         val itemTypeLocal = object : TypeToken<List<Local>>() {}.type
         val localList = gson.fromJson<List<Local>>(returnDataServerLocal, itemTypeLocal)
-        saveLocal(localList)
+        localDao.insertAll(localList.map { it.entityToRoomModel() })
 
-        val saveLocalTrab: SaveLocalTrab by inject()
         val itemTypeLocalTrab = object : TypeToken<List<LocalTrab>>() {}.type
         val localTrabList = gson.fromJson<List<LocalTrab>>(returnDataServerLocalTrab, itemTypeLocalTrab)
-        saveLocalTrab(localTrabList)
+        localTrabDao.insertAll(localTrabList.map { it.entityToRoomModel() })
 
-        val saveRLocalFluxo: SaveRLocalFluxo by inject()
         val itemTypeRLocalFluxo = object : TypeToken<List<RLocalFluxo>>() {}.type
         val rLocalFluxoList = gson.fromJson<List<RLocalFluxo>>(returnDataServerRLocalFluxo, itemTypeRLocalFluxo)
-        saveRLocalFluxo(rLocalFluxoList)
+        rLocalFluxoDao.insertAll(rLocalFluxoList.map { it.entityToRoomModel() })
 
-        val saveTerceiro: SaveTerceiro by inject()
         val itemTypeTerceiro = object : TypeToken<List<Terceiro>>() {}.type
         val terceiroList = gson.fromJson<List<Terceiro>>(returnDataServerTerceiro, itemTypeTerceiro)
-        saveTerceiro(terceiroList)
+        terceiroDao.insertAll(terceiroList.map { it.entityToRoomModel() })
 
-        val saveVisitante: SaveVisitante by inject()
         val itemTypeVisitante = object : TypeToken<List<Visitante>>() {}.type
-        val visitanteList =
-            gson.fromJson<List<Visitante>>(returnDataServerVisitante, itemTypeVisitante)
-        saveVisitante(visitanteList)
-
-        val movEquipProprioDao: MovEquipProprioDao by inject()
-        movEquipProprioDao.insert(
-            MovEquipProprioRoomModel(
-                matricVigiaMovEquipProprio = 19759,
-                idLocalMovEquipProprio = 1,
-                tipoMovEquipProprio = TypeMovEquip.INPUT,
-                dthrMovEquipProprio = Date().time,
-                idEquipMovEquipProprio = 300,
-                matricColabMovEquipProprio = 19759,
-                destinoMovEquipProprio = "TESTE DESTINO",
-                notaFiscalMovEquipProprio = 123456789,
-                observMovEquipProprio = "TESTE OBSERV",
-                statusMovEquipProprio = StatusData.OPEN,
-                statusSendMovEquipProprio = StatusSend.SENT
-            )
-        )
-
+        val visitanteList = gson.fromJson<List<Visitante>>(returnDataServerVisitante, itemTypeVisitante)
+        visitanteDao.insertAll(visitanteList.map { it.entityToRoomModel() })
     }
 }
+
+
+
+

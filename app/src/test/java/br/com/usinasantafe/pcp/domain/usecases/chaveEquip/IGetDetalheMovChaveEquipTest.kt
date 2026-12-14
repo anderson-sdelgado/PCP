@@ -5,6 +5,7 @@ import br.com.usinasantafe.pcp.domain.repositories.stable.ColabRepository
 import br.com.usinasantafe.pcp.domain.repositories.stable.EquipRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveEquipRepository
 import br.com.usinasantafe.pcp.lib.TypeMovKey
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.Mockito.mock
@@ -29,18 +30,24 @@ class IGetDetalheMovChaveEquipTest {
             whenever(
                 movChaveEquipRepository.getById(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovChaveEquipRepository.getById",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetDetalheMovChaveEquip -> Unknown Error"
+                "IGetDetalheMovChaveEquip -> IMovChaveEquipRepository.getById",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -66,18 +73,24 @@ class IGetDetalheMovChaveEquipTest {
             whenever(
                 colabRepository.getNomeByMatric(19759)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IColabRepository.getNomeByMatric",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetDetalheMovChaveEquip -> Unknown Error"
+                "IGetDetalheMovChaveEquip -> IColabRepository.getNomeByMatric",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -110,18 +123,24 @@ class IGetDetalheMovChaveEquipTest {
             whenever(
                 equipRepository.getDescrById(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IEquipRepository.getDescrById",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetDetalheMovChaveEquip -> Unknown Error"
+                "IGetDetalheMovChaveEquip -> IEquipRepository.getDescrById",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -158,25 +177,25 @@ class IGetDetalheMovChaveEquipTest {
             )
             val result = usecase(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val entityResult = result.getOrNull()!!
             assertEquals(
-                entityResult.tipoMov,
-                "DEVOLUÇÃO"
+                "RECEBIMENTO",
+                entityResult.tipoMov
             )
             assertEquals(
-                entityResult.equip,
-                "TRATOR"
+                "TRATOR",
+                entityResult.equip
             )
             assertEquals(
-                entityResult.colab,
-                "19759 - ANDERSON DA SILVA DELGADO"
+                "19759 - ANDERSON DA SILVA DELGADO",
+                entityResult.colab
             )
             assertEquals(
-                entityResult.observ,
-                "teste"
+                "teste",
+                entityResult.observ
             )
         }
 }

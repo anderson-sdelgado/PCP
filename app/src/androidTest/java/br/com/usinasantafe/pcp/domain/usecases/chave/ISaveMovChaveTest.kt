@@ -1,8 +1,13 @@
-package br.com.usinasantafe.pcp.domain.usecases.chave
+﻿package br.com.usinasantafe.pcp.domain.usecases.chave
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovChaveDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovChaveSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveRoomModel
@@ -15,32 +20,30 @@ import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import java.util.Date
 import kotlin.test.assertEquals
 
-class ISaveMovChaveTest : KoinTest {
+@HiltAndroidTest
+class ISaveMovChaveTest {
 
-    private val usecase: SaveMovChave by inject()
-    private val configSharedPreferencesDatasource:
-            ConfigSharedPreferencesDatasource by inject()
-    private val movChaveSharedPreferencesDatasource:
-            MovChaveSharedPreferencesDatasource by inject()
-    private val movChaveDao: MovChaveDao by inject()
-
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: SaveMovChave
+    @Inject
+    lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
+    @Inject
+    lateinit var movChaveSharedPreferencesDatasource: MovChaveSharedPreferencesDatasource
+    @Inject
+    lateinit var movChaveDao: MovChaveDao
+
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data_in_config_remove() =
@@ -50,16 +53,16 @@ class ISaveMovChaveTest : KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovChave"
+                "ISaveMovChave",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause!!.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause!!.toString()
             )
         }
 
@@ -70,23 +73,23 @@ class ISaveMovChaveTest : KoinTest {
                 Config(
                     matricVigia = 19035,
                     idLocal = 1
-                )
+                ).entityToSharedPreferencesModel()
             )
             val result = usecase(
                 typeMov = TypeMovKey.REMOVE,
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovChave -> IMovChaveRepository.save -> IMovChaveSharedPreferencesDatasource.get"
+                "ISaveMovChave -> IMovChaveRepository.save -> IMovChaveSharedPreferencesDatasource.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause!!.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause!!.toString()
             )
         }
 
@@ -97,7 +100,7 @@ class ISaveMovChaveTest : KoinTest {
                 Config(
                     matricVigia = 19035,
                     idLocal = 1
-                )
+                ).entityToSharedPreferencesModel()
             )
             movChaveSharedPreferencesDatasource.save(
                 MovChaveSharedPreferencesModel(
@@ -110,30 +113,30 @@ class ISaveMovChaveTest : KoinTest {
             )
             val listBefore = movChaveDao.listByStatusForeigner(StatusForeigner.INSIDE)
             assertEquals(
-                listBefore.size,
-                0
+                0,
+                listBefore.size
             )
             val result = usecase(
                 typeMov = TypeMovKey.REMOVE,
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val listAfter = movChaveDao.listByStatusForeigner(StatusForeigner.INSIDE)
             assertEquals(
-                listAfter.size,
-                1
+                1,
+                listAfter.size
             )
             val movChave = listAfter[0]
             assertEquals(
-                movChave.idChaveMovChave,
-                1
+                1,
+                movChave.idChaveMovChave
             )
             assertEquals(
-                movChave.matricColabMovChave,
-                19759
+                19759,
+                movChave.matricColabMovChave
             )
         }
 
@@ -145,16 +148,16 @@ class ISaveMovChaveTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovChave -> IMovChaveRepository.setOutside -> IMovChaveRoomDatasource.setOutside"
+                "ISaveMovChave -> IMovChaveRepository.setOutside -> IMovChaveRoomDatasource.setOutside",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause!!.toString(),
-                "java.lang.NullPointerException: Attempt to invoke virtual method 'void br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveRoomModel.setStatusForeignerMovChave(br.com.usinasantafe.pcp.utils.StatusForeigner)' on a null object reference"
+                "java.lang.NullPointerException: Attempt to invoke virtual method 'void br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveRoomModel.setStatusForeignerMovChave(br.com.usinasantafe.pcp.utils.StatusForeigner)' on a null object reference",
+                result.exceptionOrNull()!!.cause!!.toString()
             )
         }
 
@@ -181,16 +184,16 @@ class ISaveMovChaveTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovChave"
+                "ISaveMovChave",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause!!.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause!!.toString()
             )
         }
 
@@ -216,23 +219,23 @@ class ISaveMovChaveTest : KoinTest {
                 Config(
                     matricVigia = 19035,
                     idLocal = 1
-                )
+                ).entityToSharedPreferencesModel()
             )
             val result = usecase(
                 typeMov = TypeMovKey.RECEIPT,
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISaveMovChave -> IMovChaveRepository.save -> IMovChaveSharedPreferencesDatasource.get"
+                "ISaveMovChave -> IMovChaveRepository.save -> IMovChaveSharedPreferencesDatasource.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause!!.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause!!.toString()
             )
         }
 
@@ -258,7 +261,7 @@ class ISaveMovChaveTest : KoinTest {
                 Config(
                     matricVigia = 19035,
                     idLocal = 1
-                )
+                ).entityToSharedPreferencesModel()
             )
             movChaveSharedPreferencesDatasource.save(
                 MovChaveSharedPreferencesModel(
@@ -271,61 +274,64 @@ class ISaveMovChaveTest : KoinTest {
             )
             val listBefore = movChaveDao.listByStatusForeigner(StatusForeigner.INSIDE)
             assertEquals(
-                listBefore.size,
-                1
+                1,
+                listBefore.size
             )
             val result = usecase(
                 typeMov = TypeMovKey.RECEIPT,
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val listAfter = movChaveDao.listByStatusForeigner(StatusForeigner.INSIDE)
             assertEquals(
-                listAfter.size,
-                0
+                0,
+                listAfter.size
             )
             val listOpen = movChaveDao.listByStatusData(StatusData.OPEN)
             assertEquals(
-                listOpen.size,
-                2
+                2,
+                listOpen.size
             )
             val movChave1 = listOpen[0]
             assertEquals(
-                movChave1.idMovChave,
-                1
+                1,
+                movChave1.idMovChave
             )
             assertEquals(
-                movChave1.idChaveMovChave,
-                1
+                1,
+                movChave1.idChaveMovChave
             )
             assertEquals(
-                movChave1.matricColabMovChave,
-                19759
+                19759,
+                movChave1.matricColabMovChave
             )
             assertEquals(
-                movChave1.statusForeignerMovChave,
-                StatusForeigner.OUTSIDE
+                StatusForeigner.OUTSIDE,
+                movChave1.statusForeignerMovChave
             )
             val movChave2 = listOpen[1]
             assertEquals(
-                movChave2.idMovChave,
-                2
+                2,
+                movChave2.idMovChave
             )
             assertEquals(
-                movChave2.idChaveMovChave,
-                1
+                1,
+                movChave2.idChaveMovChave
             )
             assertEquals(
-                movChave2.matricColabMovChave,
-                18017
+                18017,
+                movChave2.matricColabMovChave
             )
             assertEquals(
-                movChave2.statusForeignerMovChave,
-                StatusForeigner.OUTSIDE
+                StatusForeigner.OUTSIDE,
+                movChave2.statusForeignerMovChave
             )
         }
 
 }
+
+
+

@@ -1,4 +1,16 @@
-package br.com.usinasantafe.pcp.presenter.chave.chavelist
+﻿package br.com.usinasantafe.pcp.presenter.chave.chavelist
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.ConfigSharedPreferencesModel
+import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
+import br.com.usinasantafe.pcp.infra.models.room.stable.entityToRoomModel
+import br.com.usinasantafe.pcp.external.room.dao.stable.*
+import br.com.usinasantafe.pcp.presenter.view.chave.chavelist.*
+
+import androidx.hilt.navigation.compose.hiltViewModel
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -7,11 +19,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTextInput
 import br.com.usinasantafe.pcp.domain.entities.stable.Chave
 import br.com.usinasantafe.pcp.domain.entities.stable.LocalTrab
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveChave
-import br.com.usinasantafe.pcp.domain.usecases.update.savetable.SaveLocalTrab
 import br.com.usinasantafe.pcp.external.room.dao.stable.ChaveDao
 import br.com.usinasantafe.pcp.external.room.dao.stable.LocalTrabDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.stable.ChaveRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.stable.LocalTrabRoomModel
 import br.com.usinasantafe.pcp.utils.returnDataServerChave
@@ -24,29 +33,26 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
-import org.koin.androidx.compose.koinViewModel
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class ChaveListScreenKtTest: KoinTest {
+@HiltAndroidTest
+class ChaveListScreenKtTest {
 
-    @get:Rule
-    val composeTestRule = createComposeRule()
-
-    private val chaveDao: ChaveDao by inject()
-    private val localTrabDao: LocalTrabDao by inject()
+    @get:Rule(order = 0)
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+
+    @get:Rule(order = 1)
+    val composeTestRule = createComposeRule()
+
+    @Inject
+    lateinit var chaveDao: ChaveDao
+
+    @Inject
+    lateinit var localTrabDao: LocalTrabDao
 
     @Test
     fun check_show_screen() =
@@ -86,11 +92,9 @@ class ChaveListScreenKtTest: KoinTest {
         runTest {
 
             val gson = Gson()
-
-            val saveChave: SaveChave by inject()
             val itemTypeChave = object : TypeToken<List<Chave>>() {}.type
             val chaveList = gson.fromJson<List<Chave>>(returnDataServerChave, itemTypeChave)
-            saveChave(chaveList)
+            chaveDao.insertAll(chaveList.map { it.entityToRoomModel() })
 
             setContent()
             composeTestRule.onNodeWithText("LISTA DE CHAVE").assertIsDisplayed()
@@ -102,16 +106,12 @@ class ChaveListScreenKtTest: KoinTest {
         runTest {
 
             val gson = Gson()
-
-            val saveChave: SaveChave by inject()
             val itemTypeChave = object : TypeToken<List<Chave>>() {}.type
             val chaveList = gson.fromJson<List<Chave>>(returnDataServerChave, itemTypeChave)
-            saveChave(chaveList)
-
-            val saveLocalTrab: SaveLocalTrab by inject()
+            chaveDao.insertAll(chaveList.map { it.entityToRoomModel() })
             val itemTypeLocalTrab = object : TypeToken<List<LocalTrab>>() {}.type
             val localTrabList = gson.fromJson<List<LocalTrab>>(returnDataServerLocalTrab, itemTypeLocalTrab)
-            saveLocalTrab(localTrabList)
+            localTrabDao.insertAll(localTrabList.map { it.entityToRoomModel() })
 
             setContent()
 
@@ -124,16 +124,12 @@ class ChaveListScreenKtTest: KoinTest {
         runTest {
 
             val gson = Gson()
-
-            val saveChave: SaveChave by inject()
             val itemTypeChave = object : TypeToken<List<Chave>>() {}.type
             val chaveList = gson.fromJson<List<Chave>>(returnDataServerChave, itemTypeChave)
-            saveChave(chaveList)
-
-            val saveLocalTrab: SaveLocalTrab by inject()
+            chaveDao.insertAll(chaveList.map { it.entityToRoomModel() })
             val itemTypeLocalTrab = object : TypeToken<List<LocalTrab>>() {}.type
             val localTrabList = gson.fromJson<List<LocalTrab>>(returnDataServerLocalTrab, itemTypeLocalTrab)
-            saveLocalTrab(localTrabList)
+            localTrabDao.insertAll(localTrabList.map { it.entityToRoomModel() })
 
             setContent()
 
@@ -148,7 +144,7 @@ class ChaveListScreenKtTest: KoinTest {
     private fun setContent() {
         composeTestRule.setContent {
             ChaveListScreen(
-                viewModel = koinViewModel<ChaveListViewModel>(),
+                viewModel = hiltViewModel<ChaveListViewModel>(),
                 onNavMenuControleList = {},
                 onNavMatricColab = {},
                 onNavDetalhe = {}

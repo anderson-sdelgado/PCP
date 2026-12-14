@@ -1,9 +1,11 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
 import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
 import br.com.usinasantafe.pcp.lib.FlowApp
+import br.com.usinasantafe.pcp.utils.EmptyResult
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface SetDestinoVisitTerc {
@@ -11,7 +13,7 @@ interface SetDestinoVisitTerc {
         destino: String,
         flowApp: FlowApp,
         id: Int
-    ): Result<Boolean>
+    ): EmptyResult
 }
 
 class ISetDestinoVisitTerc @Inject constructor(
@@ -23,23 +25,15 @@ class ISetDestinoVisitTerc @Inject constructor(
         destino: String,
         flowApp: FlowApp,
         id: Int
-    ): Result<Boolean> {
-        val result = movEquipVisitTercRepository.setDestino(
-            destino = destino,
-            flowApp = flowApp,
-            id = id
-        )
-        if (result.isFailure) {
-            val e = result.exceptionOrNull()!!
-            return resultFailure(
-                context = "ISetDestinoVisitTerc",
-                message = e.message,
-                cause = e.cause
-            )
+    ): EmptyResult =
+        call(getClassAndMethod()) {
+            movEquipVisitTercRepository.setDestino(
+                destino = destino,
+                flowApp = flowApp,
+                id = id
+            ).getOrThrow()
+            if(flowApp == FlowApp.CHANGE)
+                startProcessSendData()
         }
-        if(flowApp == FlowApp.CHANGE)
-            startProcessSendData()
-        return result
-    }
 
 }

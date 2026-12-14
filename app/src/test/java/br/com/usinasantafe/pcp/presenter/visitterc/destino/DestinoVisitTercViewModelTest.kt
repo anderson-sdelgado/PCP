@@ -1,8 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.visitterc.destino
+package br.com.usinasantafe.pcp.presenter.view.veiculoVisitTerc.destino
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.GetDestinoVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.SetDestinoVisitTerc
 import br.com.usinasantafe.pcp.presenter.Args
@@ -55,17 +55,17 @@ class DestinoVisitTercViewModelTest {
                 )
             )
         )
-        viewModel.recoverDestino()
+        viewModel.recover()
         val state = viewModel.uiState.value
 
         // PADRONIZADO: Asserts individuais multi-linha
-        assertEquals( // actual, expected (boolean)
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // actual, expected (boolean)
+            state.status.flagDialog
         )
         assertEquals( // expected, actual (string multi-linha)
             "DestinoVisitTercViewModel.recoverDestino -> GetDestinoVisitTerc -> java.lang.Exception",
-            state.failure
+            state.status.failure
         )
     }
 
@@ -86,21 +86,21 @@ class DestinoVisitTercViewModelTest {
                 )
             )
         )
-        viewModel.recoverDestino()
+        viewModel.recover()
         val state = viewModel.uiState.value
 
         // PADRONIZADO: Asserts individuais multi-linha
         assertEquals( // expected, actual (string)
             "Destino",
-            state.destino
+            state.text
         )
         assertEquals( // expected, actual (boolean - consistência com Cpf)
             false,
-            state.checkGetDestino
+            state.text
         )
-        assertEquals( // actual, expected (boolean)
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // actual, expected (boolean)
+            state.status.flagDialog
         )
         
     }
@@ -115,13 +115,13 @@ class DestinoVisitTercViewModelTest {
                 )
             )
         )
-        viewModel.setDestino()
+        viewModel.set()
         val state = viewModel.uiState.value
 
         // PADRONIZADO: Asserts individuais multi-linha
-        assertEquals( // actual, expected (boolean)
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // actual, expected (boolean)
+            state.status.flagDialog
         )
         
     }
@@ -149,18 +149,18 @@ class DestinoVisitTercViewModelTest {
                 )
             )
         )
-        viewModel.onDestinoChanged("Destino")
-        viewModel.setDestino()
+        viewModel.onChanged("Destino")
+        viewModel.set()
         val state = viewModel.uiState.value
 
         // PADRONIZADO: Asserts individuais multi-linha
-        assertEquals( // actual, expected (boolean)
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // actual, expected (boolean)
+            state.status.flagDialog
         )
         assertEquals( // expected, actual (string multi-linha)
             "DestinoVisitTercViewModel.setDestino -> SetDestinoVisitTerc -> java.lang.Exception",
-            state.failure
+            state.status.failure
         )
     }
 
@@ -174,7 +174,7 @@ class DestinoVisitTercViewModelTest {
                 id = 1
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val viewModel = getViewModel(
             SavedStateHandle(
@@ -184,18 +184,18 @@ class DestinoVisitTercViewModelTest {
                 )
             )
         )
-        viewModel.onDestinoChanged("Destino")
-        viewModel.setDestino()
+        viewModel.onChanged("Destino")
+        viewModel.set()
         val state = viewModel.uiState.value
 
         // PADRONIZADO: Asserts individuais multi-linha
-        assertEquals( // actual, expected (boolean)
-            state.flagAccess,
-            true
+        assertEquals( true,
+            // actual, expected (boolean)
+            state.status.flagAccess
         )
-        assertEquals( // actual, expected (boolean)
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // actual, expected (boolean)
+            state.status.flagDialog
         )
         
     }

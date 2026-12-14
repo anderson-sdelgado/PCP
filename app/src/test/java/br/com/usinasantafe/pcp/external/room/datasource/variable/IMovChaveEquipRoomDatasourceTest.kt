@@ -50,8 +50,8 @@ class IMovChaveEquipRoomDatasourceTest{
                 exception
             }
             assertEquals(
-                exception,
-                null
+                null,
+                exception
             )
         }
 
@@ -91,18 +91,18 @@ class IMovChaveEquipRoomDatasourceTest{
             val datasource = IMovChaveEquipRoomDatasource(movChaveEquipDao)
             val result = datasource.listInside()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val list = result.getOrNull()!!
             assertEquals(
-                list.size,
-                1
+                1,
+                list.size
             )
             val modelRoom = list[0]
             assertEquals(
-                modelRoom.idLocalMovChaveEquip,
-                1
+                1,
+                modelRoom.idLocalMovChaveEquip
             )
         }
 
@@ -125,23 +125,23 @@ class IMovChaveEquipRoomDatasourceTest{
             )
             val modelList = movChaveEquipDao.listByStatusForeigner(StatusForeigner.INSIDE)
             assertEquals(
-                modelList.size,
-                0
+                0,
+                modelList.size
             )
             val datasource = IMovChaveEquipRoomDatasource(movChaveEquipDao)
             val result = datasource.save(roomModel)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                1L
+                1L,
+                result.getOrNull()!!
             )
             val modelListAfter = movChaveEquipDao.listByStatusForeigner(StatusForeigner.INSIDE)
             assertEquals(
-                modelListAfter.size,
-                1
+                1,
+                modelListAfter.size
             )
         }
 
@@ -166,21 +166,21 @@ class IMovChaveEquipRoomDatasourceTest{
             val datasource = IMovChaveEquipRoomDatasource(movChaveEquipDao)
             val result = datasource.getById(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val model = result.getOrNull()!!
             assertEquals(
-                model,
-                roomModel
+                roomModel,
+                model
             )
             assertEquals(
-                model.idMovChaveEquip,
-                1
+                1,
+                model.idMovChaveEquip
             )
             assertEquals(
-                model.idLocalMovChaveEquip,
-                1
+                1,
+                model.idLocalMovChaveEquip
             )
         }
 
@@ -204,48 +204,48 @@ class IMovChaveEquipRoomDatasourceTest{
             movChaveEquipDao.insert(roomModel)
             val listOpenBefore = movChaveEquipDao.listByStatusData(StatusData.OPEN)
             assertEquals(
-                listOpenBefore.size,
-                1
+                1,
+                listOpenBefore.size
             )
             assertEquals(
-                listOpenBefore[0].idMovChaveEquip,
-                1
+                1,
+                listOpenBefore[0].idMovChaveEquip
             )
             assertEquals(
-                listOpenBefore[0].statusForeignerMovChaveEquip,
-                StatusForeigner.INSIDE
+                StatusForeigner.INSIDE,
+                listOpenBefore[0].statusForeignerMovChaveEquip
             )
             val datasource = IMovChaveEquipRoomDatasource(movChaveEquipDao)
             val result = datasource.setOutside(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val model = movChaveEquipDao.getById(1)
             assertEquals(
-                model.idMovChaveEquip,
-                1
+                1,
+                model.idMovChaveEquip
             )
             assertEquals(
-                model.statusForeignerMovChaveEquip,
-                StatusForeigner.OUTSIDE
+                StatusForeigner.OUTSIDE,
+                model.statusForeignerMovChaveEquip
             )
             val listOpenAfter = movChaveEquipDao.listByStatusData(StatusData.OPEN)
             assertEquals(
-                listOpenAfter.size,
-                1
+                1,
+                listOpenAfter.size
             )
             assertEquals(
-                listOpenAfter[0].idMovChaveEquip,
-                1
+                1,
+                listOpenAfter[0].idMovChaveEquip
             )
             assertEquals(
-                listOpenAfter[0].statusForeignerMovChaveEquip,
-                StatusForeigner.OUTSIDE
+                StatusForeigner.OUTSIDE,
+                listOpenAfter[0].statusForeignerMovChaveEquip
             )
         }
 
@@ -285,18 +285,18 @@ class IMovChaveEquipRoomDatasourceTest{
             val datasource = IMovChaveEquipRoomDatasource(movChaveEquipDao)
             val result = datasource.listOpen()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val list = result.getOrNull()!!
             assertEquals(
-                list.size,
-                1
+                1,
+                list.size
             )
             val modelRoom = list[0]
             assertEquals(
-                modelRoom.idLocalMovChaveEquip,
-                1
+                1,
+                modelRoom.idLocalMovChaveEquip
             )
         }
 
@@ -320,39 +320,39 @@ class IMovChaveEquipRoomDatasourceTest{
             movChaveEquipDao.insert(roomModel)
             val modelBefore = movChaveEquipDao.getById(1)
             assertEquals(
-                modelBefore.idMovChaveEquip,
-                1
+                1,
+                modelBefore.idMovChaveEquip
             )
             assertEquals(
-                modelBefore.statusForeignerMovChaveEquip,
-                StatusForeigner.INSIDE
+                StatusForeigner.INSIDE,
+                modelBefore.statusForeignerMovChaveEquip
             )
             assertEquals(
-                modelBefore.statusMovChaveEquip,
-                StatusData.OPEN
+                StatusData.OPEN,
+                modelBefore.statusMovChaveEquip
             )
             val datasource = IMovChaveEquipRoomDatasource(movChaveEquipDao)
             val result = datasource.setClose(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val modelAfter = movChaveEquipDao.getById(1)
             assertEquals(
-                modelAfter.idMovChaveEquip,
-                1
+                1,
+                modelAfter.idMovChaveEquip
             )
             assertEquals(
-                modelAfter.statusForeignerMovChaveEquip,
-                StatusForeigner.INSIDE
+                StatusForeigner.INSIDE,
+                modelAfter.statusForeignerMovChaveEquip
             )
             assertEquals(
-                modelAfter.statusMovChaveEquip,
-                StatusData.CLOSE
+                StatusData.CLOSE,
+                modelAfter.statusMovChaveEquip
             )
         }
 
@@ -376,23 +376,23 @@ class IMovChaveEquipRoomDatasourceTest{
             movChaveEquipDao.insert(roomModel)
             val modelBefore = movChaveEquipDao.getById(1)
             assertEquals(
-                modelBefore.idEquipMovChaveEquip,
-                1
+                1,
+                modelBefore.idEquipMovChaveEquip
             )
             val datasource = IMovChaveEquipRoomDatasource(movChaveEquipDao)
             val result = datasource.setIdEquip(2, 1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val modelAfter = movChaveEquipDao.getById(1)
             assertEquals(
-                modelAfter.idEquipMovChaveEquip,
-                2
+                2,
+                modelAfter.idEquipMovChaveEquip
             )
         }
 
@@ -416,23 +416,23 @@ class IMovChaveEquipRoomDatasourceTest{
             movChaveEquipDao.insert(roomModel)
             val modelBefore = movChaveEquipDao.getById(1)
             assertEquals(
-                modelBefore.matricColabMovChaveEquip,
-                19035
+                19035,
+                modelBefore.matricColabMovChaveEquip
             )
             val datasource = IMovChaveEquipRoomDatasource(movChaveEquipDao)
             val result = datasource.setMatricColab(18017, 1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val modelAfter = movChaveEquipDao.getById(1)
             assertEquals(
-                modelAfter.matricColabMovChaveEquip,
-                18017
+                18017,
+                modelAfter.matricColabMovChaveEquip
             )
         }
 
@@ -456,23 +456,23 @@ class IMovChaveEquipRoomDatasourceTest{
             movChaveEquipDao.insert(roomModel)
             val modelBefore = movChaveEquipDao.getById(1)
             assertEquals(
-                modelBefore.observMovChaveEquip,
-                "OBSERV"
+                "OBSERV",
+                modelBefore.observMovChaveEquip
             )
             val datasource = IMovChaveEquipRoomDatasource(movChaveEquipDao)
             val result = datasource.setObserv("OBSERV ALTERADO", 1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val modelAfter = movChaveEquipDao.getById(1)
             assertEquals(
-                modelAfter.observMovChaveEquip,
-                "OBSERV ALTERADO"
+                "OBSERV ALTERADO",
+                modelAfter.observMovChaveEquip
             )
         }
 
@@ -498,12 +498,12 @@ class IMovChaveEquipRoomDatasourceTest{
             val datasource = IMovChaveEquipRoomDatasource(movChaveEquipDao)
             val result = datasource.checkSend()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                false
+                false,
+                result.getOrNull()!!
             )
         }
 
@@ -529,12 +529,12 @@ class IMovChaveEquipRoomDatasourceTest{
             val datasource = IMovChaveEquipRoomDatasource(movChaveEquipDao)
             val result = datasource.checkSend()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
         }
 
@@ -560,13 +560,13 @@ class IMovChaveEquipRoomDatasourceTest{
             val datasource = IMovChaveEquipRoomDatasource(movChaveEquipDao)
             val result = datasource.listSend()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val list = result.getOrNull()!!
             assertEquals(
-                list.size,
-                0
+                0,
+                list.size
             )
         }
 
@@ -592,18 +592,18 @@ class IMovChaveEquipRoomDatasourceTest{
             val datasource = IMovChaveEquipRoomDatasource(movChaveEquipDao)
             val result = datasource.listSend()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val list = result.getOrNull()!!
             assertEquals(
-                list.size,
-                1
+                1,
+                list.size
             )
             val modelRoom = list[0]
             assertEquals(
-                modelRoom.idMovChaveEquip,
-                1
+                1,
+                modelRoom.idMovChaveEquip
             )
         }
 
@@ -627,23 +627,23 @@ class IMovChaveEquipRoomDatasourceTest{
             movChaveEquipDao.insert(roomModel)
             val modelBefore = movChaveEquipDao.getById(1)
             assertEquals(
-                modelBefore.statusSendMovChaveEquip,
-                StatusSend.SEND
+                StatusSend.SEND,
+                modelBefore.statusSendMovChaveEquip
             )
             val datasource = IMovChaveEquipRoomDatasource(movChaveEquipDao)
             val result = datasource.setSent(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val modelAfter = movChaveEquipDao.getById(1)
             assertEquals(
-                modelAfter.statusSendMovChaveEquip,
-                StatusSend.SENT
+                StatusSend.SENT,
+                modelAfter.statusSendMovChaveEquip
             )
         }
 
@@ -669,12 +669,12 @@ class IMovChaveEquipRoomDatasourceTest{
             val datasource = IMovChaveEquipRoomDatasource(movChaveEquipDao)
             val result = datasource.checkOpen()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                false
+                false,
+                result.getOrNull()!!
             )
         }
 
@@ -700,12 +700,12 @@ class IMovChaveEquipRoomDatasourceTest{
             val datasource = IMovChaveEquipRoomDatasource(movChaveEquipDao)
             val result = datasource.checkSend()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
         }
 

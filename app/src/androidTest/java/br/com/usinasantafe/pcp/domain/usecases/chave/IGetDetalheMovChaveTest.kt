@@ -1,10 +1,14 @@
-package br.com.usinasantafe.pcp.domain.usecases.chave
+﻿package br.com.usinasantafe.pcp.domain.usecases.chave
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.stable.ChaveDao
 import br.com.usinasantafe.pcp.external.room.dao.stable.ColabDao
 import br.com.usinasantafe.pcp.external.room.dao.stable.LocalTrabDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovChaveDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.stable.ChaveRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.stable.ColabRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.stable.LocalTrabRoomModel
@@ -18,45 +22,46 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import java.util.Date
 
-class IGetDetalheMovChaveTest : KoinTest {
+@HiltAndroidTest
+class IGetDetalheMovChaveTest {
 
-    private val usecase: GetDetalheMovChave by inject()
-    private val movChaveDao: MovChaveDao by inject()
-    private val colabDao: ColabDao by inject()
-    private val chaveDao: ChaveDao by inject()
-    private val localTrabDao: LocalTrabDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: GetDetalheMovChave
+    @Inject
+    lateinit var movChaveDao: MovChaveDao
+    @Inject
+    lateinit var colabDao: ColabDao
+    @Inject
+    lateinit var chaveDao: ChaveDao
+    @Inject
+    lateinit var localTrabDao: LocalTrabDao
+
+    
 
     @Test
     fun check_return_list_empty_if_not_have_data() =
         runTest {
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetDetalheMovChave -> IMovChaveRepository.get"
+                "IGetDetalheMovChave -> IMovChaveRepository.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -81,16 +86,16 @@ class IGetDetalheMovChaveTest : KoinTest {
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetDetalheMovChave"
+                "IGetDetalheMovChave",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -123,16 +128,16 @@ class IGetDetalheMovChaveTest : KoinTest {
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetDetalheMovChave -> IGetDescrFullChave -> IChaveRepository.get"
+                "IGetDetalheMovChave -> IGetDescrFullChave -> IChaveRepository.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException: Parameter specified as non-null is null: method br.com.usinasantafe.pcp.infra.models.room.stable.ChaveRoomModelKt.roomModelToEntity, parameter <this>"
+                "java.lang.NullPointerException: Parameter specified as non-null is null: method br.com.usinasantafe.pcp.infra.models.room.stable.ChaveRoomModelKt.roomModelToEntity, parameter <this>",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -174,16 +179,16 @@ class IGetDetalheMovChaveTest : KoinTest {
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetDetalheMovChave -> IGetDescrFullChave -> ILocalTrabRepository.getDescr -> ILocalTrabRoomDatasource.getDescr"
+                "IGetDetalheMovChave -> IGetDescrFullChave -> ILocalTrabRepository.getDescr -> ILocalTrabRoomDatasource.getDescr",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String br.com.usinasantafe.pcp.infra.models.room.stable.LocalTrabRoomModel.getDescrLocalTrab()' on a null object reference"
+                "java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String br.com.usinasantafe.pcp.infra.models.room.stable.LocalTrabRoomModel.getDescrLocalTrab()' on a null object reference",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -232,22 +237,25 @@ class IGetDetalheMovChaveTest : KoinTest {
             )
             val result = usecase(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val entity = result.getOrNull()!!
             assertEquals(
-                entity.chave,
-                "01 - SALA TI - TI"
+                "01 - SALA TI - TI",
+                entity.chave
             )
             assertEquals(
-                entity.colab,
-                "19035 - NOME TESTE"
+                "19035 - NOME TESTE",
+                entity.colab
             )
             assertEquals(
-                entity.tipoMov,
-                "RETIRADA"
+                "RETIRADA",
+                entity.tipoMov
             )
         }
 
 }
+
+
+

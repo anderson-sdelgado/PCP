@@ -3,6 +3,7 @@ package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -25,7 +26,9 @@ class GetTitleCpfVisitTercImplTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercRepository.getTypeVisitTercByFlowAndId",
+                    "-",
                     Exception()
                 )
             )
@@ -34,12 +37,16 @@ class GetTitleCpfVisitTercImplTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetTitleCpfVisitTerc -> Unknown Error"
+                "IGetTitleCpfVisitTerc -> IMovEquipVisitTercRepository.getTypeVisitTercByFlowAndId",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -58,12 +65,12 @@ class GetTitleCpfVisitTercImplTest {
             id = 0
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            "VISITANTE"
+            "VISITANTE",
+            result.getOrNull()!!
         )
     }
 }

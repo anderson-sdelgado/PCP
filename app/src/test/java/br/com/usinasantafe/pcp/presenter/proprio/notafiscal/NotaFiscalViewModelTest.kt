@@ -1,8 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.proprio.notafiscal
+package br.com.usinasantafe.pcp.presenter.view.veiculoProprio.notafiscal
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetNotaFiscalProprio
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.SetNotaFiscalProprio
 import br.com.usinasantafe.pcp.presenter.Args
@@ -39,13 +39,13 @@ class NotaFiscalViewModelTest {
 
     @Test
     fun `Check return access true if button ok pressed`() = runTest {
-        viewModel.setTextField(
+        viewModel.onTextField(
             "OK",
             TypeButton.OK
         )
         assertEquals(
-            viewModel.uiState.value.flagAccess,
-            true
+            true,
+            viewModel.uiState.value.status.flagAccess
         )
     }
 
@@ -64,21 +64,21 @@ class NotaFiscalViewModelTest {
                 Exception()
             )
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "123456",
             TypeButton.NUMERIC
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "OK",
             TypeButton.OK
         )
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "NotaFiscalViewModel.setNotaFiscal -> SetNotaFiscalProprio -> java.lang.Exception"
+            "NotaFiscalViewModel.setNotaFiscal -> SetNotaFiscalProprio -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -91,23 +91,23 @@ class NotaFiscalViewModelTest {
                 id = 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "123456",
             TypeButton.NUMERIC
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "OK",
             TypeButton.OK
         )
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            false
+            false,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.flagAccess,
-            true
+            true,
+            viewModel.uiState.value.status.flagAccess
         )
     }
 
@@ -134,14 +134,14 @@ class NotaFiscalViewModelTest {
             setNotaFiscalProprio,
             getNotaFiscalProprio
         )
-        viewModel.getNotaFiscal()
+        viewModel.recover()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "NotaFiscalViewModel.getNotaFiscal -> GetNotaFiscalProprio -> java.lang.Exception"
+            "NotaFiscalViewModel.getNotaFiscal -> GetNotaFiscalProprio -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -165,14 +165,14 @@ class NotaFiscalViewModelTest {
             setNotaFiscalProprio,
             getNotaFiscalProprio
         )
-        viewModel.getNotaFiscal()
+        viewModel.recover()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            false
+            false,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.notaFiscal,
-            "123456"
+            "123456",
+            viewModel.uiState.value.text
         )
     }
 }

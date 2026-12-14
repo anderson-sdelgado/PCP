@@ -1,33 +1,36 @@
-package br.com.usinasantafe.pcp.domain.usecases.common
+﻿package br.com.usinasantafe.pcp.domain.usecases.common
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
-import br.com.usinasantafe.pcp.generateTestAppComponent
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.lib.StatusSend
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import kotlin.test.assertEquals
 
-class ISetStatusSendTest: KoinTest {
+@HiltAndroidTest
+class ISetStatusSendTest {
 
-    private val usecase: SetStatusSend by inject()
-    private val configSharedPreferences: ConfigSharedPreferencesDatasource by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    
+    @Inject
+    lateinit var usecase: SetStatusSend
+    
+    @Inject
+    lateinit var configSharedPreferences: ConfigSharedPreferencesDatasource
 
     @Test
     fun check_return_true_and_data_returned() =
@@ -38,32 +41,35 @@ class ISetStatusSendTest: KoinTest {
                 version = "6.00",
                 idServ = 1,
             )
-            configSharedPreferences.save(config)
+            configSharedPreferences.save(config.entityToSharedPreferencesModel())
             val resultGetBefore = configSharedPreferences.get()
             assertEquals(
-                resultGetBefore.isSuccess,
-                true
+                true,
+                resultGetBefore.isSuccess
             )
             val entityBefore = resultGetBefore.getOrNull()!!
             assertEquals(
-                entityBefore.statusSend,
-                StatusSend.STARTED
+                StatusSend.STARTED,
+                entityBefore.statusSend
             )
             val result = usecase(StatusSend.SENT)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val resultGetAfter = configSharedPreferences.get()
             assertEquals(
-                resultGetAfter.isSuccess,
-                true
+                true,
+                resultGetAfter.isSuccess
             )
             val entityAfter = resultGetAfter.getOrNull()!!
             assertEquals(
-                entityAfter.statusSend,
-                StatusSend.SENT
+                StatusSend.SENT,
+                entityAfter.statusSend
             )
         }
 
 }
+
+
+

@@ -9,12 +9,13 @@ import androidx.work.WorkManager
 import br.com.usinasantafe.pcp.domain.usecases.common.SetStatusSend
 import br.com.usinasantafe.pcp.lib.StatusSend
 import java.util.concurrent.TimeUnit
+import javax.inject.Inject
 
 interface StartProcessSendData {
     suspend operator fun invoke()
 }
 
-class IStartProcessSendData(
+class IStartProcessSendData @Inject constructor(
     private val workManager: WorkManager,
     private val setStatusSend: SetStatusSend
 ) : StartProcessSendData {

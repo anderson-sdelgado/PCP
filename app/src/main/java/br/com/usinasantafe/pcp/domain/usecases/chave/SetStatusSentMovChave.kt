@@ -1,29 +1,24 @@
 package br.com.usinasantafe.pcp.domain.usecases.chave
 
 import br.com.usinasantafe.pcp.domain.entities.variable.MovChave
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveRepository
+import br.com.usinasantafe.pcp.utils.EmptyResult
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface SetStatusSentMovChave {
-    suspend operator fun invoke(list: List<MovChave>): Result<Boolean>
+    suspend operator fun invoke(list: List<MovChave>): EmptyResult
 }
 
 class ISetStatusSentMovChave @Inject constructor(
     private val movChaveRepository: MovChaveRepository
 ): SetStatusSentMovChave {
 
-    override suspend fun invoke(list: List<MovChave>): Result<Boolean> {
-        val result = movChaveRepository.setSent(list)
-        if (result.isFailure) {
-            val e = result.exceptionOrNull()!!
-            return resultFailure(
-                context = "ISetObservMovChave",
-                message = e.message,
-                cause = e.cause
-            )
+    override suspend fun invoke(list: List<MovChave>): EmptyResult =
+        call(getClassAndMethod()) {
+            movChaveRepository.setSent(list).getOrThrow()
         }
-        return result
-    }
 
 }

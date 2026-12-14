@@ -1,8 +1,14 @@
-package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
+﻿package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
+import org.junit.Before
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovChaveEquipDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveEquipRoomModel
 import br.com.usinasantafe.pcp.lib.StatusData
@@ -13,53 +19,55 @@ import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import java.util.Date
 import kotlin.test.assertEquals
 
-class ISendMovChaveEquipListTest : KoinTest {
+@HiltAndroidTest
+class ISendMovChaveEquipListTest {
 
-    private val usecase: SendMovChaveEquipList by inject()
-    private val movChaveEquipDao: MovChaveEquipDao by inject()
-    private val configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
+
+    @Before
+    fun setup() {
+        hiltRule.inject()
+    }
+    @Inject
+    lateinit var usecase: SendMovChaveEquipList
+    @Inject
+    lateinit var movChaveEquipDao: MovChaveEquipDao
+    @Inject
+    lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
+    
 
     @Test
     fun check_return_failure_if_not_have_data_in_mov_chave_equip_table() =
         runTest {
             val server = MockWebServer()
             server.start()
-            loadKoinModules(
-                generateTestAppComponent(
-                    server.url("").toString()
-                )
-            )
+            TestBaseUrl.url = server.url("").toString()
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISendMovChaveEquipList"
+                "ISendMovChaveEquipList",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause!!.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause!!.toString()
             )
         }
+    
 
     @Test
     fun check_return_failure_if_not_have_data_in_config() =
         runTest {
             val server = MockWebServer()
             server.start()
-            loadKoinModules(
-                generateTestAppComponent(
-                    server.url("").toString()
-                )
-            )
+            TestBaseUrl.url = server.url("").toString()
             movChaveEquipDao.insert(
                 MovChaveEquipRoomModel(
                     idMovChaveEquip = 1,
@@ -78,29 +86,26 @@ class ISendMovChaveEquipListTest : KoinTest {
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISendMovChaveEquipList"
+                "ISendMovChaveEquipList",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause!!.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause!!.toString()
             )
         }
+    
 
     @Test
     fun check_return_failure_if_not_return_data_from_api() =
         runTest {
             val server = MockWebServer()
             server.start()
-            loadKoinModules(
-                generateTestAppComponent(
-                    server.url("").toString()
-                )
-            )
+            TestBaseUrl.url = server.url("").toString()
             movChaveEquipDao.insert(
                 MovChaveEquipRoomModel(
                     idMovChaveEquip = 1,
@@ -122,22 +127,23 @@ class ISendMovChaveEquipListTest : KoinTest {
                     number = 16997417840,
                     version = "1.00",
                     idServ = 1
-                )
+                ).entityToSharedPreferencesModel()
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISendMovChaveEquipList -> IMovChaveEquipRepository.send -> IMovChaveEquipRetrofitDatasource.send"
+                "ISendMovChaveEquipList -> IMovChaveEquipRepository.send -> IMovChaveEquipRetrofitDatasource.send",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause!!.toString(),
-                "java.util.concurrent.CancellationException: The test timed out"
+                "java.util.concurrent.CancellationException: The test timed out",
+                result.exceptionOrNull()!!.cause!!.toString()
             )
         }
+    
 
     @Test
     fun verify_return_failure_datasource_return_empty() =
@@ -147,11 +153,7 @@ class ISendMovChaveEquipListTest : KoinTest {
             server.enqueue(
                 MockResponse().setBody("")
             )
-            loadKoinModules(
-                generateTestAppComponent(
-                    server.url("").toString()
-                )
-            )
+            TestBaseUrl.url = server.url("").toString()
             movChaveEquipDao.insert(
                 MovChaveEquipRoomModel(
                     idMovChaveEquip = 1,
@@ -173,22 +175,23 @@ class ISendMovChaveEquipListTest : KoinTest {
                     number = 16997417840,
                     version = "1.00",
                     idServ = 1
-                )
+                ).entityToSharedPreferencesModel()
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISendMovChaveEquipList -> IMovChaveEquipRepository.send -> IMovChaveEquipRetrofitDatasource.send"
+                "ISendMovChaveEquipList -> IMovChaveEquipRepository.send -> IMovChaveEquipRetrofitDatasource.send",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause!!.toString(),
-                "java.io.EOFException: End of input at line 1 column 1 path \$"
+                "java.io.EOFException: End of input at line 1 column 1 path \$",
+                result.exceptionOrNull()!!.cause!!.toString()
             )
         }
+    
 
     @Test
     fun check_return_true_and_data_returned() =
@@ -200,11 +203,7 @@ class ISendMovChaveEquipListTest : KoinTest {
                     """[{"idMovChaveEquip":1}]"""
                 )
             )
-            loadKoinModules(
-                generateTestAppComponent(
-                    server.url("").toString()
-                )
-            )
+            TestBaseUrl.url = server.url("").toString()
             movChaveEquipDao.insert(
                 MovChaveEquipRoomModel(
                     idMovChaveEquip = 1,
@@ -226,22 +225,25 @@ class ISendMovChaveEquipListTest : KoinTest {
                     number = 16997417840,
                     version = "1.00",
                     idServ = 1
-                )
+                ).entityToSharedPreferencesModel()
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val listInput = result.getOrNull()!!
             assertEquals(
-                listInput.size,
-                1
+                1,
+                listInput.size
             )
             val input = listInput[0]
             assertEquals(
-                input.idMovChaveEquip,
-                1
+                1,
+                input.idMovChaveEquip
             )
         }
 }
+
+
+

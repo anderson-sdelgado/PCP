@@ -69,7 +69,7 @@ class DetalheChaveEquipViewModel @Inject constructor(
         runCatching {
             closeMovChaveEquip(state.id).getOrThrow()
         }
-            .onSuccess { updateState { copy(flagCloseMov = it, flagDialogCheck = false) }}
+            .onSuccess { updateState { copy(flagCloseMov = true, flagDialogCheck = false) }}
             .onFailureState(::updateState)
     }
 }

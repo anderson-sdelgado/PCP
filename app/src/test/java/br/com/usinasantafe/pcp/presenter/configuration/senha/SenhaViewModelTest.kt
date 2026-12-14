@@ -1,7 +1,7 @@
-package br.com.usinasantafe.pcp.presenter.configuration.senha
+package br.com.usinasantafe.pcp.presenter.view.configuration.senha
 
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.config.CheckPassword
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
@@ -35,23 +35,23 @@ class SenhaViewModelTest {
                 Exception()
             )
         )
-        viewModel.updatePassword(password)
-        viewModel.checkAccess()
+        viewModel.onChanged(password)
+        viewModel.onCheckAccess()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.flagFailure,
-            true
+            true,
+            viewModel.uiState.value.status.flagFailure
         )
         assertEquals(
-            viewModel.uiState.value.flagAccess,
-            false
+            false,
+            viewModel.uiState.value.status.flagAccess
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "SenhaViewModel.checkAccess -> CheckPassword -> java.lang.Exception"
+            "SenhaViewModel.checkAccess -> CheckPassword -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -60,19 +60,19 @@ class SenhaViewModelTest {
         whenever(checkPassword(password)).thenReturn(
             Result.success(false)
         )
-        viewModel.updatePassword(password)
-        viewModel.checkAccess()
+        viewModel.onChanged(password)
+        viewModel.onCheckAccess()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.flagFailure,
-            false
+            false,
+            viewModel.uiState.value.status.flagFailure
         )
         assertEquals(
-            viewModel.uiState.value.flagAccess,
-            false
+            false,
+            viewModel.uiState.value.status.flagAccess
         )
     }
 
@@ -81,19 +81,19 @@ class SenhaViewModelTest {
         whenever(checkPassword(password)).thenReturn(
             Result.success(true)
         )
-        viewModel.updatePassword(password)
-        viewModel.checkAccess()
+        viewModel.onChanged(password)
+        viewModel.onCheckAccess()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            false
+            false,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.flagFailure,
-            false
+            false,
+            viewModel.uiState.value.status.flagFailure
         )
         assertEquals(
-            viewModel.uiState.value.flagAccess,
-            true
+            true,
+            viewModel.uiState.value.status.flagAccess
         )
     }
 

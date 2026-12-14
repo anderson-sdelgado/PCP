@@ -1,7 +1,7 @@
 package br.com.usinasantafe.pcp.domain.usecases.update
 
 import br.com.usinasantafe.pcp.domain.repositories.stable.LocalTrabRepository
-import br.com.usinasantafe.pcp.domain.usecases.common.GetToken
+import br.com.usinasantafe.pcp.domain.usecases.common.Token
 import br.com.usinasantafe.pcp.lib.LevelUpdate
 import br.com.usinasantafe.pcp.lib.TB_LOCAL_TRAB
 import br.com.usinasantafe.pcp.utils.UiStatusStateUpdate
@@ -20,7 +20,7 @@ interface UpdateTableLocalTrab {
 }
 
 class IUpdateTableLocalTrab @Inject constructor(
-    private val getToken: GetToken,
+    private val token: Token,
     private val localTrabRepository: LocalTrabRepository
 ): UpdateTableLocalTrab {
 
@@ -31,7 +31,7 @@ class IUpdateTableLocalTrab @Inject constructor(
         flowCall(getClassAndMethod()) {
 
             emitProgress(count, sizeAll, LevelUpdate.RECOVERY, TB_LOCAL_TRAB)
-            val token = getToken().getOrThrow()
+            val token = token().getOrThrow()
             val entityList = localTrabRepository.listAll(token).getOrThrow()
 
             emitProgress(count, sizeAll, LevelUpdate.CLEAN, TB_LOCAL_TRAB)

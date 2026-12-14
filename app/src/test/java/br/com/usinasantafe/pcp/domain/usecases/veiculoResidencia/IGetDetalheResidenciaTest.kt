@@ -6,6 +6,7 @@ import br.com.usinasantafe.pcp.lib.StatusData
 import br.com.usinasantafe.pcp.lib.StatusForeigner
 import br.com.usinasantafe.pcp.lib.StatusSend
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -26,18 +27,24 @@ class IGetDetalheResidenciaTest {
             whenever(
                 movEquipResidenciaRepository.getById(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipResidenciaRepository.getById",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetDetalheResidencia -> Unknown Error"
+                "IGetDetalheResidencia -> IMovEquipResidenciaRepository.getById",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -64,33 +71,33 @@ class IGetDetalheResidenciaTest {
             )
             val result = usecase(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val detalhe = result.getOrNull()!!
             assertEquals(
-                detalhe.dthr,
-                "09/08/2024 11:21"
+                "09/08/2024 11:21",
+                detalhe.dthr
             )
             assertEquals(
-                detalhe.tipoMov,
-                "ENTRADA"
+                "ENTRADA",
+                detalhe.tipoMov
             )
             assertEquals(
-                detalhe.veiculo,
-                "VEICULO TESTE"
+                "VEICULO TESTE",
+                detalhe.veiculo
             )
             assertEquals(
-                detalhe.placa,
-                "PLACA TESTE"
+                "PLACA TESTE",
+                detalhe.placa
             )
             assertEquals(
-                detalhe.motorista,
-                "MOTORISTA TESTE"
+                "MOTORISTA TESTE",
+                detalhe.motorista
             )
             assertEquals(
-                detalhe.observ,
-                null
+                null,
+                detalhe.observ
             )
         }
 
@@ -122,33 +129,33 @@ class IGetDetalheResidenciaTest {
             )
             val result = usecase(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val detalhe = result.getOrNull()!!
             assertEquals(
-                detalhe.dthr,
-                "09/08/2024 11:21"
+                "09/08/2024 11:21",
+                detalhe.dthr
             )
             assertEquals(
-                detalhe.tipoMov,
-                "ENTRADA"
+                "ENTRADA",
+                detalhe.tipoMov
             )
             assertEquals(
-                detalhe.veiculo,
-                "VEICULO TESTE"
+                "VEICULO TESTE",
+                detalhe.veiculo
             )
             assertEquals(
-                detalhe.placa,
-                "PLACA TESTE"
+                "PLACA TESTE",
+                detalhe.placa
             )
             assertEquals(
-                detalhe.motorista,
-                "MOTORISTA TESTE"
+                "MOTORISTA TESTE",
+                detalhe.motorista
             )
             assertEquals(
-                detalhe.observ,
-                "OBSERVACAO TESTE"
+                "OBSERVACAO TESTE",
+                detalhe.observ
             )
         }
 }

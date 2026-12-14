@@ -3,6 +3,7 @@ package br.com.usinasantafe.pcp.domain.usecases.chave
 import br.com.usinasantafe.pcp.domain.entities.stable.Chave
 import br.com.usinasantafe.pcp.domain.repositories.stable.ChaveRepository
 import br.com.usinasantafe.pcp.domain.repositories.stable.LocalTrabRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.mockito.Mockito.mock
@@ -25,18 +26,24 @@ class IGetDescrFullChaveTest {
             whenever(
                 chaveRepository.get(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IChaveRepository.get",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetDescrFullChave -> Unknown Error"
+                "IGetDescrFullChave -> IChaveRepository.get",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -57,22 +64,24 @@ class IGetDescrFullChaveTest {
             whenever(
                 localTrabRepository.getDescrById(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "ILocalTrabRepository.getDescrById",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetDescrFullChave -> Unknown Error"
+                "IGetDescrFullChave -> ILocalTrabRepository.getDescrById",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.Exception"
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -97,13 +106,13 @@ class IGetDescrFullChaveTest {
             )
             val result = usecase(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val descr = result.getOrNull()!!
             assertEquals(
-                descr,
-                "01 - SALA TI - TI"
+                "01 - SALA TI - TI",
+                descr
             )
         }
 }

@@ -25,16 +25,16 @@ class ITerceiroRepositoryTest {
         whenever(
             terceiroRoomDatasource.deleteAll()
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val result = repository.deleteAll()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            Unit,
+            result.getOrNull()!!
         )
     }
 
@@ -49,12 +49,12 @@ class ITerceiroRepositoryTest {
         )
         val result = repository.deleteAll()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ITerceiroRepository.deleteAll -> Unknown Error"
+            "ITerceiroRepository.deleteAll",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -71,12 +71,12 @@ class ITerceiroRepositoryTest {
         )
         val result = repository.listAll(token)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ITerceiroRepository.listAll -> Unknown Error"
+            "ITerceiroRepository.listAll",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -107,12 +107,12 @@ class ITerceiroRepositoryTest {
         )
         val result = repository.listAll(token)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result,
-            Result.success(entityList)
+            Result.success(entityList),
+            result
         )
     }
 
@@ -140,17 +140,17 @@ class ITerceiroRepositoryTest {
             terceiroRoomDatasource.addAll(terceiroRoomModelList)
         ).thenReturn(
             Result.success(
-                true
+                Unit
             )
         )
         val result = repository.addAll(terceiroList)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            Unit,
+            result.getOrNull()!!
         )
     }
 
@@ -183,12 +183,12 @@ class ITerceiroRepositoryTest {
         )
         val result = repository.addAll(terceiroList)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ITerceiroRepository.addAll -> Unknown Error"
+            "ITerceiroRepository.addAll",
+            result.exceptionOrNull()!!.message
         )
     }
 
@@ -204,12 +204,12 @@ class ITerceiroRepositoryTest {
             )
             val result = repository.hasCPF("123.456.789-00")
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ITerceiroRepository.hasCPF -> Unknown Error"
+                "ITerceiroRepository.hasCPF",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -223,12 +223,12 @@ class ITerceiroRepositoryTest {
             )
             val result = repository.hasCPF("123.456.789-00")
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
         }
 
@@ -244,12 +244,12 @@ class ITerceiroRepositoryTest {
             )
             val result = repository.getById(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ITerceiroRepository.getById -> Unknown Error"
+                "ITerceiroRepository.getById",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -270,13 +270,13 @@ class ITerceiroRepositoryTest {
             )
             val result = repository.getById(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val entity = result.getOrNull()!!
             assertEquals(
-                entity.nomeTerceiro,
-                "Terceiro"
+                "Terceiro",
+                entity.nomeTerceiro
             )
         }
 
@@ -292,12 +292,12 @@ class ITerceiroRepositoryTest {
             )
             val result = repository.getCpfById(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ITerceiroRepository.getCpfById -> Unknown Error"
+                "ITerceiroRepository.getCpfById",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -318,12 +318,12 @@ class ITerceiroRepositoryTest {
             )
             val result = repository.getCpfById(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                "123.456.789-00"
+                "123.456.789-00",
+                result.getOrNull()!!
             )
         }
 
@@ -339,12 +339,12 @@ class ITerceiroRepositoryTest {
             )
             val result = repository.getIdByCpf("123.456.789-00")
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ITerceiroRepository.getIdByCpf -> Unknown Error"
+                "ITerceiroRepository.getIdByCpf",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -374,12 +374,12 @@ class ITerceiroRepositoryTest {
             )
             val result = repository.getIdByCpf("123.456.789-00")
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                1
+                1,
+                result.getOrNull()!!
             )
         }
 
@@ -395,12 +395,12 @@ class ITerceiroRepositoryTest {
             )
             val result = repository.getNomeByCpf("123.456.789-00")
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ITerceiroRepository.getNomeByCpf -> Unknown Error"
+                "ITerceiroRepository.getNomeByCpf",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -430,12 +430,12 @@ class ITerceiroRepositoryTest {
             )
             val result = repository.getNomeByCpf("123.456.789-00")
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                "Terceiro"
+                "Terceiro",
+                result.getOrNull()!!
             )
         }
 
@@ -451,12 +451,12 @@ class ITerceiroRepositoryTest {
             )
             val result = repository.getEmpresasByCpf("123.456.789-00")
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ITerceiroRepository.getEmpresasByCpf -> Unknown Error"
+                "ITerceiroRepository.getEmpresasByCpf",
+                result.exceptionOrNull()!!.message
             )
         }
 
@@ -486,12 +486,12 @@ class ITerceiroRepositoryTest {
             )
             val result = repository.getEmpresasByCpf("123.456.789-00")
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                "Empresa Terceiro\nEmpresa Terceiro 2"
+                "Empresa Terceiro\nEmpresa Terceiro 2",
+                result.getOrNull()!!
             )
         }
 }

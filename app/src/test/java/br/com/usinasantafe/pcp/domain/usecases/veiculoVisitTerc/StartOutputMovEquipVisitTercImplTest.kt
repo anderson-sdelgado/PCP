@@ -8,6 +8,7 @@ import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.StatusForeigner
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -31,18 +32,24 @@ class StartOutputMovEquipVisitTercImplTest {
             whenever(
                 movEquipVisitTercRepository.getById(1)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercRepository.getById",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IStartOutputMovEquipVisitTerc -> Unknown Error"
+                "IStartOutputMovEquipVisitTerc -> IMovEquipVisitTercRepository.getById",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -74,18 +81,24 @@ class StartOutputMovEquipVisitTercImplTest {
             whenever(
                 movEquipVisitTercRepository.start(movEquipVisitTerc)
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercRepository.start",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IStartOutputMovEquipVisitTerc -> Unknown Error"
+                "IStartOutputMovEquipVisitTerc -> IMovEquipVisitTercRepository.start",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -117,7 +130,7 @@ class StartOutputMovEquipVisitTercImplTest {
             whenever(
                 movEquipVisitTercRepository.start(movEquipVisitTerc)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercPassagRepository.list(
@@ -125,18 +138,24 @@ class StartOutputMovEquipVisitTercImplTest {
                     1
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercPassagRepository.list",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IStartOutputMovEquipVisitTerc -> Unknown Error"
+                "IStartOutputMovEquipVisitTerc -> IMovEquipVisitTercPassagRepository.list",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -168,7 +187,7 @@ class StartOutputMovEquipVisitTercImplTest {
             whenever(
                 movEquipVisitTercRepository.start(movEquipVisitTerc)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercPassagRepository.list(
@@ -182,12 +201,12 @@ class StartOutputMovEquipVisitTercImplTest {
             )
             val result = usecase(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
         }
 
@@ -219,7 +238,7 @@ class StartOutputMovEquipVisitTercImplTest {
             whenever(
                 movEquipVisitTercRepository.start(movEquipVisitTerc)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercPassagRepository.list(
@@ -244,18 +263,24 @@ class StartOutputMovEquipVisitTercImplTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercPassagRepository.add",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IStartOutputMovEquipVisitTerc -> Unknown Error"
+                "IStartOutputMovEquipVisitTerc -> IMovEquipVisitTercPassagRepository.add",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -287,7 +312,7 @@ class StartOutputMovEquipVisitTercImplTest {
             whenever(
                 movEquipVisitTercRepository.start(movEquipVisitTerc)
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             whenever(
                 movEquipVisitTercPassagRepository.list(
@@ -312,16 +337,16 @@ class StartOutputMovEquipVisitTercImplTest {
                     id = 0
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val result = usecase(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
         }
 }

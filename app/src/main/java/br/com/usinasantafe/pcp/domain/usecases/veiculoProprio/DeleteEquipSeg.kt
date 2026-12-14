@@ -1,8 +1,10 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioEquipSegRepository
 import br.com.usinasantafe.pcp.lib.FlowApp
+import br.com.usinasantafe.pcp.utils.EmptyResult
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface DeleteEquipSeg {
@@ -10,7 +12,7 @@ interface DeleteEquipSeg {
         idEquip: Int,
         flowApp: FlowApp,
         id: Int,
-    ): Result<Boolean>
+    ): EmptyResult
 }
 
 class IDeleteEquipSeg @Inject constructor(
@@ -21,21 +23,13 @@ class IDeleteEquipSeg @Inject constructor(
         idEquip: Int,
         flowApp: FlowApp,
         id: Int,
-    ): Result<Boolean> {
-        val result = movEquipProprioEquipSegRepository.delete(
-            idEquip = idEquip,
-            flowApp = flowApp,
-            id = id
-        )
-        if (result.isFailure) {
-            val e = result.exceptionOrNull()!!
-            return resultFailure(
-                context = "IDeleteEquipSeg",
-                message = e.message,
-                cause = e.cause
-            )
+    ): EmptyResult =
+        call(getClassAndMethod()) {
+            movEquipProprioEquipSegRepository.delete(
+                idEquip = idEquip,
+                flowApp = flowApp,
+                id = id
+            ).getOrThrow()
         }
-        return result
-    }
 
 }

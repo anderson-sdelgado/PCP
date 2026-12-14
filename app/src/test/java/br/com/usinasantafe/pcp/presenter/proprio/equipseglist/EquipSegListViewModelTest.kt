@@ -1,9 +1,9 @@
-package br.com.usinasantafe.pcp.presenter.proprio.equipseglist
+package br.com.usinasantafe.pcp.presenter.view.veiculoProprio.equipseglist
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
 import br.com.usinasantafe.pcp.domain.entities.stable.Equip
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.CleanEquipSeg
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.DeleteEquipSeg
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetEquipSegList
@@ -53,14 +53,14 @@ class EquipSegListViewModelTest {
                 Exception()
             )
         )
-        viewModel.cleanVeicSeg()
+        viewModel.recover(true)
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "EquipSegListViewModel.cleanVeicSeg -> CleanEquipSeg -> java.lang.Exception"
+            "EquipSegListViewModel.cleanVeicSeg -> CleanEquipSeg -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -78,14 +78,14 @@ class EquipSegListViewModelTest {
                 Exception()
             )
         )
-        viewModel.recoverVeicSeg()
+        viewModel.recover(true)
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "EquipSegListViewModel.recoverVeicSeg -> GetEquipSegList -> java.lang.Exception"
+            "EquipSegListViewModel.recoverVeicSeg -> GetEquipSegList -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -112,14 +112,14 @@ class EquipSegListViewModelTest {
                 )
             )
         )
-        viewModel.recoverVeicSeg()
+        viewModel.recover(true)
         assertEquals(
-            viewModel.uiState.value.equipSegList.size,
-            2
+            2,
+            viewModel.uiState.value.list.size
         )
         assertEquals(
-            viewModel.uiState.value.equipSegList[0].idEquip,
-            10
+            10,
+            viewModel.uiState.value.list[0].idEquip
         )
     }
 
@@ -140,21 +140,21 @@ class EquipSegListViewModelTest {
         )
         viewModel.setDelete(10)
         assertEquals(
-            viewModel.uiState.value.flagDialogCheck,
-            true
+            true,
+            viewModel.uiState.value.flagDialogCheck
         )
-        viewModel.deleteVeicSeg()
+        viewModel.onDelete()
         assertEquals(
-            viewModel.uiState.value.flagDialogCheck,
-            false
-        )
-        assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            false,
+            viewModel.uiState.value.flagDialogCheck
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "EquipSegListViewModel.deleteVeicSeg -> DeleteEquipSeg -> java.lang.Exception"
+            true,
+            viewModel.uiState.value.status.flagDialog
+        )
+        assertEquals(
+            "EquipSegListViewModel.deleteVeicSeg -> DeleteEquipSeg -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -167,7 +167,7 @@ class EquipSegListViewModelTest {
                 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         whenever(
             getEquipSegList(
@@ -192,21 +192,21 @@ class EquipSegListViewModelTest {
         )
         viewModel.setDelete(10)
         assertEquals(
-            viewModel.uiState.value.flagDialogCheck,
-            true
+            true,
+            viewModel.uiState.value.flagDialogCheck
         )
-        viewModel.deleteVeicSeg()
+        viewModel.onDelete()
         assertEquals(
-            viewModel.uiState.value.flagDialogCheck,
-            false
-        )
-        assertEquals(
-            viewModel.uiState.value.equipSegList.size,
-            2
+            false,
+            viewModel.uiState.value.flagDialogCheck
         )
         assertEquals(
-            viewModel.uiState.value.equipSegList[0].idEquip,
-            10
+            2,
+            viewModel.uiState.value.list.size
+        )
+        assertEquals(
+            10,
+            viewModel.uiState.value.list[0].idEquip
         )
     }
 

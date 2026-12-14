@@ -1,12 +1,13 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
 
 import br.com.usinasantafe.pcp.domain.entities.variable.MovEquipVisitTerc
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercPassagRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.token
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface SendMovVisitTercList {
@@ -19,70 +20,27 @@ class ISendMovVisitTercList @Inject constructor(
     private val configRepository: ConfigRepository,
 ) : SendMovVisitTercList {
 
-    override suspend fun invoke(): Result<List<MovEquipVisitTerc>> {
-        try {
-            val resultListSend = movEquipVisitTercRepository.listSend()
-            if (resultListSend.isFailure) {
-                val e = resultListSend.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ISendMovVisitTercList",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val listSend = resultListSend.getOrNull()!!
+    override suspend fun invoke(): Result<List<MovEquipVisitTerc>> =
+        call(getClassAndMethod()) {
+            val listSend = movEquipVisitTercRepository.listSend().getOrThrow()
             val listSendFull = listSend.map { entity ->
-                val resultListPassag = movEquipVisitTercPassagRepository.list(
+                entity.movEquipVisitTercPassagList = movEquipVisitTercPassagRepository.list(
                     FlowApp.CHANGE,
                     entity.idMovEquipVisitTerc!!
-                )
-                if (resultListPassag.isFailure) {
-                    val e = resultListPassag.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "ISendMovVisitTercList",
-                        message = e.message,
-                                cause = e.cause
-                            )
-                }
-                entity.movEquipVisitTercPassagList = resultListPassag.getOrNull()!!
-                return@map entity
+                ).getOrThrow()
+                entity
             }
-            val resultConfig = configRepository.getConfig()
-            if (resultConfig.isFailure) {
-                val e = resultConfig.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ISendMovVisitTercList",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val config = resultConfig.getOrNull()!!
+            val config = configRepository.getConfig().getOrThrow()
             val token = token(
                 number = config.number!!,
                 version = config.version!!,
                 idBD = config.idServ!!
             )
-            val resultSend = movEquipVisitTercRepository.send(
+            movEquipVisitTercRepository.send(
                 list = listSendFull,
                 number = config.number!!,
                 token = token
-            )
-            if (resultSend.isFailure) {
-                val e = resultSend.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ISendMovVisitTercList",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            return Result.success(resultSend.getOrNull()!!)
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "ISendMovVisitTercList",
-                message = "-",
-                cause = e
-            )
+            ).getOrThrow()
         }
-    }
 
 }

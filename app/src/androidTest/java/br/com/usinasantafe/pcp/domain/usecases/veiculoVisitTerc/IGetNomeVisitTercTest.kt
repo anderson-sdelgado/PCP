@@ -1,9 +1,13 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.stable.TerceiroDao
 import br.com.usinasantafe.pcp.external.room.dao.stable.VisitanteDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipVisitTercDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipVisitTercSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.stable.TerceiroRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.stable.VisitanteRoomModel
@@ -20,29 +24,29 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class IGetNomeVisitTercTest : KoinTest {
+@HiltAndroidTest
+class IGetNomeVisitTercTest {
 
-    private val usecase: GetNomeVisitTerc by inject()
-    private val movEquipVisitTercSharedPreferencesDatasource:
-            MovEquipVisitTercSharedPreferencesDatasource by inject()
-    private val movEquipVisitTercDao: MovEquipVisitTercDao by inject()
-    private val terceiroDao: TerceiroDao by inject()
-    private val visitanteDao: VisitanteDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("/").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: GetNomeVisitTerc
+    @Inject
+    lateinit var movEquipVisitTercSharedPreferencesDatasource: MovEquipVisitTercSharedPreferencesDatasource
+    @Inject
+    lateinit var movEquipVisitTercDao: MovEquipVisitTercDao
+    @Inject
+    lateinit var terceiroDao: TerceiroDao
+    @Inject
+    lateinit var visitanteDao: VisitanteDao
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data_and_flow_add() =
@@ -53,16 +57,16 @@ class IGetNomeVisitTercTest : KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetNomeVisitTerc -> IMovEquipVisitTercRepository.getTypeVisitTerc -> IMovEquipVisitTercSharedPreferencesDatasource.get"
+                "IGetNomeVisitTerc -> IMovEquipVisitTercRepository.getTypeVisitTerc -> IMovEquipVisitTercSharedPreferencesDatasource.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -75,16 +79,16 @@ class IGetNomeVisitTercTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetNomeVisitTerc"
+                "IGetNomeVisitTerc",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -102,16 +106,16 @@ class IGetNomeVisitTercTest : KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetNomeVisitTerc -> IVisitanteRepository.getNome"
+                "IGetNomeVisitTerc -> IVisitanteRepository.getNome",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -139,21 +143,21 @@ class IGetNomeVisitTercTest : KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val model = result.getOrNull()!!
             assertEquals(
-                model.tipo,
-                "VISITANTE"
+                "VISITANTE",
+                model.tipo
             )
             assertEquals(
-                model.nome,
-                "NOME TESTE"
+                "NOME TESTE",
+                model.nome
             )
             assertEquals(
-                model.empresa,
-                "EMPRESA TESTE"
+                "EMPRESA TESTE",
+                model.empresa
             )
         }
 
@@ -171,16 +175,16 @@ class IGetNomeVisitTercTest : KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetNomeVisitTerc -> ITerceiroRepository.getId"
+                "IGetNomeVisitTerc -> ITerceiroRepository.getId",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.IndexOutOfBoundsException: Index: 0, Size: 0"
+                "java.lang.IndexOutOfBoundsException: Index: 0, Size: 0",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -216,21 +220,21 @@ class IGetNomeVisitTercTest : KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val model = result.getOrNull()!!
             assertEquals(
-                model.tipo,
-                "TERCEIRO"
+                "TERCEIRO",
+                model.tipo
             )
             assertEquals(
-                model.nome,
-                "NOME TESTE"
+                "NOME TESTE",
+                model.nome
             )
             assertEquals(
-                model.empresa,
-                "EMPRESA TESTE\nEMPRESA TESTE 2"
+                "EMPRESA TESTE\nEMPRESA TESTE 2",
+                model.empresa
             )
         }
 
@@ -261,16 +265,16 @@ class IGetNomeVisitTercTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetNomeVisitTerc -> IVisitanteRepository.getNome"
+                "IGetNomeVisitTerc -> IVisitanteRepository.getNome",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -311,21 +315,21 @@ class IGetNomeVisitTercTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val model = result.getOrNull()!!
             assertEquals(
-                model.tipo,
-                "VISITANTE"
+                "VISITANTE",
+                model.tipo
             )
             assertEquals(
-                model.nome,
-                "NOME TESTE"
+                "NOME TESTE",
+                model.nome
             )
             assertEquals(
-                model.empresa,
-                "EMPRESA TESTE"
+                "EMPRESA TESTE",
+                model.empresa
             )
         }
 
@@ -356,16 +360,16 @@ class IGetNomeVisitTercTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetNomeVisitTerc -> ITerceiroRepository.getId"
+                "IGetNomeVisitTerc -> ITerceiroRepository.getId",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.IndexOutOfBoundsException: Index: 0, Size: 0"
+                "java.lang.IndexOutOfBoundsException: Index: 0, Size: 0",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -414,21 +418,24 @@ class IGetNomeVisitTercTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val model = result.getOrNull()!!
             assertEquals(
-                model.tipo,
-                "TERCEIRO"
+                "TERCEIRO",
+                model.tipo
             )
             assertEquals(
-                model.nome,
-                "NOME TESTE"
+                "NOME TESTE",
+                model.nome
             )
             assertEquals(
-                model.empresa,
-                "EMPRESA TESTE\nEMPRESA TESTE 2"
+                "EMPRESA TESTE\nEMPRESA TESTE 2",
+                model.empresa
             )
         }
 }
+
+
+

@@ -1,8 +1,12 @@
-package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
+﻿package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.stable.EquipDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovChaveEquipDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.stable.EquipRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveEquipRoomModel
 import br.com.usinasantafe.pcp.lib.StatusData
@@ -14,43 +18,42 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import java.util.Date
 
-class IGetNroEquipChaveEquipTest : KoinTest {
+@HiltAndroidTest
+class IGetNroEquipChaveEquipTest {
 
-    private val usecase: GetNroEquipMovChaveEquip by inject()
-    private val movChaveEquipDao: MovChaveEquipDao by inject()
-    private val equipDao: EquipDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: GetNroEquipMovChaveEquip
+    @Inject
+    lateinit var movChaveEquipDao: MovChaveEquipDao
+    @Inject
+    lateinit var equipDao: EquipDao
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data() =
         runTest {
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetNroEquipMovChaveEquip -> IMovChaveEquipRepository.getIdEquip"
+                "IGetNroEquipMovChaveEquip -> IMovChaveEquipRepository.getIdEquip",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -75,16 +78,16 @@ class IGetNroEquipChaveEquipTest : KoinTest {
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetNroEquipMovChaveEquip -> IEquipRepository.getNro"
+                "IGetNroEquipMovChaveEquip -> IEquipRepository.getNro",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.Exception: Nro is 0"
+                "java.lang.Exception: Nro is 0",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -118,12 +121,15 @@ class IGetNroEquipChaveEquipTest : KoinTest {
             )
             val result = usecase(1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull(),
-                "100"
+                "100",
+                result.getOrNull()
             )
         }
 }
+
+
+

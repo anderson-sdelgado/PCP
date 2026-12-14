@@ -1,8 +1,12 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioPassagDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipProprioPassagSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipProprioSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioRoomModel
@@ -17,28 +21,29 @@ import org.junit.Assert.*
 import org.junit.Before
 
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class ISetMatricColabTest: KoinTest {
+@HiltAndroidTest
+class ISetMatricColabTest {
 
-    private val usecase: SetMatricColab by inject()
-    private val movEquipProprioSharedPreferencesDatasource: MovEquipProprioSharedPreferencesDatasource by inject()
-    private val movEquipProprioPassagSharedPreferencesDatasource: MovEquipProprioPassagSharedPreferencesDatasource by inject()
-    private val movEquipProprioDao: MovEquipProprioDao by inject()
-    private val movEquipProprioPassagDao: MovEquipProprioPassagDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("/").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: SetMatricColab
+    @Inject
+    lateinit var movEquipProprioSharedPreferencesDatasource: MovEquipProprioSharedPreferencesDatasource
+    @Inject
+    lateinit var movEquipProprioPassagSharedPreferencesDatasource: MovEquipProprioPassagSharedPreferencesDatasource
+    @Inject
+    lateinit var movEquipProprioDao: MovEquipProprioDao
+    @Inject
+    lateinit var movEquipProprioPassagDao: MovEquipProprioPassagDao
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data_in_mov_equip_proprio_internal_flowapp_add() = runTest {
@@ -54,8 +59,8 @@ class ISetMatricColabTest: KoinTest {
             exception
         }
         assertEquals(
-            exception,
-            null
+            null,
+            exception
         )
     }
 
@@ -73,8 +78,8 @@ class ISetMatricColabTest: KoinTest {
             exception
         }
         assertEquals(
-            exception,
-            null
+            null,
+            exception
         )
     }
 
@@ -88,17 +93,17 @@ class ISetMatricColabTest: KoinTest {
             id = 0
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
         val resultMov = movEquipProprioSharedPreferencesDatasource.get()
         assertEquals(
-            resultMov.getOrNull()!!.matricColabMovEquipProprio,
-            19759
+            19759,
+            resultMov.getOrNull()!!.matricColabMovEquipProprio
         )
     }
 
@@ -127,21 +132,21 @@ class ISetMatricColabTest: KoinTest {
             id = 1
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
         val resultMov = movEquipProprioDao.getById(1)
         assertEquals(
-            resultMov.matricColabMovEquipProprio,
-            19759
+            19759,
+            resultMov.matricColabMovEquipProprio
         )
         assertEquals(
-            resultMov.statusSendMovEquipProprio,
-            StatusSend.SEND
+            StatusSend.SEND,
+            resultMov.statusSendMovEquipProprio
         )
     }
 
@@ -154,17 +159,17 @@ class ISetMatricColabTest: KoinTest {
             id = 0
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
         val resultList = movEquipProprioPassagSharedPreferencesDatasource.list()
         assertEquals(
-            resultList.getOrNull()!![0],
-            19759
+            19759,
+            resultList.getOrNull()!![0]
         )
     }
 
@@ -193,26 +198,29 @@ class ISetMatricColabTest: KoinTest {
             id = 1
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
         val resultList = movEquipProprioPassagDao.listById(1)
         assertEquals(
-            resultList[0].matricColab,
-            19759
+            19759,
+            resultList[0].matricColab
         )
         val resultMov = movEquipProprioDao.getById(1)
         assertEquals(
-            resultMov.matricColabMovEquipProprio,
-            18017
+            18017,
+            resultMov.matricColabMovEquipProprio
         )
         assertEquals(
-            resultMov.statusSendMovEquipProprio,
-            StatusSend.SEND
+            StatusSend.SEND,
+            resultMov.statusSendMovEquipProprio
         )
     }
 }
+
+
+

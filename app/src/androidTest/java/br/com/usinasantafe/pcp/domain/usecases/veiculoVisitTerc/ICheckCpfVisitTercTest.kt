@@ -1,9 +1,14 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.stable.TerceiroDao
 import br.com.usinasantafe.pcp.external.room.dao.stable.VisitanteDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipVisitTercSharedPreferencesDatasource
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.MovEquipVisitTercSharedPreferencesModel
 import br.com.usinasantafe.pcp.infra.models.room.stable.TerceiroRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.stable.VisitanteRoomModel
 import br.com.usinasantafe.pcp.lib.FlowApp
@@ -13,31 +18,31 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class ICheckCpfVisitTercTest : KoinTest {
+@HiltAndroidTest
+class ICheckCpfVisitTercTest {
 
-    private val usecase: CheckCpfVisitTerc by inject()
-    private val movEquipVisitTercSharedPreferencesDatasource: MovEquipVisitTercSharedPreferencesDatasource by inject()
-    private val visitanteDao: VisitanteDao by inject()
-    private val terceiroDao: TerceiroDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("/").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: CheckCpfVisitTerc
+    @Inject
+    lateinit var movEquipVisitTercSharedPreferencesDatasource: MovEquipVisitTercSharedPreferencesDatasource
+    @Inject
+    lateinit var visitanteDao: VisitanteDao
+    @Inject
+    lateinit var terceiroDao: TerceiroDao
+
+    
 
     @Test
     fun check_return_true_if_cpf_is_valid_visitante() = runTest {
-        movEquipVisitTercSharedPreferencesDatasource.save()
+        movEquipVisitTercSharedPreferencesDatasource.save(MovEquipVisitTercSharedPreferencesModel())
         movEquipVisitTercSharedPreferencesDatasource.setTipoVisitTerc(
             TypeVisitTerc.VISITANTE
         )
@@ -57,18 +62,18 @@ class ICheckCpfVisitTercTest : KoinTest {
             id = 0
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
     @Test
     fun check_return_true_if_cpf_is_valid_terceiro() = runTest {
-        movEquipVisitTercSharedPreferencesDatasource.save()
+        movEquipVisitTercSharedPreferencesDatasource.save(MovEquipVisitTercSharedPreferencesModel())
         movEquipVisitTercSharedPreferencesDatasource.setTipoVisitTerc(
             TypeVisitTerc.TERCEIRO
         )
@@ -89,12 +94,12 @@ class ICheckCpfVisitTercTest : KoinTest {
             id = 0
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
@@ -106,44 +111,44 @@ class ICheckCpfVisitTercTest : KoinTest {
             id = 0
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICheckCpfVisitTerc -> IMovEquipVisitTercRepository.getTypeVisitTerc -> IMovEquipVisitTercSharedPreferencesDatasource.get"
+            "ICheckCpfVisitTerc -> IMovEquipVisitTercRepository.getTypeVisitTerc -> IMovEquipVisitTercSharedPreferencesDatasource.get",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.NullPointerException"
+            "java.lang.NullPointerException",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
     @Test
     fun check_return_failure_if_have_data_in_shared_preferences_and_have_not_type() = runTest {
-        movEquipVisitTercSharedPreferencesDatasource.save()
+        movEquipVisitTercSharedPreferencesDatasource.save(MovEquipVisitTercSharedPreferencesModel())
         val result = usecase(
             cpf = "326.949.728-88",
             flowApp = FlowApp.ADD,
             id = 0
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICheckCpfVisitTerc"
+            "ICheckCpfVisitTerc",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.NullPointerException"
+            "java.lang.NullPointerException",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
     @Test
     fun check_return_false_if_have_not_data_in_visitante() = runTest {
-        movEquipVisitTercSharedPreferencesDatasource.save()
+        movEquipVisitTercSharedPreferencesDatasource.save(MovEquipVisitTercSharedPreferencesModel())
         movEquipVisitTercSharedPreferencesDatasource.setTipoVisitTerc(
             TypeVisitTerc.VISITANTE
         )
@@ -153,18 +158,18 @@ class ICheckCpfVisitTercTest : KoinTest {
             id = 0
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            false
+            false,
+            result.getOrNull()!!
         )
     }
 
     @Test
     fun check_return_false_if_not_exist_cpf_in_visitante() = runTest {
-        movEquipVisitTercSharedPreferencesDatasource.save()
+        movEquipVisitTercSharedPreferencesDatasource.save(MovEquipVisitTercSharedPreferencesModel())
         movEquipVisitTercSharedPreferencesDatasource.setTipoVisitTerc(
             TypeVisitTerc.VISITANTE
         )
@@ -184,18 +189,18 @@ class ICheckCpfVisitTercTest : KoinTest {
             id = 0
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            false
+            false,
+            result.getOrNull()!!
         )
     }
 
     @Test
     fun check_return_false_if_have_not_data_in_terceiro() = runTest {
-        movEquipVisitTercSharedPreferencesDatasource.save()
+        movEquipVisitTercSharedPreferencesDatasource.save(MovEquipVisitTercSharedPreferencesModel())
         movEquipVisitTercSharedPreferencesDatasource.setTipoVisitTerc(
             TypeVisitTerc.TERCEIRO
         )
@@ -205,18 +210,18 @@ class ICheckCpfVisitTercTest : KoinTest {
             id = 0
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            false
+            false,
+            result.getOrNull()!!
         )
     }
 
     @Test
     fun check_return_false_if_not_exist_cpf_in_terceiro() = runTest {
-        movEquipVisitTercSharedPreferencesDatasource.save()
+        movEquipVisitTercSharedPreferencesDatasource.save(MovEquipVisitTercSharedPreferencesModel())
         movEquipVisitTercSharedPreferencesDatasource.setTipoVisitTerc(
             TypeVisitTerc.TERCEIRO
         )
@@ -237,13 +242,16 @@ class ICheckCpfVisitTercTest : KoinTest {
             id = 0
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            false
+            false,
+            result.getOrNull()!!
         )
     }
 
 }
+
+
+

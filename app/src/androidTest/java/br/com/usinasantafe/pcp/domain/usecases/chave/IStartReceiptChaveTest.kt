@@ -1,7 +1,11 @@
-package br.com.usinasantafe.pcp.domain.usecases.chave
+﻿package br.com.usinasantafe.pcp.domain.usecases.chave
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovChaveDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovChaveSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveRoomModel
 import br.com.usinasantafe.pcp.lib.StatusData
@@ -13,44 +17,42 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import java.util.Date
 
-class IStartReceiptChaveTest : KoinTest {
+@HiltAndroidTest
+class IStartReceiptChaveTest {
 
-    private val usecase: StartReceiptMovChave by inject()
-    private val movChaveDao: MovChaveDao by inject()
-    private val movChaveSharedPreferencesDatasource:
-            MovChaveSharedPreferencesDatasource by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: StartReceiptMovChave
+    @Inject
+    lateinit var movChaveDao: MovChaveDao
+    @Inject
+    lateinit var movChaveSharedPreferencesDatasource: MovChaveSharedPreferencesDatasource
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data() =
         runTest {
             val result = usecase(id = 1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IStartReceiptMovChave -> IMovChaveRepository.get"
+                "IStartReceiptMovChave -> IMovChaveRepository.get",
+                result.exceptionOrNull()!!.message
             )
             kotlin.test.assertEquals(
-                result.exceptionOrNull()!!.cause!!.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause!!.toString()
             )
         }
 
@@ -75,22 +77,25 @@ class IStartReceiptChaveTest : KoinTest {
             )
             val result = usecase(id = 1)
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val resultSharedPrefencesModel = movChaveSharedPreferencesDatasource.get()
             val modelSharedPrefences = resultSharedPrefencesModel.getOrNull()!!
             assertEquals(
-                modelSharedPrefences.tipoMovChave,
-                TypeMovKey.RECEIPT
+                TypeMovKey.RECEIPT,
+                modelSharedPrefences.tipoMovChave
             )
             assertEquals(
-                modelSharedPrefences.observMovChave,
-                null
+                null,
+                modelSharedPrefences.observMovChave
             )
         }
 }
+
+
+

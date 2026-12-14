@@ -1,7 +1,12 @@
-package br.com.usinasantafe.pcp.domain.usecases.config
+﻿package br.com.usinasantafe.pcp.domain.usecases.config
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
-import br.com.usinasantafe.pcp.generateTestAppComponent
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockWebServer
@@ -9,36 +14,34 @@ import org.junit.Assert.*
 import org.junit.Before
 
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class IGetConfigInternalTest: KoinTest {
+@HiltAndroidTest
+class IGetConfigInternalTest {
 
-    private val usecase: GetConfigInternal by inject()
-    private val configSharedPreferences: ConfigSharedPreferencesDatasource by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: GetConfigInternal
+    @Inject
+    lateinit var configSharedPreferences: ConfigSharedPreferencesDatasource
+
+    
 
     @Test
     fun verify_return_null_if_dont_data_config() = runTest {
         val result = usecase()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull(),
-            null
+            null,
+            result.getOrNull()
         )
     }
 
@@ -48,20 +51,23 @@ class IGetConfigInternalTest: KoinTest {
             number = 16997417840,
             password = "12345"
         )
-        configSharedPreferences.save(config)
+        configSharedPreferences.save(config.entityToSharedPreferencesModel())
         val result = usecase()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.number,
-            "16997417840"
+            "16997417840",
+            result.getOrNull()!!.number
         )
         assertEquals(
-            result.getOrNull()!!.password,
-            "12345"
+            "12345",
+            result.getOrNull()!!.password
         )
     }
 
 }
+
+
+

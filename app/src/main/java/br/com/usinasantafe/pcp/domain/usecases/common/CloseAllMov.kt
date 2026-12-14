@@ -1,15 +1,18 @@
 package br.com.usinasantafe.pcp.domain.usecases.common
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveEquipRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipResidenciaRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
+import br.com.usinasantafe.pcp.utils.EmptyResult
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
+import br.com.usinasantafe.pcp.utils.required
 import javax.inject.Inject
 
 interface CloseAllMov {
-    suspend operator fun invoke(): Result<Boolean>
+    suspend operator fun invoke(): EmptyResult
 }
 
 class ICloseAllMov @Inject constructor(
@@ -20,121 +23,28 @@ class ICloseAllMov @Inject constructor(
     private val movChaveEquipRepository: MovChaveEquipRepository
 ): CloseAllMov {
 
-    override suspend fun invoke(): Result<Boolean> {
-        try {
-            val resultProprioList = movEquipProprioRepository.listOpen()
-            if (resultProprioList.isFailure) {
-                val e = resultProprioList.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ICloseAllMov",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val movEquipProprioList = resultProprioList.getOrNull()!!
+    override suspend fun invoke(): EmptyResult =
+        call(getClassAndMethod()) {
+            val movEquipProprioList = movEquipProprioRepository.listOpen().getOrThrow()
             for(movEquipProprio in movEquipProprioList){
-                val resultClose = movEquipProprioRepository.setClose(movEquipProprio.idMovEquipProprio!!)
-                if (resultClose.isFailure) {
-                    val e = resultClose.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "ICloseAllMov",
-                        message = e.message,
-                                cause = e.cause
-                            )
-                }
+                movEquipProprioRepository.setClose(movEquipProprio::idMovEquipProprio.required()).getOrThrow()
             }
-            val resultVisitTercList = movEquipVisitTercRepository.listOpen()
-            if (resultVisitTercList.isFailure) {
-                val e = resultVisitTercList.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ICloseAllMov",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val movEquipVisitTercList = resultVisitTercList.getOrNull()!!
+            val movEquipVisitTercList = movEquipVisitTercRepository.listOpen().getOrThrow()
             for(movEquipVisitTerc in movEquipVisitTercList){
-                val resultClose = movEquipVisitTercRepository.setClose(movEquipVisitTerc.idMovEquipVisitTerc!!)
-                if (resultClose.isFailure) {
-                    val e = resultClose.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "ICloseAllMov",
-                        message = e.message,
-                                cause = e.cause
-                            )
-                }
+                movEquipVisitTercRepository.setClose(movEquipVisitTerc::idMovEquipVisitTerc.required()).getOrThrow()
             }
-            val resultResidenciaList = movEquipResidenciaRepository.listOpen()
-            if (resultResidenciaList.isFailure) {
-                val e = resultResidenciaList.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ICloseAllMov",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val movEquipResidenciaList = resultResidenciaList.getOrNull()!!
+            val movEquipResidenciaList = movEquipResidenciaRepository.listOpen().getOrThrow()
             for(movEquipResidencia in movEquipResidenciaList){
-                val resultClose = movEquipResidenciaRepository.setClose(movEquipResidencia.idMovEquipResidencia!!)
-                if (resultClose.isFailure) {
-                    val e = resultClose.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "ICloseAllMov",
-                        message = e.message,
-                                cause = e.cause
-                            )
-                }
+                movEquipResidenciaRepository.setClose(movEquipResidencia::idMovEquipResidencia.required()).getOrThrow()
             }
-            val resultChaveList = movChaveRepository.listOpen()
-            if (resultChaveList.isFailure) {
-                val e = resultChaveList.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ICloseAllMov",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val movChaveList = resultChaveList.getOrNull()!!
+            val movChaveList = movChaveRepository.listOpen().getOrThrow()
             for(movChave in movChaveList){
-                val resultClose = movChaveRepository.setClose(movChave.idMovChave!!)
-                if (resultClose.isFailure) {
-                    val e = resultClose.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "ICloseAllMov",
-                        message = e.message,
-                                cause = e.cause
-                            )
-                }
+                movChaveRepository.setClose(movChave::idMovChave.required()).getOrThrow()
             }
-            val resultChaveEquipList = movChaveEquipRepository.listOpen()
-            if (resultChaveEquipList.isFailure) {
-                val e = resultChaveEquipList.exceptionOrNull()!!
-                return resultFailure(
-                    context = "ICloseAllMov",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val movChaveEquipList = resultChaveEquipList.getOrNull()!!
+            val movChaveEquipList = movChaveEquipRepository.listOpen().getOrThrow()
             for(movChaveEquip in movChaveEquipList){
-                val resultClose = movChaveEquipRepository.setClose(movChaveEquip.idMovChaveEquip!!)
-                if (resultClose.isFailure) {
-                    val e = resultClose.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "ICloseAllMov",
-                        message = e.message,
-                                cause = e.cause
-                            )
-                }
+                movChaveEquipRepository.setClose(movChaveEquip::idMovChaveEquip.required()).getOrThrow()
             }
-            return Result.success(true)
-        } catch (e: Exception){
-            return resultFailure(
-                context = "ICloseAllMov",
-                message = "-",
-                cause = e
-            )
         }
-    }
 
 }

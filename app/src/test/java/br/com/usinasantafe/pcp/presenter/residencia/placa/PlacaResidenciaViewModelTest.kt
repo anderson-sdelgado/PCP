@@ -1,8 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.residencia.placa
+package br.com.usinasantafe.pcp.presenter.view.veiculoResidencia.placa
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure // Já presente
+import br.com.usinasantafe.pcp.utils.resultFailure // Já presente
 import br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia.GetPlacaResidencia
 import br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia.SetPlacaResidencia
 import br.com.usinasantafe.pcp.presenter.Args
@@ -24,7 +24,7 @@ class PlacaResidenciaViewModelTest {
 
     // PADRONIZADO: Mocks declarados como propriedades da classe
     private val getPlacaResidencia = mock<GetPlacaResidencia>()
-    private val setPlacaResidencia = mock<SetPlacaResidencia>()
+    private val setResidencia = mock<SetPlacaResidencia>()
 
     // PADRONIZADO: Helper function usa os mocks da classe
     private fun createViewModel(
@@ -32,7 +32,7 @@ class PlacaResidenciaViewModelTest {
     ) = PlacaResidenciaViewModel(
         savedStateHandle,
         getPlacaResidencia, // Usa o mock da classe
-        setPlacaResidencia  // Usa o mock da classe
+        setResidencia  // Usa o mock da classe
     )
 
     @Test
@@ -46,20 +46,20 @@ class PlacaResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.setPlaca()
+        viewModel.set()
         val state = viewModel.uiState.value
         // FORMATADO: assertEquals em multi-linhas
         // PADRONIZADO: Verificações de falha (adaptado para validação interna)
-        assertEquals( // Padronizado
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagDialog
         )
     }
 
     @Test
-    fun `Check return failure if have error in setPlaca`() = runTest {
+    fun `Check return failure if have error in set`() = runTest {
         whenever(
-            setPlacaResidencia(
+            setResidencia(
                 placa = "AAA0000",
                 flowApp = FlowApp.ADD,
                 id = 0
@@ -81,29 +81,29 @@ class PlacaResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.onPlacaChanged("AAA0000")
-        viewModel.setPlaca()
+        viewModel.onChanged("AAA0000")
+        viewModel.set()
         val state = viewModel.uiState.value
-        assertEquals( // Padronizado
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagDialog
         )
-        assertEquals( // Padronizado
-            state.failure,
-            "PlacaResidenciaViewModel.setPlaca -> SetPlacaResidencia -> java.lang.Exception"
+        assertEquals( "PlacaResidenciaViewModel.set -> SetPlacaResidencia -> java.lang.Exception",
+            // Padronizado
+            state.status.failure
         )
     }
 
     @Test
-    fun `Check access true if setPlaca execute successfully`() = runTest { // Nome ajustado para clareza
+    fun `Check access true if set execute successfully`() = runTest { // Nome ajustado para clareza
         whenever(
-            setPlacaResidencia(
+            setResidencia(
                 placa = "AAA0000",
                 flowApp = FlowApp.ADD,
                 id = 0
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         // PADRONIZADO: Chamada simplificada para createViewModel
         val viewModel = createViewModel(
@@ -114,18 +114,18 @@ class PlacaResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.onPlacaChanged("AAA0000")
-        viewModel.setPlaca()
+        viewModel.onChanged("AAA0000")
+        viewModel.set()
         val state = viewModel.uiState.value
         // FORMATADO: assertEquals em multi-linhas
         // PADRONIZADO: Verificações completas de sucesso
-        assertEquals( // Padronizado
-            state.flagAccess,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagAccess
         )
-        assertEquals( // Padronizado
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // Padronizado
+            state.status.flagDialog
         )
         
     }
@@ -153,17 +153,17 @@ class PlacaResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.recoverPlaca()
+        viewModel.recover()
         val state = viewModel.uiState.value
         // FORMATADO: assertEquals em multi-linhas
         // PADRONIZADO: Verificações completas de falha
-        assertEquals( // Padronizado
-            state.flagDialog,
-            true
+        assertEquals( true,
+            // Padronizado
+            state.status.flagDialog
         )
-        assertEquals( // Padronizado
-            state.failure,
-            "PlacaResidenciaViewModel.recoverPlaca -> GetPlacaResidencia -> java.lang.Exception"
+        assertEquals( "PlacaResidenciaViewModel.recover -> GetPlacaResidencia -> java.lang.Exception",
+            // Padronizado
+            state.status.failure
         )
     }
 
@@ -185,17 +185,17 @@ class PlacaResidenciaViewModelTest {
                 )
             )
         )
-        viewModel.recoverPlaca()
+        viewModel.recover()
         val state = viewModel.uiState.value
         // FORMATADO: assertEquals em multi-linhas
         // PADRONIZADO: Verificações completas de sucesso (adaptado para recuperação de dados)
-        assertEquals( // Padronizado
-            state.placa,
-            "AAA-0000"
+        assertEquals( "AAA-0000",
+            // Padronizado
+            state.text
         )
-        assertEquals( // Padronizado
-            state.flagDialog,
-            false
+        assertEquals( false,
+            // Padronizado
+            state.status.flagDialog
         )
         
     }

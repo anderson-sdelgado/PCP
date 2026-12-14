@@ -1,12 +1,13 @@
 package br.com.usinasantafe.pcp.domain.usecases.chave
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.stable.ColabRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveRepository
 import br.com.usinasantafe.pcp.presenter.model.ControleChaveModel
 import br.com.usinasantafe.pcp.lib.TypeMovKey
-import java.text.SimpleDateFormat
-import java.util.Locale
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
+import br.com.usinasantafe.pcp.utils.dateToString
+import br.com.usinasantafe.pcp.utils.required
 import javax.inject.Inject
 
 interface GetMovChaveOpenList {
@@ -19,60 +20,22 @@ class IGetMovChaveOpenList @Inject constructor(
     private val getDescrFullChave: GetDescrFullChave,
 ): GetMovChaveOpenList {
 
-    override suspend fun invoke(): Result<List<ControleChaveModel>> {
-        try {
-            val resultList = movChaveRepository.listOpen()
-            if (resultList.isFailure) {
-                val e = resultList.exceptionOrNull()!!
-                return resultFailure(
-                    context = "IGetMovChaveOpenList",
-                    message = e.message,
-                    cause = e.cause
-                )
-            }
-            val entityList = resultList.getOrNull()!!.map {
-                val resultNomeColab = colabRepository.getNomeByMatric(it.matricColabMovChave!!)
-                if (resultNomeColab.isFailure) {
-                    val e = resultNomeColab.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "IGetMovChaveOpenList",
-                        message = e.message,
-                                cause = e.cause
-                            )
-                }
-                val nomeColab = resultNomeColab.getOrNull()!!
-                val resultGetDescrFullChave = getDescrFullChave(it.idChaveMovChave!!)
-                if (resultGetDescrFullChave.isFailure) {
-                    val e = resultGetDescrFullChave.exceptionOrNull()!!
-                    return resultFailure(
-                        context = "IGetMovChaveOpenList",
-                        message = e.message,
-                                cause = e.cause
-                            )
-                }
-                val descrFullChave = resultGetDescrFullChave.getOrNull()!!
+    override suspend fun invoke(): Result<List<ControleChaveModel>> =
+        call(getClassAndMethod()) {
+            movChaveRepository.listOpen().getOrThrow().map {
+                val nomeColab = colabRepository.getNomeByMatric(it::matricColabMovChave.required()).getOrThrow()
+                val descrFullChave = getDescrFullChave(it::idChaveMovChave.required()).getOrThrow()
                 ControleChaveModel(
-                    id = it.idMovChave!!,
-                    dthr = SimpleDateFormat(
-                        "dd/MM/yyyy HH:mm",
-                        Locale("pt", "BR")
-                    ).format(it.dthrMovChave),
-                    tipoMov = when (it.tipoMovChave!!) {
+                    id = it::idMovChave.required(),
+                    dthr = it.dthrMovChave.dateToString(),
+                    tipoMov = when (it::tipoMovChave.required()) {
                         TypeMovKey.REMOVE -> "RETIRADA"
                         TypeMovKey.RECEIPT -> "DEVOLUÇÃO"
                     },
                     chave = descrFullChave,
-                    colab = "${it.matricColabMovChave!!} - $nomeColab"
+                    colab = "${it::matricColabMovChave.required()} - $nomeColab"
                 )
             }
-            return Result.success(entityList)
-        } catch (e: Exception) {
-            return resultFailure(
-                context = "IGetMovChaveOpenList",
-                message = "-",
-                cause = e
-            )
         }
-    }
 
 }

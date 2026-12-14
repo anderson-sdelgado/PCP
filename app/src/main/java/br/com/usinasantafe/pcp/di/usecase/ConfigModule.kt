@@ -25,15 +25,11 @@ interface ConfigModule {
 
     @Binds
     @Singleton
-    fun bindSendDataConfig(usecase: ISendDataConfig): SendDataConfig
-
-    @Binds
-    @Singleton
-    fun bindSaveDataConfig(usecase: ISaveDataConfig): SaveDataConfig
-
-    @Binds
-    @Singleton
     fun bindSetCheckUpdateAllTable(usecase: ISetFinishUpdateAllTable): SetFinishUpdateAllTable
+
+    @Binds
+    @Singleton
+    fun bindSetIdLocalConfig(usecase: ISetIdLocalConfig): SetIdLocalConfig
 
     @Binds
     @Singleton

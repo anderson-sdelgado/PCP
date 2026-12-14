@@ -1,7 +1,6 @@
 package br.com.usinasantafe.pcp.infra.repositories.stable
 
 import br.com.usinasantafe.pcp.domain.entities.stable.RLocalFluxo
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.stable.RLocalFluxoRepository
 import br.com.usinasantafe.pcp.infra.datasource.retrofit.stable.RLocalFluxoRetrofitDatasource
 import br.com.usinasantafe.pcp.infra.datasource.room.stable.RLocalFluxoRoomDatasource

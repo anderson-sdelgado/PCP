@@ -1,8 +1,13 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipVisitTercDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipVisitTercRoomModel
 import br.com.usinasantafe.pcp.lib.StatusData
@@ -16,42 +21,41 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class ISendMovVisitTercListTest: KoinTest {
+@HiltAndroidTest
+class ISendMovVisitTercListTest {
 
-    private val usecase: SendMovVisitTercList by inject()
-    private val movEquipVisitTercDao: MovEquipVisitTercDao by inject()
-    private val configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("/").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: SendMovVisitTercList
+    @Inject
+    lateinit var movEquipVisitTercDao: MovEquipVisitTercDao
+    @Inject
+    lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data() =
         runTest {
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISendMovVisitTercList"
+                "ISendMovVisitTercList",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -78,16 +82,16 @@ class ISendMovVisitTercListTest: KoinTest {
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISendMovVisitTercList"
+                "ISendMovVisitTercList",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -118,20 +122,20 @@ class ISendMovVisitTercListTest: KoinTest {
                     number = 16997417840,
                     version = "6.00",
                     password = "12345"
-                )
+                ).entityToSharedPreferencesModel()
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISendMovVisitTercList -> IMovEquipVisitTercRepository.send -> IMovEquipVisitTercRetrofitDatasource.send"
+                "ISendMovVisitTercList -> IMovEquipVisitTercRepository.send -> IMovEquipVisitTercRetrofitDatasource.send",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.util.concurrent.CancellationException: The test timed out"
+                "java.util.concurrent.CancellationException: The test timed out",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -162,24 +166,24 @@ class ISendMovVisitTercListTest: KoinTest {
                     number = 16997417840,
                     version = "6.00",
                     password = "12345"
-                )
+                ).entityToSharedPreferencesModel()
             )
             val server = MockWebServer()
             server.start()
             server.enqueue(MockResponse().setResponseCode(404))
-            loadKoinModules(generateTestAppComponent(server.url("/").toString()))
+            TestBaseUrl.url = server.url("").toString()
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "Failure Datasource -> MovEquipVisitTercRetrofitDatasourceImpl.send"
+                "Failure Datasource -> MovEquipVisitTercRetrofitDatasourceImpl.send",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -210,30 +214,26 @@ class ISendMovVisitTercListTest: KoinTest {
                     number = 16997417840,
                     version = "6.00",
                     password = "12345"
-                )
+                ).entityToSharedPreferencesModel()
             )
             val server = MockWebServer()
             server.start()
             server.enqueue(
                 MockResponse().setBody("")
             )
-            loadKoinModules(
-                generateTestAppComponent(
-                    server.url("/").toString()
-                )
-            )
+            TestBaseUrl.url = server.url("").toString()
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISendMovVisitTercList -> IMovEquipVisitTercRepository.send -> IMovEquipVisitTercRetrofitDatasource.send"
+                "ISendMovVisitTercList -> IMovEquipVisitTercRepository.send -> IMovEquipVisitTercRetrofitDatasource.send",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.io.EOFException: End of input at line 1 column 1 path \$"
+                "java.io.EOFException: End of input at line 1 column 1 path \$",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -265,7 +265,7 @@ class ISendMovVisitTercListTest: KoinTest {
                     number = 16997417840,
                     version = "6.00",
                     password = "12345"
-                )
+                ).entityToSharedPreferencesModel()
             )
             val server = MockWebServer()
             server.start()
@@ -274,25 +274,24 @@ class ISendMovVisitTercListTest: KoinTest {
                     """[{"idMovEquipVisitTerc":1}]"""
                 )
             )
-            loadKoinModules(
-                generateTestAppComponent(
-                    server.url("/").toString()
-                )
-            )
+            TestBaseUrl.url = server.url("").toString()
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val listInput = result.getOrNull()!!
             assertEquals(
-                listInput.size,
-                1
+                1,
+                listInput.size
             )
             val entity = listInput[0]
             assertEquals(
-                entity.idMovEquipVisitTerc,
-                1
+                1,
+                entity.idMovEquipVisitTerc
             )
         }
 }
+
+
+

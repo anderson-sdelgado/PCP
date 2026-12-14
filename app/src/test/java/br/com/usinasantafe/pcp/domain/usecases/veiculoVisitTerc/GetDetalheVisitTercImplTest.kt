@@ -7,6 +7,7 @@ import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRep
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -30,18 +31,24 @@ class GetDetalheVisitTercImplTest {
         whenever(
             movEquipVisitTercRepository.getById(1)
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipVisitTercRepository.getById",
+                "-",
                 Exception()
             )
         )
         val result = usecase(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetDetalheVisitTerc -> Unknown Error"
+            "IGetDetalheVisitTerc -> IMovEquipVisitTercRepository.getById",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -70,18 +77,24 @@ class GetDetalheVisitTercImplTest {
                 idVisitTerc = 1
             )
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IGetMotoristaVisitTerc",
+                "-",
                 Exception()
             )
         )
         val result = usecase(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetDetalheVisitTerc -> Unknown Error"
+            "IGetDetalheVisitTerc -> IGetMotoristaVisitTerc",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -110,18 +123,24 @@ class GetDetalheVisitTercImplTest {
                 idVisitTerc = 1
             )
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IGetMotoristaVisitTerc",
+                "-",
                 Exception()
             )
         )
         val result = usecase(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetDetalheVisitTerc -> Unknown Error"
+            "IGetDetalheVisitTerc -> IGetMotoristaVisitTerc",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -161,18 +180,24 @@ class GetDetalheVisitTercImplTest {
                     1
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IMovEquipVisitTercPassagRepository.list",
+                    "-",
                     Exception()
                 )
             )
             val result = usecase(1)
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetDetalheVisitTerc -> Unknown Error"
+                "IGetDetalheVisitTerc -> IMovEquipVisitTercPassagRepository.list",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -227,18 +252,24 @@ class GetDetalheVisitTercImplTest {
                 idVisitTerc = 10
             )
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IGetMotoristaVisitTerc",
+                "-",
                 Exception()
             )
         )
         val result = usecase(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetDetalheVisitTerc -> Unknown Error"
+            "IGetDetalheVisitTerc -> IGetMotoristaVisitTerc",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -293,18 +324,24 @@ class GetDetalheVisitTercImplTest {
                 idVisitTerc = 10
             )
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IGetMotoristaVisitTerc",
+                "-",
                 Exception()
             )
         )
         val result = usecase(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetDetalheVisitTerc -> Unknown Error"
+            "IGetDetalheVisitTerc -> IGetMotoristaVisitTerc",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -367,36 +404,36 @@ class GetDetalheVisitTercImplTest {
         assertTrue(result.isSuccess)
         val detalhe = result.getOrNull()!!
         assertEquals(
-            detalhe.tipoMov,
-            "ENTRADA"
+            "ENTRADA",
+            detalhe.tipoMov
         )
         assertEquals(
-            detalhe.veiculo,
-            "GOL"
+            "GOL",
+            detalhe.veiculo
         )
         assertEquals(
-            detalhe.placa,
-            "AAA-0000"
+            "AAA-0000",
+            detalhe.placa
         )
         assertEquals(
-            detalhe.tipoVisitTerc,
-            "VISITANTE"
+            "VISITANTE",
+            detalhe.tipoVisitTerc
         )
         assertEquals(
-            detalhe.motorista,
-            "123.456.789-00 - Anderson"
+            "123.456.789-00 - Anderson",
+            detalhe.motorista
         )
         assertEquals(
-            detalhe.passageiro,
-            "123.456.789-01 - Passageiro;"
+            "123.456.789-01 - Passageiro;",
+            detalhe.passageiro
         )
         assertEquals(
-            detalhe.destino,
-            "Teste Destino"
+            "Teste Destino",
+            detalhe.destino
         )
         assertEquals(
-            detalhe.observ,
-            "Teste Observ"
+            "Teste Observ",
+            detalhe.observ
         )
     }
 
@@ -459,36 +496,36 @@ class GetDetalheVisitTercImplTest {
         assertTrue(result.isSuccess)
         val detalhe = result.getOrNull()!!
         assertEquals(
-            detalhe.tipoMov,
-            "ENTRADA"
+            "ENTRADA",
+            detalhe.tipoMov
         )
         assertEquals(
-            detalhe.veiculo,
-            "GOL"
+            "GOL",
+            detalhe.veiculo
         )
         assertEquals(
-            detalhe.placa,
-            "AAA-0000"
+            "AAA-0000",
+            detalhe.placa
         )
         assertEquals(
-            detalhe.tipoVisitTerc,
-            "TERCEIRO"
+            "TERCEIRO",
+            detalhe.tipoVisitTerc
         )
         assertEquals(
-            detalhe.motorista,
-            "123.456.789-00 - Anderson"
+            "123.456.789-00 - Anderson",
+            detalhe.motorista
         )
         assertEquals(
-            detalhe.passageiro,
-            "123.456.789-01 - Passageiro;"
+            "123.456.789-01 - Passageiro;",
+            detalhe.passageiro
         )
         assertEquals(
-            detalhe.destino,
-            "Teste Destino"
+            "Teste Destino",
+            detalhe.destino
         )
         assertEquals(
-            detalhe.observ,
-            "Teste Observ"
+            "Teste Observ",
+            detalhe.observ
         )
     }
 }

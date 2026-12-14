@@ -1,11 +1,10 @@
-package br.com.usinasantafe.pcp.presenter.chaveequip.controlelist
+package br.com.usinasantafe.pcp.presenter.view.chaveEquip.controlelist
 
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.chaveEquip.GetMovChaveEquipInsideList
 import br.com.usinasantafe.pcp.domain.usecases.chaveEquip.StartReceiptMovChaveEquip
 import br.com.usinasantafe.pcp.domain.usecases.common.GetHeader
-import br.com.usinasantafe.pcp.presenter.chaveequip.model.ControleChaveEquipModel
 import br.com.usinasantafe.pcp.presenter.model.HeaderModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
@@ -15,6 +14,7 @@ import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 import kotlin.test.assertEquals
 
+import br.com.usinasantafe.pcp.presenter.model.*
 @ExperimentalCoroutinesApi
 class ControleChaveEquipListViewModelTest {
 
@@ -43,14 +43,14 @@ class ControleChaveEquipListViewModelTest {
                 Exception()
             )
         )
-        viewModel.returnHeader()
+        viewModel.recover()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "ControleChaveEquipListViewModel.returnHeader -> GetHeader - java.lang.Exception"
+            "ControleChaveEquipListViewModel.returnHeader -> GetHeader - java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -67,14 +67,14 @@ class ControleChaveEquipListViewModelTest {
                     )
                 )
             )
-            viewModel.returnHeader()
+            viewModel.recover()
             assertEquals(
-                viewModel.uiState.value.descrVigia,
-                "19759 - Anderson da Silva Delgado"
+                "19759 - Anderson da Silva Delgado",
+                viewModel.uiState.value.descrVigia
             )
             assertEquals(
-                viewModel.uiState.value.descrLocal,
-                "1 - Usina"
+                "1 - Usina",
+                viewModel.uiState.value.descrLocal
             )
         }
 
@@ -90,14 +90,14 @@ class ControleChaveEquipListViewModelTest {
                     Exception()
                 )
             )
-            viewModel.recoverMovList()
+            viewModel.list()
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                true
+                true,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.failure,
-                "ControleChaveEquipListViewModel.recoverMovList -> GetControleChaveEquipRemoveList - java.lang.Exception"
+                "ControleChaveEquipListViewModel.recoverMovList -> GetControleChaveEquipRemoveList - java.lang.Exception",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -118,20 +118,20 @@ class ControleChaveEquipListViewModelTest {
                     )
                 )
             )
-            viewModel.recoverMovList()
-            val entityList = viewModel.uiState.value.controleChaveEquipModelList
+            viewModel.list()
+            val entityList = viewModel.uiState.value.list
             assertEquals(
-                entityList.size,
-                1
+                1,
+                entityList.size
             )
             val entity = entityList[0]
             assertEquals(
-                entity.id,
-                1
+                1,
+                entity.id
             )
             assertEquals(
-                entity.equip,
-                "200 - TRATOR"
+                "200 - TRATOR",
+                entity.equip
             )
         }
 
@@ -147,14 +147,14 @@ class ControleChaveEquipListViewModelTest {
                     Exception()
                 )
             )
-            viewModel.startMov()
+            viewModel.onStartMov()
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                true
+                true,
+                viewModel.uiState.value.status.flagDialog
             )
             assertEquals(
-                viewModel.uiState.value.failure,
-                "ControleChaveEquipListViewModel.startMov -> StartReceiptMovChaveEquip - java.lang.Exception"
+                "ControleChaveEquipListViewModel.startMov -> StartReceiptMovChaveEquip - java.lang.Exception",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -164,16 +164,16 @@ class ControleChaveEquipListViewModelTest {
             whenever(
                 startReceiptMovChaveEquip()
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
-            viewModel.startMov()
+            viewModel.onStartMov()
             assertEquals(
-                viewModel.uiState.value.flagAccess,
-                true
+                true,
+                viewModel.uiState.value.status.flagAccess
             )
             assertEquals(
-                viewModel.uiState.value.flagDialog,
-                false
+                false,
+                viewModel.uiState.value.status.flagDialog
             )
         }
 }

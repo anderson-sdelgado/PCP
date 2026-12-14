@@ -1,9 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.proprio.matriccolab
+package br.com.usinasantafe.pcp.presenter.view.veiculoProprio.matriccolab
 
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
-import br.com.usinasantafe.pcp.domain.entities.ResultUpdate
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.common.CheckMatricColab
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetMatricColab
 import br.com.usinasantafe.pcp.domain.usecases.update.UpdateTableColab
@@ -24,6 +23,7 @@ import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
 
+import br.com.usinasantafe.pcp.utils.UiStatusStateUpdate
 @ExperimentalCoroutinesApi
 class MatricColabViewModelTest {
 
@@ -54,13 +54,13 @@ class MatricColabViewModelTest {
                 )
             )
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "19759",
             TypeButton.NUMERIC
         )
         assertEquals(
-            viewModel.uiState.value.matricColab,
-            "19759"
+            "19759",
+            viewModel.uiState.value.text
         )
     }
 
@@ -75,29 +75,29 @@ class MatricColabViewModelTest {
                 )
             )
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "19759",
             TypeButton.NUMERIC
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "APAGAR",
             TypeButton.CLEAN
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "APAGAR",
             TypeButton.CLEAN
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "APAGAR",
             TypeButton.CLEAN
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "1",
             TypeButton.NUMERIC
         )
         assertEquals(
-            viewModel.uiState.value.matricColab,
-            "191"
+            "191",
+            viewModel.uiState.value.text
         )
     }
 
@@ -112,17 +112,17 @@ class MatricColabViewModelTest {
                 )
             )
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "OK",
             TypeButton.OK
         )
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.errors,
-            Errors.FIELD_EMPTY
+            Errors.FIELD_EMPTY,
+            viewModel.uiState.value.status.errors
         )
     }
 
@@ -146,29 +146,29 @@ class MatricColabViewModelTest {
                 )
             )
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "19759",
             TypeButton.NUMERIC
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "OK",
             TypeButton.OK
         )
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.errors,
-            Errors.EXCEPTION
+            Errors.EXCEPTION,
+            viewModel.uiState.value.status.errors
         )
         assertEquals(
-            viewModel.uiState.value.flagFailure,
-            true
+            true,
+            viewModel.uiState.value.status.flagFailure
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "MatricColabViewModel.setMatricColab -> CheckMatricColab -> java.lang.Exception"
+            "MatricColabViewModel.setMatricColab -> CheckMatricColab -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -188,25 +188,25 @@ class MatricColabViewModelTest {
                 )
             )
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "19759",
             TypeButton.NUMERIC
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "OK",
             TypeButton.OK
         )
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            false
+            false,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.flagAccess,
-            true
+            true,
+            viewModel.uiState.value.status.flagAccess
         )
         assertEquals(
-            viewModel.uiState.value.flagFailure,
-            false
+            false,
+            viewModel.uiState.value.status.flagFailure
         )
     }
 
@@ -226,25 +226,25 @@ class MatricColabViewModelTest {
                 )
             )
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "19759",
             TypeButton.NUMERIC
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "OK",
             TypeButton.OK
         )
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.flagAccess,
-            false
+            false,
+            viewModel.uiState.value.status.flagAccess
         )
         assertEquals(
-            viewModel.uiState.value.flagFailure,
-            true
+            true,
+            viewModel.uiState.value.status.flagFailure
         )
     }
 
@@ -258,17 +258,15 @@ class MatricColabViewModelTest {
                 )
             ).thenReturn(
                 flowOf(
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Limpando a tabela tb_colab",
                         currentProgress = percentage(1f, 4f)
                     ),
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         errors = Errors.UPDATE,
                         flagDialog = true,
                         flagFailure = true,
                         failure = "CleanColab -> java.lang.NullPointerException",
-                        msgProgress = "CleanColab -> java.lang.NullPointerException",
                         currentProgress = 1f,
                     )
                 )
@@ -283,30 +281,19 @@ class MatricColabViewModelTest {
                 )
             )
             val result = viewModel.updateAllDatabase().toList()
-            assertEquals(result.count(), 2)
+            assertEquals(2, result.count())
             assertEquals(
-                result[0],
-                MatricColabState(
-                    flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_colab",
-                    currentProgress = percentage(1f, 4f)
-                )
+                MatricColabState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(1f, 4f))),
+                result[0]
             )
             assertEquals(
-                result[1],
-                MatricColabState(
-                    errors = Errors.UPDATE,
-                    flagDialog = true,
-                    flagFailure = true,
-                    failure = "MatricColabViewModel.updateAllDatabase -> CleanColab -> java.lang.NullPointerException",
-                    msgProgress = "MatricColabViewModel.updateAllDatabase -> CleanColab -> java.lang.NullPointerException",
-                    currentProgress = 1f,
-                )
+                MatricColabState(status = UiStatusStateUpdate(errors = Errors.UPDATE, flagDialog = true, flagFailure = true, failure = "MatricColabViewModel.updateAllDatabase -> CleanColab -> java.lang.NullPointerException", currentProgress = 1f)),
+                result[1]
             )
         }
 
     @Test
-    fun `Check return failure usecase in setTextField if have error in usecase CleanColab`() =
+    fun `Check return failure usecase in onChanged if have error in usecase CleanColab`() =
         runTest {
             whenever(
                 updateTableColab(
@@ -315,17 +302,15 @@ class MatricColabViewModelTest {
                 )
             ).thenReturn(
                 flowOf(
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         flagProgress = true,
-                        msgProgress = "Limpando a tabela tb_colab",
                         currentProgress = percentage(1f, 4f)
                     ),
-                    ResultUpdate(
+                    UiStatusStateUpdate(
                         errors = Errors.UPDATE,
                         flagDialog = true,
                         flagFailure = true,
                         failure = "CleanColab -> java.lang.NullPointerException",
-                        msgProgress = "CleanColab -> java.lang.NullPointerException",
                         currentProgress = 1f,
                     )
                 )
@@ -340,30 +325,19 @@ class MatricColabViewModelTest {
                 )
             )
             val result = viewModel.updateAllDatabase().toList()
-            assertEquals(result.count(), 2)
+            assertEquals(2, result.count())
             assertEquals(
-                result[0],
-                MatricColabState(
-                    flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_colab",
-                    currentProgress = percentage(1f, 4f)
-                )
+                MatricColabState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(1f, 4f))),
+                result[0]
             )
             assertEquals(
-                result[1],
-                MatricColabState(
-                    errors = Errors.UPDATE,
-                    flagDialog = true,
-                    flagFailure = true,
-                    failure = "MatricColabViewModel.updateAllDatabase -> CleanColab -> java.lang.NullPointerException",
-                    msgProgress = "MatricColabViewModel.updateAllDatabase -> CleanColab -> java.lang.NullPointerException",
-                    currentProgress = 1f,
-                )
+                MatricColabState(status = UiStatusStateUpdate(errors = Errors.UPDATE, flagDialog = true, flagFailure = true, failure = "MatricColabViewModel.updateAllDatabase -> CleanColab -> java.lang.NullPointerException", currentProgress = 1f)),
+                result[1]
             )
-            viewModel.setTextField("ATUALIZAR DADOS", TypeButton.UPDATE)
+            viewModel.onTextField("ATUALIZAR DADOS", TypeButton.UPDATE)
             assertEquals(
-                viewModel.uiState.value.msgProgress,
-                "MatricColabViewModel.updateAllDatabase -> CleanColab -> java.lang.NullPointerException"
+                "MatricColabViewModel.updateAllDatabase -> CleanColab -> java.lang.NullPointerException",
+                viewModel.uiState.value.status.failure
             )
         }
 
@@ -376,19 +350,16 @@ class MatricColabViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_colab",
                     currentProgress = percentage(1f, 4f)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_colab do Web Service",
                     currentProgress = percentage(2f, 4f)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_colab",
                     currentProgress = percentage(3f, 4f)
                 ),
             )
@@ -403,45 +374,27 @@ class MatricColabViewModelTest {
             )
         )
         val result = viewModel.updateAllDatabase().toList()
-        assertEquals(result.count(), 4)
+        assertEquals(4, result.count())
         assertEquals(
-            result[0],
-            MatricColabState(
-                flagProgress = true,
-                msgProgress = "Limpando a tabela tb_colab",
-                currentProgress = percentage(1f, 4f)
-            )
+            MatricColabState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(1f, 4f))),
+            result[0]
         )
         assertEquals(
-            result[1],
-            MatricColabState(
-                flagProgress = true,
-                msgProgress = "Recuperando dados da tabela tb_colab do Web Service",
-                currentProgress = percentage(2f, 4f),
-            )
+            MatricColabState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(2f, 4f))),
+            result[1]
         )
         assertEquals(
-            result[2],
-            MatricColabState(
-                flagProgress = true,
-                msgProgress = "Salvando dados na tabela tb_colab",
-                currentProgress = percentage(3f, 4f),
-            )
+            MatricColabState(status = UiStatusStateUpdate(flagProgress = true, currentProgress = percentage(3f, 4f))),
+            result[2]
         )
         assertEquals(
-            result[3],
-            MatricColabState(
-                flagDialog = true,
-                flagProgress = false,
-                flagFailure = false,
-                msgProgress = "Atualização de dados realizado com sucesso!",
-                currentProgress = 1f,
-            )
+            MatricColabState(status = UiStatusStateUpdate(flagDialog = true, flagProgress = false, flagFailure = false, currentProgress = 1f)),
+            result[3]
         )
     }
 
     @Test
-    fun `Check return success if setTextField update is success`() = runTest {
+    fun `Check return success if onChanged update is success`() = runTest {
         whenever(
             updateTableColab(
                 count = 1f,
@@ -449,19 +402,16 @@ class MatricColabViewModelTest {
             )
         ).thenReturn(
             flowOf(
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Limpando a tabela tb_colab",
                     currentProgress = percentage(1f, 4f)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Recuperando dados da tabela tb_colab do Web Service",
                     currentProgress = percentage(2f, 4f)
                 ),
-                ResultUpdate(
+                UiStatusStateUpdate(
                     flagProgress = true,
-                    msgProgress = "Salvando dados na tabela tb_colab",
                     currentProgress = percentage(3f, 4f)
                 ),
             )
@@ -475,17 +425,17 @@ class MatricColabViewModelTest {
                 )
             )
         )
-        viewModel.setTextField(
+        viewModel.onTextField(
             "ATUALIZAR DADOS",
             TypeButton.UPDATE
         )
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.msgProgress,
-            "Atualização de dados realizado com sucesso!"
+            "Atualização de dados realizado com sucesso!",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -509,18 +459,18 @@ class MatricColabViewModelTest {
                 )
             )
         )
-        viewModel.getMatricColab()
+        viewModel.recover()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.errors,
-            Errors.EXCEPTION
+            Errors.EXCEPTION,
+            viewModel.uiState.value.status.errors
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "MatricColabViewModel.getMatricColab -> GetMatricColab -> java.lang.Exception"
+            "MatricColabViewModel.getMatricColab -> GetMatricColab -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -540,10 +490,10 @@ class MatricColabViewModelTest {
                 )
             )
         )
-        viewModel.getMatricColab()
+        viewModel.recover()
         assertEquals(
-            viewModel.uiState.value.matricColab,
-            "19759"
+            "19759",
+            viewModel.uiState.value.text
         )
     }
 }

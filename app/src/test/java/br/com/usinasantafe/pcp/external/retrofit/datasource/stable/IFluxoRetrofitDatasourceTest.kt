@@ -26,16 +26,16 @@ class IFluxoRetrofitDatasourceTest {
             val datasource = IFluxoRetrofitDatasource(service)
             val result = datasource.listAll("12345")
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IFluxoRetrofitDatasource.recoverAll"
+                "IFluxoRetrofitDatasource.recoverAll",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.IllegalStateException: Expected BEGIN_ARRAY but was BEGIN_OBJECT at line 1 column 2 path \$"
+                "java.lang.IllegalStateException: Expected BEGIN_ARRAY but was BEGIN_OBJECT at line 1 column 2 path \$",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -52,16 +52,16 @@ class IFluxoRetrofitDatasourceTest {
             val datasource = IFluxoRetrofitDatasource(service)
             val result = datasource.listAll("12345")
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IFluxoRetrofitDatasource.recoverAll"
+                "IFluxoRetrofitDatasource.recoverAll",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -80,11 +80,10 @@ class IFluxoRetrofitDatasourceTest {
             val datasource = IFluxoRetrofitDatasource(service)
             val result = datasource.listAll("12345")
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result,
                 Result.success(
                     listOf(
                         FluxoRetrofitModel(
@@ -92,7 +91,8 @@ class IFluxoRetrofitDatasourceTest {
                             descrFluxo = "MOV. EQUIP. PRÓPRIO"
                         )
                     )
-                )
+                ),
+                result
             )
         }
 }

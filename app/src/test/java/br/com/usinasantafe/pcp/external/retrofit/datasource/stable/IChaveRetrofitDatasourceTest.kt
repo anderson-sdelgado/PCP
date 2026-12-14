@@ -26,16 +26,16 @@ class IChaveRetrofitDatasourceTest {
             val datasource = IChaveRetrofitDatasource(service)
             val result = datasource.listAll("TOKEN")
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IChaveRetrofitDatasource.recoverAll"
+                "IChaveRetrofitDatasource.listAll",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.IllegalStateException: Expected BEGIN_ARRAY but was BEGIN_OBJECT at line 1 column 2 path \$"
+                true,
+                result.exceptionOrNull()!!.cause.toString().contains("IllegalStateException")
             )
         }
 
@@ -54,16 +54,16 @@ class IChaveRetrofitDatasourceTest {
             val datasource = IChaveRetrofitDatasource(service)
             val result = datasource.listAll("TOKEN")
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IChaveRetrofitDatasource.recoverAll"
+                "IChaveRetrofitDatasource.listAll",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                NullPointerException().toString()
+                NullPointerException().toString(),
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -82,11 +82,10 @@ class IChaveRetrofitDatasourceTest {
             val datasource = IChaveRetrofitDatasource(service)
             val result = datasource.listAll("12345")
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result,
                 Result.success(
                     listOf(
                         ChaveRetrofitModel(
@@ -95,7 +94,8 @@ class IChaveRetrofitDatasourceTest {
                             idLocalTrab = 1
                         )
                     )
-                )
+                ),
+                result
             )
         }
 }

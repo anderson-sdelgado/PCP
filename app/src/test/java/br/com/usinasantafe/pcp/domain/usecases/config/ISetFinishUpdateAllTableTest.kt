@@ -2,6 +2,7 @@ package br.com.usinasantafe.pcp.domain.usecases.config
 
 import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
 import br.com.usinasantafe.pcp.lib.FlagUpdate
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -20,19 +21,25 @@ class ISetFinishUpdateAllTableTest {
                     FlagUpdate.UPDATED
                 )
             ).thenReturn(
-                Result.failure(
+                resultFailure(
+                    "IConfigRepository.setFlagUpdate",
+                    "-",
                     Exception()
                 )
             )
             val usecase = ISetFinishUpdateAllTable(configRepository)
-            val result = usecase(FlagUpdate.UPDATED)
+            val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetCheckUpdateAllTable -> Unknown Error"
+                "ISetFinishUpdateAllTable -> IConfigRepository.setFlagUpdate",
+                result.exceptionOrNull()!!.message
+            )
+            assertEquals(
+                "java.lang.Exception",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -45,17 +52,13 @@ class ISetFinishUpdateAllTableTest {
                     FlagUpdate.UPDATED
                 )
             ).thenReturn(
-                Result.success(true)
+                Result.success(Unit)
             )
             val usecase = ISetFinishUpdateAllTable(configRepository)
-            val result = usecase(FlagUpdate.UPDATED)
+            val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
-            )
-            assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.isSuccess
             )
         }
 }

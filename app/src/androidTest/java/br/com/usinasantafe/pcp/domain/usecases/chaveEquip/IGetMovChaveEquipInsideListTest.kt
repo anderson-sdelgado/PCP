@@ -1,9 +1,13 @@
-package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
+﻿package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.stable.ColabDao
 import br.com.usinasantafe.pcp.external.room.dao.stable.EquipDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovChaveEquipDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.stable.ColabRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.stable.EquipRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovChaveEquipRoomModel
@@ -16,40 +20,40 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 import java.util.Date
 
-class IGetMovChaveEquipInsideListTest : KoinTest {
+@HiltAndroidTest
+class IGetMovChaveEquipInsideListTest {
 
-    private val usecase: GetMovChaveEquipInsideList by inject()
-    private val movChaveEquipDao: MovChaveEquipDao by inject()
-    private val colabDao: ColabDao by inject()
-    private val equipDao: EquipDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: GetMovChaveEquipInsideList
+    @Inject
+    lateinit var movChaveEquipDao: MovChaveEquipDao
+    @Inject
+    lateinit var colabDao: ColabDao
+    @Inject
+    lateinit var equipDao: EquipDao
+
+    
 
     @Test
     fun check_return_list_empty_if_not_have_data() =
         runTest {
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!.size,
-                0
+                0,
+                result.getOrNull()!!.size
             )
         }
 
@@ -73,16 +77,16 @@ class IGetMovChaveEquipInsideListTest : KoinTest {
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetMovChaveEquipInsideList"
+                "IGetMovChaveEquipInsideList",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -114,16 +118,16 @@ class IGetMovChaveEquipInsideListTest : KoinTest {
             )
             val result = usecase()
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "IGetMovChaveEquipInsideList -> IEquipRepository.getDescr"
+                "IGetMovChaveEquipInsideList -> IEquipRepository.getDescr",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -164,22 +168,25 @@ class IGetMovChaveEquipInsideListTest : KoinTest {
             )
             val result = usecase()
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             val list = result.getOrNull()!!
             assertEquals(
-                list.size,
-                1
+                1,
+                list.size
             )
             val entity = list[0]
             assertEquals(
-                entity.equip,
-                "100 - TRATOR"
+                "100 - TRATOR",
+                entity.equip
             )
             assertEquals(
-                entity.colab,
-                "19035 - NOME TESTE"
+                "19035 - NOME TESTE",
+                entity.colab
             )
         }
 }
+
+
+

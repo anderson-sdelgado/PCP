@@ -1,7 +1,8 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
 
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface CheckSendMovProprio {
@@ -12,17 +13,9 @@ class ICheckSendMovProprio @Inject constructor(
     private val movEquipProprioRepository: MovEquipProprioRepository
 ): CheckSendMovProprio {
 
-    override suspend fun invoke(): Result<Boolean> {
-        val result = movEquipProprioRepository.hasSend()
-        if (result.isFailure) {
-            val e = result.exceptionOrNull()!!
-            return resultFailure(
-                context = "ICheckSendMovProprio",
-                message = e.message,
-                cause = e.cause
-            )
+    override suspend fun invoke(): Result<Boolean> =
+        call(getClassAndMethod()) {
+            movEquipProprioRepository.hasSend().getOrThrow()
         }
-        return result
-    }
 
 }

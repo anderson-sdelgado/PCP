@@ -1,4 +1,9 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.domain.entities.stable.Colab
 import br.com.usinasantafe.pcp.domain.entities.stable.Equip
@@ -7,7 +12,6 @@ import br.com.usinasantafe.pcp.domain.repositories.stable.EquipRepository
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioEquipSegDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioPassagDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioEquipSegRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioPassagRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioRoomModel
@@ -20,29 +24,31 @@ import org.junit.Assert.*
 import org.junit.Before
 
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class IGetDetalheProprioTest : KoinTest {
+@HiltAndroidTest
+class IGetDetalheProprioTest {
 
-    private val usecase: GetDetalheProprio by inject()
-    private val movEquipProprioDao: MovEquipProprioDao by inject()
-    private val movEquipProprioEquipSegDao: MovEquipProprioEquipSegDao by inject()
-    private val movEquipProprioPassagDao: MovEquipProprioPassagDao by inject()
-    private val colabRepository: ColabRepository by inject()
-    private val equipRepository: EquipRepository by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: GetDetalheProprio
+    @Inject
+    lateinit var movEquipProprioDao: MovEquipProprioDao
+    @Inject
+    lateinit var movEquipProprioEquipSegDao: MovEquipProprioEquipSegDao
+    @Inject
+    lateinit var movEquipProprioPassagDao: MovEquipProprioPassagDao
+    @Inject
+    lateinit var colabRepository: ColabRepository
+    @Inject
+    lateinit var equipRepository: EquipRepository
+
+    
 
     @Test
     fun check_return_success_if_recover_detalhe_proprio_execute_with_success() = runTest {
@@ -108,17 +114,17 @@ class IGetDetalheProprioTest : KoinTest {
         )
         val result = usecase(1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         val model = result.getOrNull()!!
         assertEquals(
-            model.dthr,
-            "09/08/2024 11:21"
+            "09/08/2024 11:21",
+            model.dthr
         )
         assertEquals(
-            model.observ,
-            "TESTE OBSERV"
+            "TESTE OBSERV",
+            model.observ
         )
     }
 
@@ -168,17 +174,17 @@ class IGetDetalheProprioTest : KoinTest {
         )
         val result = usecase(1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         val model = result.getOrNull()!!
         assertEquals(
-            model.dthr,
-            "09/08/2024 11:21"
+            "09/08/2024 11:21",
+            model.dthr
         )
         assertEquals(
-            model.observ,
-            "TESTE OBSERV"
+            "TESTE OBSERV",
+            model.observ
         )
     }
 
@@ -214,16 +220,16 @@ class IGetDetalheProprioTest : KoinTest {
         )
         val result = usecase(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetDetalheProprio -> IEquipRepository.getDescr"
+            "IGetDetalheProprio -> IEquipRepository.getDescr",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.NullPointerException"
+            "java.lang.NullPointerException",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -261,16 +267,19 @@ class IGetDetalheProprioTest : KoinTest {
         )
         val result = usecase(1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetDetalheProprio"
+            "IGetDetalheProprio",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.NullPointerException"
+            "java.lang.NullPointerException",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 }
+
+
+

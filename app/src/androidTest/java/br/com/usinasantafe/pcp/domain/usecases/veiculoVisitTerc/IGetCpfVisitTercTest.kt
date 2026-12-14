@@ -1,9 +1,13 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.stable.TerceiroDao
 import br.com.usinasantafe.pcp.external.room.dao.stable.VisitanteDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipVisitTercDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.models.room.stable.TerceiroRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.stable.VisitanteRoomModel
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipVisitTercRoomModel
@@ -17,42 +21,42 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class IGetCpfVisitTercTest: KoinTest {
+@HiltAndroidTest
+class IGetCpfVisitTercTest {
 
-    private val usecase: GetCpfVisitTerc by inject()
-    private val movEquipVisitTercDao: MovEquipVisitTercDao by inject()
-    private val terceiroDao: TerceiroDao by inject()
-    private val visitanteDao: VisitanteDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("/").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: GetCpfVisitTerc
+    @Inject
+    lateinit var movEquipVisitTercDao: MovEquipVisitTercDao
+    @Inject
+    lateinit var terceiroDao: TerceiroDao
+    @Inject
+    lateinit var visitanteDao: VisitanteDao
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data() = runTest {
         val result = usecase(id = 1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetCpfVisitTerc"
+            "IGetCpfVisitTerc",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.NullPointerException"
+            "java.lang.NullPointerException",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -77,16 +81,16 @@ class IGetCpfVisitTercTest: KoinTest {
         movEquipVisitTercDao.insert(roomModel)
         val result = usecase(id = 1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetCpfVisitTerc -> ITerceiroRepository.getCpf"
+            "IGetCpfVisitTerc -> ITerceiroRepository.getCpf",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.IndexOutOfBoundsException: Index: 0, Size: 0"
+            "java.lang.IndexOutOfBoundsException: Index: 0, Size: 0",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -123,12 +127,12 @@ class IGetCpfVisitTercTest: KoinTest {
         movEquipVisitTercDao.insert(roomModel)
         val result = usecase(id = 1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            "326.949.728-88"
+            "326.949.728-88",
+            result.getOrNull()!!
         )
     }
 
@@ -153,16 +157,16 @@ class IGetCpfVisitTercTest: KoinTest {
         movEquipVisitTercDao.insert(roomModel)
         val result = usecase(id = 1)
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IGetCpfVisitTerc -> IVisitanteRepository.getCpf"
+            "IGetCpfVisitTerc -> IVisitanteRepository.getCpf",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "java.lang.NullPointerException"
+            "java.lang.NullPointerException",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -194,13 +198,16 @@ class IGetCpfVisitTercTest: KoinTest {
         movEquipVisitTercDao.insert(roomModel)
         val result = usecase(id = 1)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            "123.456.789-00"
+            "123.456.789-00",
+            result.getOrNull()!!
         )
     }
 
 }
+
+
+

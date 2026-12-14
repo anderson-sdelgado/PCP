@@ -1,8 +1,8 @@
-package br.com.usinasantafe.pcp.presenter.initial.local
+package br.com.usinasantafe.pcp.presenter.view.initial.local
 
 import br.com.usinasantafe.pcp.MainCoroutineRule
 import br.com.usinasantafe.pcp.domain.entities.stable.Local
-import br.com.usinasantafe.pcp.domain.errors.resultFailure
+import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.config.SetIdLocalConfig
 import br.com.usinasantafe.pcp.domain.usecases.initial.GetLocalList
 import br.com.usinasantafe.pcp.domain.usecases.update.UpdateTableLocal
@@ -42,14 +42,14 @@ class LocalViewModelTest {
                 Exception()
             )
         )
-        viewModel.localList()
+        viewModel.list()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            true
+            true,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.failure,
-            "LocalViewModel.localList -> RecoverLocals -> java.lang.Exception"
+            "LocalViewModel.localList -> RecoverLocals -> java.lang.Exception",
+            viewModel.uiState.value.status.failure
         )
     }
 
@@ -68,14 +68,14 @@ class LocalViewModelTest {
                 locals
             )
         )
-        viewModel.localList()
+        viewModel.list()
         assertEquals(
-            viewModel.uiState.value.flagDialog,
-            false
+            false,
+            viewModel.uiState.value.status.flagDialog
         )
         assertEquals(
-            viewModel.uiState.value.locals,
-            locals
+            locals,
+            viewModel.uiState.value.locals
         )
     }
 }

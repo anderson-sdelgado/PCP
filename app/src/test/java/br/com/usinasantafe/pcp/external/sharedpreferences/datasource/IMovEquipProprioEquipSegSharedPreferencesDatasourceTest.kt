@@ -30,12 +30,12 @@ class IMovEquipProprioEquipSegSharedPreferencesDatasourceTest {
     fun `Check return list empty if not have data`() = runTest {
         val result = IMovEquipProprioEquipSegSharedPreferencesDatasource.list()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!.isEmpty(),
-            true
+            true,
+            result.getOrNull()!!.isEmpty()
         )
     }
 
@@ -43,12 +43,8 @@ class IMovEquipProprioEquipSegSharedPreferencesDatasourceTest {
     fun `Check return true if save data execute successfully`() = runTest {
         val result = IMovEquipProprioEquipSegSharedPreferencesDatasource.add(1)
         assertEquals(
-            result.isSuccess,
-            true
-        )
-        assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.isSuccess
         )
     }
 
@@ -57,18 +53,18 @@ class IMovEquipProprioEquipSegSharedPreferencesDatasourceTest {
         IMovEquipProprioEquipSegSharedPreferencesDatasource.add(1)
         val result = sharedPreferences.getString(BASE_SHARED_PREFERENCES_TABLE_MOV_EQUIP_PROPRIO_EQUIP_SEG, null)
         assertEquals(
-            result,
-            "[1]"
+            "[1]",
+            result
         )
         val resultList = IMovEquipProprioEquipSegSharedPreferencesDatasource.list()
+        assertEquals(
+            true,
+            resultList.isSuccess
+        )
         val list = resultList.getOrNull()!!
         assertEquals(
-            resultList.isSuccess,
-            true
-        )
-        assertEquals(
-            list.size,
-            1
+            1,
+            list.size
         )
     }
 
@@ -77,36 +73,33 @@ class IMovEquipProprioEquipSegSharedPreferencesDatasourceTest {
         IMovEquipProprioEquipSegSharedPreferencesDatasource.add(1)
         val result = sharedPreferences.getString(BASE_SHARED_PREFERENCES_TABLE_MOV_EQUIP_PROPRIO_EQUIP_SEG, null)
         assertEquals(
-            result,
-            "[1]"
+            "[1]",
+            result
         )
         val resultList = IMovEquipProprioEquipSegSharedPreferencesDatasource.list()
         assertEquals(
-            resultList.isSuccess,
-            true
+            true,
+            resultList.isSuccess
         )
         val list = resultList.getOrNull()!!
         assertEquals(
-            list.size,
-            1)
+            1,
+            list.size
+        )
         val resultClean = IMovEquipProprioEquipSegSharedPreferencesDatasource.clean()
         assertEquals(
-            resultClean.isSuccess,
-            true
-        )
-        assertEquals(
-            resultClean.getOrNull()!!,
-            true
+            true,
+            resultClean.isSuccess
         )
         val resultListClean = IMovEquipProprioEquipSegSharedPreferencesDatasource.list()
         assertEquals(
-            resultListClean.isSuccess,
-            true
+            true,
+            resultListClean.isSuccess
         )
         val listClean = resultListClean.getOrNull()!!
         assertEquals(
-            listClean.size,
-            0
+            0,
+            listClean.size
         )
     }
 
@@ -117,41 +110,37 @@ class IMovEquipProprioEquipSegSharedPreferencesDatasourceTest {
         val result = sharedPreferences.getString(
             BASE_SHARED_PREFERENCES_TABLE_MOV_EQUIP_PROPRIO_EQUIP_SEG, null)
         assertEquals(
-            result,
-            "[10,20]"
+            "[10,20]",
+            result
         )
         val resultList = IMovEquipProprioEquipSegSharedPreferencesDatasource.list()
         assertEquals(
-            resultList.isSuccess,
-            true
+            true,
+            resultList.isSuccess
         )
         val list = resultList.getOrNull()!!
         assertEquals(
-            list.size,
-            2
+            2,
+            list.size
         )
         val resultClean = IMovEquipProprioEquipSegSharedPreferencesDatasource.delete(10)
         assertEquals(
-            resultClean.isSuccess,
-            true
-        )
-        assertEquals(
-            resultClean.getOrNull()!!,
-            true
+            true,
+            resultClean.isSuccess
         )
         val resultListClean = IMovEquipProprioEquipSegSharedPreferencesDatasource.list()
         assertEquals(
-            resultListClean.isSuccess,
-            true
+            true,
+            resultListClean.isSuccess
         )
         val listClean = resultListClean.getOrNull()!!
         assertEquals(
-            listClean.size,
-            1
+            1,
+            listClean.size
         )
         assertEquals(
-            listClean[0],
-            20
+            20,
+            listClean[0]
         )
     }
 

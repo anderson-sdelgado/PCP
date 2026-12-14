@@ -1,7 +1,11 @@
-package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+import org.junit.Rule
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipVisitTercDao
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipVisitTercSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipVisitTercRoomModel
 import br.com.usinasantafe.pcp.infra.models.sharedpreferences.MovEquipVisitTercSharedPreferencesModel
@@ -16,27 +20,25 @@ import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class ISetVeiculoVisitTercTest : KoinTest {
+@HiltAndroidTest
+class ISetVeiculoVisitTercTest {
 
-    private val usecase: SetVeiculoVisitTerc by inject()
-    private val movEquipVisitTercSharedPreferencesDatasource:
-            MovEquipVisitTercSharedPreferencesDatasource by inject()
-    private val movEquipVisitTercDao: MovEquipVisitTercDao by inject()
+    @get:Rule
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(
-            generateTestAppComponent(
-                server.url("/").toString()
-            )
-        )
+    fun setup() {
+        hiltRule.inject()
     }
+    @Inject
+    lateinit var usecase: SetVeiculoVisitTerc
+    @Inject
+    lateinit var movEquipVisitTercSharedPreferencesDatasource: MovEquipVisitTercSharedPreferencesDatasource
+    @Inject
+    lateinit var movEquipVisitTercDao: MovEquipVisitTercDao
+
+    
 
     @Test
     fun check_return_failure_if_not_have_data_and_flow_add() =
@@ -47,16 +49,16 @@ class ISetVeiculoVisitTercTest : KoinTest {
                 id = 0
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetVeiculoVisitTerc -> IMovEquipVisitTercRepository.setVeiculo -> IMovEquipVisitTercSharedPreferencesDatasource.get"
+                "ISetVeiculoVisitTerc -> IMovEquipVisitTercRepository.setVeiculo -> IMovEquipVisitTercSharedPreferencesDatasource.get",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException"
+                "java.lang.NullPointerException",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -69,16 +71,16 @@ class ISetVeiculoVisitTercTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isFailure,
-                true
+                true,
+                result.isFailure
             )
             assertEquals(
-                result.exceptionOrNull()!!.message,
-                "ISetVeiculoVisitTerc -> IMovEquipVisitTercRepository.setVeiculo -> IMovEquipVisitTercRoomDatasource.setVeiculo"
+                "ISetVeiculoVisitTerc -> IMovEquipVisitTercRepository.setVeiculo -> IMovEquipVisitTercRoomDatasource.setVeiculo",
+                result.exceptionOrNull()!!.message
             )
             assertEquals(
-                result.exceptionOrNull()!!.cause.toString(),
-                "java.lang.NullPointerException: Attempt to invoke virtual method 'void br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipVisitTercRoomModel.setVeiculoMovEquipVisitTerc(java.lang.String)' on a null object reference"
+                "java.lang.NullPointerException: Attempt to invoke virtual method 'void br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipVisitTercRoomModel.setVeiculoMovEquipVisitTerc(java.lang.String)' on a null object reference",
+                result.exceptionOrNull()!!.cause.toString()
             )
         }
 
@@ -92,33 +94,33 @@ class ISetVeiculoVisitTercTest : KoinTest {
             )
             val resultGetBefore = movEquipVisitTercSharedPreferencesDatasource.get()
             assertEquals(
-                resultGetBefore.isSuccess,
-                true
+                true,
+                resultGetBefore.isSuccess
             )
             val entityBefore = resultGetBefore.getOrNull()!!
-            assertEquals(entityBefore.veiculoMovEquipVisitTerc, "Teste")
+            assertEquals("Teste", entityBefore.veiculoMovEquipVisitTerc)
             val result = usecase(
                 veiculo = "Teste Veiculo",
                 flowApp = FlowApp.ADD,
                 id = 0
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val resultGetAfter = movEquipVisitTercSharedPreferencesDatasource.get()
             assertEquals(
-                resultGetAfter.isSuccess,
-                true
+                true,
+                resultGetAfter.isSuccess
             )
             val entityAfter = resultGetAfter.getOrNull()!!
             assertEquals(
-                entityAfter.veiculoMovEquipVisitTerc,
-                "Teste Veiculo"
+                "Teste Veiculo",
+                entityAfter.veiculoMovEquipVisitTerc
             )
         }
 
@@ -145,8 +147,8 @@ class ISetVeiculoVisitTercTest : KoinTest {
             )
             val entityBefore = movEquipVisitTercDao.getById(1)
             assertEquals(
-                entityBefore.veiculoMovEquipVisitTerc,
-                "VEICULO TESTE"
+                "VEICULO TESTE",
+                entityBefore.veiculoMovEquipVisitTerc
             )
             val result = usecase(
                 veiculo = "Teste Veiculo",
@@ -154,18 +156,21 @@ class ISetVeiculoVisitTercTest : KoinTest {
                 id = 1
             )
             assertEquals(
-                result.isSuccess,
-                true
+                true,
+                result.isSuccess
             )
             assertEquals(
-                result.getOrNull()!!,
-                true
+                true,
+                result.getOrNull()!!
             )
             val entityAfter = movEquipVisitTercDao.getById(1)
             assertEquals(
-                entityAfter.veiculoMovEquipVisitTerc,
-                "Teste Veiculo"
+                "Teste Veiculo",
+                entityAfter.veiculoMovEquipVisitTerc
             )
         }
 
 }
+
+
+

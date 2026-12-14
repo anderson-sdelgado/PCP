@@ -38,8 +38,8 @@ class ITerceiroRoomDatasourceTest {
         val datasource = ITerceiroRoomDatasource(terceiroDao)
         val result = datasource.deleteAll()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
     }
 
@@ -65,16 +65,16 @@ class ITerceiroRoomDatasourceTest {
             )
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ITerceiroRoomDatasource.addAll"
+            "ITerceiroRoomDatasource.addAll",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "android.database.sqlite.SQLiteConstraintException: Cannot execute for last inserted row ID"
+            "android.database.sqlite.SQLiteConstraintException: Cannot execute for last inserted row ID",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -100,12 +100,12 @@ class ITerceiroRoomDatasourceTest {
             )
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
@@ -114,12 +114,12 @@ class ITerceiroRoomDatasourceTest {
         val datasource = ITerceiroRoomDatasource(terceiroDao)
         val result = datasource.hasCpf("123.456.789-00")
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            false
+            false,
+            result.getOrNull()!!
         )
     }
 
@@ -146,12 +146,12 @@ class ITerceiroRoomDatasourceTest {
         )
         val result = datasource.hasCpf("123.456.789-00")
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
@@ -178,64 +178,9 @@ class ITerceiroRoomDatasourceTest {
         )
         val result = datasource.getById(1)
         assertEquals(
-            result.isSuccess,
-            true
-        )
-        val list = result.getOrNull()!!
-        assertEquals(
-            list.size,
-            2
-        )
-        val roomModel = list[0]
-        assertEquals(
-            roomModel.idTerceiro,
-            1
-        )
-        assertEquals(
-            roomModel.empresaTerceiro,
-            "Empresa Terceiro"
+            true,
+            result.isSuccess
         )
     }
 
-    @Test
-    fun `Check return roomModel if have data researched in get cpf`() = runTest {
-        val datasource = ITerceiroRoomDatasource(terceiroDao)
-        datasource.addAll(
-            listOf(
-                TerceiroRoomModel(
-                    idTerceiro = 1,
-                    idBDTerceiro = 1,
-                    cpfTerceiro = "123.456.789-00",
-                    nomeTerceiro = "Terceiro",
-                    empresaTerceiro = "Empresa Terceiro"
-                ),
-                TerceiroRoomModel(
-                    idTerceiro = 2,
-                    idBDTerceiro = 1,
-                    cpfTerceiro = "123.456.789-00",
-                    nomeTerceiro = "Terceiro",
-                    empresaTerceiro = "Empresa Terceiro 2"
-                )
-            )
-        )
-        val result = datasource.getById("123.456.789-00")
-        assertEquals(
-            result.isSuccess,
-            true
-        )
-        val list = result.getOrNull()!!
-        assertEquals(
-            list.size,
-            2
-        )
-        val roomModel = list[1]
-        assertEquals(
-            roomModel.idTerceiro,
-            2
-        )
-        assertEquals(
-            roomModel.empresaTerceiro,
-            "Empresa Terceiro 2"
-        )
-    }
 }

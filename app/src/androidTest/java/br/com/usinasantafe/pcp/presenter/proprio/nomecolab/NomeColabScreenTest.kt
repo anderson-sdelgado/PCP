@@ -1,8 +1,38 @@
-package br.com.usinasantafe.pcp.presenter.proprio.nomecolab
+﻿package br.com.usinasantafe.pcp.presenter.proprio.nomecolab
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.ConfigSharedPreferencesModel
+import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
+import br.com.usinasantafe.pcp.infra.models.room.stable.entityToRoomModel
+import br.com.usinasantafe.pcp.external.room.dao.stable.*
+import br.com.usinasantafe.pcp.presenter.view.veiculoProprio.nomecolab.*
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
-import org.koin.test.KoinTest
 
-class NomeColabScreenTest: KoinTest {
+@HiltAndroidTest
+class NomeColabScreenTest {
+    @Inject
+    lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
+    @Inject
+    lateinit var chaveDao: ChaveDao
+    @Inject
+    lateinit var colabDao: ColabDao
+    @Inject
+    lateinit var equipDao: EquipDao
+    @Inject
+    lateinit var fluxoDao: FluxoDao
+    @Inject
+    lateinit var localDao: LocalDao
+    @Inject
+    lateinit var localTrabDao: LocalTrabDao
+    @Inject
+    lateinit var rLocalFluxoDao: RLocalFluxoDao
+    @Inject
+    lateinit var terceiroDao: TerceiroDao
+    @Inject
+    lateinit var visitanteDao: VisitanteDao
 //
 //    @get:Rule
 //    val composeTestRule = createComposeRule()
@@ -14,7 +44,7 @@ class NomeColabScreenTest: KoinTest {
 //    fun before() {
 //        val server = MockWebServer()
 //        server.start()
-//        loadKoinModules(generateTestAppComponent(server.url("").toString()))
+//        TestBaseUrl.url = server.url("").toString()
 //    }
 //
 //    @Test
@@ -70,3 +100,7 @@ class NomeColabScreenTest: KoinTest {
 //    }
 
 }
+
+
+
+

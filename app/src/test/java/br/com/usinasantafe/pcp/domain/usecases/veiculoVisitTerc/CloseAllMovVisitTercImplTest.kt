@@ -2,6 +2,7 @@ package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
 
 import br.com.usinasantafe.pcp.domain.entities.variable.MovEquipVisitTerc
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 import org.junit.Test
@@ -18,18 +19,24 @@ class CloseAllMovVisitTercImplTest {
         whenever(
             movEquipVisitTercRepository.listOpen()
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipVisitTercRepository.listOpen",
+                "-",
                 Exception()
             )
         )
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICloseAllMovVisitTerc -> Unknown Error"
+            "ICloseAllMovVisitTerc -> IMovEquipVisitTercRepository.listOpen",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -50,18 +57,24 @@ class CloseAllMovVisitTercImplTest {
                 1
             )
         ).thenReturn(
-            Result.failure(
+            resultFailure(
+                "IMovEquipVisitTercRepository.setClose",
+                "-",
                 Exception()
             )
         )
         val result = usecase()
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "ICloseAllMovVisitTerc -> Unknown Error"
+            "ICloseAllMovVisitTerc -> IMovEquipVisitTercRepository.setClose",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals(
+            "java.lang.Exception",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -83,19 +96,15 @@ class CloseAllMovVisitTercImplTest {
                 1
             )
         ).thenReturn(
-            Result.success(true)
+            Result.success(Unit)
         )
         val usecase = ICloseAllMovVisitTerc(
             movEquipVisitTercRepository
         )
         val result = usecase()
         assertEquals(
-            result.isSuccess,
-            true
-        )
-        assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.isSuccess
         )
     }
 }

@@ -38,8 +38,8 @@ class IEquipRoomDatasourceTest {
         val datasource = IEquipRoomDatasource(equipDao)
         val result = datasource.deleteAll()
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
     }
 
@@ -61,16 +61,16 @@ class IEquipRoomDatasourceTest {
             )
         )
         assertEquals(
-            result.isFailure,
-            true
+            true,
+            result.isFailure
         )
         assertEquals(
-            result.exceptionOrNull()!!.message,
-            "IEquipRoomDatasource.addAll"
+            "IEquipRoomDatasource.addAll",
+            result.exceptionOrNull()!!.message
         )
         assertEquals(
-            result.exceptionOrNull()!!.cause.toString(),
-            "android.database.sqlite.SQLiteConstraintException: Cannot execute for last inserted row ID"
+            "android.database.sqlite.SQLiteConstraintException: Cannot execute for last inserted row ID",
+            result.exceptionOrNull()!!.cause.toString()
         )
     }
 
@@ -92,12 +92,12 @@ class IEquipRoomDatasourceTest {
             )
         )
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
@@ -106,12 +106,12 @@ class IEquipRoomDatasourceTest {
         val datasource = IEquipRoomDatasource(equipDao)
         val result = datasource.hasNro(100)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            false
+            false,
+            result.getOrNull()!!
         )
     }
 
@@ -129,12 +129,12 @@ class IEquipRoomDatasourceTest {
         )
         val result = datasource.hasNro(100)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            true
+            true,
+            result.getOrNull()!!
         )
     }
 
@@ -148,8 +148,8 @@ class IEquipRoomDatasourceTest {
             exception
         }
         assertEquals(
-            exception,
-            null
+            null,
+            exception
         )
     }
 
@@ -167,12 +167,12 @@ class IEquipRoomDatasourceTest {
         )
         val result = datasource.getNroById(10)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            100
+            100,
+            result.getOrNull()!!
         )
     }
 
@@ -186,8 +186,8 @@ class IEquipRoomDatasourceTest {
             exception
         }
         assertEquals(
-            exception,
-            null
+            null,
+            exception
         )
     }
 
@@ -205,12 +205,12 @@ class IEquipRoomDatasourceTest {
         )
         val result = datasource.getIdByNro(100)
         assertEquals(
-            result.isSuccess,
-            true
+            true,
+            result.isSuccess
         )
         assertEquals(
-            result.getOrNull()!!,
-            10
+            10,
+            result.getOrNull()!!
         )
     }
 

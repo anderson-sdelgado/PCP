@@ -1,4 +1,14 @@
-package br.com.usinasantafe.pcp.presenter.configuration.menuinicial
+﻿package br.com.usinasantafe.pcp.presenter.configuration.menuinicial
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.ConfigSharedPreferencesModel
+import br.com.usinasantafe.pcp.infra.models.room.stable.entityToRoomModel
+import br.com.usinasantafe.pcp.external.room.dao.stable.*
+import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
+import br.com.usinasantafe.pcp.presenter.view.configuration.menuinicial.*
+import androidx.hilt.navigation.compose.hiltViewModel
+import javax.inject.Inject
+import dagger.hilt.android.testing.HiltAndroidTest
+import dagger.hilt.android.testing.HiltAndroidRule
+import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
@@ -7,7 +17,6 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
-import br.com.usinasantafe.pcp.generateTestAppComponent
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.utils.waitUntilTimeout
 import kotlinx.coroutines.test.runTest
@@ -16,22 +25,41 @@ import org.junit.Before
 import org.junit.Rule
 
 import org.junit.Test
-import org.koin.androidx.compose.koinViewModel
-import org.koin.core.context.loadKoinModules
-import org.koin.test.KoinTest
-import org.koin.test.inject
 
-class MenuInicialScreenTest: KoinTest {
-
-    @get:Rule
-    val composeTestRule = createComposeRule()
+@HiltAndroidTest
+class MenuInicialScreenTest {
+    @Inject
+    lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
+    @Inject
+    lateinit var chaveDao: ChaveDao
+    @Inject
+    lateinit var colabDao: ColabDao
+    @Inject
+    lateinit var equipDao: EquipDao
+    @Inject
+    lateinit var fluxoDao: FluxoDao
+    @Inject
+    lateinit var localDao: LocalDao
+    @Inject
+    lateinit var localTrabDao: LocalTrabDao
+    @Inject
+    lateinit var rLocalFluxoDao: RLocalFluxoDao
+    @Inject
+    lateinit var terceiroDao: TerceiroDao
+    @Inject
+    lateinit var visitanteDao: VisitanteDao
+    @get:Rule(order = 0)
+    var hiltRule = HiltAndroidRule(this)
 
     @Before
-    fun before() {
-        val server = MockWebServer()
-        server.start()
-        loadKoinModules(generateTestAppComponent(server.url("").toString()))
+    fun setup() {
+        hiltRule.inject()
     }
+
+    @get:Rule(order = 1)
+    val composeTestRule = createComposeRule()
+
+    
 
     @Test
     fun verify_texts_in_page() = runTest {
@@ -54,8 +82,7 @@ class MenuInicialScreenTest: KoinTest {
 
     @Test
     fun check_blocked_if_config_have_incomplete() = runTest {
-        val configSharedPreferences: ConfigSharedPreferencesDatasource by inject()
-        configSharedPreferences.save(Config())
+        configSharedPreferencesDatasource.save(Config().entityToSharedPreferencesModel())
         setContent()
         composeTestRule.onNodeWithText("APONTAMENTO").assertIsDisplayed()
         composeTestRule.onNodeWithText("APONTAMENTO")
@@ -68,10 +95,16 @@ class MenuInicialScreenTest: KoinTest {
     private fun setContent() {
         composeTestRule.setContent {
             MenuInicialScreen(
-                viewModel = koinViewModel<MenuInicialViewModel>(),
+                viewModel = hiltViewModel<MenuInicialViewModel>(),
                 onNavMatricVigia = {},
                 onNavSenha = {},
             )
         }
     }
 }
+
+
+
+
+
+

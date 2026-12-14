@@ -11,6 +11,7 @@ import br.com.usinasantafe.pcp.utils.UiStateWithStatusUpdate
 import br.com.usinasantafe.pcp.utils.UiStatusStateUpdate
 import br.com.usinasantafe.pcp.utils.executeUpdateSteps
 import br.com.usinasantafe.pcp.utils.onFailureUpdate
+import br.com.usinasantafe.pcp.utils.onSuccessUpdateAccess
 import br.com.usinasantafe.pcp.utils.onSuccessUpdateCheckAccess
 import br.com.usinasantafe.pcp.utils.sizeUpdate
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -61,7 +62,7 @@ class LocalViewModel @Inject constructor(
         runCatching {
             setIdLocalConfig(id).getOrThrow()
         }
-            .onSuccessUpdateCheckAccess(::updateState)
+            .onSuccessUpdateAccess(::updateState)
             .onFailureUpdate( ::updateState)
     }
 
