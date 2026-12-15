@@ -4,6 +4,7 @@ import br.com.usinasantafe.pcp.external.retrofit.api.variable.MovEquipResidencia
 import br.com.usinasantafe.pcp.external.retrofit.provideRetrofitTest
 import br.com.usinasantafe.pcp.infra.models.retrofit.variable.MovEquipResidenciaRetrofitModelOutput
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
+import br.com.usinasantafe.pcp.utils.dateToString
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -22,12 +23,7 @@ class IMovEquipResidenciaRetrofitDatasourceTest {
             nroMatricVigiaMovEquipResidencia = 19759,
             idLocalMovEquipResidencia = 1,
             tipoMovEquipResidencia = TypeMovEquip.INPUT.ordinal + 1,
-            dthrMovEquipResidencia = SimpleDateFormat(
-                "dd/MM/yyyy HH:mm",
-                Locale("pt", "BR")
-            ).format(
-                Date(1723213270250)
-            ),
+            dthrMovEquipResidencia = Date(1723213270250).dateToString(),
             motoristaMovEquipResidencia = "MOTORISTA TESTE",
             veiculoMovEquipResidencia = "VEICULO TESTE",
             placaMovEquipResidencia = "PLACA TESTE",
@@ -61,12 +57,7 @@ class IMovEquipResidenciaRetrofitDatasourceTest {
             nroMatricVigiaMovEquipResidencia = 19759,
             idLocalMovEquipResidencia = 1,
             tipoMovEquipResidencia = TypeMovEquip.INPUT.ordinal + 1,
-            dthrMovEquipResidencia = SimpleDateFormat(
-                "dd/MM/yyyy HH:mm",
-                Locale("pt", "BR")
-            ).format(
-                Date(1723213270250)
-            ),
+            dthrMovEquipResidencia = Date(1723213270250).dateToString(),
             motoristaMovEquipResidencia = "MOTORISTA TESTE",
             veiculoMovEquipResidencia = "VEICULO TESTE",
             placaMovEquipResidencia = "PLACA TESTE",
@@ -106,12 +97,7 @@ class IMovEquipResidenciaRetrofitDatasourceTest {
             nroMatricVigiaMovEquipResidencia = 19759,
             idLocalMovEquipResidencia = 1,
             tipoMovEquipResidencia = TypeMovEquip.INPUT.ordinal + 1,
-            dthrMovEquipResidencia = SimpleDateFormat(
-                "dd/MM/yyyy HH:mm",
-                Locale("pt", "BR")
-            ).format(
-                Date(1723213270250)
-            ),
+            dthrMovEquipResidencia = Date(1723213270250).dateToString(),
             motoristaMovEquipResidencia = "MOTORISTA TESTE",
             veiculoMovEquipResidencia = "VEICULO TESTE",
             placaMovEquipResidencia = "PLACA TESTE",
@@ -153,12 +139,7 @@ class IMovEquipResidenciaRetrofitDatasourceTest {
             nroMatricVigiaMovEquipResidencia = 19759,
             idLocalMovEquipResidencia = 1,
             tipoMovEquipResidencia = TypeMovEquip.INPUT.ordinal + 1,
-            dthrMovEquipResidencia = SimpleDateFormat(
-                "dd/MM/yyyy HH:mm",
-                Locale("pt", "BR")
-            ).format(
-                Date(1723213270250)
-            ),
+            dthrMovEquipResidencia = Date(1723213270250).dateToString(),
             motoristaMovEquipResidencia = "MOTORISTA TESTE",
             veiculoMovEquipResidencia = "VEICULO TESTE",
             placaMovEquipResidencia = "PLACA TESTE",

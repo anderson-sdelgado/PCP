@@ -55,3 +55,9 @@ const val WEB_SAVE_TOKEN = "find-token.php"
 
 const val REMOVE = "RETIRADA"
 const val RECEIPT = "DEVOLUÇÃO"
+
+const val INPUT = "ENTRADA"
+const val OUTPUT = "SAÍDA"
+
+const val VISITANTE = "VISITANTE"
+const val TERCEIRO = "TERCEIRO"

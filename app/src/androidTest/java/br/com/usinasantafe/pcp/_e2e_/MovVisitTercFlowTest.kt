@@ -1,4 +1,5 @@
 ﻿package br.com.usinasantafe.pcp._e2e_
+
 import br.com.usinasantafe.pcp.infra.models.sharedpreferences.ConfigSharedPreferencesModel
 import br.com.usinasantafe.pcp.infra.models.room.stable.entityToRoomModel
 import br.com.usinasantafe.pcp.external.room.dao.stable.*
@@ -11,7 +12,7 @@ import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import android.util.Log
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -62,37 +63,45 @@ import java.util.Date
 
 @HiltAndroidTest
 class MovVisitTercFlowTest {
+
     @Inject
     lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
+
     @Inject
     lateinit var chaveDao: ChaveDao
+
     @Inject
     lateinit var colabDao: ColabDao
+
     @Inject
     lateinit var equipDao: EquipDao
+
     @Inject
     lateinit var fluxoDao: FluxoDao
+
     @Inject
     lateinit var localDao: LocalDao
+
     @Inject
     lateinit var localTrabDao: LocalTrabDao
+
     @Inject
     lateinit var rLocalFluxoDao: RLocalFluxoDao
+
     @Inject
     lateinit var terceiroDao: TerceiroDao
+
     @Inject
     lateinit var visitanteDao: VisitanteDao
+
+    @Inject
+    lateinit var movEquipProprioDao: MovEquipProprioDao
+
     @get:Rule(order = 0)
     var hiltRule = HiltAndroidRule(this)
 
-    @Before
-    fun setup() {
-        hiltRule.inject()
-    }
-
     @get:Rule(order = 1)
     val composeTestRule = createAndroidComposeRule<MainActivity>()
-    
 
     @Test
     fun mov_visit_terc_flow_terceiro() = runTest {
@@ -103,6 +112,7 @@ class MovVisitTercFlowTest {
             dispatcherSuccessFunctional
         TestBaseUrl.url = server.url("").toString()
 
+        hiltRule.inject()
         initialRegister()
 
         Log.d("TestDebug", "Position 1")
@@ -841,7 +851,8 @@ class MovVisitTercFlowTest {
 
     }
 
-        private suspend fun initialRegister() {
+    private suspend fun initialRegister() {
+
         val gson = Gson()
         configSharedPreferencesDatasource.save(
             ConfigSharedPreferencesModel(
@@ -850,6 +861,8 @@ class MovVisitTercFlowTest {
                 version = VERSION,
                 idServ = 1,
                 flagUpdate = FlagUpdate.UPDATED,
+                matricVigia = 19759,
+                idLocal = 4,
             )
         )
         val itemTypeChave = object : TypeToken<List<Chave>>() {}.type
@@ -887,6 +900,23 @@ class MovVisitTercFlowTest {
         val itemTypeVisitante = object : TypeToken<List<Visitante>>() {}.type
         val visitanteList = gson.fromJson<List<Visitante>>(returnDataServerVisitante, itemTypeVisitante)
         visitanteDao.insertAll(visitanteList.map { it.entityToRoomModel() })
+
+        movEquipProprioDao.insert(
+            MovEquipProprioRoomModel(
+                matricVigiaMovEquipProprio = 19759,
+                idLocalMovEquipProprio = 1,
+                tipoMovEquipProprio = TypeMovEquip.INPUT,
+                dthrMovEquipProprio = Date().time,
+                idEquipMovEquipProprio = 300,
+                matricColabMovEquipProprio = 19759,
+                destinoMovEquipProprio = "TESTE DESTINO",
+                notaFiscalMovEquipProprio = 123456789,
+                observMovEquipProprio = "TESTE OBSERV",
+                statusMovEquipProprio = StatusData.OPEN,
+                statusSendMovEquipProprio = StatusSend.SENT
+            )
+        )
+
     }
 }
 

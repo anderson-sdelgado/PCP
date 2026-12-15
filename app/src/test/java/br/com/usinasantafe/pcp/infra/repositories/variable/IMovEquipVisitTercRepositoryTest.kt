@@ -16,6 +16,7 @@ import br.com.usinasantafe.pcp.lib.StatusForeigner
 import br.com.usinasantafe.pcp.lib.StatusSend
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
+import br.com.usinasantafe.pcp.utils.dateToString
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -1741,12 +1742,7 @@ class IMovEquipVisitTercRepositoryTest {
                 tipoMovEquipVisitTerc = TypeMovEquip.INPUT.ordinal + 1,
                 idVisitTercMovEquipVisitTerc = 1000,
                 tipoVisitTercMovEquipVisitTerc = TypeVisitTerc.TERCEIRO.ordinal + 1,
-                dthrMovEquipVisitTerc = SimpleDateFormat(
-                    "dd/MM/yyyy HH:mm",
-                    Locale("pt", "BR")
-                ).format(
-                    Date(1723213270250)
-                ),
+                dthrMovEquipVisitTerc = Date(1723213270250).dateToString(),
                 veiculoMovEquipVisitTerc = "VEICULO TESTE",
                 placaMovEquipVisitTerc = "PLACA TESTE",
                 destinoMovEquipVisitTerc = "DESTINO TESTE",
@@ -1809,12 +1805,7 @@ class IMovEquipVisitTercRepositoryTest {
                 tipoMovEquipVisitTerc = TypeMovEquip.INPUT.ordinal + 1,
                 idVisitTercMovEquipVisitTerc = 1000,
                 tipoVisitTercMovEquipVisitTerc = TypeVisitTerc.TERCEIRO.ordinal + 1,
-                dthrMovEquipVisitTerc = SimpleDateFormat(
-                    "dd/MM/yyyy HH:mm",
-                    Locale("pt", "BR")
-                ).format(
-                    Date(1723213270250)
-                ),
+                dthrMovEquipVisitTerc = Date(1723213270250).dateToString(),
                 veiculoMovEquipVisitTerc = "VEICULO TESTE",
                 placaMovEquipVisitTerc = "PLACA TESTE",
                 destinoMovEquipVisitTerc = "DESTINO TESTE",

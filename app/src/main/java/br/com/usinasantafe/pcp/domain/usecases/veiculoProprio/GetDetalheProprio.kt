@@ -7,7 +7,10 @@ import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioPassa
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
 import br.com.usinasantafe.pcp.presenter.model.DetalheProprioModel
 import br.com.usinasantafe.pcp.lib.FlowApp
+import br.com.usinasantafe.pcp.lib.INPUT
+import br.com.usinasantafe.pcp.lib.OUTPUT
 import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.dateToString
 import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -32,11 +35,8 @@ class IGetDetalheProprio @Inject constructor(
     ): Result<DetalheProprioModel> =
         call(getClassAndMethod()) {
             val mov = movEquipProprioRepository.getById(id).getOrThrow()
-            val dthr = SimpleDateFormat(
-                "dd/MM/yyyy HH:mm",
-                Locale("pt", "BR")
-            ).format(mov.dthrMovEquipProprio)
-            val tipoMov = if (mov.tipoMovEquipProprio!!.ordinal == 0) "ENTRADA" else "SAÍDA"
+            val dthr = mov.dthrMovEquipProprio.dateToString()
+            val tipoMov = if (mov.tipoMovEquipProprio!!.ordinal == 0) INPUT else OUTPUT
             val veiculo = equipRepository.getDescrById(mov.idEquipMovEquipProprio!!).getOrThrow()
             val equipSegList = movEquipProprioEquipSegRepository.list(FlowApp.CHANGE, mov.idMovEquipProprio!!).getOrThrow()
             var veicSeg = ""

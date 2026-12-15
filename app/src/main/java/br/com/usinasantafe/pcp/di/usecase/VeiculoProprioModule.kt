@@ -109,10 +109,6 @@ interface VeiculoProprioModule {
 
     @Binds
     @Singleton
-    fun bindSetStatusSentMovProprio(usecase: ISetStatusSentMovProprio): SetStatusSentMovProprio
-
-    @Binds
-    @Singleton
     fun bindStartMovEquipProprio(usecase: IStartMovEquipProprio): StartMovEquipProprio
 
 }

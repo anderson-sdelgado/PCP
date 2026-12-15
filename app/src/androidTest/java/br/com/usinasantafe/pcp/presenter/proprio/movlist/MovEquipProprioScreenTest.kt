@@ -1,6 +1,5 @@
 ﻿package br.com.usinasantafe.pcp.presenter.proprio.movlist
-import br.com.usinasantafe.pcp.infra.models.sharedpreferences.ConfigSharedPreferencesModel
-import br.com.usinasantafe.pcp.infra.models.room.stable.entityToRoomModel
+
 import br.com.usinasantafe.pcp.external.room.dao.stable.*
 import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
 import br.com.usinasantafe.pcp.presenter.view.veiculoProprio.movlist.*
@@ -8,11 +7,10 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import javax.inject.Inject
 import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltAndroidRule
-import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextEquals
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
@@ -30,39 +28,52 @@ import br.com.usinasantafe.pcp.lib.StatusSend
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.utils.waitUntilTimeout
 import kotlinx.coroutines.test.runTest
-import okhttp3.mockwebserver.MockWebServer
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
 @HiltAndroidTest
 class MovEquipProprioScreenTest {
+
     @Inject
     lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
+
     @Inject
     lateinit var chaveDao: ChaveDao
+
     @Inject
     lateinit var colabDao: ColabDao
+
     @Inject
     lateinit var equipDao: EquipDao
+
     @Inject
     lateinit var fluxoDao: FluxoDao
+
     @Inject
     lateinit var localDao: LocalDao
+
     @Inject
     lateinit var localTrabDao: LocalTrabDao
+
     @Inject
     lateinit var rLocalFluxoDao: RLocalFluxoDao
+
     @Inject
     lateinit var terceiroDao: TerceiroDao
+
     @Inject
     lateinit var visitanteDao: VisitanteDao
+
     @Inject
     lateinit var colabRoomDatasource: ColabRoomDatasource
+
     @Inject
     lateinit var localRoomDatasource: LocalRoomDatasource
+
     @Inject
     lateinit var movEquipProprioDao: MovEquipProprioDao
+
     @get:Rule(order = 0)
     var hiltRule = HiltAndroidRule(this)
 
@@ -73,8 +84,6 @@ class MovEquipProprioScreenTest {
 
     @get:Rule(order = 1)
     val composeTestRule = createComposeRule()
-
-    
 
     @Test
     fun check_return_failure_if_not_have_data_in_config_internal() {
@@ -174,7 +183,6 @@ class MovEquipProprioScreenTest {
     private fun setContent() {
         composeTestRule.setContent {
             MovEquipProprioListScreen(
-                viewModel = hiltViewModel<MovEquipProprioListViewModel>(),
                 onNavNroEquip = {},
                 onNavDetalhe = {},
                 onNavMenuApont = {},

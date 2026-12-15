@@ -475,9 +475,6 @@ class ISendMovProprioListTest {
             true,
             result.isSuccess
         )
-        assertEquals(
-            1, result.getOrNull()!![0].idMovEquipProprio
-        )
     }
 
 }

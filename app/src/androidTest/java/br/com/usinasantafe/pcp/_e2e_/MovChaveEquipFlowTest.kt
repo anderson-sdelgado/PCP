@@ -1,9 +1,8 @@
 ﻿package br.com.usinasantafe.pcp._e2e_
+
 import br.com.usinasantafe.pcp.infra.models.sharedpreferences.ConfigSharedPreferencesModel
 import br.com.usinasantafe.pcp.infra.models.room.stable.entityToRoomModel
 import br.com.usinasantafe.pcp.external.room.dao.stable.*
-import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
-import org.junit.Before
 import javax.inject.Inject
 import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltAndroidRule
@@ -11,7 +10,7 @@ import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import android.util.Log
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -90,13 +89,11 @@ class MovChaveEquipFlowTest {
     @Inject
     lateinit var visitanteDao: VisitanteDao
 
+    @Inject
+    lateinit var movEquipProprioDao: MovEquipProprioDao
+
     @get:Rule(order = 0)
     var hiltRule = HiltAndroidRule(this)
-
-    @Before
-    fun setup() {
-        hiltRule.inject()
-    }
 
     @get:Rule(order = 1)
     val composeTestRule = createAndroidComposeRule<MainActivity>()
@@ -110,11 +107,12 @@ class MovChaveEquipFlowTest {
             dispatcherSuccessFunctional
         TestBaseUrl.url = server.url("").toString()
 
+        hiltRule.inject()
         initialRegister()
 
         Log.d("TestDebug", "Position 1")
 
-        composeTestRule.waitUntilTimeout(3_000)
+        composeTestRule.waitUntilTimeout(10_000)
 
         composeTestRule.onNodeWithText("MENU").assertIsDisplayed()
         composeTestRule.onNodeWithText("VIGIA: 19759 - ANDERSON DA SILVA DELGADO")
@@ -455,7 +453,8 @@ class MovChaveEquipFlowTest {
 
     }
 
-        private suspend fun initialRegister() {
+    private suspend fun initialRegister() {
+
         val gson = Gson()
         configSharedPreferencesDatasource.save(
             ConfigSharedPreferencesModel(
@@ -464,6 +463,8 @@ class MovChaveEquipFlowTest {
                 version = VERSION,
                 idServ = 1,
                 flagUpdate = FlagUpdate.UPDATED,
+                matricVigia = 19759,
+                idLocal = 4,
             )
         )
         val itemTypeChave = object : TypeToken<List<Chave>>() {}.type
@@ -501,6 +502,23 @@ class MovChaveEquipFlowTest {
         val itemTypeVisitante = object : TypeToken<List<Visitante>>() {}.type
         val visitanteList = gson.fromJson<List<Visitante>>(returnDataServerVisitante, itemTypeVisitante)
         visitanteDao.insertAll(visitanteList.map { it.entityToRoomModel() })
+
+        movEquipProprioDao.insert(
+            MovEquipProprioRoomModel(
+                matricVigiaMovEquipProprio = 19759,
+                idLocalMovEquipProprio = 1,
+                tipoMovEquipProprio = TypeMovEquip.INPUT,
+                dthrMovEquipProprio = Date().time,
+                idEquipMovEquipProprio = 300,
+                matricColabMovEquipProprio = 19759,
+                destinoMovEquipProprio = "TESTE DESTINO",
+                notaFiscalMovEquipProprio = 123456789,
+                observMovEquipProprio = "TESTE OBSERV",
+                statusMovEquipProprio = StatusData.OPEN,
+                statusSendMovEquipProprio = StatusSend.SENT
+            )
+        )
+
     }
 }
 

@@ -41,7 +41,7 @@ class IGetLocalListTest {
                 descrLocal = "USINA"
             ),
         )
-        localDao.insertAll(locals.map { LocalRoomModel(idLocal = it.idLocal!!, descrLocal = it.descrLocal!!) })
+        localDao.insertAll(locals.map { LocalRoomModel(idLocal = it.idLocal, descrLocal = it.descrLocal) })
         val result = usecase()
         assertEquals(
             true,

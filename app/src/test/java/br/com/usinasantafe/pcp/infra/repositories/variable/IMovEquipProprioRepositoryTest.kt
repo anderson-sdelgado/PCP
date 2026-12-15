@@ -12,6 +12,7 @@ import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.StatusData
 import br.com.usinasantafe.pcp.lib.StatusSend
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
+import br.com.usinasantafe.pcp.utils.dateToString
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -1071,10 +1072,7 @@ class IMovEquipProprioRepositoryTest {
                 matricVigiaMovEquipProprio = 19759,
                 idLocalMovEquipProprio = 1,
                 tipoMovEquipProprio = 1,
-                dthrMovEquipProprio = SimpleDateFormat(
-                    "dd/MM/yyyy HH:mm",
-                    Locale("pt", "BR")
-                ).format(Date(1723213270250)),
+                dthrMovEquipProprio = Date(1723213270250).dateToString(),
                 idEquipMovEquipProprio = 1,
                 matricColabMovEquipProprio = 19759,
                 destinoMovEquipProprio = "TESTE DESTINO",
@@ -1136,10 +1134,7 @@ class IMovEquipProprioRepositoryTest {
                 matricVigiaMovEquipProprio = 19759,
                 idLocalMovEquipProprio = 1,
                 tipoMovEquipProprio = 1,
-                dthrMovEquipProprio = SimpleDateFormat(
-                    "dd/MM/yyyy HH:mm",
-                    Locale("pt", "BR")
-                ).format(Date(1723213270250)),
+                dthrMovEquipProprio = Date(1723213270250).dateToString(),
                 idEquipMovEquipProprio = 1,
                 matricColabMovEquipProprio = 19759,
                 destinoMovEquipProprio = "TESTE DESTINO",

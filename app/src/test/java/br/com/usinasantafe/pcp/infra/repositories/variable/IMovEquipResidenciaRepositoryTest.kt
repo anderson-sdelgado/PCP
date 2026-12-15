@@ -15,6 +15,7 @@ import br.com.usinasantafe.pcp.lib.StatusData
 import br.com.usinasantafe.pcp.lib.StatusForeigner
 import br.com.usinasantafe.pcp.lib.StatusSend
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
+import br.com.usinasantafe.pcp.utils.dateToString
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
 
@@ -1363,12 +1364,7 @@ class IMovEquipResidenciaRepositoryTest {
                 nroMatricVigiaMovEquipResidencia = 19759,
                 idLocalMovEquipResidencia = 1,
                 tipoMovEquipResidencia = TypeMovEquip.INPUT.ordinal + 1,
-                dthrMovEquipResidencia = SimpleDateFormat(
-                    "dd/MM/yyyy HH:mm",
-                    Locale("pt", "BR")
-                ).format(
-                    Date(1723213270250)
-                ),
+                dthrMovEquipResidencia = Date(1723213270250).dateToString(),
                 motoristaMovEquipResidencia = "MOTORISTA TESTE",
                 veiculoMovEquipResidencia = "VEICULO TESTE",
                 placaMovEquipResidencia = "PLACA TESTE",
@@ -1426,12 +1422,7 @@ class IMovEquipResidenciaRepositoryTest {
                 nroMatricVigiaMovEquipResidencia = 19759,
                 idLocalMovEquipResidencia = 1,
                 tipoMovEquipResidencia = TypeMovEquip.INPUT.ordinal + 1,
-                dthrMovEquipResidencia = SimpleDateFormat(
-                    "dd/MM/yyyy HH:mm",
-                    Locale("pt", "BR")
-                ).format(
-                    Date(1723213270250)
-                ),
+                dthrMovEquipResidencia = Date(1723213270250).dateToString(),
                 motoristaMovEquipResidencia = "MOTORISTA TESTE",
                 veiculoMovEquipResidencia = "VEICULO TESTE",
                 placaMovEquipResidencia = "PLACA TESTE",

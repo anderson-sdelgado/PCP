@@ -5,6 +5,7 @@ import br.com.usinasantafe.pcp.external.retrofit.provideRetrofitTest
 import br.com.usinasantafe.pcp.infra.models.retrofit.variable.MovEquipVisitTercRetrofitModelOutput
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
+import br.com.usinasantafe.pcp.utils.dateToString
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -25,12 +26,7 @@ class IMovEquipVisitTercRetrofitDatasourceTest {
             tipoMovEquipVisitTerc = TypeMovEquip.INPUT.ordinal + 1,
             idVisitTercMovEquipVisitTerc = 1000,
             tipoVisitTercMovEquipVisitTerc = TypeVisitTerc.TERCEIRO.ordinal + 1,
-            dthrMovEquipVisitTerc = SimpleDateFormat(
-                "dd/MM/yyyy HH:mm",
-                Locale("pt", "BR")
-            ).format(
-                Date(1723213270250)
-            ),
+            dthrMovEquipVisitTerc = Date(1723213270250).dateToString(),
             veiculoMovEquipVisitTerc = "VEICULO TESTE",
             placaMovEquipVisitTerc = "PLACA TESTE",
             destinoMovEquipVisitTerc = "DESTINO TESTE",
@@ -67,12 +63,7 @@ class IMovEquipVisitTercRetrofitDatasourceTest {
             tipoMovEquipVisitTerc = TypeMovEquip.INPUT.ordinal + 1,
             idVisitTercMovEquipVisitTerc = 1000,
             tipoVisitTercMovEquipVisitTerc = TypeVisitTerc.TERCEIRO.ordinal + 1,
-            dthrMovEquipVisitTerc = SimpleDateFormat(
-                "dd/MM/yyyy HH:mm",
-                Locale("pt", "BR")
-            ).format(
-                Date(1723213270250)
-            ),
+            dthrMovEquipVisitTerc = Date(1723213270250).dateToString(),
             veiculoMovEquipVisitTerc = "VEICULO TESTE",
             placaMovEquipVisitTerc = "PLACA TESTE",
             destinoMovEquipVisitTerc = "DESTINO TESTE",
@@ -115,12 +106,7 @@ class IMovEquipVisitTercRetrofitDatasourceTest {
             tipoMovEquipVisitTerc = TypeMovEquip.INPUT.ordinal + 1,
             idVisitTercMovEquipVisitTerc = 1000,
             tipoVisitTercMovEquipVisitTerc = TypeVisitTerc.TERCEIRO.ordinal + 1,
-            dthrMovEquipVisitTerc = SimpleDateFormat(
-                "dd/MM/yyyy HH:mm",
-                Locale("pt", "BR")
-            ).format(
-                Date(1723213270250)
-            ),
+            dthrMovEquipVisitTerc = Date(1723213270250).dateToString(),
             veiculoMovEquipVisitTerc = "VEICULO TESTE",
             placaMovEquipVisitTerc = "PLACA TESTE",
             destinoMovEquipVisitTerc = "DESTINO TESTE",
@@ -165,12 +151,7 @@ class IMovEquipVisitTercRetrofitDatasourceTest {
             tipoMovEquipVisitTerc = TypeMovEquip.INPUT.ordinal + 1,
             idVisitTercMovEquipVisitTerc = 1000,
             tipoVisitTercMovEquipVisitTerc = TypeVisitTerc.TERCEIRO.ordinal + 1,
-            dthrMovEquipVisitTerc = SimpleDateFormat(
-                "dd/MM/yyyy HH:mm",
-                Locale("pt", "BR")
-            ).format(
-                Date(1723213270250)
-            ),
+            dthrMovEquipVisitTerc = Date(1723213270250).dateToString(),
             veiculoMovEquipVisitTerc = "VEICULO TESTE",
             placaMovEquipVisitTerc = "PLACA TESTE",
             destinoMovEquipVisitTerc = "DESTINO TESTE",

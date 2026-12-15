@@ -346,19 +346,5 @@ class SendMovVisitTercListImplTest {
                 true,
                 result.isSuccess
             )
-            val list = result.getOrNull()!!
-            assertEquals(
-                1,
-                list.size
-            )
-            val entity = list[0]
-            assertEquals(
-                1,
-                entity.idMovEquipVisitTerc
-            )
-            assertEquals(
-                19759,
-                entity.nroMatricVigiaMovEquipVisitTerc
-            )
         }
 }

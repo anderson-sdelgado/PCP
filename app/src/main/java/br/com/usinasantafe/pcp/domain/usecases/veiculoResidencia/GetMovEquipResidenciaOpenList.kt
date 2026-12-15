@@ -1,9 +1,12 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia
 
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipResidenciaRepository
+import br.com.usinasantafe.pcp.lib.INPUT
+import br.com.usinasantafe.pcp.lib.OUTPUT
 import br.com.usinasantafe.pcp.presenter.model.MovEquipResidenciaModel
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.dateToString
 import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -23,14 +26,11 @@ class IGetMovEquipResidenciaOpenList @Inject constructor(
             list.map {
                 MovEquipResidenciaModel(
                     id = it.idMovEquipResidencia!!,
-                    dthr = SimpleDateFormat(
-                        "dd/MM/yyyy HH:mm",
-                        Locale("pt", "BR")
-                    ).format(it.dthrMovEquipResidencia),
+                    dthr = it.dthrMovEquipResidencia.dateToString(),
                     veiculo = it.veiculoMovEquipResidencia!!,
                     placa = it.placaMovEquipResidencia!!,
                     motorista = it.motoristaMovEquipResidencia!!,
-                    tipoMov = if (it.tipoMovEquipResidencia == TypeMovEquip.INPUT) "ENTRADA" else "SAIDA",
+                    tipoMov = if (it.tipoMovEquipResidencia == TypeMovEquip.INPUT) INPUT else OUTPUT,
                 )
             }
         }

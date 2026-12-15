@@ -74,10 +74,9 @@ class ISendMovProprioTest {
             true,
             result.isSuccess
         )
-        val listInput = result.getOrNull()!!
         assertEquals(
-            1,
-            listInput[0].idMovEquipProprio
+            StatusSend.SENT,
+            movEquipProprioDao.getById(1).statusSendMovEquipProprio
         )
     }
     

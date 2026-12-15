@@ -7,12 +7,13 @@ import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioPassa
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.token
+import br.com.usinasantafe.pcp.utils.EmptyResult
 import br.com.usinasantafe.pcp.utils.call
 import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface SendMovProprioList {
-    suspend operator fun invoke(): Result<List<MovEquipProprio>>
+    suspend operator fun invoke(): EmptyResult
 }
 
 class ISendMovProprioList @Inject constructor(
@@ -22,7 +23,7 @@ class ISendMovProprioList @Inject constructor(
     private val configRepository: ConfigRepository,
 ) : SendMovProprioList {
 
-    override suspend fun invoke(): Result<List<MovEquipProprio>> =
+    override suspend fun invoke(): EmptyResult =
         call(getClassAndMethod()) {
             val listSend = movEquipProprioRepository.listSend().getOrThrow()
             val listSendFull = listSend.map { entity ->
@@ -37,16 +38,9 @@ class ISendMovProprioList @Inject constructor(
                 entity
             }
             val config = configRepository.getConfig().getOrThrow()
-            val token = token(
-                number = config.number!!,
-                version = config.version!!,
-                idBD = config.idServ!!
-            )
-            movEquipProprioRepository.send(
-                list = listSendFull,
-                number = config.number!!,
-                token = token
-            ).getOrThrow()
+            val token = token(config.number!!,config.version!!, config.idServ!!)
+            val list = movEquipProprioRepository.send(listSendFull,config.number!!, token).getOrThrow()
+            movEquipProprioRepository.setSent(list).getOrThrow()
         }
 
 }

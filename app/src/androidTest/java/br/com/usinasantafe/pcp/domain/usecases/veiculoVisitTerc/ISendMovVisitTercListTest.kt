@@ -1,4 +1,5 @@
 ﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
+
 import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
 import org.junit.Rule
 import javax.inject.Inject
@@ -32,14 +33,15 @@ class ISendMovVisitTercListTest {
     fun setup() {
         hiltRule.inject()
     }
+
     @Inject
     lateinit var usecase: SendMovVisitTercList
+
     @Inject
     lateinit var movEquipVisitTercDao: MovEquipVisitTercDao
+
     @Inject
     lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
-
-    
 
     @Test
     fun check_return_failure_if_not_have_data() =
@@ -280,15 +282,9 @@ class ISendMovVisitTercListTest {
                 true,
                 result.isSuccess
             )
-            val listInput = result.getOrNull()!!
             assertEquals(
-                1,
-                listInput.size
-            )
-            val entity = listInput[0]
-            assertEquals(
-                1,
-                entity.idMovEquipVisitTerc
+                StatusSend.SENT,
+                movEquipVisitTercDao.getById(1).statusSendMovEquipVisitTerc
             )
         }
 }

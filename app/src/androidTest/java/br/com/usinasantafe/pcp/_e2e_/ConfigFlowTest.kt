@@ -2,7 +2,7 @@
 
 import android.util.Log
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -23,7 +23,6 @@ import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
-import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import javax.inject.Inject
@@ -34,18 +33,11 @@ class ConfigFlowTest {
     @get:Rule(order = 0)
     var hiltRule = HiltAndroidRule(this)
 
-    @Before
-    fun setup() {
-        hiltRule.inject()
-    }
-
     @get:Rule(order = 1)
     val composeTestRule = createAndroidComposeRule<MainActivity>()
 
     @Inject
     lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
-
-    
 
     @Test
     fun verify_flow_configuration_initial() = runTest {
@@ -54,6 +46,8 @@ class ConfigFlowTest {
         server.start()
         server.dispatcher = dispatcherSuccess
         TestBaseUrl.url = server.url("").toString()
+
+        hiltRule.inject()
 
         Log.d("TestDebug", "Position 1")
 
@@ -151,6 +145,8 @@ class ConfigFlowTest {
         server.start()
         server.dispatcher = dispatcherSuccess
         TestBaseUrl.url = server.url("").toString()
+
+        hiltRule.inject()
 
         configSharedPreferencesDatasource.save(
             ConfigSharedPreferencesModel(

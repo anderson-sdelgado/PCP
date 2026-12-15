@@ -3,9 +3,12 @@ package br.com.usinasantafe.pcp.domain.usecases.chaveEquip
 import br.com.usinasantafe.pcp.domain.repositories.stable.ColabRepository
 import br.com.usinasantafe.pcp.domain.repositories.stable.EquipRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveEquipRepository
+import br.com.usinasantafe.pcp.lib.RECEIPT
+import br.com.usinasantafe.pcp.lib.REMOVE
 import br.com.usinasantafe.pcp.presenter.model.DetalheChaveEquipModel
 import br.com.usinasantafe.pcp.lib.TypeMovKey
 import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.dateToString
 import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import br.com.usinasantafe.pcp.utils.required
 import java.text.SimpleDateFormat
@@ -28,13 +31,10 @@ class IGetDetalheMovChaveEquip @Inject constructor(
             val nomeColab = colabRepository.getNomeByMatric(entity::matricColabMovChaveEquip.required()).getOrThrow()
             val descrEquip = equipRepository.getDescrById(entity::idEquipMovChaveEquip.required()).getOrThrow()
             DetalheChaveEquipModel(
-                dthr = SimpleDateFormat(
-                    "dd/MM/yyyy HH:mm",
-                    Locale("pt", "BR")
-                ).format(entity.dthrMovChaveEquip),
+                dthr = entity.dthrMovChaveEquip.dateToString(),
                 tipoMov = when (entity::tipoMovChaveEquip.required()) {
-                    TypeMovKey.REMOVE -> "RETIRADA"
-                    TypeMovKey.RECEIPT -> "RECEBIMENTO"
+                    TypeMovKey.REMOVE -> REMOVE
+                    TypeMovKey.RECEIPT -> RECEIPT
                 },
                 equip = descrEquip,
                 colab = "${entity::matricColabMovChaveEquip.required()} - $nomeColab",

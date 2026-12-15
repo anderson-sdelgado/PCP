@@ -1,6 +1,7 @@
 package br.com.usinasantafe.pcp.infra.models.retrofit.variable
 
 import br.com.usinasantafe.pcp.domain.entities.variable.MovEquipProprio
+import br.com.usinasantafe.pcp.utils.dateToString
 import br.com.usinasantafe.pcp.utils.required
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -32,10 +33,7 @@ fun MovEquipProprio.entityToRetrofitModelOutput(nroAparelho: Long): MovEquipProp
             nroAparelhoMovEquipProprio = nroAparelho,
             matricVigiaMovEquipProprio = this::matricVigiaMovEquipProprio.required(),
             idLocalMovEquipProprio = this::idLocalMovEquipProprio.required(),
-            dthrMovEquipProprio = SimpleDateFormat(
-                "dd/MM/yyyy HH:mm",
-                Locale("pt", "BR")
-            ).format(this.dthrMovEquipProprio),
+            dthrMovEquipProprio = this.dthrMovEquipProprio.dateToString(),
             tipoMovEquipProprio = this::tipoMovEquipProprio.required().ordinal + 1,
             idEquipMovEquipProprio = this::idEquipMovEquipProprio.required(),
             matricColabMovEquipProprio = this::matricColabMovEquipProprio.required(),

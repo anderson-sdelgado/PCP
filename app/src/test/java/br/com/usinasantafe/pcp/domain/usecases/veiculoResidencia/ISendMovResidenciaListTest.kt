@@ -222,19 +222,5 @@ class ISendMovResidenciaListTest {
                 true,
                 result.isSuccess
             )
-            val list = result.getOrNull()!!
-            assertEquals(
-                1,
-                list.size
-            )
-            val entity = list[0]
-            assertEquals(
-                1,
-                entity.idMovEquipResidencia
-            )
-            assertEquals(
-                "PLACA TESTE",
-                entity.placaMovEquipResidencia
-            )
         }
 }

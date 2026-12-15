@@ -1,8 +1,11 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia
 
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipResidenciaRepository
+import br.com.usinasantafe.pcp.lib.INPUT
+import br.com.usinasantafe.pcp.lib.OUTPUT
 import br.com.usinasantafe.pcp.presenter.model.DetalheResidenciaModel
 import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.dateToString
 import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -23,11 +26,8 @@ class IGetDetalheResidencia @Inject constructor(
     ): Result<DetalheResidenciaModel> =
         call(getClassAndMethod()) {
             val mov = movEquipResidenciaRepository.getById(id).getOrThrow()
-            val dthr = SimpleDateFormat(
-                "dd/MM/yyyy HH:mm",
-                Locale("pt", "BR")
-            ).format(mov.dthrMovEquipResidencia)
-            val tipoMov = if (mov.tipoMovEquipResidencia!!.ordinal == 0) "ENTRADA" else "SAÍDA"
+            val dthr = mov.dthrMovEquipResidencia.dateToString()
+            val tipoMov = if (mov.tipoMovEquipResidencia!!.ordinal == 0) INPUT else OUTPUT
             DetalheResidenciaModel(
                 id = id,
                 dthr = dthr,

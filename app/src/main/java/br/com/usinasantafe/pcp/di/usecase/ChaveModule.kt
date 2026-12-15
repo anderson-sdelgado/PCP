@@ -73,10 +73,6 @@ interface ChaveModule {
 
     @Binds
     @Singleton
-    fun bindSetStatusSentMovChave(usecase: ISetStatusSentMovChave): SetStatusSentMovChave
-
-    @Binds
-    @Singleton
     fun bindStartReceiptMovChave(usecase: IStartReceiptMovChave): StartReceiptMovChave
 
     @Binds

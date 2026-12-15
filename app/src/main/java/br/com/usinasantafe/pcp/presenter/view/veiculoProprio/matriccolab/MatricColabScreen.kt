@@ -94,7 +94,7 @@ fun MatricColabContent(
         OutlinedTextField(
             keyboardOptions = KeyboardOptions(
                 capitalization = KeyboardCapitalization.None,
-                autoCorrect = true,
+                autoCorrectEnabled = true,
                 keyboardType = KeyboardType.Number,
                 imeAction = ImeAction.Previous
             ),

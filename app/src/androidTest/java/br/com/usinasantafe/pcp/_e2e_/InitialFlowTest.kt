@@ -1,4 +1,5 @@
 ﻿package br.com.usinasantafe.pcp._e2e_
+
 import br.com.usinasantafe.pcp.infra.models.sharedpreferences.ConfigSharedPreferencesModel
 import br.com.usinasantafe.pcp.infra.models.room.stable.entityToRoomModel
 import br.com.usinasantafe.pcp.external.room.dao.stable.*
@@ -11,7 +12,7 @@ import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import android.util.Log
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -50,37 +51,42 @@ import org.junit.Test
 
 @HiltAndroidTest
 class InitialFlowTest {
+
     @Inject
     lateinit var configSharedPreferencesDatasource: ConfigSharedPreferencesDatasource
+
     @Inject
     lateinit var chaveDao: ChaveDao
+
     @Inject
     lateinit var colabDao: ColabDao
+
     @Inject
     lateinit var equipDao: EquipDao
+
     @Inject
     lateinit var fluxoDao: FluxoDao
+
     @Inject
     lateinit var localDao: LocalDao
+
     @Inject
     lateinit var localTrabDao: LocalTrabDao
+
     @Inject
     lateinit var rLocalFluxoDao: RLocalFluxoDao
+
     @Inject
     lateinit var terceiroDao: TerceiroDao
+
     @Inject
     lateinit var visitanteDao: VisitanteDao
+
     @get:Rule(order = 0)
     var hiltRule = HiltAndroidRule(this)
 
-    @Before
-    fun setup() {
-        hiltRule.inject()
-    }
-
     @get:Rule(order = 1)
     val composeTestRule = createAndroidComposeRule<MainActivity>()
-    
 
     @Test
     fun initial_usina_flow_veic_proprio() = runTest {
@@ -90,6 +96,7 @@ class InitialFlowTest {
         server.dispatcher =
             dispatcherSuccessFunctional
 
+        hiltRule.inject()
         initialRegister()
 
         Log.d("TestDebug", "Position 1")
@@ -207,7 +214,6 @@ class InitialFlowTest {
         Log.d("TestDebug", "Position Finish")
 
     }
-    
 
     @Test
     fun initial_usina_flow_veic_visit_terc() = runTest {
@@ -217,6 +223,7 @@ class InitialFlowTest {
         server.dispatcher =
             dispatcherSuccessFunctional
 
+        hiltRule.inject()
         initialRegister()
 
         Log.d("TestDebug", "Position 1")
@@ -315,7 +322,6 @@ class InitialFlowTest {
         Log.d("TestDebug", "Position Finish")
 
     }
-    
 
     @Test
     fun initial_usina_flow_veic_residencia() = runTest {
@@ -325,6 +331,7 @@ class InitialFlowTest {
         server.dispatcher =
             dispatcherSuccessFunctional
 
+        hiltRule.inject()
         initialRegister()
 
         Log.d("TestDebug", "Position 1")
@@ -395,7 +402,6 @@ class InitialFlowTest {
         Log.d("TestDebug", "Position Finish")
 
     }
-    
 
     @Test
     fun initial_base_ibitinga_flow_veic_proprio() = runTest {
@@ -405,6 +411,7 @@ class InitialFlowTest {
         server.dispatcher =
             dispatcherSuccessFunctional
 
+        hiltRule.inject()
         initialRegister()
 
         Log.d("TestDebug", "Position 1")
@@ -475,7 +482,6 @@ class InitialFlowTest {
         Log.d("TestDebug", "Position Finish")
 
     }
-    
 
     @Test
     fun initial_base_ibitinga_flow_controle_chave() = runTest {
@@ -485,6 +491,7 @@ class InitialFlowTest {
         server.dispatcher =
             dispatcherSuccessFunctional
 
+        hiltRule.inject()
         initialRegister()
 
         Log.d("TestDebug", "Position 1")
@@ -556,7 +563,7 @@ class InitialFlowTest {
 
     }
 
-        private suspend fun initialRegister() {
+    private suspend fun initialRegister() {
         val gson = Gson()
         configSharedPreferencesDatasource.save(
             ConfigSharedPreferencesModel(

@@ -3,6 +3,7 @@ package br.com.usinasantafe.pcp.external.retrofit.datasource.variable
 import br.com.usinasantafe.pcp.external.retrofit.api.variable.MovChaveApi
 import br.com.usinasantafe.pcp.external.retrofit.provideRetrofitTest
 import br.com.usinasantafe.pcp.infra.models.retrofit.variable.MovChaveRetrofitModelOutput
+import br.com.usinasantafe.pcp.utils.dateToString
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -24,12 +25,7 @@ class IMovChaveRetrofitDatasourceTest {
                 matricVigiaMovChave = 19759,
                 idLocalMovChave = 1,
                 tipoMovChave = 1,
-                dthrMovChave = SimpleDateFormat(
-                    "dd/MM/yyyy HH:mm",
-                    Locale("pt", "BR")
-                ).format(
-                    Date(1723213270250)
-                ),
+                dthrMovChave = Date(1723213270250).dateToString(),
                 idChaveMovChave = 1,
                 matricColabMovChave = 19759,
                 observMovChave = "TESTE OBSERV",
@@ -78,12 +74,7 @@ class IMovChaveRetrofitDatasourceTest {
                 matricVigiaMovChave = 19759,
                 idLocalMovChave = 1,
                 tipoMovChave = 1,
-                dthrMovChave = SimpleDateFormat(
-                    "dd/MM/yyyy HH:mm",
-                    Locale("pt", "BR")
-                ).format(
-                    Date(1723213270250)
-                ),
+                dthrMovChave = Date(1723213270250).dateToString(),
                 idChaveMovChave = 1,
                 matricColabMovChave = 19759,
                 observMovChave = "TESTE OBSERV",
@@ -128,12 +119,7 @@ class IMovChaveRetrofitDatasourceTest {
                 matricVigiaMovChave = 19759,
                 idLocalMovChave = 1,
                 tipoMovChave = 1,
-                dthrMovChave = SimpleDateFormat(
-                    "dd/MM/yyyy HH:mm",
-                    Locale("pt", "BR")
-                ).format(
-                    Date(1723213270250)
-                ),
+                dthrMovChave = Date(1723213270250).dateToString(),
                 idChaveMovChave = 1,
                 matricColabMovChave = 19759,
                 observMovChave = "TESTE OBSERV",
@@ -178,12 +164,7 @@ class IMovChaveRetrofitDatasourceTest {
                 matricVigiaMovChave = 19759,
                 idLocalMovChave = 1,
                 tipoMovChave = 1,
-                dthrMovChave = SimpleDateFormat(
-                    "dd/MM/yyyy HH:mm",
-                    Locale("pt", "BR")
-                ).format(
-                    Date(1723213270250)
-                ),
+                dthrMovChave = Date(1723213270250).dateToString(),
                 idChaveMovChave = 1,
                 matricColabMovChave = 19759,
                 observMovChave = "TESTE OBSERV",

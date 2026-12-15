@@ -232,16 +232,6 @@ class ISendMovChaveEquipListTest {
                 true,
                 result.isSuccess
             )
-            val listInput = result.getOrNull()!!
-            assertEquals(
-                1,
-                listInput.size
-            )
-            val input = listInput[0]
-            assertEquals(
-                1,
-                input.idMovChaveEquip
-            )
         }
 }
 

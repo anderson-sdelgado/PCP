@@ -69,10 +69,6 @@ interface ChaveEquipModule {
 
     @Binds
     @Singleton
-    fun bindSetStatusSentMovChaveEquip(usecase: ISetStatusSentMovChaveEquip): SetStatusSentMovChaveEquip
-
-    @Binds
-    @Singleton
     fun bindStartReceiptMovChaveEquip(usecase: IStartReceiptMovChaveEquip): StartReceiptMovChaveEquip
 
     @Binds

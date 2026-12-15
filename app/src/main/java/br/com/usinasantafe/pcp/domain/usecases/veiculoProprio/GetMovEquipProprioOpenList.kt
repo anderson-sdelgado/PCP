@@ -3,9 +3,12 @@ package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
 import br.com.usinasantafe.pcp.domain.repositories.stable.ColabRepository
 import br.com.usinasantafe.pcp.domain.repositories.stable.EquipRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
+import br.com.usinasantafe.pcp.lib.INPUT
+import br.com.usinasantafe.pcp.lib.OUTPUT
 import br.com.usinasantafe.pcp.presenter.model.MovEquipProprioModel
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.dateToString
 import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -29,11 +32,8 @@ class IGetMovEquipProprioOpenList @Inject constructor(
                 val nomeColab = colabRepository.getNomeByMatric(it.matricColabMovEquipProprio!!).getOrThrow()
                 MovEquipProprioModel(
                     id = it.idMovEquipProprio!!,
-                    dthr = SimpleDateFormat(
-                        "dd/MM/yyyy HH:mm",
-                        Locale("pt", "BR")
-                    ).format(it.dthrMovEquipProprio),
-                    typeMov = if (it.tipoMovEquipProprio == TypeMovEquip.INPUT) "ENTRADA" else "SAIDA",
+                    dthr = it.dthrMovEquipProprio.dateToString(),
+                    typeMov = if (it.tipoMovEquipProprio == TypeMovEquip.INPUT) INPUT else OUTPUT,
                     equip = descrEquip,
                     colab = "${it.matricColabMovEquipProprio!!} - $nomeColab"
                 )

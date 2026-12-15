@@ -6,12 +6,13 @@ import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercPas
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.token
+import br.com.usinasantafe.pcp.utils.EmptyResult
 import br.com.usinasantafe.pcp.utils.call
 import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
 interface SendMovVisitTercList {
-    suspend operator fun invoke(): Result<List<MovEquipVisitTerc>>
+    suspend operator fun invoke(): EmptyResult
 }
 
 class ISendMovVisitTercList @Inject constructor(
@@ -20,7 +21,7 @@ class ISendMovVisitTercList @Inject constructor(
     private val configRepository: ConfigRepository,
 ) : SendMovVisitTercList {
 
-    override suspend fun invoke(): Result<List<MovEquipVisitTerc>> =
+    override suspend fun invoke(): EmptyResult =
         call(getClassAndMethod()) {
             val listSend = movEquipVisitTercRepository.listSend().getOrThrow()
             val listSendFull = listSend.map { entity ->
@@ -31,16 +32,9 @@ class ISendMovVisitTercList @Inject constructor(
                 entity
             }
             val config = configRepository.getConfig().getOrThrow()
-            val token = token(
-                number = config.number!!,
-                version = config.version!!,
-                idBD = config.idServ!!
-            )
-            movEquipVisitTercRepository.send(
-                list = listSendFull,
-                number = config.number!!,
-                token = token
-            ).getOrThrow()
+            val token = token(config.number!!, config.version!!, config.idServ!!)
+            val list = movEquipVisitTercRepository.send(listSendFull, config.number!!, token).getOrThrow()
+            movEquipVisitTercRepository.setSent(list).getOrThrow()
         }
 
 }

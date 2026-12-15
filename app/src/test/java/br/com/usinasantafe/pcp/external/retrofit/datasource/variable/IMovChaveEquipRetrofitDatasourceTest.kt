@@ -4,6 +4,7 @@ import br.com.usinasantafe.pcp.external.retrofit.api.variable.MovChaveApi
 import br.com.usinasantafe.pcp.external.retrofit.api.variable.MovChaveEquipApi
 import br.com.usinasantafe.pcp.external.retrofit.provideRetrofitTest
 import br.com.usinasantafe.pcp.infra.models.retrofit.variable.MovChaveEquipRetrofitModelOutput
+import br.com.usinasantafe.pcp.utils.dateToString
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -22,12 +23,7 @@ class IMovChaveEquipRetrofitDatasourceTest {
                 idMovChaveEquip = 1,
                 matricVigiaMovChaveEquip = 19035,
                 idLocalMovChaveEquip = 1,
-                dthrMovChaveEquip = SimpleDateFormat(
-                    "dd/MM/yyyy HH:mm",
-                    Locale("pt", "BR")
-                ).format(
-                    Date(1723213270250)
-                ),
+                dthrMovChaveEquip = Date(1723213270250).dateToString(),
                 tipoMovChaveEquip = 1,
                 idEquipMovChaveEquip = 1,
                 matricColabMovChaveEquip = 19759,
@@ -76,12 +72,7 @@ class IMovChaveEquipRetrofitDatasourceTest {
                 idMovChaveEquip = 1,
                 matricVigiaMovChaveEquip = 19035,
                 idLocalMovChaveEquip = 1,
-                dthrMovChaveEquip = SimpleDateFormat(
-                    "dd/MM/yyyy HH:mm",
-                    Locale("pt", "BR")
-                ).format(
-                    Date(1723213270250)
-                ),
+                dthrMovChaveEquip = Date(1723213270250).dateToString(),
                 tipoMovChaveEquip = 1,
                 idEquipMovChaveEquip = 1,
                 matricColabMovChaveEquip = 19759,
@@ -126,12 +117,7 @@ class IMovChaveEquipRetrofitDatasourceTest {
                 idMovChaveEquip = 1,
                 matricVigiaMovChaveEquip = 19035,
                 idLocalMovChaveEquip = 1,
-                dthrMovChaveEquip = SimpleDateFormat(
-                    "dd/MM/yyyy HH:mm",
-                    Locale("pt", "BR")
-                ).format(
-                    Date(1723213270250)
-                ),
+                dthrMovChaveEquip = Date(1723213270250).dateToString(),
                 tipoMovChaveEquip = 1,
                 idEquipMovChaveEquip = 1,
                 matricColabMovChaveEquip = 19759,
@@ -176,12 +162,7 @@ class IMovChaveEquipRetrofitDatasourceTest {
                 idMovChaveEquip = 1,
                 matricVigiaMovChaveEquip = 19035,
                 idLocalMovChaveEquip = 1,
-                dthrMovChaveEquip = SimpleDateFormat(
-                    "dd/MM/yyyy HH:mm",
-                    Locale("pt", "BR")
-                ).format(
-                    Date(1723213270250)
-                ),
+                dthrMovChaveEquip = Date(1723213270250).dateToString(),
                 tipoMovChaveEquip = 1,
                 idEquipMovChaveEquip = 1,
                 matricColabMovChaveEquip = 19759,

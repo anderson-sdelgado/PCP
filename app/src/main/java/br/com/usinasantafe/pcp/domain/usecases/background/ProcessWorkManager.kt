@@ -6,21 +6,18 @@ import androidx.work.WorkerParameters
 import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
 import br.com.usinasantafe.pcp.domain.usecases.chave.CheckSendMovChave
 import br.com.usinasantafe.pcp.domain.usecases.chave.SendMovChaveList
-import br.com.usinasantafe.pcp.domain.usecases.chave.SetStatusSentMovChave
 import br.com.usinasantafe.pcp.domain.usecases.chaveEquip.CheckSendMovChaveEquip
 import br.com.usinasantafe.pcp.domain.usecases.chaveEquip.SendMovChaveEquipList
-import br.com.usinasantafe.pcp.domain.usecases.chaveEquip.SetStatusSentMovChaveEquip
 import br.com.usinasantafe.pcp.domain.usecases.common.SetStatusSend
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.CheckSendMovProprio
 import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.SendMovProprioList
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.SetStatusSentMovProprio
 import br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia.CheckSendMovResidencia
 import br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia.SendMovResidenciaList
-import br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia.SetStatusSentMovResidencia
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.CheckSendMovVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.SendMovVisitTercList
-import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.SetStatusSentMovVisitTerc
 import br.com.usinasantafe.pcp.lib.StatusSend
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
+import br.com.usinasantafe.pcp.utils.handleFailure
 
 class ProcessWorkManager(
     context: Context,
@@ -29,102 +26,47 @@ class ProcessWorkManager(
     private val configRepository: ConfigRepository,
     private val checkSendMovProprio: CheckSendMovProprio,
     private val sendMovProprioList: SendMovProprioList,
-    private val setStatusSentMovProprio: SetStatusSentMovProprio,
     private val checkSendMovVisitTerc: CheckSendMovVisitTerc,
     private val sendMovVisitTercList: SendMovVisitTercList,
-    private val setStatusSentMovVisitTerc: SetStatusSentMovVisitTerc,
     private val checkSendMovResidencia: CheckSendMovResidencia,
     private val sendMovResidenciaList: SendMovResidenciaList,
-    private val setStatusSentResidencia: SetStatusSentMovResidencia,
     private val checkSendMovChave: CheckSendMovChave,
     private val sendMovChaveList: SendMovChaveList,
-    private val setStatusSentMovChave: SetStatusSentMovChave,
     private val checkSendMovChaveEquip: CheckSendMovChaveEquip,
     private val sendMovChaveEquipList: SendMovChaveEquipList,
-    private val setStatusSentMovChaveEquip: SetStatusSentMovChaveEquip
 ): CoroutineWorker(context, workerParameters) {
 
     override suspend fun doWork(): Result {
-        val resultCheckProprio = checkSendMovProprio()
-        if(resultCheckProprio.isFailure)
-            return Result.retry()
-        val checkSendProprio = resultCheckProprio.getOrNull()!!
-        if(checkSendProprio){
-            setStatusSend(StatusSend.SENDING)
-            val resultSendProprioList = sendMovProprioList()
-            if(resultSendProprioList.isFailure)
-                return Result.retry()
-            val resultSet = setStatusSentMovProprio(resultSendProprioList.getOrNull()!!)
-            if(resultSet.isFailure) {
-                setStatusSend(StatusSend.SEND)
-                return Result.retry()
-            }
-        }
-        val resultCheckVisitTerc = checkSendMovVisitTerc()
-        if(resultCheckVisitTerc.isFailure)
-            return Result.retry()
-        val checkSendVisitTerc = resultCheckVisitTerc.getOrNull()!!
-        if(checkSendVisitTerc){
-            setStatusSend(StatusSend.SENDING)
-            val resultSendVisitTerc = sendMovVisitTercList()
-            if(resultSendVisitTerc.isFailure)
-                return Result.retry()
-            val resultSetVisitTerc = setStatusSentMovVisitTerc(resultSendVisitTerc.getOrNull()!!)
-            if(resultSetVisitTerc.isFailure) {
-                setStatusSend(StatusSend.SEND)
-                return Result.retry()
-            }
-        }
-        val resultCheckResidencia = checkSendMovResidencia()
-        if(resultCheckResidencia.isFailure)
-            return Result.retry()
-        val checkSendResidencia = resultCheckResidencia.getOrNull()!!
-        if(checkSendResidencia){
-            setStatusSend(StatusSend.SENDING)
-            val resultSendResidencia = sendMovResidenciaList()
-            if(resultSendResidencia.isFailure)
-                return Result.retry()
-            val resultSetResidencia = setStatusSentResidencia(resultSendResidencia.getOrNull()!!)
-            if(resultSetResidencia.isFailure) {
-                setStatusSend(StatusSend.SEND)
-                return Result.retry()
-            }
-        }
-        val resultCheckChave = checkSendMovChave()
-        if(resultCheckChave.isFailure)
-            return Result.retry()
-        val checkSendChave = resultCheckChave.getOrNull()!!
-        if(checkSendChave){
-            setStatusSend(StatusSend.SENDING)
-            val resultSendChave = sendMovChaveList()
-            if(resultSendChave.isFailure)
-                return Result.retry()
-            val resultSetChave = setStatusSentMovChave(resultSendChave.getOrNull()!!)
-            if(resultSetChave.isFailure) {
-                setStatusSend(StatusSend.SEND)
-                return Result.retry()
-            }
-        }
-        val resultCheckChaveEquip = checkSendMovChaveEquip()
-        if(resultCheckChaveEquip.isFailure)
-            return Result.retry()
-        val checkSendChaveEquip = resultCheckChaveEquip.getOrNull()!!
-        if(checkSendChaveEquip){
-            setStatusSend(StatusSend.SENDING)
-            val resultSendChaveEquip = sendMovChaveEquipList()
-            if(resultSendChaveEquip.isFailure)
-                return Result.retry()
-            val resultSetChaveEquip = setStatusSentMovChaveEquip(resultSendChaveEquip.getOrNull()!!)
-            if(resultSetChaveEquip.isFailure) {
-                setStatusSend(StatusSend.SEND)
-                return Result.retry()
-            }
-        }
-        val resulHasCOnfig = configRepository.hasConfig()
-        val hasConfig = resulHasCOnfig.getOrNull()!!
-        if(hasConfig) {
-            setStatusSend(StatusSend.SENT)
-        }
+
+        sendStep(checkSendMovProprio::invoke, sendMovProprioList::invoke)?.let { return it }
+        sendStep(checkSendMovVisitTerc::invoke, sendMovVisitTercList::invoke)?.let { return it }
+        sendStep(checkSendMovResidencia::invoke, sendMovResidenciaList::invoke)?.let { return it }
+        sendStep(checkSendMovChave::invoke, sendMovChaveList::invoke)?.let { return it }
+        sendStep(checkSendMovChaveEquip::invoke, sendMovChaveEquipList::invoke)?.let { return it }
+
+        val has = configRepository.hasConfig().getOrThrow()
+        if(has) setStatusSend(StatusSend.SENT)
         return Result.success()
     }
+
+    private suspend fun sendStep(
+        check: suspend () -> kotlin.Result<Boolean>,
+        send: suspend () -> kotlin.Result<Unit>
+    ): Result? {
+        val hasData = check().getOrElse {
+            handleFailure(it, getClassAndMethod())
+            return Result.success()
+        }
+
+        if (hasData) {
+            setStatusSend(StatusSend.SENDING).onFailure { handleFailure(it, getClassAndMethod()) }
+            send().onFailure { error ->
+                handleFailure(error, getClassAndMethod())
+                setStatusSend(StatusSend.SEND).onFailure { handleFailure(it, getClassAndMethod()) }
+                return Result.retry()
+            }
+        }
+        return null
+    }
+
 }

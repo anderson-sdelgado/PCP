@@ -109,10 +109,6 @@ interface VeiculoVisitTercModule {
 
     @Binds
     @Singleton
-    fun bindSetStatusSentMovVisitTerc(usecase: ISetStatusSentMovVisitTerc): SetStatusSentMovVisitTerc
-
-    @Binds
-    @Singleton
     fun bindSetTipoVisitTerc(usecase: ISetTipoVisitTerc): SetTipoVisitTerc
 
     @Binds

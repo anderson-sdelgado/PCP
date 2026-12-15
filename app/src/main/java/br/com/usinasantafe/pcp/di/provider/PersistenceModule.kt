@@ -49,7 +49,7 @@ object PersistenceModule {
             BASE_DB
         )
             .allowMainThreadQueries()
-            .fallbackToDestructiveMigration()
+//            .fallbackToDestructiveMigration()
             .build()
     }
 

@@ -1,19 +1,18 @@
 ﻿package br.com.usinasantafe.pcp.presenter.chave.chavelist
-import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
-import br.com.usinasantafe.pcp.infra.models.sharedpreferences.ConfigSharedPreferencesModel
-import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
+
+
 import br.com.usinasantafe.pcp.infra.models.room.stable.entityToRoomModel
-import br.com.usinasantafe.pcp.external.room.dao.stable.*
+
 import br.com.usinasantafe.pcp.presenter.view.chave.chavelist.*
 
 import androidx.hilt.navigation.compose.hiltViewModel
 import javax.inject.Inject
 import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltAndroidRule
-import br.com.usinasantafe.pcp.di.TestBaseUrl
+
 
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTextInput
@@ -144,7 +143,6 @@ class ChaveListScreenKtTest {
     private fun setContent() {
         composeTestRule.setContent {
             ChaveListScreen(
-                viewModel = hiltViewModel<ChaveListViewModel>(),
                 onNavMenuControleList = {},
                 onNavMatricColab = {},
                 onNavDetalhe = {}

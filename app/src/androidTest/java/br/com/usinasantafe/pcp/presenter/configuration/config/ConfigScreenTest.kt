@@ -1,6 +1,5 @@
 ﻿package br.com.usinasantafe.pcp.presenter.configuration.config
-import br.com.usinasantafe.pcp.infra.models.sharedpreferences.ConfigSharedPreferencesModel
-import br.com.usinasantafe.pcp.infra.models.room.stable.entityToRoomModel
+
 import br.com.usinasantafe.pcp.external.room.dao.stable.*
 import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
 import br.com.usinasantafe.pcp.presenter.view.configuration.config.*
@@ -16,7 +15,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -79,7 +78,6 @@ class ConfigScreenTest {
 
     @get:Rule(order = 1)
     val composeTestRule = createComposeRule()
-    
 
     @Test
     fun verify_check_token_correct() {
@@ -272,7 +270,6 @@ class ConfigScreenTest {
     private fun setContent() {
         composeTestRule.setContent {
             ConfigScreen (
-                viewModel = hiltViewModel<ConfigViewModel>(),
                 onNavMenuInicial = {},
             )
         }

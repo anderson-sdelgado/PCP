@@ -234,15 +234,5 @@ class ISendMovChaveEquipListTest {
                 true,
                 result.isSuccess
             )
-            val listResult = result.getOrNull()!!
-            assertEquals(
-                1,
-                listResult.size
-            )
-            val entityResult = listResult[0]
-            assertEquals(
-                1,
-                entityResult.idMovChaveEquip
-            )
         }
 }

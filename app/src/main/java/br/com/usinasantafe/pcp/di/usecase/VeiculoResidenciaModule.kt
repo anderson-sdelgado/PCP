@@ -73,10 +73,6 @@ interface VeiculoResidenciaModule {
 
     @Binds
     @Singleton
-    fun bindSetStatusSentMovResidencia(usecase: ISetStatusSentMovResidencia): SetStatusSentMovResidencia
-
-    @Binds
-    @Singleton
     fun bindSetVeiculoResidencia(usecase: ISetVeiculoResidencia): SetVeiculoResidencia
 
     @Binds

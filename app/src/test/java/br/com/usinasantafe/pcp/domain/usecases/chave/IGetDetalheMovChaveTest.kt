@@ -4,6 +4,7 @@ import br.com.usinasantafe.pcp.domain.entities.variable.MovChave
 import br.com.usinasantafe.pcp.domain.repositories.stable.ColabRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovChaveRepository
 import br.com.usinasantafe.pcp.lib.TypeMovKey
+import br.com.usinasantafe.pcp.utils.dateToString
 import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
@@ -183,10 +184,7 @@ class IGetDetalheMovChaveTest {
             )
             val entityResult = result.getOrNull()!!
             assertEquals(
-                SimpleDateFormat(
-                    "dd/MM/yyyy HH:mm",
-                    Locale("pt", "BR")
-                ).format(Date()),
+                Date().dateToString(),
                 entityResult.dthr
             )
             assertEquals(

@@ -3,6 +3,7 @@ package br.com.usinasantafe.pcp.external.retrofit.datasource.variable
 import br.com.usinasantafe.pcp.external.retrofit.api.variable.MovEquipProprioApi
 import br.com.usinasantafe.pcp.external.retrofit.provideRetrofitTest
 import br.com.usinasantafe.pcp.infra.models.retrofit.variable.MovEquipProprioRetrofitModelOutput
+import br.com.usinasantafe.pcp.utils.dateToString
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -22,12 +23,7 @@ class IMovEquipProprioRetrofitDatasourceTest {
             matricVigiaMovEquipProprio = 19759,
             idLocalMovEquipProprio = 1,
             tipoMovEquipProprio = 1,
-            dthrMovEquipProprio = SimpleDateFormat(
-                "dd/MM/yyyy HH:mm",
-                Locale("pt", "BR")
-            ).format(
-                Date(1723213270250)
-            ),
+            dthrMovEquipProprio = Date(1723213270250).dateToString(),
             idEquipMovEquipProprio = 1,
             matricColabMovEquipProprio = 19759,
             destinoMovEquipProprio = "TESTE DESTINO",
@@ -62,12 +58,7 @@ class IMovEquipProprioRetrofitDatasourceTest {
             matricVigiaMovEquipProprio = 19759,
             idLocalMovEquipProprio = 1,
             tipoMovEquipProprio = 1,
-            dthrMovEquipProprio = SimpleDateFormat(
-                "dd/MM/yyyy HH:mm",
-                Locale("pt", "BR")
-            ).format(
-                Date(1723213270250)
-            ),
+            dthrMovEquipProprio = Date(1723213270250).dateToString(),
             idEquipMovEquipProprio = 1,
             matricColabMovEquipProprio = 19759,
             destinoMovEquipProprio = "TESTE DESTINO",
@@ -110,12 +101,7 @@ class IMovEquipProprioRetrofitDatasourceTest {
             matricVigiaMovEquipProprio = 19759,
             idLocalMovEquipProprio = 1,
             tipoMovEquipProprio = 1,
-            dthrMovEquipProprio = SimpleDateFormat(
-                "dd/MM/yyyy HH:mm",
-                Locale("pt", "BR")
-            ).format(
-                Date(1723213270250)
-            ),
+            dthrMovEquipProprio = Date(1723213270250).dateToString(),
             idEquipMovEquipProprio = 1,
             matricColabMovEquipProprio = 19759,
             destinoMovEquipProprio = "TESTE DESTINO",
@@ -158,9 +144,7 @@ class IMovEquipProprioRetrofitDatasourceTest {
             matricVigiaMovEquipProprio = 19759,
             idLocalMovEquipProprio = 1,
             tipoMovEquipProprio = 1,
-            dthrMovEquipProprio = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale("pt", "BR")).format(
-                Date(1723213270250)
-            ),
+            dthrMovEquipProprio = Date(1723213270250).dateToString(),
             idEquipMovEquipProprio = 1,
             matricColabMovEquipProprio = 19759,
             destinoMovEquipProprio = "TESTE DESTINO",

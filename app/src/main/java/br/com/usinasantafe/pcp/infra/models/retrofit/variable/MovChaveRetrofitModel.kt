@@ -1,6 +1,7 @@
 package br.com.usinasantafe.pcp.infra.models.retrofit.variable
 
 import br.com.usinasantafe.pcp.domain.entities.variable.MovChave
+import br.com.usinasantafe.pcp.utils.dateToString
 import br.com.usinasantafe.pcp.utils.required
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -31,10 +32,7 @@ fun MovChave.entityToRetrofitModelOutput(nroAparelho: Long): MovChaveRetrofitMod
             matricVigiaMovChave = this::matricVigiaMovChave.required(),
             idLocalMovChave = this::idLocalMovChave.required(),
             tipoMovChave = this::tipoMovChave.required().ordinal + 1,
-            dthrMovChave = SimpleDateFormat(
-                "dd/MM/yyyy HH:mm",
-                Locale("pt", "BR")
-            ).format(this.dthrMovChave),
+            dthrMovChave = this.dthrMovChave.dateToString(),
             idChaveMovChave = this::idChaveMovChave.required(),
             matricColabMovChave = this::matricColabMovChave.required(),
             observMovChave = this.observMovChave,

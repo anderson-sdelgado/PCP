@@ -4,8 +4,13 @@ import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercPas
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
 import br.com.usinasantafe.pcp.presenter.model.DetalheVisitTercModel
 import br.com.usinasantafe.pcp.lib.FlowApp
+import br.com.usinasantafe.pcp.lib.INPUT
+import br.com.usinasantafe.pcp.lib.OUTPUT
+import br.com.usinasantafe.pcp.lib.TERCEIRO
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
+import br.com.usinasantafe.pcp.lib.VISITANTE
 import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.dateToString
 import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -28,16 +33,13 @@ class IGetDetalheVisitTerc @Inject constructor(
     ): Result<DetalheVisitTercModel> =
         call(getClassAndMethod()) {
             val mov = movEquipVisitTercRepository.getById(id).getOrThrow()
-            val dthr = SimpleDateFormat(
-                "dd/MM/yyyy HH:mm",
-                Locale("pt", "BR")
-            ).format(mov.dthrMovEquipVisitTerc)
-            val tipoMov = if (mov.tipoMovEquipVisitTerc!!.ordinal == 0) "ENTRADA" else "SAÍDA"
+            val dthr = mov.dthrMovEquipVisitTerc.dateToString()
+            val tipoMov = if (mov.tipoMovEquipVisitTerc!!.ordinal == 0) INPUT else OUTPUT
             val veiculo = "${mov.veiculoMovEquipVisitTerc}"
             val placa = "${mov.placaMovEquipVisitTerc}"
             val tipoVisitTerc = when (mov.tipoVisitTercMovEquipVisitTerc!!) {
-                TypeVisitTerc.VISITANTE -> "VISITANTE"
-                TypeVisitTerc.TERCEIRO -> "TERCEIRO"
+                TypeVisitTerc.VISITANTE -> VISITANTE
+                TypeVisitTerc.TERCEIRO -> TERCEIRO
             }
             val motorista = getMotoristaVisitTerc(
                 mov.tipoVisitTercMovEquipVisitTerc!!,

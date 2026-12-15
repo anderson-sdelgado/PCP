@@ -3,6 +3,7 @@ package br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
 import br.com.usinasantafe.pcp.presenter.model.MovEquipVisitTercModel
 import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.dateToString
 import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -27,10 +28,7 @@ class IGetMovEquipVisitTercInsideList @Inject constructor(
                 ).getOrThrow()
                 MovEquipVisitTercModel(
                     id = it.idMovEquipVisitTerc!!,
-                    dthr = SimpleDateFormat(
-                        "dd/MM/yyyy HH:mm",
-                        Locale("pt", "BR")
-                    ).format(it.dthrMovEquipVisitTerc),
+                    dthr = it.dthrMovEquipVisitTerc.dateToString(),
                     veiculo = it.veiculoMovEquipVisitTerc!!,
                     placa = it.placaMovEquipVisitTerc!!,
                     tipoVisitTerc = it.tipoVisitTercMovEquipVisitTerc!!.name,
