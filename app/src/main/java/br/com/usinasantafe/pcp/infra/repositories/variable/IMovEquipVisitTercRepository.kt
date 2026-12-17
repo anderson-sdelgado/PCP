@@ -42,27 +42,27 @@ class IMovEquipVisitTercRepository @Inject constructor(
 
     override suspend fun getById(id: Int): Result<MovEquipVisitTerc> =
         call(getClassAndMethod()) {
-            movEquipVisitTercRoomDatasource.get(id).getOrThrow().roomModelToEntity()
+            movEquipVisitTercRoomDatasource.getById(id).getOrThrow().roomModelToEntity()
         }
 
     override suspend fun getDestinoById(id: Int): Result<String> =
         call(getClassAndMethod()) {
-            movEquipVisitTercRoomDatasource.get(id).getOrThrow()::destinoMovEquipVisitTerc.required()
+            movEquipVisitTercRoomDatasource.getById(id).getOrThrow()::destinoMovEquipVisitTerc.required()
         }
 
     override suspend fun getIdVisitTercById(id: Int): Result<Int> =
         call(getClassAndMethod()) {
-            movEquipVisitTercRoomDatasource.get(id).getOrThrow().idVisitTercMovEquipVisitTerc
+            movEquipVisitTercRoomDatasource.getById(id).getOrThrow().idVisitTercMovEquipVisitTerc
         }
 
     override suspend fun getObservById(id: Int): Result<String?> =
         call(getClassAndMethod()) {
-            movEquipVisitTercRoomDatasource.get(id).getOrThrow().observMovEquipVisitTerc
+            movEquipVisitTercRoomDatasource.getById(id).getOrThrow().observMovEquipVisitTerc
         }
 
     override suspend fun getPlacaById(id: Int): Result<String> =
         call(getClassAndMethod()) {
-            movEquipVisitTercRoomDatasource.get(id).getOrThrow().placaMovEquipVisitTerc
+            movEquipVisitTercRoomDatasource.getById(id).getOrThrow().placaMovEquipVisitTerc
         }
 
     override suspend fun getTypeVisitTercByFlowAndId(flowApp: FlowApp, id: Int): Result<TypeVisitTerc> =
@@ -72,14 +72,14 @@ class IMovEquipVisitTercRepository @Inject constructor(
                     movEquipVisitTercSharedPreferencesDatasource.get().getOrThrow()::tipoVisitTercMovEquipVisitTerc.required()
                 }
                 FlowApp.CHANGE -> {
-                    movEquipVisitTercRoomDatasource.get(id).getOrThrow().tipoVisitTercMovEquipVisitTerc
+                    movEquipVisitTercRoomDatasource.getById(id).getOrThrow().tipoVisitTercMovEquipVisitTerc
                 }
             }
         }
 
     override suspend fun getVeiculoById(id: Int): Result<String> =
         call(getClassAndMethod()) {
-            movEquipVisitTercRoomDatasource.get(id).getOrThrow().veiculoMovEquipVisitTerc
+            movEquipVisitTercRoomDatasource.getById(id).getOrThrow().veiculoMovEquipVisitTerc
         }
 
     override suspend fun listOpen(): Result<List<MovEquipVisitTerc>> =
@@ -195,6 +195,30 @@ class IMovEquipVisitTercRepository @Inject constructor(
         call(getClassAndMethod()) {
             val sharedPreferencesModel = movEquipVisitTerc.sharedPreferencesModelToEntity()
             movEquipVisitTercSharedPreferencesDatasource.save(sharedPreferencesModel).getOrThrow()
+        }
+
+    override suspend fun listFoto(flowApp: FlowApp, id: Int): Result<List<String>> =
+        call(getClassAndMethod()) {
+            when (flowApp) {
+                FlowApp.ADD -> movEquipVisitTercSharedPreferencesDatasource.listFoto().getOrThrow()
+                FlowApp.CHANGE -> movEquipVisitTercRoomDatasource.listFoto(id).getOrThrow()
+            }
+        }
+
+    override suspend fun addFoto(url: String, flowApp: FlowApp, id: Int): EmptyResult =
+        call(getClassAndMethod()) {
+            when (flowApp) {
+                FlowApp.ADD -> movEquipVisitTercSharedPreferencesDatasource.addFoto(url).getOrThrow()
+                FlowApp.CHANGE -> movEquipVisitTercRoomDatasource.addFoto(url, id).getOrThrow()
+            }
+        }
+
+    override suspend fun removeFoto(url: String, flowApp: FlowApp, id: Int): EmptyResult =
+        call(getClassAndMethod()) {
+            when (flowApp) {
+                FlowApp.ADD -> movEquipVisitTercSharedPreferencesDatasource.removeFoto(url).getOrThrow()
+                FlowApp.CHANGE -> movEquipVisitTercRoomDatasource.removeFoto(url, id).getOrThrow()
+            }
         }
 
 }

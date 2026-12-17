@@ -25,6 +25,7 @@ data class MovEquipProprioRoomModel(
     var observMovEquipProprio: String?,
     var statusMovEquipProprio: StatusData,
     var statusSendMovEquipProprio: StatusSend,
+    var fotoList: List<String> = emptyList(),
 )
 
 fun MovEquipProprioRoomModel.roomModelToEntity(): MovEquipProprio {
@@ -42,6 +43,7 @@ fun MovEquipProprioRoomModel.roomModelToEntity(): MovEquipProprio {
             observMovEquipProprio = this.observMovEquipProprio,
             statusMovEquipProprio = this.statusMovEquipProprio,
             statusSendMovEquipProprio = this.statusSendMovEquipProprio,
+            fotoList = this.fotoList
         )
     }
 }
@@ -64,6 +66,7 @@ fun MovEquipProprio.entityToRoomModel(
             observMovEquipProprio = this.observMovEquipProprio,
             statusMovEquipProprio = this.statusMovEquipProprio,
             statusSendMovEquipProprio = this.statusSendMovEquipProprio,
+            fotoList = this.fotoList
         )
     }
 }

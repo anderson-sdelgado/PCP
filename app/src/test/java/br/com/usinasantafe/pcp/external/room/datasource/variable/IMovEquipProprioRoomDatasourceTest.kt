@@ -821,4 +821,91 @@ class IMovEquipProprioRoomDatasourceTest {
         )
     }
 
+    @Test
+    fun `ListFoto - returns failure when movement does not exist`() = runTest {
+        val datasource = IMovEquipProprioRoomDatasource(movEquipProprioDao)
+
+        val result = datasource.listFoto(1)
+
+        assertEquals(true, result.isFailure)
+    }
+
+    @Test
+    fun `ListFoto - returns photos stored for movement`() = runTest {
+        val fotos = listOf("foto-1", "foto-2")
+        val model = MovEquipProprioRoomModel(
+            idMovEquipProprio = 1,
+            matricVigiaMovEquipProprio = 19759,
+            idLocalMovEquipProprio = 1,
+            tipoMovEquipProprio = TypeMovEquip.INPUT,
+            dthrMovEquipProprio = 1723213270250,
+            idEquipMovEquipProprio = 1,
+            matricColabMovEquipProprio = 19759,
+            destinoMovEquipProprio = "TESTE DESTINO",
+            notaFiscalMovEquipProprio = 123456789,
+            observMovEquipProprio = "TESTE OBSERV",
+            statusMovEquipProprio = StatusData.OPEN,
+            statusSendMovEquipProprio = StatusSend.STARTED,
+            fotoList = fotos
+        )
+        val datasource = IMovEquipProprioRoomDatasource(movEquipProprioDao)
+        datasource.save(model)
+
+        val result = datasource.listFoto(1)
+
+        assertEquals(fotos, result.getOrThrow())
+    }
+
+    @Test
+    fun `AddFoto - adds photo to movement`() = runTest {
+        val model = MovEquipProprioRoomModel(
+            idMovEquipProprio = 1,
+            matricVigiaMovEquipProprio = 19759,
+            idLocalMovEquipProprio = 1,
+            tipoMovEquipProprio = TypeMovEquip.INPUT,
+            dthrMovEquipProprio = 1723213270250,
+            idEquipMovEquipProprio = 1,
+            matricColabMovEquipProprio = 19759,
+            destinoMovEquipProprio = "TESTE DESTINO",
+            notaFiscalMovEquipProprio = 123456789,
+            observMovEquipProprio = "TESTE OBSERV",
+            statusMovEquipProprio = StatusData.OPEN,
+            statusSendMovEquipProprio = StatusSend.STARTED,
+            fotoList = emptyList()
+        )
+        val datasource = IMovEquipProprioRoomDatasource(movEquipProprioDao)
+        datasource.save(model)
+
+        val result = datasource.addFoto("foto-1", 1)
+
+        assertEquals(true, result.isSuccess)
+        assertEquals(listOf("foto-1"), datasource.listFoto(1).getOrThrow())
+    }
+
+    @Test
+    fun `RemoveFoto - removes photo from movement`() = runTest {
+        val model = MovEquipProprioRoomModel(
+            idMovEquipProprio = 1,
+            matricVigiaMovEquipProprio = 19759,
+            idLocalMovEquipProprio = 1,
+            tipoMovEquipProprio = TypeMovEquip.INPUT,
+            dthrMovEquipProprio = 1723213270250,
+            idEquipMovEquipProprio = 1,
+            matricColabMovEquipProprio = 19759,
+            destinoMovEquipProprio = "TESTE DESTINO",
+            notaFiscalMovEquipProprio = 123456789,
+            observMovEquipProprio = "TESTE OBSERV",
+            statusMovEquipProprio = StatusData.OPEN,
+            statusSendMovEquipProprio = StatusSend.STARTED,
+            fotoList = listOf("foto-1", "foto-2")
+        )
+        val datasource = IMovEquipProprioRoomDatasource(movEquipProprioDao)
+        datasource.save(model)
+
+        val result = datasource.removeFoto("foto-1", 1)
+
+        assertEquals(true, result.isSuccess)
+        assertEquals(listOf("foto-2"), datasource.listFoto(1).getOrThrow())
+    }
+
 }

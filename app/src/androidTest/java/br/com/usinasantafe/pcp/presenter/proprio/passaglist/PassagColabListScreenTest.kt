@@ -3,7 +3,7 @@
 import android.annotation.SuppressLint
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.external.room.dao.stable.*
-import br.com.usinasantafe.pcp.presenter.view.veiculoProprio.passaglist.*
+import br.com.usinasantafe.pcp.presenter.view.veiculo.proprio.passaglist.*
 import javax.inject.Inject
 import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltAndroidRule
@@ -16,9 +16,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.lifecycle.SavedStateHandle
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.CleanPassagColab
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.DeletePassagColab
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetPassagColabList
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.CleanPassagColab
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.DeletePassagColab
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.ListPassagColab
 import br.com.usinasantafe.pcp.external.room.dao.stable.ColabDao
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipProprioPassagSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.stable.ColabRoomModel
@@ -80,7 +80,7 @@ class PassagColabListScreenTest {
     lateinit var cleanPassagColab: CleanPassagColab
 
     @Inject
-    lateinit var getPassagColabList: GetPassagColabList
+    lateinit var listPassagColab: ListPassagColab
 
     @Inject
     lateinit var deletePassagColab: DeletePassagColab
@@ -169,7 +169,7 @@ class PassagColabListScreenTest {
                         )
                     ),
                     cleanPassagColab,
-                    getPassagColabList,
+                    listPassagColab,
                     deletePassagColab
                 ),
                 onNavMatricMotorista = {},

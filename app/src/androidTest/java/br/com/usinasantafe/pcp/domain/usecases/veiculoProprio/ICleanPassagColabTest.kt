@@ -1,13 +1,11 @@
-﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio
 import org.junit.Rule
 import javax.inject.Inject
 import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltAndroidRule
-import br.com.usinasantafe.pcp.di.TestBaseUrl
 
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipProprioPassagSharedPreferencesDatasource
 import kotlinx.coroutines.test.runTest
-import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
 import org.junit.Before
 

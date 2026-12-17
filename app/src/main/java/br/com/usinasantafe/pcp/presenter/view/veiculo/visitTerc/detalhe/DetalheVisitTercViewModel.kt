@@ -3,8 +3,8 @@ package br.com.usinasantafe.pcp.presenter.view.veiculo.visitTerc.detalhe
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.CloseMovVisitTerc
-import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.GetDetalheVisitTerc
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.CloseMovVisitTerc
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.GetDetalheVisitTerc
 import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
 import br.com.usinasantafe.pcp.utils.UiStateWithStatus
 import br.com.usinasantafe.pcp.utils.UiStatusState

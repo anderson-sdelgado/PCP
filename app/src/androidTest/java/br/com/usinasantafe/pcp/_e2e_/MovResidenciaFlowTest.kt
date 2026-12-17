@@ -32,10 +32,10 @@ import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioDao
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioRoomModel
 import br.com.usinasantafe.pcp.presenter.MainActivity
-import br.com.usinasantafe.pcp.presenter.view.veiculoResidencia.motorista.TAG_MOTORISTA_TEXT_FIELD_RESIDENCIA
-import br.com.usinasantafe.pcp.presenter.view.veiculoResidencia.observ.TAG_OBSERV_TEXT_FIELD_RESIDENCIA
-import br.com.usinasantafe.pcp.presenter.view.veiculoResidencia.placa.TAG_PLACA_TEXT_FIELD_RESIDENCIA
-import br.com.usinasantafe.pcp.presenter.view.veiculoResidencia.veiculo.TAG_VEICULO_TEXT_FIELD_RESIDENCIA
+import br.com.usinasantafe.pcp.presenter.view.veiculo.residencia.motorista.TAG_MOTORISTA_TEXT_FIELD_RESIDENCIA
+import br.com.usinasantafe.pcp.presenter.view.veiculo.residencia.observ.TAG_OBSERV_TEXT_FIELD_RESIDENCIA
+import br.com.usinasantafe.pcp.presenter.view.veiculo.residencia.placa.TAG_PLACA_TEXT_FIELD_RESIDENCIA
+import br.com.usinasantafe.pcp.presenter.view.veiculo.residencia.veiculo.TAG_VEICULO_TEXT_FIELD_RESIDENCIA
 import br.com.usinasantafe.pcp.presenter.theme.TAG_BUTTON_YES_ALERT_DIALOG_CHECK
 import br.com.usinasantafe.pcp.lib.FlagUpdate
 import br.com.usinasantafe.pcp.lib.StatusData

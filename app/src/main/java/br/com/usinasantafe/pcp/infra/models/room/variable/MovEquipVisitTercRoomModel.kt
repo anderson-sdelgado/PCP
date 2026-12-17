@@ -29,6 +29,7 @@ data class MovEquipVisitTercRoomModel(
     var statusMovEquipVisitTerc: StatusData,
     var statusSendMovEquipVisitTerc: StatusSend,
     var statusMovEquipForeigVisitTerc: StatusForeigner,
+    var fotoList: List<String> = emptyList(),
 )
 
 fun MovEquipVisitTercRoomModel.roomModelToEntity(): MovEquipVisitTerc {
@@ -48,6 +49,7 @@ fun MovEquipVisitTercRoomModel.roomModelToEntity(): MovEquipVisitTerc {
             statusMovEquipVisitTerc = this.statusMovEquipVisitTerc,
             statusSendMovEquipVisitTerc = this.statusSendMovEquipVisitTerc,
             statusMovEquipForeignerVisitTerc = this.statusMovEquipForeigVisitTerc,
+            fotoList = this.fotoList
         )
     }
 }
@@ -72,6 +74,7 @@ fun MovEquipVisitTerc.entityToRoomModel(
             statusMovEquipVisitTerc = this.statusMovEquipVisitTerc,
             statusSendMovEquipVisitTerc = this.statusSendMovEquipVisitTerc,
             statusMovEquipForeigVisitTerc = this.statusMovEquipForeignerVisitTerc,
+            fotoList = this.fotoList
         )
     }
 }

@@ -4,7 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.usinasantafe.pcp.domain.usecases.common.GetNomeColab
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.SetMatricColab
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.SetMatricColab
 import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
 import br.com.usinasantafe.pcp.presenter.Args.MATRIC_COLAB_ARGS
 import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS

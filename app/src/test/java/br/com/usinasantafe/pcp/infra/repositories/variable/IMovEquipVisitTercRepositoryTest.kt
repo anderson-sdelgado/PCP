@@ -17,24 +17,20 @@ import br.com.usinasantafe.pcp.lib.StatusSend
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
 import br.com.usinasantafe.pcp.utils.dateToString
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.*
 
 import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
-import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
+import kotlin.test.assertEquals
 
 class IMovEquipVisitTercRepositoryTest {
 
-    private val movEquipVisitTercSharedPreferencesDatasource =
-        mock<MovEquipVisitTercSharedPreferencesDatasource>()
-    private val movEquipVisitTercRoomDatasource =
-        mock<MovEquipVisitTercRoomDatasource>()
-    private val movEquipVisitTercRetrofitDatasource =
-        mock<MovEquipVisitTercRetrofitDatasource>()
+    private val movEquipVisitTercSharedPreferencesDatasource = mock<MovEquipVisitTercSharedPreferencesDatasource>()
+    private val movEquipVisitTercRoomDatasource = mock<MovEquipVisitTercRoomDatasource>()
+    private val movEquipVisitTercRetrofitDatasource = mock<MovEquipVisitTercRetrofitDatasource>()
     private val repository = IMovEquipVisitTercRepository(
         movEquipVisitTercSharedPreferencesDatasource,
         movEquipVisitTercRoomDatasource,
@@ -161,7 +157,7 @@ class IMovEquipVisitTercRepositoryTest {
     fun `Get - Check return failure if have error in MovEquipVisitTercRoomDatasource Get`() =
         runTest {
             whenever(
-                movEquipVisitTercRoomDatasource.get(1)
+                movEquipVisitTercRoomDatasource.getById(1)
             ).thenReturn(
                 Result.failure(
                     Exception()
@@ -213,7 +209,7 @@ class IMovEquipVisitTercRepositoryTest {
             statusMovEquipForeignerVisitTerc = StatusForeigner.INSIDE,
         )
         whenever(
-            movEquipVisitTercRoomDatasource.get(1)
+            movEquipVisitTercRoomDatasource.getById(1)
         ).thenReturn(
             Result.success(
                 movEquipVisitTercRoomModel
@@ -235,7 +231,7 @@ class IMovEquipVisitTercRepositoryTest {
     fun `GetDestino - Check return failure if have error in MovEquipVisitTercRoomDatasource Get`() =
         runTest {
             whenever(
-                movEquipVisitTercRoomDatasource.get(1)
+                movEquipVisitTercRoomDatasource.getById(1)
             ).thenReturn(
                 Result.failure(
                     Exception()
@@ -272,7 +268,7 @@ class IMovEquipVisitTercRepositoryTest {
                 statusMovEquipForeigVisitTerc = StatusForeigner.INSIDE,
             )
             whenever(
-                movEquipVisitTercRoomDatasource.get(1)
+                movEquipVisitTercRoomDatasource.getById(1)
             ).thenReturn(
                 Result.success(movEquipVisitTercRoomModel)
             )
@@ -291,7 +287,7 @@ class IMovEquipVisitTercRepositoryTest {
     fun `GetIdVisitTerc - Check return failure if have error in MovEquipVisitTercRoomDatasource Get`() =
         runTest {
             whenever(
-                movEquipVisitTercRoomDatasource.get(1)
+                movEquipVisitTercRoomDatasource.getById(1)
             ).thenReturn(
                 Result.failure(
                     Exception()
@@ -328,7 +324,7 @@ class IMovEquipVisitTercRepositoryTest {
                 statusMovEquipForeigVisitTerc = StatusForeigner.INSIDE,
             )
             whenever(
-                movEquipVisitTercRoomDatasource.get(1)
+                movEquipVisitTercRoomDatasource.getById(1)
             ).thenReturn(
                 Result.success(movEquipVisitTercRoomModel)
             )
@@ -347,7 +343,7 @@ class IMovEquipVisitTercRepositoryTest {
     fun `GetObserv - Check return failure if have error in MovEquipVisitTercRoomDatasource Get`() =
         runTest {
             whenever(
-                movEquipVisitTercRoomDatasource.get(1)
+                movEquipVisitTercRoomDatasource.getById(1)
             ).thenReturn(
                 Result.failure(
                     Exception()
@@ -384,7 +380,7 @@ class IMovEquipVisitTercRepositoryTest {
                 statusMovEquipForeigVisitTerc = StatusForeigner.INSIDE,
             )
             whenever(
-                movEquipVisitTercRoomDatasource.get(1)
+                movEquipVisitTercRoomDatasource.getById(1)
             ).thenReturn(
                 Result.success(movEquipVisitTercRoomModel)
             )
@@ -403,7 +399,7 @@ class IMovEquipVisitTercRepositoryTest {
     fun `GetPlaca - Check return failure if have error in MovEquipVisitTercRoomDatasource Get`() =
         runTest {
             whenever(
-                movEquipVisitTercRoomDatasource.get(1)
+                movEquipVisitTercRoomDatasource.getById(1)
             ).thenReturn(
                 Result.failure(
                     Exception()
@@ -440,7 +436,7 @@ class IMovEquipVisitTercRepositoryTest {
                 statusMovEquipForeigVisitTerc = StatusForeigner.INSIDE,
             )
             whenever(
-                movEquipVisitTercRoomDatasource.get(1)
+                movEquipVisitTercRoomDatasource.getById(1)
             ).thenReturn(
                 Result.success(movEquipVisitTercRoomModel)
             )
@@ -509,7 +505,7 @@ class IMovEquipVisitTercRepositoryTest {
     fun `GetTypeVisitTerc - CHANGE - Check return failure if have error in MovEquipVisitTercSharedPreferencesDatasource Get`() =
         runTest {
             whenever(
-                movEquipVisitTercRoomDatasource.get(1)
+                movEquipVisitTercRoomDatasource.getById(1)
             ).thenReturn(
                 Result.failure(
                     Exception()
@@ -533,7 +529,7 @@ class IMovEquipVisitTercRepositoryTest {
     fun `GetTypeVisitTerc - CHANGE - Check return true if MovEquipVisitTercSharedPreferencesDatasource Get execute successfully`() =
         runTest {
             whenever(
-                movEquipVisitTercRoomDatasource.get(1)
+                movEquipVisitTercRoomDatasource.getById(1)
             ).thenReturn(
                 Result.success(
                     MovEquipVisitTercRoomModel(
@@ -572,7 +568,7 @@ class IMovEquipVisitTercRepositoryTest {
     fun `GetVeiculo - Check return failure if have error in MovEquipVisitTercRoomDatasource Get`() =
         runTest {
             whenever(
-                movEquipVisitTercRoomDatasource.get(1)
+                movEquipVisitTercRoomDatasource.getById(1)
             ).thenReturn(
                 Result.failure(
                     Exception()
@@ -609,7 +605,7 @@ class IMovEquipVisitTercRepositoryTest {
                 statusMovEquipForeigVisitTerc = StatusForeigner.INSIDE,
             )
             whenever(
-                movEquipVisitTercRoomDatasource.get(1)
+                movEquipVisitTercRoomDatasource.getById(1)
             ).thenReturn(
                 Result.success(movEquipVisitTercRoomModel)
             )
@@ -2013,7 +2009,7 @@ class IMovEquipVisitTercRepositoryTest {
                 statusMovEquipForeigVisitTerc = StatusForeigner.INSIDE,
             )
             whenever(
-                movEquipVisitTercRoomDatasource.get(1)
+                movEquipVisitTercRoomDatasource.getById(1)
             ).thenReturn(
                 Result.success(model)
             )
@@ -2055,7 +2051,7 @@ class IMovEquipVisitTercRepositoryTest {
                 statusMovEquipForeigVisitTerc = StatusForeigner.INSIDE,
             )
             whenever(
-                movEquipVisitTercRoomDatasource.get(1)
+                movEquipVisitTercRoomDatasource.getById(1)
             ).thenReturn(
                 Result.success(model)
             )
@@ -2207,5 +2203,180 @@ class IMovEquipVisitTercRepositoryTest {
                 result.getOrNull()!!
             )
         }
+
+    @Test
+    fun `listFoto ADD - returns failure from SharedPreferences datasource`() = runTest {
+        whenever(movEquipVisitTercSharedPreferencesDatasource.listFoto()).thenReturn(
+            resultFailure(
+                "IMovEquipVisitTercSharedPreferencesDatasource.listFoto",
+                "-",
+                Exception()
+            )
+        )
+
+        val result = repository.listFoto(FlowApp.ADD, 17)
+
+        assertEquals(true, result.isFailure)
+        assertEquals(
+            "IMovEquipVisitTercRepository.listFoto -> IMovEquipVisitTercSharedPreferencesDatasource.listFoto",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals("java.lang.Exception", result.exceptionOrNull()!!.cause.toString())
+    }
+
+    @Test
+    fun `listFoto ADD - returns photos from SharedPreferences datasource`() = runTest {
+        val fotos = listOf("foto-1", "foto-2")
+        whenever(movEquipVisitTercSharedPreferencesDatasource.listFoto())
+            .thenReturn(Result.success(fotos))
+
+        val result = repository.listFoto(FlowApp.ADD, 17)
+
+        assertEquals(fotos, result.getOrThrow())
+    }
+
+    @Test
+    fun `listFoto CHANGE - returns failure from Room datasource`() = runTest {
+        whenever(movEquipVisitTercRoomDatasource.listFoto(17)).thenReturn(
+            resultFailure(
+                "IMovEquipVisitTercRoomDatasource.listFoto",
+                "-",
+                Exception()
+            )
+        )
+
+        val result = repository.listFoto(FlowApp.CHANGE, 17)
+
+        assertEquals(true, result.isFailure)
+        assertEquals(
+            "IMovEquipVisitTercRepository.listFoto -> IMovEquipVisitTercRoomDatasource.listFoto",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals("java.lang.Exception", result.exceptionOrNull()!!.cause.toString())
+    }
+
+    @Test
+    fun `listFoto CHANGE - returns photos from Room datasource for requested movement`() = runTest {
+        val fotos = listOf("foto-1", "foto-2")
+        whenever(movEquipVisitTercRoomDatasource.listFoto(17)).thenReturn(Result.success(fotos))
+
+        val result = repository.listFoto(FlowApp.CHANGE, 17)
+
+        assertEquals(fotos, result.getOrThrow())
+    }
+
+    @Test
+    fun `addFoto ADD - returns failure from SharedPreferences datasource`() = runTest {
+        whenever(movEquipVisitTercSharedPreferencesDatasource.addFoto("foto-1")).thenReturn(
+            resultFailure(
+                "IMovEquipVisitTercSharedPreferencesDatasource.addFoto",
+                "-",
+                Exception()
+            )
+        )
+
+        val result = repository.addFoto("foto-1", FlowApp.ADD, 17)
+
+        assertEquals(true, result.isFailure)
+        assertEquals(
+            "IMovEquipVisitTercRepository.addFoto -> IMovEquipVisitTercSharedPreferencesDatasource.addFoto",
+            result.exceptionOrNull()!!.message
+        )
+    }
+
+    @Test
+    fun `addFoto ADD - returns success from SharedPreferences datasource`() = runTest {
+        whenever(movEquipVisitTercSharedPreferencesDatasource.addFoto("foto-1"))
+            .thenReturn(Result.success(Unit))
+
+        val result = repository.addFoto("foto-1", FlowApp.ADD, 17)
+
+        assertEquals(true, result.isSuccess)
+    }
+
+    @Test
+    fun `addFoto CHANGE - returns failure from Room datasource`() = runTest {
+        whenever(movEquipVisitTercRoomDatasource.addFoto("foto-1", 17)).thenReturn(
+            resultFailure(
+                "IMovEquipVisitTercRoomDatasource.addFoto",
+                "-",
+                Exception()
+            )
+        )
+
+        val result = repository.addFoto("foto-1", FlowApp.CHANGE, 17)
+
+        assertEquals(true, result.isFailure)
+        assertEquals(
+            "IMovEquipVisitTercRepository.addFoto -> IMovEquipVisitTercRoomDatasource.addFoto",
+            result.exceptionOrNull()!!.message
+        )
+    }
+
+    @Test
+    fun `addFoto CHANGE - returns success from Room datasource`() = runTest {
+        whenever(movEquipVisitTercRoomDatasource.addFoto("foto-1", 17)).thenReturn(Result.success(Unit))
+
+        val result = repository.addFoto("foto-1", FlowApp.CHANGE, 17)
+
+        assertEquals(true, result.isSuccess)
+    }
+
+    @Test
+    fun `removeFoto ADD - returns failure from SharedPreferences datasource`() = runTest {
+        whenever(movEquipVisitTercSharedPreferencesDatasource.removeFoto("foto-1")).thenReturn(
+            resultFailure(
+                "IMovEquipVisitTercSharedPreferencesDatasource.removeFoto",
+                "-",
+                Exception()
+            )
+        )
+
+        val result = repository.removeFoto("foto-1", FlowApp.ADD, 17)
+
+        assertEquals(true, result.isFailure)
+        assertEquals(
+            "IMovEquipVisitTercRepository.removeFoto -> IMovEquipVisitTercSharedPreferencesDatasource.removeFoto",
+            result.exceptionOrNull()!!.message
+        )
+    }
+
+    @Test
+    fun `removeFoto ADD - returns success from SharedPreferences datasource`() = runTest {
+        whenever(movEquipVisitTercSharedPreferencesDatasource.removeFoto("foto-1"))
+            .thenReturn(Result.success(Unit))
+
+        val result = repository.removeFoto("foto-1", FlowApp.ADD, 17)
+
+        assertEquals(true, result.isSuccess)
+    }
+
+    @Test
+    fun `removeFoto CHANGE - returns failure from Room datasource`() = runTest {
+        whenever(movEquipVisitTercRoomDatasource.removeFoto("foto-1", 17)).thenReturn(
+            resultFailure(
+                "IMovEquipVisitTercRoomDatasource.removeFoto",
+                "-",
+                Exception()
+            )
+        )
+
+        val result = repository.removeFoto("foto-1", FlowApp.CHANGE, 17)
+
+        assertEquals(true, result.isFailure)
+        assertEquals(
+            "IMovEquipVisitTercRepository.removeFoto -> IMovEquipVisitTercRoomDatasource.removeFoto",
+            result.exceptionOrNull()!!.message
+        )
+    }
+
+    @Test
+    fun `removeFoto CHANGE - returns success from Room datasource`() = runTest {
+        whenever(movEquipVisitTercRoomDatasource.removeFoto("foto-1", 17)).thenReturn(Result.success(Unit))
+
+        val result = repository.removeFoto("foto-1", FlowApp.CHANGE, 17)
+
+        assertEquals(true, result.isSuccess)
+    }
 
 }

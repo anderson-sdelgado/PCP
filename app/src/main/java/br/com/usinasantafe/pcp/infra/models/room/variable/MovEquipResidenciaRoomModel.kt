@@ -26,6 +26,7 @@ data class MovEquipResidenciaRoomModel(
     var statusMovEquipResidencia: StatusData,
     var statusSendMovEquipResidencia: StatusSend,
     var statusMovEquipForeignerResidencia: StatusForeigner,
+    var fotoList: List<String> = emptyList(),
 )
 
 fun MovEquipResidenciaRoomModel.roomModelToEntity(): MovEquipResidencia {
@@ -43,6 +44,7 @@ fun MovEquipResidenciaRoomModel.roomModelToEntity(): MovEquipResidencia {
             statusMovEquipResidencia = this.statusMovEquipResidencia,
             statusSendMovEquipResidencia = this.statusSendMovEquipResidencia,
             statusMovEquipForeignerResidencia = this.statusMovEquipForeignerResidencia,
+            fotoList = this.fotoList
         )
     }
 }
@@ -62,6 +64,7 @@ fun MovEquipResidencia.entityToRoomModel(matricVigia: Int, idLocal: Int): MovEqu
             statusMovEquipResidencia = this.statusMovEquipResidencia,
             statusSendMovEquipResidencia = this.statusSendMovEquipResidencia,
             statusMovEquipForeignerResidencia = this.statusMovEquipForeignerResidencia,
+            fotoList = this.fotoList
         )
     }
 }

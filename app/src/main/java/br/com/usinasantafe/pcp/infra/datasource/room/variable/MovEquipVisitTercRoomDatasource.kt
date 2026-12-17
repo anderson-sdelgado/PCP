@@ -7,7 +7,7 @@ interface MovEquipVisitTercRoomDatasource {
     suspend fun checkOpen(): Result<Boolean>
     suspend fun checkSend(): Result<Boolean>
     suspend fun deleteById(id: Int): EmptyResult
-    suspend fun get(id: Int): Result<MovEquipVisitTercRoomModel>
+    suspend fun getById(id: Int): Result<MovEquipVisitTercRoomModel>
     suspend fun listOpen(): Result<List<MovEquipVisitTercRoomModel>>
     suspend fun listInside(): Result<List<MovEquipVisitTercRoomModel>>
     suspend fun listSend(): Result<List<MovEquipVisitTercRoomModel>>
@@ -22,4 +22,7 @@ interface MovEquipVisitTercRoomDatasource {
     suspend fun setVeiculo(veiculo: String, id: Int): EmptyResult
     suspend fun setSent(id: Int): EmptyResult
     suspend fun setSend(id: Int): EmptyResult
+    suspend fun listFoto(id: Int): Result<List<String>>
+    suspend fun addFoto(url: String, id: Int): EmptyResult
+    suspend fun removeFoto(url: String, id: Int): EmptyResult
 }

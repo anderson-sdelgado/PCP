@@ -25,6 +25,14 @@ interface CommonModule {
 
     @Binds
     @Singleton
+    fun bindAddFoto(usecase: IAddFoto): AddFoto
+
+    @Binds
+    @Singleton
+    fun bindRemoveFoto(usecase: IRemoveFoto): RemoveFoto
+
+    @Binds
+    @Singleton
     fun bindGetHeader(usecase: IGetHeader): GetHeader
 
     @Binds
@@ -42,5 +50,9 @@ interface CommonModule {
     @Binds
     @Singleton
     fun bindSetStatusSend(usecase: ISetStatusSend): SetStatusSend
+
+    @Binds
+    @Singleton
+    fun bindListFotos(usecase: IListFoto): ListFoto
 
 }

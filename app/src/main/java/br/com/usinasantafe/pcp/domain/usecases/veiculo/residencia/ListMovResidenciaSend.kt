@@ -1,0 +1,29 @@
+package br.com.usinasantafe.pcp.domain.usecases.veiculo.residencia
+
+import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
+import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipResidenciaRepository
+import br.com.usinasantafe.pcp.lib.token
+import br.com.usinasantafe.pcp.utils.EmptyResult
+import br.com.usinasantafe.pcp.utils.call
+import br.com.usinasantafe.pcp.utils.getClassAndMethod
+import javax.inject.Inject
+
+interface ListMovResidenciaSend {
+    suspend operator fun invoke(): EmptyResult
+}
+
+class IListMovResidenciaSend @Inject constructor(
+    private val movEquipResidenciaRepository: MovEquipResidenciaRepository,
+    private val configRepository: ConfigRepository,
+): ListMovResidenciaSend {
+
+    override suspend fun invoke(): EmptyResult =
+        call(getClassAndMethod()) {
+            val listSend = movEquipResidenciaRepository.listSend().getOrThrow()
+            val config = configRepository.getConfig().getOrThrow()
+            val token = token(config.number!!, config.version!!, config.idServ!!)
+            val list = movEquipResidenciaRepository.send(listSend, config.number!!, token).getOrThrow()
+            movEquipResidenciaRepository.setSent(list).getOrThrow()
+        }
+
+}

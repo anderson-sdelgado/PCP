@@ -2,7 +2,7 @@ package br.com.usinasantafe.pcp.presenter.view.veiculo.visitTerc.tipo
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.SetTipoVisitTerc
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.SetTipoVisitTerc
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
 import br.com.usinasantafe.pcp.utils.UiStateWithStatus
 import br.com.usinasantafe.pcp.utils.UiStatusState

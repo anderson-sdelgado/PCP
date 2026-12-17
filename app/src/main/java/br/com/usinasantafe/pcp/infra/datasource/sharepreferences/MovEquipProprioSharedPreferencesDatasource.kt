@@ -13,4 +13,7 @@ interface MovEquipProprioSharedPreferencesDatasource {
     suspend fun setMatricColab(matric: Int): EmptyResult
     suspend fun setObserv(observ: String?): EmptyResult
     suspend fun start(typeMov: TypeMovEquip): EmptyResult
+    suspend fun listFoto(): Result<List<String>>
+    suspend fun addFoto(url: String): EmptyResult
+    suspend fun removeFoto(url: String): EmptyResult
 }

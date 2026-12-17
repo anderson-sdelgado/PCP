@@ -28,4 +28,7 @@ interface MovEquipResidenciaRepository {
     suspend fun setSent(list: List<MovEquipResidencia>): EmptyResult
     suspend fun start(): EmptyResult
     suspend fun start(movEquipResidencia: MovEquipResidencia): EmptyResult
+    suspend fun listFoto(flowApp: FlowApp, id: Int): Result<List<String>>
+    suspend fun addFoto(url: String, flowApp: FlowApp, id: Int): EmptyResult
+    suspend fun removeFoto(url: String, flowApp: FlowApp, id: Int): EmptyResult
 }

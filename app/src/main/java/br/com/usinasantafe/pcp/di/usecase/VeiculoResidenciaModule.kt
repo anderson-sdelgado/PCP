@@ -1,6 +1,6 @@
 package br.com.usinasantafe.pcp.di.usecase
 
-import br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia.*
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.residencia.*
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -33,11 +33,11 @@ interface VeiculoResidenciaModule {
 
     @Binds
     @Singleton
-    fun bindGetMovEquipResidenciaInsideList(usecase: IGetMovEquipResidenciaInsideList): GetMovEquipResidenciaInsideList
+    fun bindGetMovEquipResidenciaInsideList(usecase: IListMovEquipResidenciaInside): ListMovEquipResidenciaInside
 
     @Binds
     @Singleton
-    fun bindGetMovEquipResidenciaOpenList(usecase: IGetMovEquipResidenciaOpenList): GetMovEquipResidenciaOpenList
+    fun bindGetMovEquipResidenciaOpenList(usecase: IListMovEquipResidenciaOpen): ListMovEquipResidenciaOpen
 
     @Binds
     @Singleton
@@ -57,7 +57,7 @@ interface VeiculoResidenciaModule {
 
     @Binds
     @Singleton
-    fun bindSendMovResidenciaList(usecase: ISendMovResidenciaList): SendMovResidenciaList
+    fun bindSendMovResidenciaList(usecase: IListMovResidenciaSend): ListMovResidenciaSend
 
     @Binds
     @Singleton

@@ -5,30 +5,32 @@ import android.content.SharedPreferences
 import androidx.test.core.app.ApplicationProvider
 import br.com.usinasantafe.pcp.lib.BASE_SHARED_PREFERENCES_TABLE_MOV_EQUIP_PROPRIO_PASSAG
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.*
 import org.junit.Before
-
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import kotlin.intArrayOf
+import kotlin.test.assertEquals
 
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class IMovEquipProprioPassagSharedPreferencesDatasourceTest {
 
     private lateinit var context : Context
     private lateinit var sharedPreferences: SharedPreferences
-    private lateinit var IMovEquipProprioPassagSharedPreferencesDatasource : IMovEquipProprioPassagSharedPreferencesDatasource
+    private lateinit var datasource : IMovEquipProprioPassagSharedPreferencesDatasource
 
     @Before
     fun before() {
         context = ApplicationProvider.getApplicationContext()
         sharedPreferences = context.getSharedPreferences("teste", Context.MODE_PRIVATE)
-        IMovEquipProprioPassagSharedPreferencesDatasource = IMovEquipProprioPassagSharedPreferencesDatasource(sharedPreferences)
+        datasource = IMovEquipProprioPassagSharedPreferencesDatasource(sharedPreferences)
     }
 
     @Test
     fun `Check return list empty if not have data`() = runTest {
-        val result = IMovEquipProprioPassagSharedPreferencesDatasource.list()
+        val result = datasource.list()
         assertEquals(
             true,
             result.isSuccess
@@ -41,20 +43,16 @@ class IMovEquipProprioPassagSharedPreferencesDatasourceTest {
 
     @Test
     fun `Check return true if save data execute successfully`() = runTest {
-        val result = IMovEquipProprioPassagSharedPreferencesDatasource.add(1)
+        val result = datasource.add(1)
         assertEquals(
             true,
             result.isSuccess
-        )
-        assertEquals(
-            true,
-            result.getOrNull()!!
         )
     }
 
     @Test
     fun `Check return list if have data in table internal`() = runTest {
-        IMovEquipProprioPassagSharedPreferencesDatasource.add(1)
+        datasource.add(1)
         val result = sharedPreferences.getString(
             BASE_SHARED_PREFERENCES_TABLE_MOV_EQUIP_PROPRIO_PASSAG,
             null
@@ -63,7 +61,7 @@ class IMovEquipProprioPassagSharedPreferencesDatasourceTest {
             "[1]",
             result
         )
-        val resultList = IMovEquipProprioPassagSharedPreferencesDatasource.list()
+        val resultList = datasource.list()
         assertEquals(
             true,
             resultList.isSuccess
@@ -77,7 +75,7 @@ class IMovEquipProprioPassagSharedPreferencesDatasourceTest {
 
     @Test
     fun `Check return true if clear execute successfully`() = runTest {
-        IMovEquipProprioPassagSharedPreferencesDatasource.add(1)
+        datasource.add(1)
         val result = sharedPreferences.getString(
             BASE_SHARED_PREFERENCES_TABLE_MOV_EQUIP_PROPRIO_PASSAG,
             null
@@ -86,7 +84,7 @@ class IMovEquipProprioPassagSharedPreferencesDatasourceTest {
             "[1]",
             result
         )
-        val resultList = IMovEquipProprioPassagSharedPreferencesDatasource.list()
+        val resultList = datasource.list()
         assertEquals(
             true,
             resultList.isSuccess
@@ -96,16 +94,12 @@ class IMovEquipProprioPassagSharedPreferencesDatasourceTest {
             1,
             list.size
         )
-        val resultClean = IMovEquipProprioPassagSharedPreferencesDatasource.clean()
+        val resultClean = datasource.clean()
         assertEquals(
             true,
             resultClean.isSuccess
         )
-        assertEquals(
-            true,
-            resultClean.getOrNull()!!
-        )
-        val resultListClean = IMovEquipProprioPassagSharedPreferencesDatasource.list()
+        val resultListClean = datasource.list()
         assertEquals(
             true,
             resultListClean.isSuccess
@@ -119,8 +113,8 @@ class IMovEquipProprioPassagSharedPreferencesDatasourceTest {
 
     @Test
     fun `Check return true if delete execute successfully`() = runTest {
-        IMovEquipProprioPassagSharedPreferencesDatasource.add(19759)
-        IMovEquipProprioPassagSharedPreferencesDatasource.add(19035)
+        datasource.add(19759)
+        datasource.add(19035)
         val result = sharedPreferences.getString(
             BASE_SHARED_PREFERENCES_TABLE_MOV_EQUIP_PROPRIO_PASSAG,
             null
@@ -129,7 +123,7 @@ class IMovEquipProprioPassagSharedPreferencesDatasourceTest {
             "[19759,19035]",
             result
         )
-        val resultList = IMovEquipProprioPassagSharedPreferencesDatasource.list()
+        val resultList = datasource.list()
         assertEquals(
             true,
             resultList.isSuccess
@@ -139,16 +133,12 @@ class IMovEquipProprioPassagSharedPreferencesDatasourceTest {
             2,
             list.size
         )
-        val resultClean = IMovEquipProprioPassagSharedPreferencesDatasource.delete(19759)
+        val resultClean = datasource.delete(19759)
         assertEquals(
             true,
             resultClean.isSuccess
         )
-        assertEquals(
-            true,
-            resultClean.getOrNull()!!
-        )
-        val resultListClean = IMovEquipProprioPassagSharedPreferencesDatasource.list()
+        val resultListClean = datasource.list()
         assertEquals(
             true,
             resultListClean.isSuccess

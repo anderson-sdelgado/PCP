@@ -41,27 +41,27 @@ class IMovEquipResidenciaRepository @Inject constructor(
 
     override suspend fun getById(id: Int): Result<MovEquipResidencia> =
         call(getClassAndMethod()) {
-            movEquipResidenciaRoomDatasource.get(id).getOrThrow().roomModelToEntity()
+            movEquipResidenciaRoomDatasource.getById(id).getOrThrow().roomModelToEntity()
         }
 
     override suspend fun getMotoristaById(id: Int): Result<String> =
         call(getClassAndMethod()) {
-            movEquipResidenciaRoomDatasource.get(id).getOrThrow().motoristaMovEquipResidencia
+            movEquipResidenciaRoomDatasource.getById(id).getOrThrow().motoristaMovEquipResidencia
         }
 
     override suspend fun getObservById(id: Int): Result<String?> =
         call(getClassAndMethod()) {
-            movEquipResidenciaRoomDatasource.get(id).getOrThrow().observMovEquipResidencia
+            movEquipResidenciaRoomDatasource.getById(id).getOrThrow().observMovEquipResidencia
         }
 
     override suspend fun getPlacaById(id: Int): Result<String> =
         call(getClassAndMethod()) {
-            movEquipResidenciaRoomDatasource.get(id).getOrThrow().placaMovEquipResidencia
+            movEquipResidenciaRoomDatasource.getById(id).getOrThrow().placaMovEquipResidencia
         }
 
     override suspend fun getVeiculoById(id: Int): Result<String> =
         call(getClassAndMethod()) {
-            movEquipResidenciaRoomDatasource.get(id).getOrThrow().veiculoMovEquipResidencia
+            movEquipResidenciaRoomDatasource.getById(id).getOrThrow().veiculoMovEquipResidencia
         }
 
     override suspend fun listOpen(): Result<List<MovEquipResidencia>> =
@@ -162,6 +162,30 @@ class IMovEquipResidenciaRepository @Inject constructor(
         call(getClassAndMethod()) {
             val sharedPreferencesModel = movEquipResidencia.sharedPreferencesModelToEntity()
             movEquipResidenciaSharedPreferencesDatasource.save(sharedPreferencesModel).getOrThrow()
+        }
+
+    override suspend fun listFoto(flowApp: FlowApp, id: Int): Result<List<String>> =
+        call(getClassAndMethod()) {
+            when (flowApp) {
+                FlowApp.ADD -> movEquipResidenciaSharedPreferencesDatasource.listFoto().getOrThrow()
+                FlowApp.CHANGE -> movEquipResidenciaRoomDatasource.listFoto(id).getOrThrow()
+            }
+        }
+
+    override suspend fun addFoto(url: String, flowApp: FlowApp, id: Int): EmptyResult =
+        call(getClassAndMethod()) {
+            when (flowApp) {
+                FlowApp.ADD -> movEquipResidenciaSharedPreferencesDatasource.addFoto(url).getOrThrow()
+                FlowApp.CHANGE -> movEquipResidenciaRoomDatasource.addFoto(url, id).getOrThrow()
+            }
+        }
+
+    override suspend fun removeFoto(url: String, flowApp: FlowApp, id: Int): EmptyResult =
+        call(getClassAndMethod()) {
+            when (flowApp) {
+                FlowApp.ADD -> movEquipResidenciaSharedPreferencesDatasource.removeFoto(url).getOrThrow()
+                FlowApp.CHANGE -> movEquipResidenciaRoomDatasource.removeFoto(url, id).getOrThrow()
+            }
         }
 
 }

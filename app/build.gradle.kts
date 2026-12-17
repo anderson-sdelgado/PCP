@@ -175,5 +175,11 @@ dependencies {
 }
 
 tasks.withType<Test>().configureEach {
-    jvmArgs("-javaagent:${mockitoAgent.asPath}")
+    jvmArgs(
+        "-javaagent:${mockitoAgent.asPath}",
+        "--add-opens",
+        "java.base/jdk.internal.access=ALL-UNNAMED",
+        "--add-opens",
+        "java.base/java.io=ALL-UNNAMED"
+    )
 }

@@ -3,9 +3,9 @@ package br.com.usinasantafe.pcp.presenter.view.veiculo.proprio.movlist
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.usinasantafe.pcp.domain.usecases.common.GetHeader
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.CloseAllMovProprio
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetMovEquipProprioOpenList
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.StartMovEquipProprio
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.CloseAllMovProprio
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.ListMovEquipProprioOpen
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.StartMovEquipProprio
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.presenter.model.MovEquipProprioModel
 import br.com.usinasantafe.pcp.utils.UiStateWithStatus
@@ -37,7 +37,7 @@ data class MovEquipProprioListState(
 class MovEquipProprioListViewModel @Inject constructor(
     private val getHeader: GetHeader,
     private val startMovEquipProprio: StartMovEquipProprio,
-    private val getMovEquipProprioOpenList: GetMovEquipProprioOpenList,
+    private val listMovEquipProprioOpen: ListMovEquipProprioOpen,
     private val closeAllMovProprio: CloseAllMovProprio,
 ) : ViewModel() {
 
@@ -64,7 +64,7 @@ class MovEquipProprioListViewModel @Inject constructor(
 
     fun list() = viewModelScope.launch {
         runCatching {
-            getMovEquipProprioOpenList().getOrThrow()
+            listMovEquipProprioOpen().getOrThrow()
         }
             .onSuccess { updateState { copy(list = it) }}
             .onFailureState(::updateState)

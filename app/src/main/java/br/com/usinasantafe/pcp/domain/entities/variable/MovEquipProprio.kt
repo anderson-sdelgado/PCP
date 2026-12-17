@@ -20,4 +20,5 @@ data class MovEquipProprio(
     var statusSendMovEquipProprio: StatusSend = StatusSend.SEND,
     var movEquipProprioEquipSegList: List<MovEquipProprioEquipSeg>? = emptyList(),
     var movEquipProprioPassagList: List<MovEquipProprioPassag>? = emptyList(),
+    var fotoList: List<String> = emptyList(),
 )

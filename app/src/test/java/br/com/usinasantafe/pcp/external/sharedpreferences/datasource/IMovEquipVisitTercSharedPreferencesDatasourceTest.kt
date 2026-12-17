@@ -7,32 +7,35 @@ import br.com.usinasantafe.pcp.infra.models.sharedpreferences.MovEquipVisitTercS
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.lib.TypeVisitTerc
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import kotlin.intArrayOf
+import kotlin.test.assertEquals
 
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class IMovEquipVisitTercSharedPreferencesDatasourceTest {
 
     private lateinit var context : Context
     private lateinit var sharedPreferences: SharedPreferences
-    private lateinit var iMovEquipVisitTercSharedPreferencesDatasource : IMovEquipVisitTercSharedPreferencesDatasource
+    private lateinit var datasource : IMovEquipVisitTercSharedPreferencesDatasource
 
     @Before
     fun before() {
         context = ApplicationProvider.getApplicationContext()
         sharedPreferences = context.getSharedPreferences("teste", Context.MODE_PRIVATE)
-        iMovEquipVisitTercSharedPreferencesDatasource = IMovEquipVisitTercSharedPreferencesDatasource(sharedPreferences)
+        datasource = IMovEquipVisitTercSharedPreferencesDatasource(sharedPreferences)
     }
 
     @Test
     fun `Check return data correct if Start execute correctly`() = runTest {
-        iMovEquipVisitTercSharedPreferencesDatasource.save(
+        datasource.save(
             MovEquipVisitTercSharedPreferencesModel()
         )
-        val result = iMovEquipVisitTercSharedPreferencesDatasource.get()
+        val result = datasource.get()
         assertEquals(
             true,
             result.isSuccess
@@ -45,11 +48,11 @@ class IMovEquipVisitTercSharedPreferencesDatasourceTest {
 
     @Test
     fun `Check altered in table if setDestino execute correctly`() = runTest {
-        iMovEquipVisitTercSharedPreferencesDatasource.save(
+        datasource.save(
             MovEquipVisitTercSharedPreferencesModel()
         )
-        iMovEquipVisitTercSharedPreferencesDatasource.setDestino("DESTINO")
-        val result = iMovEquipVisitTercSharedPreferencesDatasource.get()
+        datasource.setDestino("DESTINO")
+        val result = datasource.get()
         assertEquals(
             true,
             result.isSuccess
@@ -66,11 +69,11 @@ class IMovEquipVisitTercSharedPreferencesDatasourceTest {
 
     @Test
     fun `Check altered in table if setIdVisitTerc execute correctly`() = runTest {
-        iMovEquipVisitTercSharedPreferencesDatasource.save(
+        datasource.save(
             MovEquipVisitTercSharedPreferencesModel()
         )
-        iMovEquipVisitTercSharedPreferencesDatasource.setIdVisitTerc(10)
-        val result = iMovEquipVisitTercSharedPreferencesDatasource.get()
+        datasource.setIdVisitTerc(10)
+        val result = datasource.get()
         assertEquals(
             true,
             result.isSuccess
@@ -87,11 +90,11 @@ class IMovEquipVisitTercSharedPreferencesDatasourceTest {
 
     @Test
     fun `Check altered in table if setObserv execute correctly and value is null`() = runTest {
-        iMovEquipVisitTercSharedPreferencesDatasource.save(
+        datasource.save(
             MovEquipVisitTercSharedPreferencesModel()
         )
-        iMovEquipVisitTercSharedPreferencesDatasource.setObserv(null)
-        val result = iMovEquipVisitTercSharedPreferencesDatasource.get()
+        datasource.setObserv(null)
+        val result = datasource.get()
         assertEquals(
             true,
             result.isSuccess
@@ -108,11 +111,11 @@ class IMovEquipVisitTercSharedPreferencesDatasourceTest {
 
     @Test
     fun `Check altered in table if setObserv execute correctly`() = runTest {
-        iMovEquipVisitTercSharedPreferencesDatasource.save(
+        datasource.save(
             MovEquipVisitTercSharedPreferencesModel()
         )
-        iMovEquipVisitTercSharedPreferencesDatasource.setObserv("OBSERV")
-        val result = iMovEquipVisitTercSharedPreferencesDatasource.get()
+        datasource.setObserv("OBSERV")
+        val result = datasource.get()
         assertEquals(
             true,
             result.isSuccess
@@ -129,11 +132,11 @@ class IMovEquipVisitTercSharedPreferencesDatasourceTest {
 
     @Test
     fun `Check altered in table if setPlaca execute correctly`() = runTest {
-        iMovEquipVisitTercSharedPreferencesDatasource.save(
+        datasource.save(
             MovEquipVisitTercSharedPreferencesModel()
         )
-        iMovEquipVisitTercSharedPreferencesDatasource.setPlaca("PLACA")
-        val result = iMovEquipVisitTercSharedPreferencesDatasource.get()
+        datasource.setPlaca("PLACA")
+        val result = datasource.get()
         assertEquals(
             true,
             result.isSuccess
@@ -150,11 +153,11 @@ class IMovEquipVisitTercSharedPreferencesDatasourceTest {
 
     @Test
     fun `Check altered in table if setTipoVisitTerc execute correctly`() = runTest {
-        iMovEquipVisitTercSharedPreferencesDatasource.save(
+        datasource.save(
             MovEquipVisitTercSharedPreferencesModel()
         )
-        iMovEquipVisitTercSharedPreferencesDatasource.setTipoVisitTerc(TypeVisitTerc.TERCEIRO)
-        val result = iMovEquipVisitTercSharedPreferencesDatasource.get()
+        datasource.setTipoVisitTerc(TypeVisitTerc.TERCEIRO)
+        val result = datasource.get()
         assertEquals(
             true,
             result.isSuccess
@@ -175,11 +178,11 @@ class IMovEquipVisitTercSharedPreferencesDatasourceTest {
 
     @Test
     fun `Check altered in table if setVeiculo execute correctly`() = runTest {
-        iMovEquipVisitTercSharedPreferencesDatasource.save(
+        datasource.save(
             MovEquipVisitTercSharedPreferencesModel()
         )
-        iMovEquipVisitTercSharedPreferencesDatasource.setVeiculo("VEICULO")
-        val result = iMovEquipVisitTercSharedPreferencesDatasource.get()
+        datasource.setVeiculo("VEICULO")
+        val result = datasource.get()
         assertEquals(
             true,
             result.isSuccess
@@ -197,4 +200,51 @@ class IMovEquipVisitTercSharedPreferencesDatasourceTest {
             result.getOrNull()!!.placaMovEquipVisitTerc
         )
     }
+
+    @Test
+    fun `Check return emptyList if sharedPreferences is empty`() =
+        runTest {
+            val result = datasource.listFoto()
+            assertEquals(
+                true,
+                result.isSuccess
+            )
+            assertEquals(
+                emptyList(),
+                result.getOrNull()!!
+            )
+        }
+
+    @Test
+    fun `Check return list if sharedPreferences have data`() =
+        runTest {
+            datasource.addFoto("Test")
+            val result = datasource.listFoto()
+            assertEquals(
+                true,
+                result.isSuccess
+            )
+            assertEquals(
+                listOf("Test"),
+                result.getOrNull()!!
+            )
+        }
+
+    @Test
+    fun `Check removeFoto removes photo from list`() =
+        runTest {
+            datasource.addFoto("Test1")
+            datasource.addFoto("Test2")
+            datasource.removeFoto("Test1")
+            val result = datasource.listFoto()
+            assertEquals(
+                true,
+                result.isSuccess
+            )
+            assertEquals(
+                listOf("Test2"),
+                result.getOrNull()!!
+            )
+        }
+
 }

@@ -20,4 +20,5 @@ data class MovEquipResidencia(
     var statusMovEquipResidencia: StatusData = StatusData.OPEN,
     var statusSendMovEquipResidencia: StatusSend = StatusSend.SEND,
     var statusMovEquipForeignerResidencia: StatusForeigner = StatusForeigner.INSIDE,
+    var fotoList: List<String> = emptyList(),
 )

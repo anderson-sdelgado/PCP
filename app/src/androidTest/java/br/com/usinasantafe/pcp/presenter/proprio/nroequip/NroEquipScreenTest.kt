@@ -3,7 +3,7 @@
 import android.annotation.SuppressLint
 import br.com.usinasantafe.pcp.external.room.dao.stable.*
 import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
-import br.com.usinasantafe.pcp.presenter.view.veiculoProprio.nroequip.*
+import br.com.usinasantafe.pcp.presenter.view.veiculo.proprio.nroequip.*
 import javax.inject.Inject
 import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltAndroidRule
@@ -19,8 +19,8 @@ import androidx.compose.ui.test.performClick
 import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.domain.entities.variable.Config
 import br.com.usinasantafe.pcp.domain.usecases.common.CheckNroEquip
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetNroEquipProprio
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.SetIdEquipProprio
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.GetNroEquipProprio
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.SetIdEquipProprio
 import br.com.usinasantafe.pcp.domain.usecases.update.UpdateTableEquip
 import br.com.usinasantafe.pcp.external.room.dao.stable.EquipDao
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioDao

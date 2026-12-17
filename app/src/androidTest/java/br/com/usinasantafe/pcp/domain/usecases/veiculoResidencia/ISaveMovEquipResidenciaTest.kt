@@ -1,4 +1,4 @@
-﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculo.residencia
 import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
 import org.junit.Rule
 import javax.inject.Inject

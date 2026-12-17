@@ -3,9 +3,9 @@ package br.com.usinasantafe.pcp.presenter.view.veiculo.visitTerc.passaglist
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.CleanPassagVisitTerc
-import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.DeletePassagVisitTerc
-import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.GetPassagVisitTercList
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.CleanPassagVisitTerc
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.DeletePassagVisitTerc
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.ListPassagVisitTerc
 import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
 import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
 import br.com.usinasantafe.pcp.presenter.Args.TYPE_OCUPANTE_ARGS
@@ -41,7 +41,7 @@ data class PassagVisitTercListState(
 class PassagVisitTercListViewModel @Inject constructor(
     saveStateHandle: SavedStateHandle,
     private val cleanPassagVisitTerc: CleanPassagVisitTerc,
-    private val getPassagVisitTercList: GetPassagVisitTercList,
+    private val listPassagVisitTerc: ListPassagVisitTerc,
     private val deletePassagVisitTerc: DeletePassagVisitTerc,
 ) : ViewModel() {
 
@@ -74,7 +74,7 @@ class PassagVisitTercListViewModel @Inject constructor(
         runCatching {
             val check = (state.flowApp == FlowApp.ADD) && (uiState.value.typeOcupante == TypeOcupante.MOTORISTA) && (flagStart)
             if (check) cleanPassagVisitTerc().getOrThrow()
-            getPassagVisitTercList(state.flowApp, state.id).getOrThrow()
+            listPassagVisitTerc(state.flowApp, state.id).getOrThrow()
         }
             .onSuccess { updateState { copy(list = it) } }
             .onFailureState(::updateState)

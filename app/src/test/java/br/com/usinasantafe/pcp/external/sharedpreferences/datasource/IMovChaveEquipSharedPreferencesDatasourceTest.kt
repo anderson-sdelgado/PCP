@@ -9,27 +9,30 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import kotlin.intArrayOf
 import kotlin.test.assertEquals
 
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class IMovChaveEquipSharedPreferencesDatasourceTest {
 
     private lateinit var context : Context
     private lateinit var sharedPreferences: SharedPreferences
-    private lateinit var iMovChaveEquipSharedPreferencesDatasource : IMovChaveEquipSharedPreferencesDatasource
+    private lateinit var datasource : IMovChaveEquipSharedPreferencesDatasource
 
     @Before
     fun before() {
         context = ApplicationProvider.getApplicationContext()
         sharedPreferences = context.getSharedPreferences("teste", Context.MODE_PRIVATE)
         sharedPreferences.edit().clear().apply()
-        iMovChaveEquipSharedPreferencesDatasource = IMovChaveEquipSharedPreferencesDatasource(sharedPreferences)
+        datasource = IMovChaveEquipSharedPreferencesDatasource(sharedPreferences)
     }
 
     @Test
     fun `get - Check return default data if not have data`() =
         runTest {
-            val result = iMovChaveEquipSharedPreferencesDatasource.get()
+            val result = datasource.get()
             assertEquals(
                 true,
                 result.isSuccess
@@ -40,12 +43,12 @@ class IMovChaveEquipSharedPreferencesDatasourceTest {
     @Test
     fun `setIdEquip - Check return correct if function execute successfully`() =
         runTest {
-            val resultSetIdChave = iMovChaveEquipSharedPreferencesDatasource.setIdEquip(1)
+            val resultSetIdChave = datasource.setIdEquip(1)
             assertEquals(
                 true,
                 resultSetIdChave.isSuccess
             )
-            val resultGet = iMovChaveEquipSharedPreferencesDatasource.get()
+            val resultGet = datasource.get()
             assertEquals(
                 true,
                 resultGet.isSuccess
@@ -60,12 +63,12 @@ class IMovChaveEquipSharedPreferencesDatasourceTest {
     @Test
     fun `setMatriColab - Check return correct if function execute successfully`() =
         runTest {
-            val resultSetIdChave = iMovChaveEquipSharedPreferencesDatasource.setMatricColab(19759)
+            val resultSetIdChave = datasource.setMatricColab(19759)
             assertEquals(
                 true,
                 resultSetIdChave.isSuccess
             )
-            val resultGet = iMovChaveEquipSharedPreferencesDatasource.get()
+            val resultGet = datasource.get()
             assertEquals(
                 true,
                 resultGet.isSuccess
@@ -80,12 +83,12 @@ class IMovChaveEquipSharedPreferencesDatasourceTest {
     @Test
     fun `setObserv - Check return correct if function execute successfully`() =
         runTest {
-            val resultSetIdChave = iMovChaveEquipSharedPreferencesDatasource.setObserv("TESTE")
+            val resultSetIdChave = datasource.setObserv("TESTE")
             assertEquals(
                 true,
                 resultSetIdChave.isSuccess
             )
-            val resultGet = iMovChaveEquipSharedPreferencesDatasource.get()
+            val resultGet = datasource.get()
             assertEquals(
                 true,
                 resultGet.isSuccess
@@ -100,12 +103,12 @@ class IMovChaveEquipSharedPreferencesDatasourceTest {
     @Test
     fun `clear - Check return correct if function execute successfully`() =
         runTest {
-            val resultSetIdChave = iMovChaveEquipSharedPreferencesDatasource.setObserv("TESTE")
+            val resultSetIdChave = datasource.setObserv("TESTE")
             assertEquals(
                 true,
                 resultSetIdChave.isSuccess
             )
-            val resultGet = iMovChaveEquipSharedPreferencesDatasource.get()
+            val resultGet = datasource.get()
             assertEquals(
                 true,
                 resultGet.isSuccess
@@ -115,12 +118,12 @@ class IMovChaveEquipSharedPreferencesDatasourceTest {
                 "TESTE",
                 model.observMovChaveEquip
             )
-            val resultClear = iMovChaveEquipSharedPreferencesDatasource.clean()
+            val resultClear = datasource.clean()
             assertEquals(
                 true,
                 resultClear.isSuccess
             )
-            val resultGetAfterClear = iMovChaveEquipSharedPreferencesDatasource.get()
+            val resultGetAfterClear = datasource.get()
             assertEquals(
                 true,
                 resultGetAfterClear.isSuccess

@@ -10,6 +10,7 @@ enum class TypeEquip { VEICULO, VEICULOSEG }
 enum class TypeOcupante { MOTORISTA, PASSAGEIRO }
 enum class TypeVisitTerc { VISITANTE, TERCEIRO }
 enum class FlowApp { ADD, CHANGE }
+enum class FlowVeiculo { PROPRIO, VISITANTE_TERCEIRO, RESIDENCIA }
 enum class Errors { FIELD_EMPTY, TOKEN, UPDATE, EXCEPTION, INVALID, PASSWORD_INVALID }
 enum class TypeButton { NUMERIC, CLEAN, OK, UPDATE }
 

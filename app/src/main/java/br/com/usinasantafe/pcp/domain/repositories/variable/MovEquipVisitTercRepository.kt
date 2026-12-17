@@ -34,4 +34,7 @@ interface MovEquipVisitTercRepository {
     suspend fun setSend(id: Int): EmptyResult
     suspend fun start(): EmptyResult
     suspend fun start(movEquipVisitTerc: MovEquipVisitTerc): EmptyResult
+    suspend fun listFoto(flowApp: FlowApp, id: Int): Result<List<String>>
+    suspend fun addFoto(url: String, flowApp: FlowApp, id: Int): EmptyResult
+    suspend fun removeFoto(url: String, flowApp: FlowApp, id: Int): EmptyResult
 }

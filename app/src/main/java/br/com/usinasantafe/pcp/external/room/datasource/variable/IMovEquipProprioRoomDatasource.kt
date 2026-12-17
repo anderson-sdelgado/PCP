@@ -121,6 +121,29 @@ class IMovEquipProprioRoomDatasource @Inject constructor(
             }
         }
 
+    override suspend fun listFoto(id: Int): Result<List<String>> =
+        result(getClassAndMethod()) {
+            getById(id).getOrThrow().fotoList
+        }
+
+    override suspend fun addFoto(url: String, id: Int): EmptyResult =
+        result(getClassAndMethod()) {
+            updateModel(id) {
+                val list = fotoList.toMutableList()
+                list.add(url)
+                this.fotoList = list
+            }
+        }
+
+    override suspend fun removeFoto(url: String, id: Int): EmptyResult =
+        result(getClassAndMethod()) {
+            updateModel(id) {
+                val list = fotoList.toMutableList()
+                list.remove(url)
+                this.fotoList = list
+            }
+        }
+
     suspend fun update(model: MovEquipProprioRoomModel): EmptyResult =
         result(getClassAndMethod()) {
             movEquipProprioDao.update(model)

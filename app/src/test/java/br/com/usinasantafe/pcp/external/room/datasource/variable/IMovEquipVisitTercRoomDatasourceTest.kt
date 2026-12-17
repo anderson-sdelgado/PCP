@@ -174,7 +174,7 @@ class IMovEquipVisitTercRoomDatasourceTest {
     fun `Check return failure in get if not have mov with id researched`() = runTest {
         val datasource = IMovEquipVisitTercRoomDatasource(movEquipVisitTercDao)
         val exception = try {
-            datasource.get(1)
+            datasource.getById(1)
             null
         } catch (exception: Exception) {
             exception
@@ -204,7 +204,7 @@ class IMovEquipVisitTercRoomDatasourceTest {
         )
         val datasource = IMovEquipVisitTercRoomDatasource(movEquipVisitTercDao)
         datasource.save(movEquipVisitTercRoomModel)
-        val result = datasource.get(1)
+        val result = datasource.getById(1)
         assertEquals(
             true,
             result.isSuccess
@@ -839,5 +839,98 @@ class IMovEquipVisitTercRoomDatasourceTest {
                 result.getOrNull()!!
             )
         }
+
+    @Test
+    fun `ListFoto - returns failure when movement does not exist`() = runTest {
+        val datasource = IMovEquipVisitTercRoomDatasource(movEquipVisitTercDao)
+
+        val result = datasource.listFoto(1)
+
+        assertEquals(true, result.isFailure)
+    }
+
+    @Test
+    fun `ListFoto - returns photos stored for movement`() = runTest {
+        val fotos = listOf("foto-1", "foto-2")
+        val model = MovEquipVisitTercRoomModel(
+            idMovEquipVisitTerc = 1,
+            nroMatricVigiaMovEquipVisitTerc = 19759,
+            idLocalMovEquipVisitTerc = 1,
+            tipoMovEquipVisitTerc = TypeMovEquip.INPUT,
+            idVisitTercMovEquipVisitTerc = 1,
+            tipoVisitTercMovEquipVisitTerc = TypeVisitTerc.TERCEIRO,
+            dthrMovEquipVisitTerc = 1723213270250,
+            veiculoMovEquipVisitTerc = "VEICULO",
+            placaMovEquipVisitTerc = "ABC1234",
+            destinoMovEquipVisitTerc = "DESTINO",
+            observMovEquipVisitTerc = "TESTE OBSERV",
+            statusMovEquipVisitTerc = StatusData.OPEN,
+            statusSendMovEquipVisitTerc = StatusSend.STARTED,
+            statusMovEquipForeigVisitTerc = StatusForeigner.INSIDE,
+            fotoList = fotos
+        )
+        val datasource = IMovEquipVisitTercRoomDatasource(movEquipVisitTercDao)
+        datasource.save(model)
+
+        val result = datasource.listFoto(1)
+
+        assertEquals(fotos, result.getOrThrow())
+    }
+
+    @Test
+    fun `AddFoto - adds photo to movement`() = runTest {
+        val model = MovEquipVisitTercRoomModel(
+            idMovEquipVisitTerc = 1,
+            nroMatricVigiaMovEquipVisitTerc = 19759,
+            idLocalMovEquipVisitTerc = 1,
+            tipoMovEquipVisitTerc = TypeMovEquip.INPUT,
+            idVisitTercMovEquipVisitTerc = 1,
+            tipoVisitTercMovEquipVisitTerc = TypeVisitTerc.TERCEIRO,
+            dthrMovEquipVisitTerc = 1723213270250,
+            veiculoMovEquipVisitTerc = "VEICULO",
+            placaMovEquipVisitTerc = "ABC1234",
+            destinoMovEquipVisitTerc = "DESTINO",
+            observMovEquipVisitTerc = "TESTE OBSERV",
+            statusMovEquipVisitTerc = StatusData.OPEN,
+            statusSendMovEquipVisitTerc = StatusSend.STARTED,
+            statusMovEquipForeigVisitTerc = StatusForeigner.INSIDE,
+            fotoList = emptyList()
+        )
+        val datasource = IMovEquipVisitTercRoomDatasource(movEquipVisitTercDao)
+        datasource.save(model)
+
+        val result = datasource.addFoto("foto-1", 1)
+
+        assertEquals(true, result.isSuccess)
+        assertEquals(listOf("foto-1"), datasource.listFoto(1).getOrThrow())
+    }
+
+    @Test
+    fun `RemoveFoto - removes photo from movement`() = runTest {
+        val model = MovEquipVisitTercRoomModel(
+            idMovEquipVisitTerc = 1,
+            nroMatricVigiaMovEquipVisitTerc = 19759,
+            idLocalMovEquipVisitTerc = 1,
+            tipoMovEquipVisitTerc = TypeMovEquip.INPUT,
+            idVisitTercMovEquipVisitTerc = 1,
+            tipoVisitTercMovEquipVisitTerc = TypeVisitTerc.TERCEIRO,
+            dthrMovEquipVisitTerc = 1723213270250,
+            veiculoMovEquipVisitTerc = "VEICULO",
+            placaMovEquipVisitTerc = "ABC1234",
+            destinoMovEquipVisitTerc = "DESTINO",
+            observMovEquipVisitTerc = "TESTE OBSERV",
+            statusMovEquipVisitTerc = StatusData.OPEN,
+            statusSendMovEquipVisitTerc = StatusSend.STARTED,
+            statusMovEquipForeigVisitTerc = StatusForeigner.INSIDE,
+            fotoList = listOf("foto-1", "foto-2")
+        )
+        val datasource = IMovEquipVisitTercRoomDatasource(movEquipVisitTercDao)
+        datasource.save(model)
+
+        val result = datasource.removeFoto("foto-1", 1)
+
+        assertEquals(true, result.isSuccess)
+        assertEquals(listOf("foto-2"), datasource.listFoto(1).getOrThrow())
+    }
 
 }

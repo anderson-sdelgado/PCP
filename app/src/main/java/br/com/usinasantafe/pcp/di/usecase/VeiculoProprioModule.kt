@@ -1,6 +1,6 @@
 package br.com.usinasantafe.pcp.di.usecase
 
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.*
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.*
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -49,7 +49,7 @@ interface VeiculoProprioModule {
 
     @Binds
     @Singleton
-    fun bindGetEquipSegList(usecase: IGetEquipSegList): GetEquipSegList
+    fun bindGetEquipSegList(usecase: IListEquipSeg): ListEquipSeg
 
     @Binds
     @Singleton
@@ -57,7 +57,7 @@ interface VeiculoProprioModule {
 
     @Binds
     @Singleton
-    fun bindGetMovEquipProprioOpenList(usecase: IGetMovEquipProprioOpenList): GetMovEquipProprioOpenList
+    fun bindGetMovEquipProprioOpenList(usecase: IListMovEquipProprioOpen): ListMovEquipProprioOpen
 
     @Binds
     @Singleton
@@ -73,7 +73,7 @@ interface VeiculoProprioModule {
 
     @Binds
     @Singleton
-    fun bindGetPassagColabList(usecase: IGetPassagColabList): GetPassagColabList
+    fun bindGetPassagColabList(usecase: IListPassagColab): ListPassagColab
 
     @Binds
     @Singleton
@@ -85,7 +85,7 @@ interface VeiculoProprioModule {
 
     @Binds
     @Singleton
-    fun bindSendMovProprioList(usecase: ISendMovProprioList): SendMovProprioList
+    fun bindSendMovProprioList(usecase: IListMovProprioSend): ListMovProprioSend
 
     @Binds
     @Singleton

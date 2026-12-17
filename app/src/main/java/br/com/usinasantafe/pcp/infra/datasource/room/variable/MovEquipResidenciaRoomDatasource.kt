@@ -7,7 +7,7 @@ interface MovEquipResidenciaRoomDatasource {
     suspend fun hasOpen(): Result<Boolean>
     suspend fun hasSend(): Result<Boolean>
     suspend fun deleteById(id: Int): EmptyResult
-    suspend fun get(id: Int): Result<MovEquipResidenciaRoomModel>
+    suspend fun getById(id: Int): Result<MovEquipResidenciaRoomModel>
     suspend fun listOpen(): Result<List<MovEquipResidenciaRoomModel>>
     suspend fun listInside(): Result<List<MovEquipResidenciaRoomModel>>
     suspend fun listSend(): Result<List<MovEquipResidenciaRoomModel>>
@@ -20,4 +20,7 @@ interface MovEquipResidenciaRoomDatasource {
     suspend fun setPlaca(placa: String, id: Int): EmptyResult
     suspend fun setVeiculo(veiculo: String, id: Int): EmptyResult
     suspend fun setSent(id: Int): EmptyResult
+    suspend fun listFoto(id: Int): Result<List<String>>
+    suspend fun addFoto(url: String, id: Int): EmptyResult
+    suspend fun removeFoto(url: String, id: Int): EmptyResult
 }

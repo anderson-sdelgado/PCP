@@ -1,4 +1,4 @@
-﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculo.residencia
 import org.junit.Rule
 import javax.inject.Inject
 import dagger.hilt.android.testing.HiltAndroidTest

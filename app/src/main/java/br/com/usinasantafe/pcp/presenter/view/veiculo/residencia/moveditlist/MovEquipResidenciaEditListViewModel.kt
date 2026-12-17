@@ -2,8 +2,8 @@ package br.com.usinasantafe.pcp.presenter.view.veiculo.residencia.moveditlist
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia.CloseAllMovResidencia
-import br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia.GetMovEquipResidenciaOpenList
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.residencia.CloseAllMovResidencia
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.residencia.ListMovEquipResidenciaOpen
 import br.com.usinasantafe.pcp.presenter.model.MovEquipResidenciaModel
 import br.com.usinasantafe.pcp.utils.UiStateWithStatus
 import br.com.usinasantafe.pcp.utils.UiStatusState
@@ -29,7 +29,7 @@ data class MovEquipResidenciaEditListState(
 
 @HiltViewModel
 class MovEquipResidenciaEditListViewModel @Inject constructor(
-    private val getMovEquipResidenciaOpenList: GetMovEquipResidenciaOpenList,
+    private val listMovEquipResidenciaOpen: ListMovEquipResidenciaOpen,
     private val closeAllMovResidencia: CloseAllMovResidencia,
 ) : ViewModel() {
 
@@ -54,7 +54,7 @@ class MovEquipResidenciaEditListViewModel @Inject constructor(
 
     fun recover() = viewModelScope.launch {
         runCatching {
-            getMovEquipResidenciaOpenList().getOrThrow()
+            listMovEquipResidenciaOpen().getOrThrow()
         }
             .onSuccess { updateState { copy(list = it) } }
             .onFailureState(::updateState)

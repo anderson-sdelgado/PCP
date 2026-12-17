@@ -3,8 +3,8 @@ package br.com.usinasantafe.pcp.presenter.view.veiculo.proprio.notafiscal
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetNotaFiscalProprio
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.SetNotaFiscalProprio
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.GetNotaFiscalProprio
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.SetNotaFiscalProprio
 import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
 import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
 import br.com.usinasantafe.pcp.presenter.theme.addTextField

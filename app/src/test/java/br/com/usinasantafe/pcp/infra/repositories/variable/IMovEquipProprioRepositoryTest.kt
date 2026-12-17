@@ -13,15 +13,14 @@ import br.com.usinasantafe.pcp.lib.StatusData
 import br.com.usinasantafe.pcp.lib.StatusSend
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.utils.dateToString
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.*
 
 import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
-import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
+import kotlin.test.assertEquals
 
 class IMovEquipProprioRepositoryTest {
 
@@ -1856,5 +1855,180 @@ class IMovEquipProprioRepositoryTest {
                 result.getOrNull()!!
             )
         }
+
+    @Test
+    fun `listFoto ADD - returns failure from SharedPreferences datasource`() = runTest {
+        whenever(movEquipProprioSharedPreferencesDatasource.listFoto()).thenReturn(
+            resultFailure(
+                "IMovEquipProprioSharedPreferencesDatasource.listFoto",
+                "-",
+                Exception()
+            )
+        )
+
+        val result = repository.listFoto(FlowApp.ADD, 17)
+
+        assertEquals(true, result.isFailure)
+        assertEquals(
+            "IMovEquipProprioRepository.listFoto -> IMovEquipProprioSharedPreferencesDatasource.listFoto",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals("java.lang.Exception", result.exceptionOrNull()!!.cause.toString())
+    }
+
+    @Test
+    fun `listFoto ADD - returns photos from SharedPreferences datasource`() = runTest {
+        val fotos = listOf("foto-1", "foto-2")
+        whenever(movEquipProprioSharedPreferencesDatasource.listFoto())
+            .thenReturn(Result.success(fotos))
+
+        val result = repository.listFoto(FlowApp.ADD, 17)
+
+        assertEquals(fotos, result.getOrThrow())
+    }
+
+    @Test
+    fun `listFoto CHANGE - returns failure from Room datasource`() = runTest {
+        whenever(movEquipProprioRoomDatasource.listFoto(17)).thenReturn(
+            resultFailure(
+                "IMovEquipProprioRoomDatasource.listFoto",
+                "-",
+                Exception()
+            )
+        )
+
+        val result = repository.listFoto(FlowApp.CHANGE, 17)
+
+        assertEquals(true, result.isFailure)
+        assertEquals(
+            "IMovEquipProprioRepository.listFoto -> IMovEquipProprioRoomDatasource.listFoto",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals("java.lang.Exception", result.exceptionOrNull()!!.cause.toString())
+    }
+
+    @Test
+    fun `listFoto CHANGE - returns photos from Room datasource for requested movement`() = runTest {
+        val fotos = listOf("foto-1", "foto-2")
+        whenever(movEquipProprioRoomDatasource.listFoto(17)).thenReturn(Result.success(fotos))
+
+        val result = repository.listFoto(FlowApp.CHANGE, 17)
+
+        assertEquals(fotos, result.getOrThrow())
+    }
+
+    @Test
+    fun `addFoto ADD - returns failure from SharedPreferences datasource`() = runTest {
+        whenever(movEquipProprioSharedPreferencesDatasource.addFoto("foto-1")).thenReturn(
+            resultFailure(
+                "IMovEquipProprioSharedPreferencesDatasource.addFoto",
+                "-",
+                Exception()
+            )
+        )
+
+        val result = repository.addFoto("foto-1", FlowApp.ADD, 17)
+
+        assertEquals(true, result.isFailure)
+        assertEquals(
+            "IMovEquipProprioRepository.addFoto -> IMovEquipProprioSharedPreferencesDatasource.addFoto",
+            result.exceptionOrNull()!!.message
+        )
+    }
+
+    @Test
+    fun `addFoto ADD - returns success from SharedPreferences datasource`() = runTest {
+        whenever(movEquipProprioSharedPreferencesDatasource.addFoto("foto-1"))
+            .thenReturn(Result.success(Unit))
+
+        val result = repository.addFoto("foto-1", FlowApp.ADD, 17)
+
+        assertEquals(true, result.isSuccess)
+    }
+
+    @Test
+    fun `addFoto CHANGE - returns failure from Room datasource`() = runTest {
+        whenever(movEquipProprioRoomDatasource.addFoto("foto-1", 17)).thenReturn(
+            resultFailure(
+                "IMovEquipProprioRoomDatasource.addFoto",
+                "-",
+                Exception()
+            )
+        )
+
+        val result = repository.addFoto("foto-1", FlowApp.CHANGE, 17)
+
+        assertEquals(true, result.isFailure)
+        assertEquals(
+            "IMovEquipProprioRepository.addFoto -> IMovEquipProprioRoomDatasource.addFoto",
+            result.exceptionOrNull()!!.message
+        )
+    }
+
+    @Test
+    fun `addFoto CHANGE - returns success from Room datasource`() = runTest {
+        whenever(movEquipProprioRoomDatasource.addFoto("foto-1", 17)).thenReturn(Result.success(Unit))
+
+        val result = repository.addFoto("foto-1", FlowApp.CHANGE, 17)
+
+        assertEquals(true, result.isSuccess)
+    }
+
+    @Test
+    fun `removeFoto ADD - returns failure from SharedPreferences datasource`() = runTest {
+        whenever(movEquipProprioSharedPreferencesDatasource.removeFoto("foto-1")).thenReturn(
+            resultFailure(
+                "IMovEquipProprioSharedPreferencesDatasource.removeFoto",
+                "-",
+                Exception()
+            )
+        )
+
+        val result = repository.removeFoto("foto-1", FlowApp.ADD, 17)
+
+        assertEquals(true, result.isFailure)
+        assertEquals(
+            "IMovEquipProprioRepository.removeFoto -> IMovEquipProprioSharedPreferencesDatasource.removeFoto",
+            result.exceptionOrNull()!!.message
+        )
+    }
+
+    @Test
+    fun `removeFoto ADD - returns success from SharedPreferences datasource`() = runTest {
+        whenever(movEquipProprioSharedPreferencesDatasource.removeFoto("foto-1"))
+            .thenReturn(Result.success(Unit))
+
+        val result = repository.removeFoto("foto-1", FlowApp.ADD, 17)
+
+        assertEquals(true, result.isSuccess)
+    }
+
+    @Test
+    fun `removeFoto CHANGE - returns failure from Room datasource`() = runTest {
+        whenever(movEquipProprioRoomDatasource.removeFoto("foto-1", 17)).thenReturn(
+            resultFailure(
+                "IMovEquipProprioRoomDatasource.removeFoto",
+                "-",
+                Exception()
+            )
+        )
+
+        val result = repository.removeFoto("foto-1", FlowApp.CHANGE, 17)
+
+        assertEquals(true, result.isFailure)
+        assertEquals(
+            "IMovEquipProprioRepository.removeFoto -> IMovEquipProprioRoomDatasource.removeFoto",
+            result.exceptionOrNull()!!.message
+        )
+    }
+
+    @Test
+    fun `removeFoto CHANGE - returns success from Room datasource`() = runTest {
+        whenever(movEquipProprioRoomDatasource.removeFoto("foto-1", 17)).thenReturn(Result.success(Unit))
+
+        val result = repository.removeFoto("foto-1", FlowApp.CHANGE, 17)
+
+        assertEquals(true, result.isSuccess)
+    }
 
 }

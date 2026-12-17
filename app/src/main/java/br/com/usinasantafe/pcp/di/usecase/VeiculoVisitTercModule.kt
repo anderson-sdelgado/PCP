@@ -1,6 +1,6 @@
 package br.com.usinasantafe.pcp.di.usecase
 
-import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.*
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.*
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -53,11 +53,11 @@ interface VeiculoVisitTercModule {
 
     @Binds
     @Singleton
-    fun bindGetMovEquipVisitTercInsideList(usecase: IGetMovEquipVisitTercInsideList): GetMovEquipVisitTercInsideList
+    fun bindGetMovEquipVisitTercInsideList(usecase: IListMovEquipVisitTercInside): ListMovEquipVisitTercInside
 
     @Binds
     @Singleton
-    fun bindGetMovEquipVisitTercOpenList(usecase: IGetMovEquipVisitTercOpenList): GetMovEquipVisitTercOpenList
+    fun bindGetMovEquipVisitTercOpenList(usecase: IListMovEquipVisitTercOpen): ListMovEquipVisitTercOpen
 
     @Binds
     @Singleton
@@ -69,7 +69,7 @@ interface VeiculoVisitTercModule {
 
     @Binds
     @Singleton
-    fun bindGetPassagVisitTercList(usecase: IGetPassagVisitTercList): GetPassagVisitTercList
+    fun bindGetPassagVisitTercList(usecase: IListPassagVisitTerc): ListPassagVisitTerc
 
     @Binds
     @Singleton

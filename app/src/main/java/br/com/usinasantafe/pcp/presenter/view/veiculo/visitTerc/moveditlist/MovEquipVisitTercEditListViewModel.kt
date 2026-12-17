@@ -2,8 +2,8 @@ package br.com.usinasantafe.pcp.presenter.view.veiculo.visitTerc.moveditlist
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.CloseAllMovVisitTerc
-import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.GetMovEquipVisitTercOpenList
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.CloseAllMovVisitTerc
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.ListMovEquipVisitTercOpen
 import br.com.usinasantafe.pcp.presenter.model.MovEquipVisitTercModel
 import br.com.usinasantafe.pcp.utils.UiStateWithStatus
 import br.com.usinasantafe.pcp.utils.UiStatusState
@@ -30,7 +30,7 @@ data class MovEquipVisitTercEditListState(
 
 @HiltViewModel
 class MovEquipVisitTercEditListViewModel @Inject constructor(
-    private val getMovEquipVisitTercOpenList: GetMovEquipVisitTercOpenList,
+    private val listMovEquipVisitTercOpen: ListMovEquipVisitTercOpen,
     private val closeAllMovVisitTerc: CloseAllMovVisitTerc,
 ) : ViewModel() {
 
@@ -55,7 +55,7 @@ class MovEquipVisitTercEditListViewModel @Inject constructor(
 
     fun recover() = viewModelScope.launch {
         runCatching {
-            getMovEquipVisitTercOpenList().getOrThrow()
+            listMovEquipVisitTercOpen().getOrThrow()
         }
             .onSuccess { updateState { copy(list = it) } }
             .onFailureState(::updateState)

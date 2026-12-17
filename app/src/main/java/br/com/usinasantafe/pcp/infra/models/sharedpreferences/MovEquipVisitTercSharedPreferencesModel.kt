@@ -14,6 +14,7 @@ data class MovEquipVisitTercSharedPreferencesModel(
     var placaMovEquipVisitTerc: String? = null,
     var destinoMovEquipVisitTerc: String? = null,
     var observMovEquipVisitTerc: String? = null,
+    var fotoList: List<String> = emptyList(),
 )
 
 fun MovEquipVisitTercSharedPreferencesModel.sharedPreferencesModelToEntity(): MovEquipVisitTerc {
@@ -27,6 +28,7 @@ fun MovEquipVisitTercSharedPreferencesModel.sharedPreferencesModelToEntity(): Mo
             placaMovEquipVisitTerc = this.placaMovEquipVisitTerc,
             destinoMovEquipVisitTerc = this.destinoMovEquipVisitTerc,
             observMovEquipVisitTerc = this.observMovEquipVisitTerc,
+            fotoList = fotoList,
         )
     }
 }
@@ -42,6 +44,7 @@ fun MovEquipVisitTerc.sharedPreferencesModelToEntity(): MovEquipVisitTercSharedP
             placaMovEquipVisitTerc = this.placaMovEquipVisitTerc,
             destinoMovEquipVisitTerc = this.destinoMovEquipVisitTerc,
             observMovEquipVisitTerc = this.observMovEquipVisitTerc,
+            fotoList = fotoList,
         )
     }
 }

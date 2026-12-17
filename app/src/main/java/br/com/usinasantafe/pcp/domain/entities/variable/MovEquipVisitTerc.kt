@@ -24,4 +24,5 @@ data class MovEquipVisitTerc(
     var statusSendMovEquipVisitTerc: StatusSend = StatusSend.SEND,
     var statusMovEquipForeignerVisitTerc: StatusForeigner = StatusForeigner.INSIDE,
     var movEquipVisitTercPassagList: List<MovEquipVisitTercPassag>? = emptyList(),
+    var fotoList: List<String> = emptyList(),
 )

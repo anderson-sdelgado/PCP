@@ -4,7 +4,7 @@ import br.com.usinasantafe.pcp.infra.models.sharedpreferences.ConfigSharedPrefer
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.stable.entityToRoomModel
 import br.com.usinasantafe.pcp.external.room.dao.stable.*
-import br.com.usinasantafe.pcp.presenter.view.veiculoProprio.nomecolab.*
+import br.com.usinasantafe.pcp.presenter.view.veiculo.proprio.nomecolab.*
 import javax.inject.Inject
 import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltAndroidRule

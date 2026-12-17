@@ -3,8 +3,8 @@ package br.com.usinasantafe.pcp.presenter.view.veiculo.residencia.movlist
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.usinasantafe.pcp.domain.usecases.common.GetHeader
-import br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia.GetMovEquipResidenciaInsideList
-import br.com.usinasantafe.pcp.domain.usecases.veiculoResidencia.StartInputMovEquipResidencia
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.residencia.ListMovEquipResidenciaInside
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.residencia.StartInputMovEquipResidencia
 import br.com.usinasantafe.pcp.presenter.model.MovEquipResidenciaModel
 import br.com.usinasantafe.pcp.utils.UiStateWithStatus
 import br.com.usinasantafe.pcp.utils.UiStatusState
@@ -32,7 +32,7 @@ data class MovEquipResidenciaListState(
 @HiltViewModel
 class MovEquipResidenciaListViewModel @Inject constructor(
     private val getHeader: GetHeader,
-    private val getMovEquipResidenciaInsideList: GetMovEquipResidenciaInsideList,
+    private val listMovEquipResidenciaInside: ListMovEquipResidenciaInside,
     private val startInputMovEquipResidencia: StartInputMovEquipResidencia,
 ) : ViewModel() {
 
@@ -63,7 +63,7 @@ class MovEquipResidenciaListViewModel @Inject constructor(
 
     fun list() = viewModelScope.launch {
         runCatching {
-            getMovEquipResidenciaInsideList().getOrThrow()
+            listMovEquipResidenciaInside().getOrThrow()
         }
             .onSuccess { updateState { copy(list = it) }}
             .onFailureState(::updateState)

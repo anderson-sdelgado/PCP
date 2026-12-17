@@ -170,4 +170,28 @@ class IMovEquipProprioRepository @Inject constructor(
             movEquipProprioSharedPreferencesDatasource.start(typeMov).getOrThrow()
         }
 
+    override suspend fun listFoto(flowApp: FlowApp, id: Int): Result<List<String>> =
+        call(getClassAndMethod()) {
+            when (flowApp) {
+                FlowApp.ADD -> movEquipProprioSharedPreferencesDatasource.listFoto().getOrThrow()
+                FlowApp.CHANGE -> movEquipProprioRoomDatasource.listFoto(id).getOrThrow()
+            }
+        }
+
+    override suspend fun addFoto(url: String, flowApp: FlowApp, id: Int): EmptyResult =
+        call(getClassAndMethod()) {
+            when (flowApp) {
+                FlowApp.ADD -> movEquipProprioSharedPreferencesDatasource.addFoto(url).getOrThrow()
+                FlowApp.CHANGE -> movEquipProprioRoomDatasource.addFoto(url, id).getOrThrow()
+            }
+        }
+
+    override suspend fun removeFoto(url: String, flowApp: FlowApp, id: Int): EmptyResult =
+        call(getClassAndMethod()) {
+            when (flowApp) {
+                FlowApp.ADD -> movEquipProprioSharedPreferencesDatasource.removeFoto(url).getOrThrow()
+                FlowApp.CHANGE -> movEquipProprioRoomDatasource.removeFoto(url, id).getOrThrow()
+            }
+        }
+
 }

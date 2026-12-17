@@ -3,7 +3,7 @@
 import android.annotation.SuppressLint
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.external.room.dao.stable.*
-import br.com.usinasantafe.pcp.presenter.view.veiculoProprio.destino.*
+import br.com.usinasantafe.pcp.presenter.view.veiculo.proprio.destino.*
 import javax.inject.Inject
 import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltAndroidRule
@@ -15,9 +15,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.lifecycle.SavedStateHandle
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetDestinoProprio
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetTypeMov
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.SetDestinoProprio
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.GetDestinoProprio
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.GetTypeMov
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.SetDestinoProprio
 import br.com.usinasantafe.pcp.presenter.Args
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.utils.waitUntilTimeout

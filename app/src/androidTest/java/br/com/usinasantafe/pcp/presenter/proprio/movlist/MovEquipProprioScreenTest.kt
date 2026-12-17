@@ -2,7 +2,7 @@
 
 import br.com.usinasantafe.pcp.external.room.dao.stable.*
 import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
-import br.com.usinasantafe.pcp.presenter.view.veiculoProprio.movlist.*
+import br.com.usinasantafe.pcp.presenter.view.veiculo.proprio.movlist.*
 import androidx.hilt.navigation.compose.hiltViewModel
 import javax.inject.Inject
 import dagger.hilt.android.testing.HiltAndroidTest

@@ -11,6 +11,7 @@ data class MovEquipResidenciaSharedPreferencesModel(
     var veiculoMovEquipResidencia: String? = null,
     var placaMovEquipResidencia: String? = null,
     var observMovEquipResidencia: String? = null,
+    var fotoList: List<String> = emptyList(),
 )
 
 fun MovEquipResidenciaSharedPreferencesModel.sharedPreferencesModelToEntity(): MovEquipResidencia {
@@ -22,6 +23,7 @@ fun MovEquipResidenciaSharedPreferencesModel.sharedPreferencesModelToEntity(): M
             veiculoMovEquipResidencia = this.veiculoMovEquipResidencia,
             placaMovEquipResidencia = this.placaMovEquipResidencia,
             observMovEquipResidencia = this.observMovEquipResidencia,
+            fotoList = fotoList,
         )
     }
 }
@@ -35,6 +37,7 @@ fun MovEquipResidencia.sharedPreferencesModelToEntity(): MovEquipResidenciaShare
             veiculoMovEquipResidencia = this.veiculoMovEquipResidencia,
             placaMovEquipResidencia = this.placaMovEquipResidencia,
             observMovEquipResidencia = this.observMovEquipResidencia,
+            fotoList = fotoList,
         )
     }
 }

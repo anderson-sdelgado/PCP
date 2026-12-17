@@ -101,7 +101,6 @@ class MenuInicialScreenTest {
     private fun setContent() {
         composeTestRule.setContent {
             MenuInicialScreen(
-                viewModel = hiltViewModel<MenuInicialViewModel>(),
                 onNavMatricVigia = {},
                 onNavSenha = {},
             )

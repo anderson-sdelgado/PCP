@@ -3,8 +3,8 @@ package br.com.usinasantafe.pcp.presenter.view.veiculo.visitTerc.movlist
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.usinasantafe.pcp.domain.usecases.common.GetHeader
-import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.GetMovEquipVisitTercInsideList
-import br.com.usinasantafe.pcp.domain.usecases.veiculoVisitTerc.StartInputMovEquipVisitTerc
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.ListMovEquipVisitTercInside
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.StartInputMovEquipVisitTerc
 import br.com.usinasantafe.pcp.presenter.model.MovEquipVisitTercModel
 import br.com.usinasantafe.pcp.utils.UiStateWithStatus
 import br.com.usinasantafe.pcp.utils.UiStatusState
@@ -32,7 +32,7 @@ data class MovEquipVisitTercListState(
 @HiltViewModel
 class MovEquipVisitTercListViewModel @Inject constructor(
     private val getHeader: GetHeader,
-    private val getMovEquipVisitTercInsideList: GetMovEquipVisitTercInsideList,
+    private val listMovEquipVisitTercInside: ListMovEquipVisitTercInside,
     private val startInputMovEquipVisitTerc: StartInputMovEquipVisitTerc,
 ) : ViewModel() {
 
@@ -65,7 +65,7 @@ class MovEquipVisitTercListViewModel @Inject constructor(
 
     fun list() = viewModelScope.launch {
         runCatching {
-            getMovEquipVisitTercInsideList().getOrThrow()
+            listMovEquipVisitTercInside().getOrThrow()
         }
             .onSuccess { updateState { copy(list = it) }}
             .onFailureState(::updateState)

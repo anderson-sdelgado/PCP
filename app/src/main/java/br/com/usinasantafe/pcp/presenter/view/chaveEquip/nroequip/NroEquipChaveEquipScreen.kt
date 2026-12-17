@@ -29,7 +29,7 @@ import br.com.usinasantafe.pcp.R
 import br.com.usinasantafe.pcp.presenter.theme.ButtonsGenericNumeric
 import br.com.usinasantafe.pcp.presenter.theme.PCPTheme
 import br.com.usinasantafe.pcp.presenter.theme.TitleDesign
-import br.com.usinasantafe.pcp.presenter.view.veiculoProprio.nroequip.TAG_NUMBER_TEXT_FIELD_NRO_EQUIP_SCREEN
+import br.com.usinasantafe.pcp.presenter.view.veiculo.proprio.nroequip.TAG_NUMBER_TEXT_FIELD_NRO_EQUIP_SCREEN
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeButton
 import br.com.usinasantafe.pcp.presenter.theme.MsgUpdate

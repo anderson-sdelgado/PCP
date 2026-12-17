@@ -3,10 +3,10 @@ package br.com.usinasantafe.pcp.presenter.view.veiculo.proprio.observ
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetObservProprio
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetTypeMov
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.SaveMovEquipProprio
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.SetObservProprio
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.GetObservProprio
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.GetTypeMov
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.SaveMovEquipProprio
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.SetObservProprio
 import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
 import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
 import br.com.usinasantafe.pcp.lib.FlowApp

@@ -14,4 +14,7 @@ interface MovEquipVisitTercSharedPreferencesDatasource {
     suspend fun setTipoVisitTerc(typeVisitTerc: TypeVisitTerc): EmptyResult
     suspend fun setVeiculo(veiculo: String): EmptyResult
     suspend fun save(model: MovEquipVisitTercSharedPreferencesModel): EmptyResult
+    suspend fun listFoto(): Result<List<String>>
+    suspend fun addFoto(url: String): EmptyResult
+    suspend fun removeFoto(url: String): EmptyResult
 }

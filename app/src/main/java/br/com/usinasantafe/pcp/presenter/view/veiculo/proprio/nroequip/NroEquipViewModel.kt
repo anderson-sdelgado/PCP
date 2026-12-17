@@ -4,8 +4,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.usinasantafe.pcp.domain.usecases.common.CheckNroEquip
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetNroEquipProprio
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.SetIdEquipProprio
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.GetNroEquipProprio
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.SetIdEquipProprio
 import br.com.usinasantafe.pcp.domain.usecases.update.UpdateTableEquip
 import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
 import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS

@@ -171,7 +171,7 @@ class IMovEquipResidenciaRoomDatasourceTest {
     fun `Check return failure in get if not have mov with id researched`() = runTest {
         val datasource = IMovEquipResidenciaRoomDatasource(movEquipResidenciaDao)
         val exception = try {
-            datasource.get(1)
+            datasource.getById(1)
             null
         } catch (exception: Exception) {
             exception
@@ -199,7 +199,7 @@ class IMovEquipResidenciaRoomDatasourceTest {
         )
         val datasource = IMovEquipResidenciaRoomDatasource(movEquipResidenciaDao)
         datasource.save(movEquipResidenciaRoomModel)
-        val result = datasource.get(1)
+        val result = datasource.getById(1)
         assertEquals(
             true,
             result.isSuccess
@@ -773,5 +773,92 @@ class IMovEquipResidenciaRoomDatasourceTest {
                 result.getOrNull()!!
             )
         }
+
+    @Test
+    fun `ListFoto - returns failure when movement does not exist`() = runTest {
+        val datasource = IMovEquipResidenciaRoomDatasource(movEquipResidenciaDao)
+
+        val result = datasource.listFoto(1)
+
+        assertEquals(true, result.isFailure)
+    }
+
+    @Test
+    fun `ListFoto - returns photos stored for movement`() = runTest {
+        val fotos = listOf("foto-1", "foto-2")
+        val model = MovEquipResidenciaRoomModel(
+            idMovEquipResidencia = 1,
+            matricVigiaMovEquipResidencia = 19759,
+            idLocalMovEquipResidencia = 1,
+            tipoMovEquipResidencia = TypeMovEquip.INPUT,
+            dthrMovEquipResidencia = 1723213270250,
+            motoristaMovEquipResidencia = "MOTORISTA",
+            veiculoMovEquipResidencia = "VEICULO",
+            placaMovEquipResidencia = "ABC1234",
+            observMovEquipResidencia = "TESTE OBSERV",
+            statusMovEquipResidencia = StatusData.OPEN,
+            statusSendMovEquipResidencia = StatusSend.STARTED,
+            statusMovEquipForeignerResidencia = StatusForeigner.INSIDE,
+            fotoList = fotos
+        )
+        val datasource = IMovEquipResidenciaRoomDatasource(movEquipResidenciaDao)
+        datasource.save(model)
+
+        val result = datasource.listFoto(1)
+
+        assertEquals(fotos, result.getOrThrow())
+    }
+
+    @Test
+    fun `AddFoto - adds photo to movement`() = runTest {
+        val model = MovEquipResidenciaRoomModel(
+            idMovEquipResidencia = 1,
+            matricVigiaMovEquipResidencia = 19759,
+            idLocalMovEquipResidencia = 1,
+            tipoMovEquipResidencia = TypeMovEquip.INPUT,
+            dthrMovEquipResidencia = 1723213270250,
+            motoristaMovEquipResidencia = "MOTORISTA",
+            veiculoMovEquipResidencia = "VEICULO",
+            placaMovEquipResidencia = "ABC1234",
+            observMovEquipResidencia = "TESTE OBSERV",
+            statusMovEquipResidencia = StatusData.OPEN,
+            statusSendMovEquipResidencia = StatusSend.STARTED,
+            statusMovEquipForeignerResidencia = StatusForeigner.INSIDE,
+            fotoList = emptyList()
+        )
+        val datasource = IMovEquipResidenciaRoomDatasource(movEquipResidenciaDao)
+        datasource.save(model)
+
+        val result = datasource.addFoto("foto-1", 1)
+
+        assertEquals(true, result.isSuccess)
+        assertEquals(listOf("foto-1"), datasource.listFoto(1).getOrThrow())
+    }
+
+    @Test
+    fun `RemoveFoto - removes photo from movement`() = runTest {
+        val model = MovEquipResidenciaRoomModel(
+            idMovEquipResidencia = 1,
+            matricVigiaMovEquipResidencia = 19759,
+            idLocalMovEquipResidencia = 1,
+            tipoMovEquipResidencia = TypeMovEquip.INPUT,
+            dthrMovEquipResidencia = 1723213270250,
+            motoristaMovEquipResidencia = "MOTORISTA",
+            veiculoMovEquipResidencia = "VEICULO",
+            placaMovEquipResidencia = "ABC1234",
+            observMovEquipResidencia = "TESTE OBSERV",
+            statusMovEquipResidencia = StatusData.OPEN,
+            statusSendMovEquipResidencia = StatusSend.STARTED,
+            statusMovEquipForeignerResidencia = StatusForeigner.INSIDE,
+            fotoList = listOf("foto-1", "foto-2")
+        )
+        val datasource = IMovEquipResidenciaRoomDatasource(movEquipResidenciaDao)
+        datasource.save(model)
+
+        val result = datasource.removeFoto("foto-1", 1)
+
+        assertEquals(true, result.isSuccess)
+        assertEquals(listOf("foto-2"), datasource.listFoto(1).getOrThrow())
+    }
 
 }

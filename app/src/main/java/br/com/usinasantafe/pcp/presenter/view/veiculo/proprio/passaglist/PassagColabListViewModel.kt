@@ -4,9 +4,9 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.usinasantafe.pcp.domain.entities.stable.Colab
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.CleanPassagColab
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.DeletePassagColab
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetPassagColabList
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.CleanPassagColab
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.DeletePassagColab
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.ListPassagColab
 import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
 import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
 import br.com.usinasantafe.pcp.presenter.Args.TYPE_OCUPANTE_ARGS
@@ -41,7 +41,7 @@ data class PassagColabListState(
 class PassagColabListViewModel @Inject constructor(
     saveStateHandle: SavedStateHandle,
     private val cleanPassagColab: CleanPassagColab,
-    private val getPassagColabList: GetPassagColabList,
+    private val listPassagColab: ListPassagColab,
     private val deletePassagColab: DeletePassagColab,
 ) : ViewModel() {
 
@@ -74,7 +74,7 @@ class PassagColabListViewModel @Inject constructor(
         runCatching {
             val check = (state.flowApp == FlowApp.ADD) && (uiState.value.typeOcupante == TypeOcupante.MOTORISTA) && (flagStart)
             if (check) cleanPassagColab().getOrThrow()
-            getPassagColabList(state.flowApp, state.id).getOrThrow()
+            listPassagColab(state.flowApp, state.id).getOrThrow()
         }
             .onSuccess { updateState { copy(list = it) } }
             .onFailureState(::updateState)

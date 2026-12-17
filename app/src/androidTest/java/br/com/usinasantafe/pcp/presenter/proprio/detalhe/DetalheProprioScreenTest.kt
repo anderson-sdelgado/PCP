@@ -3,7 +3,7 @@
 import android.annotation.SuppressLint
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.external.room.dao.stable.*
-import br.com.usinasantafe.pcp.presenter.view.veiculoProprio.detalhe.*
+import br.com.usinasantafe.pcp.presenter.view.veiculo.proprio.detalhe.*
 import javax.inject.Inject
 import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltAndroidRule
@@ -18,8 +18,8 @@ import br.com.usinasantafe.pcp.domain.entities.stable.Colab
 import br.com.usinasantafe.pcp.domain.entities.stable.Equip
 import br.com.usinasantafe.pcp.domain.repositories.stable.ColabRepository
 import br.com.usinasantafe.pcp.domain.repositories.stable.EquipRepository
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.CloseMovProprio
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetDetalheProprio
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.CloseMovProprio
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.GetDetalheProprio
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioDao
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioRoomModel
 import br.com.usinasantafe.pcp.presenter.Args

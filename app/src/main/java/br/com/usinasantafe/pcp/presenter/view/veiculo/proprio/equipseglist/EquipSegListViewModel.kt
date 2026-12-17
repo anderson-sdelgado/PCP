@@ -4,9 +4,9 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.usinasantafe.pcp.domain.entities.stable.Equip
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.CleanEquipSeg
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.DeleteEquipSeg
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetEquipSegList
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.CleanEquipSeg
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.DeleteEquipSeg
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.ListEquipSeg
 import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
 import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
 import br.com.usinasantafe.pcp.presenter.Args.TYPE_EQUIP_ARGS
@@ -41,7 +41,7 @@ data class EquipSegListState(
 class EquipSegListViewModel @Inject constructor(
     saveStateHandle: SavedStateHandle,
     private val cleanEquipSeg: CleanEquipSeg,
-    private val getEquipSegList: GetEquipSegList,
+    private val listEquipSeg: ListEquipSeg,
     private val deleteEquipSeg: DeleteEquipSeg,
 ) : ViewModel() {
 
@@ -76,7 +76,7 @@ class EquipSegListViewModel @Inject constructor(
                 val check = (state.flowApp == FlowApp.ADD) && (state.typeEquip == TypeEquip.VEICULO)
                 if (check) cleanEquipSeg().getOrThrow()
             }
-            getEquipSegList(state.flowApp, state.id).getOrThrow()
+            listEquipSeg(state.flowApp, state.id).getOrThrow()
         }
             .onSuccess { updateState { copy(list = it) } }
             .onFailureState(::updateState)

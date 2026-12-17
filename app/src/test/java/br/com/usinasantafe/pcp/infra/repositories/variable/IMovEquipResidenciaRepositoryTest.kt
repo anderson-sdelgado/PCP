@@ -16,24 +16,19 @@ import br.com.usinasantafe.pcp.lib.StatusForeigner
 import br.com.usinasantafe.pcp.lib.StatusSend
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.utils.dateToString
+import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
-import org.junit.Assert.*
-
 import org.junit.Test
 import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
-import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
+import kotlin.test.assertEquals
 
 class IMovEquipResidenciaRepositoryTest {
 
-    private val movEquipResidenciaSharedPreferencesDatasource =
-        mock<MovEquipResidenciaSharedPreferencesDatasource>()
-    private val movEquipResidenciaRoomDatasource =
-        mock<MovEquipResidenciaRoomDatasource>()
-    private val movEquipResidenciaRetrofitDatasource =
-        mock<MovEquipResidenciaRetrofitDatasource>()
+    private val movEquipResidenciaSharedPreferencesDatasource = mock<MovEquipResidenciaSharedPreferencesDatasource>()
+    private val movEquipResidenciaRoomDatasource = mock<MovEquipResidenciaRoomDatasource>()
+    private val movEquipResidenciaRetrofitDatasource = mock<MovEquipResidenciaRetrofitDatasource>()
     private val repository = IMovEquipResidenciaRepository(
         movEquipResidenciaSharedPreferencesDatasource,
         movEquipResidenciaRoomDatasource,
@@ -155,7 +150,7 @@ class IMovEquipResidenciaRepositoryTest {
     fun `Get - Check return failure if have error in MovEquipResidenciaRoomDatasource Get`() =
         runTest {
             whenever(
-                movEquipResidenciaRoomDatasource.get(1)
+                movEquipResidenciaRoomDatasource.getById(1)
             ).thenReturn(
                 Result.failure(
                     Exception()
@@ -190,7 +185,7 @@ class IMovEquipResidenciaRepositoryTest {
                 statusMovEquipForeignerResidencia = StatusForeigner.INSIDE,
             )
             whenever(
-                movEquipResidenciaRoomDatasource.get(1)
+                movEquipResidenciaRoomDatasource.getById(1)
             ).thenReturn(
                 Result.success(movEquipResidenciaRoomModel)
             )
@@ -218,7 +213,7 @@ class IMovEquipResidenciaRepositoryTest {
     fun `GetMotorista - Check return failure if have error in MovEquipResidenciaRoomDatasource Get`() =
         runTest {
             whenever(
-                movEquipResidenciaRoomDatasource.get(1)
+                movEquipResidenciaRoomDatasource.getById(1)
             ).thenReturn(
                 Result.failure(
                     Exception()
@@ -253,7 +248,7 @@ class IMovEquipResidenciaRepositoryTest {
                 statusMovEquipForeignerResidencia = StatusForeigner.INSIDE,
             )
             whenever(
-                movEquipResidenciaRoomDatasource.get(1)
+                movEquipResidenciaRoomDatasource.getById(1)
             ).thenReturn(
                 Result.success(movEquipResidenciaRoomModel)
             )
@@ -272,7 +267,7 @@ class IMovEquipResidenciaRepositoryTest {
     fun `GetObserv - Check return failure if have error in MovEquipResidenciaRoomDatasource Get`() =
         runTest {
             whenever(
-                movEquipResidenciaRoomDatasource.get(1)
+                movEquipResidenciaRoomDatasource.getById(1)
             ).thenReturn(
                 Result.failure(
                     Exception()
@@ -307,7 +302,7 @@ class IMovEquipResidenciaRepositoryTest {
                 statusMovEquipForeignerResidencia = StatusForeigner.INSIDE,
             )
             whenever(
-                movEquipResidenciaRoomDatasource.get(1)
+                movEquipResidenciaRoomDatasource.getById(1)
             ).thenReturn(
                 Result.success(movEquipResidenciaRoomModel)
             )
@@ -326,7 +321,7 @@ class IMovEquipResidenciaRepositoryTest {
     fun `GetPlaca - Check return failure if have error in MovEquipResidenciaRoomDatasource Get`() =
         runTest {
             whenever(
-                movEquipResidenciaRoomDatasource.get(1)
+                movEquipResidenciaRoomDatasource.getById(1)
             ).thenReturn(
                 Result.failure(
                     Exception()
@@ -361,7 +356,7 @@ class IMovEquipResidenciaRepositoryTest {
                 statusMovEquipForeignerResidencia = StatusForeigner.INSIDE,
             )
             whenever(
-                movEquipResidenciaRoomDatasource.get(1)
+                movEquipResidenciaRoomDatasource.getById(1)
             ).thenReturn(
                 Result.success(movEquipResidenciaRoomModel)
             )
@@ -379,7 +374,7 @@ class IMovEquipResidenciaRepositoryTest {
     fun `GetVeiculo - Check return failure if have error in MovEquipResidenciaRoomDatasource Get`() =
         runTest {
             whenever(
-                movEquipResidenciaRoomDatasource.get(1)
+                movEquipResidenciaRoomDatasource.getById(1)
             ).thenReturn(
                 Result.failure(
                     Exception()
@@ -414,7 +409,7 @@ class IMovEquipResidenciaRepositoryTest {
                 statusMovEquipForeignerResidencia = StatusForeigner.INSIDE,
             )
             whenever(
-                movEquipResidenciaRoomDatasource.get(1)
+                movEquipResidenciaRoomDatasource.getById(1)
             ).thenReturn(
                 Result.success(movEquipResidenciaRoomModel)
             )
@@ -1620,7 +1615,7 @@ class IMovEquipResidenciaRepositoryTest {
                 statusMovEquipForeignerResidencia = StatusForeigner.INSIDE,
             )
             whenever(
-                movEquipResidenciaRoomDatasource.get(1)
+                movEquipResidenciaRoomDatasource.getById(1)
             ).thenReturn(
                 Result.success(roomModel)
             )
@@ -1660,7 +1655,7 @@ class IMovEquipResidenciaRepositoryTest {
                 statusMovEquipForeignerResidencia = StatusForeigner.INSIDE,
             )
             whenever(
-                movEquipResidenciaRoomDatasource.get(1)
+                movEquipResidenciaRoomDatasource.getById(1)
             ).thenReturn(
                 Result.success(roomModel)
             )
@@ -1805,5 +1800,180 @@ class IMovEquipResidenciaRepositoryTest {
                 result.getOrNull()!!
             )
         }
+
+    @Test
+    fun `listFoto ADD - returns failure from SharedPreferences datasource`() = runTest {
+        whenever(movEquipResidenciaSharedPreferencesDatasource.listFoto()).thenReturn(
+            resultFailure(
+                "IMovEquipResidenciaSharedPreferencesDatasource.listFoto",
+                "-",
+                Exception()
+            )
+        )
+
+        val result = repository.listFoto(FlowApp.ADD, 17)
+
+        assertEquals(true, result.isFailure)
+        assertEquals(
+            "IMovEquipResidenciaRepository.listFoto -> IMovEquipResidenciaSharedPreferencesDatasource.listFoto",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals("java.lang.Exception", result.exceptionOrNull()!!.cause.toString())
+    }
+
+    @Test
+    fun `listFoto ADD - returns photos from SharedPreferences datasource`() = runTest {
+        val fotos = listOf("foto-1", "foto-2")
+        whenever(movEquipResidenciaSharedPreferencesDatasource.listFoto())
+            .thenReturn(Result.success(fotos))
+
+        val result = repository.listFoto(FlowApp.ADD, 17)
+
+        assertEquals(fotos, result.getOrThrow())
+    }
+
+    @Test
+    fun `listFoto CHANGE - returns failure from Room datasource`() = runTest {
+        whenever(movEquipResidenciaRoomDatasource.listFoto(17)).thenReturn(
+            resultFailure(
+                "IMovEquipResidenciaRoomDatasource.listFoto",
+                "-",
+                Exception()
+            )
+        )
+
+        val result = repository.listFoto(FlowApp.CHANGE, 17)
+
+        assertEquals(true, result.isFailure)
+        assertEquals(
+            "IMovEquipResidenciaRepository.listFoto -> IMovEquipResidenciaRoomDatasource.listFoto",
+            result.exceptionOrNull()!!.message
+        )
+        assertEquals("java.lang.Exception", result.exceptionOrNull()!!.cause.toString())
+    }
+
+    @Test
+    fun `listFoto CHANGE - returns photos from Room datasource for requested movement`() = runTest {
+        val fotos = listOf("foto-1", "foto-2")
+        whenever(movEquipResidenciaRoomDatasource.listFoto(17)).thenReturn(Result.success(fotos))
+
+        val result = repository.listFoto(FlowApp.CHANGE, 17)
+
+        assertEquals(fotos, result.getOrThrow())
+    }
+
+    @Test
+    fun `addFoto ADD - returns failure from SharedPreferences datasource`() = runTest {
+        whenever(movEquipResidenciaSharedPreferencesDatasource.addFoto("foto-1")).thenReturn(
+            resultFailure(
+                "IMovEquipResidenciaSharedPreferencesDatasource.addFoto",
+                "-",
+                Exception()
+            )
+        )
+
+        val result = repository.addFoto("foto-1", FlowApp.ADD, 17)
+
+        assertEquals(true, result.isFailure)
+        assertEquals(
+            "IMovEquipResidenciaRepository.addFoto -> IMovEquipResidenciaSharedPreferencesDatasource.addFoto",
+            result.exceptionOrNull()!!.message
+        )
+    }
+
+    @Test
+    fun `addFoto ADD - returns success from SharedPreferences datasource`() = runTest {
+        whenever(movEquipResidenciaSharedPreferencesDatasource.addFoto("foto-1"))
+            .thenReturn(Result.success(Unit))
+
+        val result = repository.addFoto("foto-1", FlowApp.ADD, 17)
+
+        assertEquals(true, result.isSuccess)
+    }
+
+    @Test
+    fun `addFoto CHANGE - returns failure from Room datasource`() = runTest {
+        whenever(movEquipResidenciaRoomDatasource.addFoto("foto-1", 17)).thenReturn(
+            resultFailure(
+                "IMovEquipResidenciaRoomDatasource.addFoto",
+                "-",
+                Exception()
+            )
+        )
+
+        val result = repository.addFoto("foto-1", FlowApp.CHANGE, 17)
+
+        assertEquals(true, result.isFailure)
+        assertEquals(
+            "IMovEquipResidenciaRepository.addFoto -> IMovEquipResidenciaRoomDatasource.addFoto",
+            result.exceptionOrNull()!!.message
+        )
+    }
+
+    @Test
+    fun `addFoto CHANGE - returns success from Room datasource`() = runTest {
+        whenever(movEquipResidenciaRoomDatasource.addFoto("foto-1", 17)).thenReturn(Result.success(Unit))
+
+        val result = repository.addFoto("foto-1", FlowApp.CHANGE, 17)
+
+        assertEquals(true, result.isSuccess)
+    }
+
+    @Test
+    fun `removeFoto ADD - returns failure from SharedPreferences datasource`() = runTest {
+        whenever(movEquipResidenciaSharedPreferencesDatasource.removeFoto("foto-1")).thenReturn(
+            resultFailure(
+                "IMovEquipResidenciaSharedPreferencesDatasource.removeFoto",
+                "-",
+                Exception()
+            )
+        )
+
+        val result = repository.removeFoto("foto-1", FlowApp.ADD, 17)
+
+        assertEquals(true, result.isFailure)
+        assertEquals(
+            "IMovEquipResidenciaRepository.removeFoto -> IMovEquipResidenciaSharedPreferencesDatasource.removeFoto",
+            result.exceptionOrNull()!!.message
+        )
+    }
+
+    @Test
+    fun `removeFoto ADD - returns success from SharedPreferences datasource`() = runTest {
+        whenever(movEquipResidenciaSharedPreferencesDatasource.removeFoto("foto-1"))
+            .thenReturn(Result.success(Unit))
+
+        val result = repository.removeFoto("foto-1", FlowApp.ADD, 17)
+
+        assertEquals(true, result.isSuccess)
+    }
+
+    @Test
+    fun `removeFoto CHANGE - returns failure from Room datasource`() = runTest {
+        whenever(movEquipResidenciaRoomDatasource.removeFoto("foto-1", 17)).thenReturn(
+            resultFailure(
+                "IMovEquipResidenciaRoomDatasource.removeFoto",
+                "-",
+                Exception()
+            )
+        )
+
+        val result = repository.removeFoto("foto-1", FlowApp.CHANGE, 17)
+
+        assertEquals(true, result.isFailure)
+        assertEquals(
+            "IMovEquipResidenciaRepository.removeFoto -> IMovEquipResidenciaRoomDatasource.removeFoto",
+            result.exceptionOrNull()!!.message
+        )
+    }
+
+    @Test
+    fun `removeFoto CHANGE - returns success from Room datasource`() = runTest {
+        whenever(movEquipResidenciaRoomDatasource.removeFoto("foto-1", 17)).thenReturn(Result.success(Unit))
+
+        val result = repository.removeFoto("foto-1", FlowApp.CHANGE, 17)
+
+        assertEquals(true, result.isSuccess)
+    }
 
 }

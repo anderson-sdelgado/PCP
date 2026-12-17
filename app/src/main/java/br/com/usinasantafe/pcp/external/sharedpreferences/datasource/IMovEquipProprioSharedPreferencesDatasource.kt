@@ -90,6 +90,29 @@ class IMovEquipProprioSharedPreferencesDatasource @Inject constructor(
             }
         }
 
+    override suspend fun listFoto(): Result<List<String>> =
+        result(getClassAndMethod()) {
+            get().getOrThrow().fotoList
+        }
+
+    override suspend fun addFoto(url: String): EmptyResult =
+        result(getClassAndMethod()) {
+            updateModel {
+                val list = fotoList.toMutableList()
+                list.add(url)
+                this.fotoList = list
+            }
+        }
+
+    override suspend fun removeFoto(url: String): EmptyResult =
+        result(getClassAndMethod()) {
+            updateModel {
+                val list = fotoList.toMutableList()
+                list.remove(url)
+                this.fotoList = list
+            }
+        }
+
     suspend fun save(model: MovEquipProprioSharedPreferencesModel): EmptyResult =
         result(getClassAndMethod()) {
             sharedPreferences.edit {

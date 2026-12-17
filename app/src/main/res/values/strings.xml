@@ -71,4 +71,9 @@
     <string name="text_msg_save_token">SALVANDO DADOS DE TOKEN</string>
     <string name="text_msg_finish_update_initial">AJUSTE INICIAIS FINALIZADO COM SUCESSO!</string>
     <string name="text_msg_finish_update_completed">ATUALIZAÇÃO DE DADOS REALIZADO COM SUCESSO!</string>
+    <string name="text_take_photo">TIRAR FOTOS</string>
+    <string name="text_title_photo">FOTO(S)</string>
+    <string name="text_delete_photo">EXCLUIR FOTOS</string>
+    <string name="text_name_photo">photo_</string>
+    <string name="text_extension_photo">.jpg</string>
 </resources>

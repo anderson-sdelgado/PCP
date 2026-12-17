@@ -59,6 +59,7 @@ import br.com.usinasantafe.pcp.lib.VERSION_DB
     ],
     version = VERSION_DB, exportSchema = true,
 )
+@TypeConverters(ListStringRoomConverter::class)
 abstract class DatabaseRoom : RoomDatabase() {
     abstract fun chaveDao(): ChaveDao
     abstract fun colabDao(): ColabDao

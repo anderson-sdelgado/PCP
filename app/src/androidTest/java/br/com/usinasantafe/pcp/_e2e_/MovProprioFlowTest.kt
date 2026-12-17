@@ -31,8 +31,8 @@ import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioDao
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioRoomModel
 import br.com.usinasantafe.pcp.presenter.MainActivity
-import br.com.usinasantafe.pcp.presenter.view.veiculoProprio.destino.TAG_DESTINO_TEXT_FIELD_PROPRIO
-import br.com.usinasantafe.pcp.presenter.view.veiculoProprio.observ.TAG_OBSERV_TEXT_FIELD_PROPRIO
+import br.com.usinasantafe.pcp.presenter.view.veiculo.proprio.destino.TAG_DESTINO_TEXT_FIELD_PROPRIO
+import br.com.usinasantafe.pcp.presenter.view.veiculo.proprio.observ.TAG_OBSERV_TEXT_FIELD_PROPRIO
 import br.com.usinasantafe.pcp.presenter.theme.TAG_BUTTON_YES_ALERT_DIALOG_CHECK
 import br.com.usinasantafe.pcp.lib.FlagUpdate
 import br.com.usinasantafe.pcp.lib.StatusData
@@ -913,6 +913,7 @@ class MovProprioFlowTest {
                 idLocal = 4,
             )
         )
+
         val itemTypeChave = object : TypeToken<List<Chave>>() {}.type
         val chaveList = gson.fromJson<List<Chave>>(returnDataServerChave, itemTypeChave)
         chaveDao.insertAll(chaveList.map { it.entityToRoomModel() })

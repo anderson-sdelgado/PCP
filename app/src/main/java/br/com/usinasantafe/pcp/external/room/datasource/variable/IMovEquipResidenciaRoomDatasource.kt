@@ -16,7 +16,7 @@ class IMovEquipResidenciaRoomDatasource @Inject constructor(
 ): MovEquipResidenciaRoomDatasource {
 
     suspend fun updateModel(id: Int, block: MovEquipResidenciaRoomModel.() -> Unit) {
-        val model = get(id).getOrThrow()
+        val model = getById(id).getOrThrow()
         model.block()
         update(model).getOrThrow()
     }
@@ -36,7 +36,7 @@ class IMovEquipResidenciaRoomDatasource @Inject constructor(
             movEquipResidenciaDao.deleteById(id)
         }
 
-    override suspend fun get(id: Int): Result<MovEquipResidenciaRoomModel> =
+    override suspend fun getById(id: Int): Result<MovEquipResidenciaRoomModel> =
         result(getClassAndMethod()) {
             movEquipResidenciaDao.getById(id)
         }
@@ -116,6 +116,29 @@ class IMovEquipResidenciaRoomDatasource @Inject constructor(
         result(getClassAndMethod()) {
             updateModel(id) {
                 this.statusSendMovEquipResidencia= StatusSend.SENT
+            }
+        }
+
+    override suspend fun listFoto(id: Int): Result<List<String>> =
+        result(getClassAndMethod()) {
+            getById(id).getOrThrow().fotoList
+        }
+
+    override suspend fun addFoto(url: String, id: Int): EmptyResult =
+        result(getClassAndMethod()) {
+            updateModel(id) {
+                val list = fotoList.toMutableList()
+                list.add(url)
+                this.fotoList = list
+            }
+        }
+
+    override suspend fun removeFoto(url: String, id: Int): EmptyResult =
+        result(getClassAndMethod()) {
+            updateModel(id) {
+                val list = fotoList.toMutableList()
+                list.remove(url)
+                this.fotoList = list
             }
         }
 

@@ -1,4 +1,4 @@
-﻿package br.com.usinasantafe.pcp.domain.usecases.veiculoProprio
+﻿package br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio
 import br.com.usinasantafe.pcp.infra.models.sharedpreferences.entityToSharedPreferencesModel
 import org.junit.Before
 import org.junit.Rule
@@ -32,7 +32,7 @@ class ISendMovProprioTest {
         hiltRule.inject()
     }
     @Inject
-    lateinit var usecase: SendMovProprioList
+    lateinit var usecase: ListMovProprioSend
     @Inject
     lateinit var movEquipProprioDao: MovEquipProprioDao
     @Inject

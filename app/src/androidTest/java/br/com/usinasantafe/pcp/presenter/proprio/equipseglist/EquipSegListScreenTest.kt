@@ -3,7 +3,7 @@
 import android.annotation.SuppressLint
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.external.room.dao.stable.*
-import br.com.usinasantafe.pcp.presenter.view.veiculoProprio.equipseglist.*
+import br.com.usinasantafe.pcp.presenter.view.veiculo.proprio.equipseglist.*
 import javax.inject.Inject
 import dagger.hilt.android.testing.HiltAndroidTest
 import dagger.hilt.android.testing.HiltAndroidRule
@@ -16,9 +16,9 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.lifecycle.SavedStateHandle
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.CleanEquipSeg
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.DeleteEquipSeg
-import br.com.usinasantafe.pcp.domain.usecases.veiculoProprio.GetEquipSegList
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.CleanEquipSeg
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.DeleteEquipSeg
+import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.ListEquipSeg
 import br.com.usinasantafe.pcp.external.room.dao.stable.EquipDao
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipProprioEquipSegSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.stable.EquipRoomModel
@@ -69,7 +69,7 @@ class EquipSegListScreenTest {
     lateinit var cleanEquipSeg: CleanEquipSeg
 
     @Inject
-    lateinit var getEquipSegList: GetEquipSegList
+    lateinit var listEquipSeg: ListEquipSeg
 
     @Inject
     lateinit var deleteEquipSeg: DeleteEquipSeg
@@ -174,7 +174,7 @@ class EquipSegListScreenTest {
                         )
                     ),
                     cleanEquipSeg,
-                    getEquipSegList,
+                    listEquipSeg,
                     deleteEquipSeg
                 ),
                 onNavDetalheMovProprio = {},

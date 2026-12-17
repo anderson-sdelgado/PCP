@@ -32,10 +32,10 @@ import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioDao
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.ConfigSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioRoomModel
 import br.com.usinasantafe.pcp.presenter.MainActivity
-import br.com.usinasantafe.pcp.presenter.view.veiculoVisitTerc.destino.TAG_DESTINO_TEXT_FIELD_VISIT_TERC
-import br.com.usinasantafe.pcp.presenter.view.veiculoVisitTerc.observ.TAG_OBSERV_TEXT_FIELD_VISIT_TERC
-import br.com.usinasantafe.pcp.presenter.view.veiculoVisitTerc.placa.TAG_PLACA_TEXT_FIELD_VISIT_TERC
-import br.com.usinasantafe.pcp.presenter.view.veiculoVisitTerc.veiculo.TAG_VEICULO_TEXT_FIELD_VISIT_TERC
+import br.com.usinasantafe.pcp.presenter.view.veiculo.visitTerc.destino.TAG_DESTINO_TEXT_FIELD_VISIT_TERC
+import br.com.usinasantafe.pcp.presenter.view.veiculo.visitTerc.observ.TAG_OBSERV_TEXT_FIELD_VISIT_TERC
+import br.com.usinasantafe.pcp.presenter.view.veiculo.visitTerc.placa.TAG_PLACA_TEXT_FIELD_VISIT_TERC
+import br.com.usinasantafe.pcp.presenter.view.veiculo.visitTerc.veiculo.TAG_VEICULO_TEXT_FIELD_VISIT_TERC
 import br.com.usinasantafe.pcp.presenter.theme.TAG_BUTTON_YES_ALERT_DIALOG_CHECK
 import br.com.usinasantafe.pcp.lib.FlagUpdate
 import br.com.usinasantafe.pcp.lib.StatusData

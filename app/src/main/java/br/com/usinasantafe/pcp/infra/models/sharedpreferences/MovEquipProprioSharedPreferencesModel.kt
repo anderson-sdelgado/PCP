@@ -13,6 +13,7 @@ data class MovEquipProprioSharedPreferencesModel(
     var destinoMovEquipProprio: String? = null,
     var notaFiscalMovEquipProprio: Int? = null,
     var observMovEquipProprio: String? = null,
+    var fotoList: List<String> = emptyList(),
 )
 
 fun MovEquipProprioSharedPreferencesModel.sharedPreferencesModelToEntity(): MovEquipProprio {
@@ -25,6 +26,7 @@ fun MovEquipProprioSharedPreferencesModel.sharedPreferencesModelToEntity(): MovE
             destinoMovEquipProprio = this.destinoMovEquipProprio,
             notaFiscalMovEquipProprio = this.notaFiscalMovEquipProprio,
             observMovEquipProprio = this.observMovEquipProprio,
+            fotoList = fotoList,
         )
     }
 }
