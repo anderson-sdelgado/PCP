@@ -19,6 +19,7 @@ class IToken @Inject constructor(
         call(getClassAndMethod()) {
             val config = configRepository.getConfig().getOrThrow()
             token(config::number.required(), config::version.required(), config::idServ.required())
+
         }
 
 }
