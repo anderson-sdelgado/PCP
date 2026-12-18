@@ -6,9 +6,9 @@ import androidx.lifecycle.viewModelScope
 import br.com.usinasantafe.pcp.domain.usecases.common.CheckMatricColab
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.GetMatricColab
 import br.com.usinasantafe.pcp.domain.usecases.update.UpdateTableColab
-import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.TYPE_OCUPANTE_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.FLOW_APP_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.ID_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.TYPE_OCUPANTE_ARGS
 import br.com.usinasantafe.pcp.presenter.theme.addTextField
 import br.com.usinasantafe.pcp.presenter.theme.clearTextField
 import br.com.usinasantafe.pcp.lib.Errors

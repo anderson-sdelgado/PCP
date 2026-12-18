@@ -9,31 +9,26 @@ import br.com.usinasantafe.pcp.lib.token
 import br.com.usinasantafe.pcp.utils.EmptyResult
 import br.com.usinasantafe.pcp.utils.call
 import br.com.usinasantafe.pcp.utils.getClassAndMethod
+import br.com.usinasantafe.pcp.utils.required
 import javax.inject.Inject
 
-interface ListMovProprioSend {
+interface SendMovProprioList {
     suspend operator fun invoke(): EmptyResult
 }
 
-class IListMovProprioSend @Inject constructor(
+class ISendMovProprioList @Inject constructor(
     private val movEquipProprioRepository: MovEquipProprioRepository,
     private val movEquipProprioEquipSegRepository: MovEquipProprioEquipSegRepository,
     private val movEquipProprioPassagRepository: MovEquipProprioPassagRepository,
     private val configRepository: ConfigRepository,
-) : ListMovProprioSend {
+) : SendMovProprioList {
 
     override suspend fun invoke(): EmptyResult =
         call(getClassAndMethod()) {
             val listSend = movEquipProprioRepository.listSend().getOrThrow()
             val listSendFull = listSend.map { entity ->
-                entity.movEquipProprioEquipSegList = movEquipProprioEquipSegRepository.list(
-                    FlowApp.CHANGE,
-                    entity.idMovEquipProprio!!
-                ).getOrThrow()
-                entity.movEquipProprioPassagList = movEquipProprioPassagRepository.list(
-                    FlowApp.CHANGE,
-                    entity.idMovEquipProprio!!
-                ).getOrThrow()
+                entity.movEquipProprioEquipSegList = movEquipProprioEquipSegRepository.list(FlowApp.CHANGE, entity::idMovEquipProprio.required()).getOrThrow()
+                entity.movEquipProprioPassagList = movEquipProprioPassagRepository.list(FlowApp.CHANGE, entity::idMovEquipProprio.required()).getOrThrow()
                 entity
             }
             val config = configRepository.getConfig().getOrThrow()

@@ -8,6 +8,7 @@ import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
 import br.com.usinasantafe.pcp.utils.EmptyResult
 import br.com.usinasantafe.pcp.utils.call
 import br.com.usinasantafe.pcp.utils.getClassAndMethod
+import br.com.usinasantafe.pcp.utils.required
 import javax.inject.Inject
 
 interface SaveMovEquipProprio {
@@ -19,19 +20,14 @@ class ISaveMovEquipProprio @Inject constructor(
     private val movEquipProprioRepository: MovEquipProprioRepository,
     private val movEquipProprioPassagRepository: MovEquipProprioPassagRepository,
     private val movEquipProprioEquipSegRepository: MovEquipProprioEquipSegRepository,
-    private val startProcessSendData: StartProcessSendData
 ) : SaveMovEquipProprio {
 
     override suspend fun invoke(): EmptyResult =
         call(getClassAndMethod()) {
             val config = configRepository.getConfig().getOrThrow()
-            val id = movEquipProprioRepository.save(
-                config.matricVigia!!,
-                config.idLocal!!
-            ).getOrThrow()
+            val id = movEquipProprioRepository.save(config::matricVigia.required(), config::idLocal.required()).getOrThrow()
             movEquipProprioPassagRepository.save(id).getOrThrow()
             movEquipProprioEquipSegRepository.save(id).getOrThrow()
-            startProcessSendData()
         }
 
 }

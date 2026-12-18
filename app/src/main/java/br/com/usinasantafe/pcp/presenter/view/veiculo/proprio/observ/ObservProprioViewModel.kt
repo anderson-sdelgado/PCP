@@ -5,10 +5,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.GetObservProprio
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.GetTypeMov
-import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.SaveMovEquipProprio
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.SetObservProprio
-import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.FLOW_APP_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.ID_ARGS
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.utils.UiStateWithStatus
@@ -41,7 +40,6 @@ class ObservProprioViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val setObservProprio: SetObservProprio,
     private val getObservProprio: GetObservProprio,
-    private val saveMovEquipProprio: SaveMovEquipProprio,
     private val getTypeMov: GetTypeMov
 ) : ViewModel() {
 
@@ -78,7 +76,6 @@ class ObservProprioViewModel @Inject constructor(
     fun set() = viewModelScope.launch {
         runCatching {
             setObservProprio(state.text, state.flowApp, state.id).getOrThrow()
-            if(state.flowApp == FlowApp.ADD) saveMovEquipProprio().getOrThrow()
         }
             .onSuccessStateAccess(::updateState)
             .onFailureState(::updateState)

@@ -10,7 +10,7 @@ import org.junit.Before
 import org.junit.Test
 
 @HiltAndroidTest
-class IListMovResidenciaSendTest {
+class ISendMovResidenciaListTest {
 
     @get:Rule
     var hiltRule = HiltAndroidRule(this)
@@ -20,7 +20,7 @@ class IListMovResidenciaSendTest {
         hiltRule.inject()
     }
     @Inject
-    lateinit var usecase: ListMovResidenciaSend
+    lateinit var usecase: SendMovResidenciaList
 
     
 

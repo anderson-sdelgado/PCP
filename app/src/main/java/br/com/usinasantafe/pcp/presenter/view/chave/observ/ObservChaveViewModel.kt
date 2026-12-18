@@ -6,9 +6,9 @@ import androidx.lifecycle.viewModelScope
 import br.com.usinasantafe.pcp.domain.usecases.chave.GetObservMovChave
 import br.com.usinasantafe.pcp.domain.usecases.chave.SaveMovChave
 import br.com.usinasantafe.pcp.domain.usecases.chave.SetObservMovChave
-import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.TYPE_MOV_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.FLOW_APP_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.ID_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.TYPE_MOV_ARGS
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeMovKey
 import br.com.usinasantafe.pcp.utils.UiStateWithStatus

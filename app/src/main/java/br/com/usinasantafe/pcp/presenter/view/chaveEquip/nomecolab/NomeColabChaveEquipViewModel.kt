@@ -6,10 +6,10 @@ import androidx.lifecycle.viewModelScope
 import br.com.usinasantafe.pcp.domain.usecases.chaveEquip.SetMatricColabMovChaveEquip
 import br.com.usinasantafe.pcp.domain.usecases.chaveEquip.StartRemoveMovChaveEquip
 import br.com.usinasantafe.pcp.domain.usecases.common.GetNomeColab
-import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.MATRIC_COLAB_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.TYPE_MOV_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.FLOW_APP_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.ID_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.MATRIC_COLAB_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.TYPE_MOV_ARGS
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeMovKey
 import br.com.usinasantafe.pcp.utils.UiStateWithStatus

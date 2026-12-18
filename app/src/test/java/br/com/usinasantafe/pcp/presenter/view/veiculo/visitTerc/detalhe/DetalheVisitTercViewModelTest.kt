@@ -5,7 +5,7 @@ import br.com.usinasantafe.pcp.MainCoroutineRule
 import br.com.usinasantafe.pcp.utils.resultFailure // Import necessário
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.CloseMovVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.GetDetalheVisitTerc
-import br.com.usinasantafe.pcp.presenter.Args
+import br.com.usinasantafe.pcp.presenter.navigation.Args
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*

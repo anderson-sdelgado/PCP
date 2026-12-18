@@ -85,7 +85,7 @@ interface VeiculoProprioModule {
 
     @Binds
     @Singleton
-    fun bindSendMovProprioList(usecase: IListMovProprioSend): ListMovProprioSend
+    fun bindSendMovProprioList(usecase: ISendMovProprioList): SendMovProprioList
 
     @Binds
     @Singleton

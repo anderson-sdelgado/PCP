@@ -39,8 +39,9 @@ const val TAG_OBSERV_TEXT_FIELD_VISIT_TERC = "tag_observ_text_field_visit_terc"
 fun ObservVisitTercScreen(
     viewModel: ObservVisitTercViewModel = hiltViewModel(),
     onNavDestino: () -> Unit,
-    onNavMovEquipList: () -> Unit,
-    onNavDetalhe: () -> Unit
+    onNavDetalhe: () -> Unit,
+    onNavMovList: () -> Unit,
+    onNavFoto: () -> Unit
 ) {
     PCPTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
@@ -59,7 +60,8 @@ fun ObservVisitTercScreen(
                 onCloseDialog = viewModel::onCloseDialog,
                 status = uiState.status,
                 onNavDestino = onNavDestino,
-                onNavMovEquipList = onNavMovEquipList,
+                onNavMovList = onNavMovList,
+                onNavFoto = onNavFoto,
                 onNavDetalhe = onNavDetalhe,
                 modifier = Modifier.padding(innerPadding)
             )
@@ -77,8 +79,9 @@ fun ObservVisitTercContent(
     onCloseDialog: () -> Unit,
     status: UiStatusState,
     onNavDestino: () -> Unit,
-    onNavMovEquipList: () -> Unit,
+    onNavMovList: () -> Unit,
     onNavDetalhe: () -> Unit,
+    onNavFoto: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -111,7 +114,7 @@ fun ObservVisitTercContent(
                         FlowApp.ADD -> {
                             when(typeMov){
                                 TypeMovEquip.INPUT -> onNavDestino()
-                                TypeMovEquip.OUTPUT -> onNavMovEquipList()
+                                TypeMovEquip.OUTPUT -> onNavMovList()
                             }
                         }
                         FlowApp.CHANGE -> onNavDetalhe()
@@ -138,12 +141,10 @@ fun ObservVisitTercContent(
 
     LaunchedEffect(status.flagAccess) {
         if (status.flagAccess) {
-            when (flowApp) {
-                FlowApp.ADD -> onNavMovEquipList()
-                FlowApp.CHANGE -> onNavDetalhe()
-            }
+            onNavFoto()
         }
     }
+
 }
 
 @Preview(showBackground = true)
@@ -160,8 +161,9 @@ fun ObservVisitTercPagePreview() {
                 onCloseDialog = {},
                 status = UiStatusState(),
                 onNavDestino = {},
-                onNavMovEquipList = {},
+                onNavFoto = {},
                 onNavDetalhe = {},
+                onNavMovList = {},
                 modifier = Modifier.padding(innerPadding)
             )
         }

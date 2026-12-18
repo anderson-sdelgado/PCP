@@ -46,6 +46,7 @@ import androidx.core.content.FileProvider
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.com.usinasantafe.pcp.R
+import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.presenter.theme.MsgErrors
 import br.com.usinasantafe.pcp.presenter.theme.PCPTheme
 import br.com.usinasantafe.pcp.presenter.theme.TextButtonDesign
@@ -57,6 +58,9 @@ import java.io.File
 @Composable
 fun FotoScreen(
     viewModel: FotoViewModel = hiltViewModel(),
+    onNavObs: () -> Unit,
+    onNavMovEquipList: () -> Unit,
+    onNavDetalhe: () -> Unit
 ) {
     PCPTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
@@ -67,6 +71,7 @@ fun FotoScreen(
             }
 
             FotoContent(
+                flowApp = uiState.flowApp,
                 fotos = uiState.fotos,
                 newFotos = uiState.newFoto,
                 addFoto = viewModel::addFoto,
@@ -75,6 +80,9 @@ fun FotoScreen(
                 save = viewModel::save,
                 onCloseDialog = viewModel::onCloseDialog,
                 status = uiState.status,
+                onNavObs = onNavObs,
+                onNavMovEquipList = onNavMovEquipList,
+                onNavDetalhe = onNavDetalhe,
                 modifier = Modifier.padding(innerPadding)
             )
         }
@@ -83,6 +91,7 @@ fun FotoScreen(
 
 @Composable
 fun FotoContent(
+    flowApp: FlowApp,
     fotos: List<String>,
     newFotos: String?,
     addFoto: (String) -> Unit,
@@ -91,6 +100,9 @@ fun FotoContent(
     save: () -> Unit,
     onCloseDialog: () -> Unit,
     status: UiStatusState,
+    onNavObs: () -> Unit,
+    onNavMovEquipList: () -> Unit,
+    onNavDetalhe: () -> Unit,
     modifier: Modifier = Modifier
 ) {
 
@@ -238,7 +250,7 @@ fun FotoContent(
             horizontalArrangement = Arrangement.Center,
         ) {
             Button(
-                onClick = {},
+                onClick = onNavObs,
                 modifier = Modifier.weight(1f)
             ) {
                 TextButtonDesign(
@@ -260,6 +272,16 @@ fun FotoContent(
             MsgErrors(status.errors, onCloseDialog, status.failure)
         }
     }
+
+    LaunchedEffect(status.flagAccess) {
+        if (status.flagAccess) {
+            when (flowApp) {
+                FlowApp.ADD -> onNavMovEquipList()
+                FlowApp.CHANGE -> onNavDetalhe()
+            }
+        }
+    }
+
 }
 
 @Preview(showBackground = true)
@@ -268,6 +290,7 @@ fun FotoPagePreview() {
     PCPTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
             FotoContent(
+                flowApp = FlowApp.ADD,
                 fotos = emptyList(),
                 newFotos = null,
                 addFoto = {},
@@ -276,6 +299,9 @@ fun FotoPagePreview() {
                 save = {},
                 onCloseDialog = {},
                 status = UiStatusState(),
+                onNavObs = {},
+                onNavMovEquipList = {},
+                onNavDetalhe = {},
                 modifier = Modifier.padding(innerPadding)
             )
         }

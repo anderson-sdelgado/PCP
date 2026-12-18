@@ -1,6 +1,5 @@
 package br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc
 
-import br.com.usinasantafe.pcp.domain.entities.variable.MovEquipVisitTerc
 import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercPassagRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository

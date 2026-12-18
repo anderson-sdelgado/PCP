@@ -1,67 +1,67 @@
-package br.com.usinasantafe.pcp.presenter
+package br.com.usinasantafe.pcp.presenter.navigation
 
 import androidx.navigation.NavHostController
-import br.com.usinasantafe.pcp.presenter.Args.CPF_VISIT_TERC_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.MATRIC_COLAB_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.TYPE_EQUIP_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.TYPE_MOV_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.TYPE_OCUPANTE_ARGS
-import br.com.usinasantafe.pcp.presenter.Screens.CHAVE_LIST_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.MATRIC_COLAB_CHAVE_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.CONFIG_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.CPF_VISIT_TERC_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.DESTINO_PROPRIO_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.DESTINO_VISIT_TERC_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.DETALHE_CHAVE_EQUIP_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.DETALHE_CHAVE_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.DETALHE_PROPRIO_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.DETALHE_RESIDENCIA_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.DETALHE_VISIT_TERC_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.EQUIP_CHAVE_EQUIP_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.NRO_EQUIP_PROPRIO_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.EQUIP_SEG_LIST_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.INITIAL_TEST_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.PASSAG_COLAB_LIST_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.LOCAL_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.MATRIC_COLAB_CHAVE_EQUIP_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.MATRIC_COLAB_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.MATRIC_VIGIA_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.MENU_APONT_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.MENU_INICIAL_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.MOTORISTA_RESIDENCIA_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.CONTROLE_CHAVE_EDIT_LIST_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.CONTROLE_CHAVE_EQUIP_EDIT_LIST_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.CONTROLE_CHAVE_EQUIP_LIST_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.CONTROLE_CHAVE_LIST_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.MOV_EQUIP_PROPRIO_LIST_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.MOV_EQUIP_RESIDENCIA_EDIT_LIST_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.MOV_EQUIP_RESIDENCIA_LIST_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.MOV_EQUIP_VISIT_TERC_EDIT_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.MOV_EQUIP_VISIT_TERC_LIST_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.NOME_COLAB_CHAVE_EQUIP_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.NOME_COLAB_CHAVE_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.NOME_COLAB_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.NOME_VIGIA_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.NOME_VISIT_TERC_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.NOTA_FISCAL_PROPRIO_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.OBSERV_CHAVE_EQUIP_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.OBSERV_CHAVE_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.OBSERV_PROPRIO_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.OBSERV_RESIDENCIA_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.OBSERV_VISIT_TERC_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.PASSAG_VISIT_TERC_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.PLACA_RESIDENCIA_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.PLACA_VISIT_TERC_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.SENHA_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.SPLASH_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.TIPO_VISIT_TERC_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.VEICULO_RESIDENCIA_SCREEN
-import br.com.usinasantafe.pcp.presenter.Screens.VEICULO_VISIT_TERC_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Args.CPF_VISIT_TERC_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.FLOW_APP_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.FLOW_VEICULO_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.MATRIC_COLAB_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.ID_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.TYPE_EQUIP_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.TYPE_MOV_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.TYPE_OCUPANTE_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.CHAVE_LIST_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.MATRIC_COLAB_CHAVE_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.CONFIG_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.CPF_VISIT_TERC_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.DESTINO_PROPRIO_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.DESTINO_VISIT_TERC_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.DETALHE_CHAVE_EQUIP_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.DETALHE_CHAVE_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.DETALHE_PROPRIO_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.DETALHE_RESIDENCIA_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.DETALHE_VISIT_TERC_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.EQUIP_CHAVE_EQUIP_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.NRO_EQUIP_PROPRIO_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.EQUIP_SEG_LIST_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.PASSAG_COLAB_LIST_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.LOCAL_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.MATRIC_COLAB_CHAVE_EQUIP_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.MATRIC_COLAB_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.MATRIC_VIGIA_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.MENU_APONT_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.MENU_INICIAL_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.MOTORISTA_RESIDENCIA_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.CONTROLE_CHAVE_EDIT_LIST_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.CONTROLE_CHAVE_EQUIP_EDIT_LIST_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.CONTROLE_CHAVE_EQUIP_LIST_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.CONTROLE_CHAVE_LIST_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.FOTO_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.MOV_EQUIP_PROPRIO_LIST_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.MOV_EQUIP_RESIDENCIA_EDIT_LIST_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.MOV_EQUIP_RESIDENCIA_LIST_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.MOV_EQUIP_VISIT_TERC_EDIT_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.MOV_EQUIP_VISIT_TERC_LIST_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.NOME_COLAB_CHAVE_EQUIP_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.NOME_COLAB_CHAVE_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.NOME_COLAB_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.NOME_VIGIA_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.NOME_VISIT_TERC_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.NOTA_FISCAL_PROPRIO_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.OBSERV_CHAVE_EQUIP_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.OBSERV_CHAVE_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.OBSERV_PROPRIO_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.OBSERV_RESIDENCIA_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.OBSERV_VISIT_TERC_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.PASSAG_VISIT_TERC_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.PLACA_RESIDENCIA_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.PLACA_VISIT_TERC_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.SENHA_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.SPLASH_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.TIPO_VISIT_TERC_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.VEICULO_RESIDENCIA_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.VEICULO_VISIT_TERC_SCREEN
 
 object Screens {
-    const val INITIAL_TEST_SCREEN = "initialtest"
     const val SPLASH_SCREEN = "splash"
     const val MENU_INICIAL_SCREEN = "menuInicial"
     const val SENHA_SCREEN = "senha"
@@ -112,6 +112,7 @@ object Screens {
     const val NOME_COLAB_CHAVE_EQUIP_SCREEN = "nomeColabChaveEquip"
     const val EQUIP_CHAVE_EQUIP_SCREEN = "equipChaveEquip"
     const val OBSERV_CHAVE_EQUIP_SCREEN = "observChaveEquip"
+    const val FOTO_SCREEN = "foto"
 }
 
 object Args {
@@ -126,7 +127,6 @@ object Args {
 }
 
 object Routes {
-    const val INITIAL_TEST_ROUTE = INITIAL_TEST_SCREEN
     const val SPLASH_ROUTE = SPLASH_SCREEN
     const val MENU_INICIAL_ROUTE = MENU_INICIAL_SCREEN
     const val SENHA_ROUTE = SENHA_SCREEN
@@ -185,6 +185,7 @@ object Routes {
     const val MATRIC_COLAB_CHAVE_EQUIP_ROUTE = "$MATRIC_COLAB_CHAVE_EQUIP_SCREEN/{$FLOW_APP_ARGS}/{$TYPE_MOV_ARGS}/{$ID_ARGS}"
     const val NOME_COLAB_CHAVE_EQUIP_ROUTE = "$NOME_COLAB_CHAVE_EQUIP_SCREEN/{$FLOW_APP_ARGS}/{$TYPE_MOV_ARGS}/{$ID_ARGS}/{$MATRIC_COLAB_ARGS}"
     const val OBSERV_CHAVE_EQUIP_ROUTE = "$OBSERV_CHAVE_EQUIP_SCREEN/{$FLOW_APP_ARGS}/{$TYPE_MOV_ARGS}/{$ID_ARGS}"
+    const val FOTO_ROUTE = "$FOTO_SCREEN/{$FLOW_VEICULO_ARGS}/{$FLOW_APP_ARGS}/{$TYPE_MOV_ARGS}/{$ID_ARGS}"
 }
 
 class NavigationActions(private val navController: NavHostController) {
@@ -231,75 +232,43 @@ class NavigationActions(private val navController: NavHostController) {
 
     ///////////////////////// Proprio //////////////////////////////////
 
-    fun navigateToMovEquipProprioList() {
+    fun navigationToMovEquipProprioList() {
         navController.navigate(MOV_EQUIP_PROPRIO_LIST_SCREEN)
     }
 
-    fun navigateToMatricColab(
-        flowApp: Int,
-        typeOcupante: Int,
-        id: Int
-    ) {
+    fun navigationToMatricColab(flowApp: Int, typeOcupante: Int, id: Int) {
         navController.navigate("${MATRIC_COLAB_SCREEN}/${flowApp}/${typeOcupante}/${id}")
     }
 
-    fun navigateToNomeColab(
-        flowApp: Int,
-        typeOcupante: Int,
-        id: Int,
-        matricColab: String
-    ) {
+    fun navigationToNomeColab(flowApp: Int, typeOcupante: Int, id: Int, matricColab: String) {
         navController.navigate("${NOME_COLAB_SCREEN}/${flowApp}/${typeOcupante}/${id}/${matricColab}")
     }
 
-    fun navigationToPassagColabList(
-        flowApp: Int,
-        typeOcupante: Int,
-        id: Int,
-    ) {
+    fun navigationToPassagColabList(flowApp: Int, typeOcupante: Int, id: Int) {
         navController.navigate("${PASSAG_COLAB_LIST_SCREEN}/${flowApp}/${typeOcupante}/${id}")
     }
 
-    fun navigationToNroEquip(
-        flowApp: Int,
-        typeEquip: Int,
-        id: Int,
-    ) {
+    fun navigationToNroEquip(flowApp: Int, typeEquip: Int, id: Int) {
         navController.navigate("$NRO_EQUIP_PROPRIO_SCREEN/${flowApp}/${typeEquip}/${id}")
     }
 
-    fun navigationToEquipSegList(
-        flowApp: Int,
-        typeEquip: Int,
-        id: Int,
-    ) {
+    fun navigationToEquipSegList(flowApp: Int, typeEquip: Int, id: Int) {
         navController.navigate("${EQUIP_SEG_LIST_SCREEN}/${flowApp}/${typeEquip}/${id}")
     }
 
-    fun navigationToDetalheProprio(
-        id: Int
-    ) {
+    fun navigationToDetalheProprio(id: Int) {
         navController.navigate("${DETALHE_PROPRIO_SCREEN}/${id}")
     }
 
-    fun navigationToDestinoProprio(
-        flowApp: Int,
-        id: Int,
-    ) {
+    fun navigationToDestinoProprio(flowApp: Int, id: Int) {
         navController.navigate("${DESTINO_PROPRIO_SCREEN}/${flowApp}/${id}")
     }
 
-    fun navigationToNotaFiscalProprio(
-        flowApp: Int,
-        id: Int,
-    ) {
+    fun navigationToNotaFiscalProprio(flowApp: Int, id: Int) {
         navController.navigate("${NOTA_FISCAL_PROPRIO_SCREEN}/${flowApp}/${id}")
     }
 
-    fun navigationToObservProprio(
-        flowApp: Int,
-        id: Int,
-    ) {
+    fun navigationToObservProprio(flowApp: Int, id: Int) {
         navController.navigate("${OBSERV_PROPRIO_SCREEN}/${flowApp}/${id}")
     }
 
@@ -311,17 +280,11 @@ class NavigationActions(private val navController: NavHostController) {
         navController.navigate(MOV_EQUIP_VISIT_TERC_LIST_SCREEN)
     }
 
-    fun navigationToVeiculoVisitTerc(
-        flowApp: Int,
-        id: Int,
-    ) {
+    fun navigationToVeiculoVisitTerc(flowApp: Int, id: Int) {
         navController.navigate("${VEICULO_VISIT_TERC_SCREEN}/${flowApp}/${id}")
     }
 
-    fun navigationToPlacaVisitTerc(
-        flowApp: Int,
-        id: Int,
-    ) {
+    fun navigationToPlacaVisitTerc(flowApp: Int, id: Int) {
         navController.navigate("${PLACA_VISIT_TERC_SCREEN}/${flowApp}/${id}")
     }
 
@@ -329,43 +292,23 @@ class NavigationActions(private val navController: NavHostController) {
         navController.navigate(TIPO_VISIT_TERC_SCREEN)
     }
 
-    fun navigationToCpfVisitTerc(
-        flowApp: Int,
-        typeOcupante: Int,
-        id: Int,
-    ) {
+    fun navigationToCpfVisitTerc(flowApp: Int, typeOcupante: Int, id: Int) {
         navController.navigate("${CPF_VISIT_TERC_SCREEN}/${flowApp}/${typeOcupante}/${id}")
     }
 
-    fun navigationToNomeVisitTerc(
-        flowApp: Int,
-        typeOcupante: Int,
-        id: Int,
-        cpfVisitTerc: String
-    ) {
+    fun navigationToNomeVisitTerc(flowApp: Int, typeOcupante: Int, id: Int, cpfVisitTerc: String) {
         navController.navigate("${NOME_VISIT_TERC_SCREEN}/${flowApp}/${typeOcupante}/${id}/${cpfVisitTerc}")
     }
 
-    fun navigationToPassagVisitTerc(
-        flowApp: Int,
-        typeOcupante: Int,
-        id: Int,
-    ) {
+    fun navigationToPassagVisitTerc(flowApp: Int, typeOcupante: Int, id: Int) {
         navController.navigate("${PASSAG_VISIT_TERC_SCREEN}/${flowApp}/${typeOcupante}/${id}")
     }
 
-    fun navigationToDestinoVisitTerc(
-        flowApp: Int,
-        id: Int,
-    ) {
+    fun navigationToDestinoVisitTerc(flowApp: Int, id: Int) {
         navController.navigate("${DESTINO_VISIT_TERC_SCREEN}/${flowApp}/${id}")
     }
 
-    fun navigationToObservVisitTerc(
-        flowApp: Int,
-        typeMov: Int,
-        id: Int,
-    ) {
+    fun navigationToObservVisitTerc(flowApp: Int, typeMov: Int, id: Int) {
         navController.navigate("${OBSERV_VISIT_TERC_SCREEN}/${flowApp}/${typeMov}/${id}")
     }
 
@@ -373,9 +316,7 @@ class NavigationActions(private val navController: NavHostController) {
         navController.navigate(MOV_EQUIP_VISIT_TERC_EDIT_SCREEN)
     }
 
-    fun navigationToDetalheVisitTerc(
-        id: Int,
-    ) {
+    fun navigationToDetalheVisitTerc(id: Int) {
         navController.navigate("${DETALHE_VISIT_TERC_SCREEN}/${id}")
     }
 
@@ -387,32 +328,19 @@ class NavigationActions(private val navController: NavHostController) {
         navController.navigate(MOV_EQUIP_RESIDENCIA_LIST_SCREEN)
     }
 
-    fun navigationToVeiculoResidencia(
-        flowApp: Int,
-        id: Int,
-    ) {
+    fun navigationToVeiculoResidencia(flowApp: Int, id: Int) {
         navController.navigate("${VEICULO_RESIDENCIA_SCREEN}/${flowApp}/${id}")
     }
 
-    fun navigationToPlacaResidencia(
-        flowApp: Int,
-        id: Int,
-    ) {
+    fun navigationToPlacaResidencia(flowApp: Int, id: Int) {
         navController.navigate("${PLACA_RESIDENCIA_SCREEN}/${flowApp}/${id}")
     }
 
-    fun navigationToMotoristaResidencia(
-        flowApp: Int,
-        id: Int,
-    ) {
+    fun navigationToMotoristaResidencia(flowApp: Int, id: Int) {
         navController.navigate("${MOTORISTA_RESIDENCIA_SCREEN}/${flowApp}/${id}")
     }
 
-    fun navigationToObservResidencia(
-        flowApp: Int,
-        typeMov: Int,
-        id: Int,
-    ) {
+    fun navigationToObservResidencia(flowApp: Int, typeMov: Int, id: Int) {
         navController.navigate("${OBSERV_RESIDENCIA_SCREEN}/${flowApp}/${typeMov}/${id}")
     }
 
@@ -420,9 +348,7 @@ class NavigationActions(private val navController: NavHostController) {
         navController.navigate(MOV_EQUIP_RESIDENCIA_EDIT_LIST_SCREEN)
     }
 
-    fun navigationToDetalheResidencia(
-        id: Int,
-    ) {
+    fun navigationToDetalheResidencia(id: Int) {
         navController.navigate("${DETALHE_RESIDENCIA_SCREEN}/${id}")
     }
 
@@ -434,35 +360,19 @@ class NavigationActions(private val navController: NavHostController) {
         navController.navigate(CONTROLE_CHAVE_LIST_SCREEN)
     }
 
-    fun navigationToChaveList(
-        flowApp: Int,
-        id: Int,
-    ) {
+    fun navigationToChaveList(flowApp: Int, id: Int) {
         navController.navigate("${CHAVE_LIST_SCREEN}/${flowApp}/${id}")
     }
 
-    fun navigationToMatriColabChave(
-        flowApp: Int,
-        typeMov: Int,
-        id: Int,
-    ) {
+    fun navigationToMatriColabChave(flowApp: Int, typeMov: Int, id: Int) {
         navController.navigate("${MATRIC_COLAB_CHAVE_SCREEN}/${flowApp}/${typeMov}/${id}")
     }
 
-    fun navigationToNomeColabChave(
-        flowApp: Int,
-        typeMov: Int,
-        id: Int,
-        matricColab: String
-    ) {
+    fun navigationToNomeColabChave(flowApp: Int, typeMov: Int, id: Int, matricColab: String) {
         navController.navigate("${NOME_COLAB_CHAVE_SCREEN}/${flowApp}/${typeMov}/${id}/${matricColab}")
     }
 
-    fun navigationToObservChave(
-        flowApp: Int,
-        typeMov: Int,
-        id: Int
-    ) {
+    fun navigationToObservChave(flowApp: Int, typeMov: Int, id: Int) {
         navController.navigate("${OBSERV_CHAVE_SCREEN}/${flowApp}/${typeMov}/${id}")
     }
 
@@ -470,9 +380,7 @@ class NavigationActions(private val navController: NavHostController) {
         navController.navigate(CONTROLE_CHAVE_EDIT_LIST_SCREEN)
     }
 
-    fun navigationToDetalheChave(
-        id: Int,
-    ) {
+    fun navigationToDetalheChave(id: Int) {
         navController.navigate("${DETALHE_CHAVE_SCREEN}/${id}")
     }
 
@@ -484,35 +392,19 @@ class NavigationActions(private val navController: NavHostController) {
         navController.navigate(CONTROLE_CHAVE_EQUIP_LIST_SCREEN)
     }
 
-    fun navigationToEquipChave(
-        flowApp: Int,
-        id: Int,
-    ) {
+    fun navigationToEquipChave(flowApp: Int, id: Int) {
         navController.navigate("${EQUIP_CHAVE_EQUIP_SCREEN}/${flowApp}/${id}")
     }
 
-    fun navigationToMatriColabChaveEquip(
-        flowApp: Int,
-        typeMov: Int,
-        id: Int,
-    ) {
+    fun navigationToMatricColabChaveEquip(flowApp: Int, typeMov: Int, id: Int) {
         navController.navigate("${MATRIC_COLAB_CHAVE_EQUIP_SCREEN}/${flowApp}/${typeMov}/${id}")
     }
 
-    fun navigationToNomeColabChaveEquip(
-        flowApp: Int,
-        typeMov: Int,
-        id: Int,
-        matricColab: String
-    ) {
+    fun navigationToNomeColabChaveEquip(flowApp: Int, typeMov: Int, id: Int, matricColab: String) {
         navController.navigate("${NOME_COLAB_CHAVE_EQUIP_SCREEN}/${flowApp}/${typeMov}/${id}/${matricColab}")
     }
 
-    fun navigationToObservChaveEquip(
-        flowApp: Int,
-        typeMov: Int,
-        id: Int
-    ) {
+    fun navigationToObservChaveEquip(flowApp: Int, typeMov: Int, id: Int) {
         navController.navigate("${OBSERV_CHAVE_EQUIP_SCREEN}/${flowApp}/${typeMov}/${id}")
     }
 
@@ -520,10 +412,16 @@ class NavigationActions(private val navController: NavHostController) {
         navController.navigate(CONTROLE_CHAVE_EQUIP_EDIT_LIST_SCREEN)
     }
 
-    fun navigationToDetalheChaveEquip(
-        id: Int,
-    ) {
+    fun navigationToDetalheChaveEquip(id: Int) {
         navController.navigate("${DETALHE_CHAVE_EQUIP_SCREEN}/${id}")
+    }
+
+    ////////////////////////////////////////////////////////////////////
+
+    /////////////////////////// Foto //////////////////////////////////
+
+    fun navigationToFoto(flowVeiculo: Int, flowApp: Int, typeMov: Int, id: Int) {
+        navController.navigate("${FOTO_SCREEN}/${flowVeiculo}/${flowApp}/${typeMov}/${id}")
     }
 
     ////////////////////////////////////////////////////////////////////

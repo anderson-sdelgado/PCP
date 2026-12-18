@@ -27,13 +27,8 @@ class ISetObservResidencia @Inject constructor(
         id: Int
     ): EmptyResult =
         call(getClassAndMethod()) {
-            movEquipResidenciaRepository.setObserv(
-                observ = observ,
-                flowApp = flowApp,
-                id = id
-            ).getOrThrow()
-            if(flowApp == FlowApp.CHANGE)
-                startProcessSendData()
+            movEquipResidenciaRepository.setObserv(observ, flowApp, id).getOrThrow()
+            if(flowApp == FlowApp.CHANGE) startProcessSendData()
         }
 
 }

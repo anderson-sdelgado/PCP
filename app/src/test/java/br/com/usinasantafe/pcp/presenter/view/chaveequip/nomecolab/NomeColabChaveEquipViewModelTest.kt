@@ -6,7 +6,7 @@ import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.chaveEquip.SetMatricColabMovChaveEquip
 import br.com.usinasantafe.pcp.domain.usecases.chaveEquip.StartRemoveMovChaveEquip
 import br.com.usinasantafe.pcp.domain.usecases.common.GetNomeColab
-import br.com.usinasantafe.pcp.presenter.Args
+import br.com.usinasantafe.pcp.presenter.navigation.Args
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeMovKey
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -17,7 +17,6 @@ import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
 import kotlin.test.assertEquals
 
-import br.com.usinasantafe.pcp.presenter.model.*
 @ExperimentalCoroutinesApi
 class NomeColabChaveEquipViewModelTest {
 

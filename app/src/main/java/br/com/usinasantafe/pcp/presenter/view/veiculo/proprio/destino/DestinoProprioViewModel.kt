@@ -7,8 +7,8 @@ import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.GetDestinoProprio
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.GetTypeMov
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.SetDestinoProprio
 import br.com.usinasantafe.pcp.lib.Errors
-import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.FLOW_APP_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.ID_ARGS
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.utils.UiStateWithStatus

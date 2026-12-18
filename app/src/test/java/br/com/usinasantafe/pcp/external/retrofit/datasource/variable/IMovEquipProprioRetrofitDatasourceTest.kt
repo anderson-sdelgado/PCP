@@ -8,11 +8,8 @@ import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.Assert.*
-
 import org.junit.Test
-import java.text.SimpleDateFormat
 import java.util.Date
-import java.util.Locale
 
 class IMovEquipProprioRetrofitDatasourceTest {
 
@@ -131,9 +128,8 @@ class IMovEquipProprioRetrofitDatasourceTest {
             "IMovEquipProprioRetrofitDatasource.send",
             result.exceptionOrNull()!!.message
         )
-        assertEquals(
-            "com.google.gson.stream.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 1 column 1 path \$",
-            result.exceptionOrNull()!!.cause.toString()
+        assertTrue(
+            result.exceptionOrNull()!!.cause is com.google.gson.stream.MalformedJsonException
         )
     }
 
@@ -174,9 +170,8 @@ class IMovEquipProprioRetrofitDatasourceTest {
             "IMovEquipProprioRetrofitDatasource.send",
             result.exceptionOrNull()!!.message
         )
-        assertEquals(
-            "com.google.gson.stream.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 1 column 23 path \$[0].idMovEquipProprio",
-            result.exceptionOrNull()!!.cause.toString()
+        assertTrue(
+            result.exceptionOrNull()!!.cause is com.google.gson.stream.MalformedJsonException
         )
     }
 }

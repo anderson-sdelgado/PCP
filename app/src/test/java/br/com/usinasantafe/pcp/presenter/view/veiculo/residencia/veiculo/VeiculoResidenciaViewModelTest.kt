@@ -5,7 +5,7 @@ import br.com.usinasantafe.pcp.MainCoroutineRule
 import br.com.usinasantafe.pcp.utils.resultFailure // Já presente
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.residencia.GetVeiculoResidencia
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.residencia.SetVeiculoResidencia
-import br.com.usinasantafe.pcp.presenter.Args
+import br.com.usinasantafe.pcp.presenter.navigation.Args
 import br.com.usinasantafe.pcp.lib.FlowApp
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest

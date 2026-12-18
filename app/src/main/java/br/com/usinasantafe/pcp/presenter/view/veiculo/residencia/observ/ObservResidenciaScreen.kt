@@ -39,8 +39,9 @@ const val TAG_OBSERV_TEXT_FIELD_RESIDENCIA = "tag_observ_text_field_residencia"
 fun ObservResidenciaScreen(
     viewModel: ObservResidenciaViewModel = hiltViewModel(),
     onNavMotorista: () -> Unit,
-    onNavMovEquipList: () -> Unit,
-    onNavDetalhe: () -> Unit
+    onNavDetalhe: () -> Unit,
+    onNavMovList: () -> Unit,
+    onNavFoto: () -> Unit,
 ) {
     PCPTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
@@ -59,8 +60,9 @@ fun ObservResidenciaScreen(
                 onCloseDialog = viewModel::onCloseDialog,
                 status = uiState.status,
                 onNavMotorista = onNavMotorista,
-                onNavMovEquipList = onNavMovEquipList,
                 onNavDetalhe = onNavDetalhe,
+                onNavMovList = onNavMovList,
+                onNavFoto = onNavFoto,
                 modifier = Modifier.padding(innerPadding)
             )
         }
@@ -77,8 +79,9 @@ fun ObservResidenciaContent(
     onCloseDialog: () -> Unit,
     status: UiStatusState,
     onNavMotorista: () -> Unit,
-    onNavMovEquipList: () -> Unit,
     onNavDetalhe: () -> Unit,
+    onNavMovList: () -> Unit,
+    onNavFoto: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -111,7 +114,7 @@ fun ObservResidenciaContent(
                         FlowApp.ADD -> {
                             when(typeMov){
                                 TypeMovEquip.INPUT -> onNavMotorista()
-                                TypeMovEquip.OUTPUT -> onNavMovEquipList()
+                                TypeMovEquip.OUTPUT -> onNavMovList()
                             }
                         }
                         FlowApp.CHANGE -> onNavDetalhe()
@@ -138,10 +141,7 @@ fun ObservResidenciaContent(
 
     LaunchedEffect(status.flagAccess) {
         if (status.flagAccess) {
-            when (flowApp) {
-                FlowApp.ADD -> onNavMovEquipList()
-                FlowApp.CHANGE -> onNavDetalhe()
-            }
+            onNavFoto()
         }
     }
 
@@ -161,8 +161,9 @@ fun ObservResidenciaPagePreview() {
                 onCloseDialog = {},
                 status = UiStatusState(),
                 onNavMotorista = {},
-                onNavMovEquipList = {},
+                onNavFoto = {},
                 onNavDetalhe = {},
+                onNavMovList = {},
                 modifier = Modifier.padding(innerPadding)
             )
         }

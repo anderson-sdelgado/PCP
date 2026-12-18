@@ -22,7 +22,7 @@ import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.ListPassagColab
 import br.com.usinasantafe.pcp.external.room.dao.stable.ColabDao
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipProprioPassagSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.stable.ColabRoomModel
-import br.com.usinasantafe.pcp.presenter.Args
+import br.com.usinasantafe.pcp.presenter.navigation.Args
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeOcupante
 import br.com.usinasantafe.pcp.utils.waitUntilTimeout

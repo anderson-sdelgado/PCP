@@ -32,7 +32,7 @@ class ISendMovProprioTest {
         hiltRule.inject()
     }
     @Inject
-    lateinit var usecase: ListMovProprioSend
+    lateinit var usecase: SendMovProprioList
     @Inject
     lateinit var movEquipProprioDao: MovEquipProprioDao
     @Inject

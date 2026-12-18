@@ -22,13 +22,13 @@ import org.mockito.Mockito.mock
 import org.mockito.kotlin.whenever
 import java.util.Date
 
-class IListMovProprioSendTest {
+class ISendMovProprioListTest {
 
     private val movEquipProprioRepository = mock<MovEquipProprioRepository>()
     private val movEquipProprioEquipSegRepository = mock<MovEquipProprioEquipSegRepository>()
     private val movEquipProprioPassagRepository = mock<MovEquipProprioPassagRepository>()
     private val configRepository = mock<ConfigRepository>()
-    private val usecase = IListMovProprioSend(
+    private val usecase = ISendMovProprioList(
         movEquipProprioRepository,
         movEquipProprioEquipSegRepository,
         movEquipProprioPassagRepository,

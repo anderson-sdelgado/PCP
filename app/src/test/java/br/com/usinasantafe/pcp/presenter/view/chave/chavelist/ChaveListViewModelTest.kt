@@ -7,7 +7,7 @@ import br.com.usinasantafe.pcp.domain.usecases.chave.GetChaveList
 import br.com.usinasantafe.pcp.domain.usecases.chave.SetIdChaveMovChave
 import br.com.usinasantafe.pcp.domain.usecases.update.UpdateTableChave
 import br.com.usinasantafe.pcp.domain.usecases.update.UpdateTableLocalTrab
-import br.com.usinasantafe.pcp.presenter.Args
+import br.com.usinasantafe.pcp.presenter.navigation.Args
 import br.com.usinasantafe.pcp.lib.Errors
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.utils.percentage

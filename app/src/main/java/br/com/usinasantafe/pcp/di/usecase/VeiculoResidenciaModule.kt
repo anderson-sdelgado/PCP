@@ -57,7 +57,7 @@ interface VeiculoResidenciaModule {
 
     @Binds
     @Singleton
-    fun bindSendMovResidenciaList(usecase: IListMovResidenciaSend): ListMovResidenciaSend
+    fun bindSendMovResidenciaList(usecase: ISendMovResidenciaList): SendMovResidenciaList
 
     @Binds
     @Singleton

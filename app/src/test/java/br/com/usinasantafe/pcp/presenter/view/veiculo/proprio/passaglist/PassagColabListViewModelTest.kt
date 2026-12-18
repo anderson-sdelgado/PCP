@@ -6,7 +6,7 @@ import br.com.usinasantafe.pcp.domain.entities.stable.Colab
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.CleanPassagColab
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.DeletePassagColab
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.ListPassagColab
-import br.com.usinasantafe.pcp.presenter.Args
+import br.com.usinasantafe.pcp.presenter.navigation.Args
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeOcupante
 import br.com.usinasantafe.pcp.utils.resultFailure // Import necessário

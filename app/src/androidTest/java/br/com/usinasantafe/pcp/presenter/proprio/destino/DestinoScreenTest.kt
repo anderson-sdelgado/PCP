@@ -18,7 +18,7 @@ import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.GetDestinoProprio
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.GetTypeMov
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.SetDestinoProprio
-import br.com.usinasantafe.pcp.presenter.Args
+import br.com.usinasantafe.pcp.presenter.navigation.Args
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.utils.waitUntilTimeout
 import org.junit.Before

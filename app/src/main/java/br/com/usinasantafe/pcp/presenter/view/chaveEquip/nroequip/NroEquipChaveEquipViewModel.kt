@@ -7,8 +7,8 @@ import br.com.usinasantafe.pcp.domain.usecases.chaveEquip.GetNroEquipMovChaveEqu
 import br.com.usinasantafe.pcp.domain.usecases.chaveEquip.SetIdEquipMovChaveEquip
 import br.com.usinasantafe.pcp.domain.usecases.common.CheckNroEquip
 import br.com.usinasantafe.pcp.domain.usecases.update.UpdateTableEquip
-import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.FLOW_APP_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.ID_ARGS
 import br.com.usinasantafe.pcp.presenter.theme.addTextField
 import br.com.usinasantafe.pcp.presenter.theme.clearTextField
 import br.com.usinasantafe.pcp.lib.Errors
@@ -20,7 +20,6 @@ import br.com.usinasantafe.pcp.utils.executeUpdateSteps
 import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import br.com.usinasantafe.pcp.utils.onFailureUpdate
 import br.com.usinasantafe.pcp.utils.onSuccessUpdateAccess
-import br.com.usinasantafe.pcp.utils.onSuccessUpdateCheckAccess
 import br.com.usinasantafe.pcp.utils.sizeUpdate
 import br.com.usinasantafe.pcp.utils.withFailure
 import dagger.hilt.android.lifecycle.HiltViewModel

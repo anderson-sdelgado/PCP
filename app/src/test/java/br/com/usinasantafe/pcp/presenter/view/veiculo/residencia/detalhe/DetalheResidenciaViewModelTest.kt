@@ -4,7 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.residencia.CloseMovResidencia
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.residencia.GetDetalheResidencia
-import br.com.usinasantafe.pcp.presenter.Args
+import br.com.usinasantafe.pcp.presenter.navigation.Args
 import br.com.usinasantafe.pcp.utils.resultFailure // Adicionado/Confirmado como a importação correta
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest

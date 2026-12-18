@@ -7,7 +7,7 @@ import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.CleanEquipSeg
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.DeleteEquipSeg
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.ListEquipSeg
-import br.com.usinasantafe.pcp.presenter.Args
+import br.com.usinasantafe.pcp.presenter.navigation.Args
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeEquip
 import kotlinx.coroutines.ExperimentalCoroutinesApi

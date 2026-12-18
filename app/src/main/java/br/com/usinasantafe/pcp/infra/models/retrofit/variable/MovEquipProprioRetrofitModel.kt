@@ -20,6 +20,7 @@ data class MovEquipProprioRetrofitModelOutput(
     val observMovEquipProprio: String?,
     val movEquipProprioEquipSegList: List<MovEquipProprioEquipSegWebServiceModelOutput>?,
     val movEquipProprioPassagList: List<MovEquipProprioPassagRetrofitModelOutput>?,
+    val fotoList: List<String>? = emptyList()
 )
 
 data class MovEquipProprioRetrofitModelInput(
@@ -41,7 +42,8 @@ fun MovEquipProprio.entityToRetrofitModelOutput(nroAparelho: Long): MovEquipProp
             notaFiscalMovEquipProprio = this.notaFiscalMovEquipProprio,
             observMovEquipProprio = this.observMovEquipProprio,
             movEquipProprioEquipSegList = this.movEquipProprioEquipSegList?.map { it.entityToRetrofitModel() },
-            movEquipProprioPassagList = this.movEquipProprioPassagList?.map { it.entityToRetrofitModel() }
+            movEquipProprioPassagList = this.movEquipProprioPassagList?.map { it.entityToRetrofitModel() },
+            fotoList = this.fotoList
         )
     }
 }

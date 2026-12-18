@@ -11,6 +11,7 @@ import br.com.usinasantafe.pcp.utils.call
 import br.com.usinasantafe.pcp.utils.dateToDelete
 import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import br.com.usinasantafe.pcp.utils.required
+import br.com.usinasantafe.pcp.utils.tryCatch
 import javax.inject.Inject
 
 interface DeleteMovSent {
@@ -36,6 +37,7 @@ class IDeleteMovSent @Inject constructor(
                     movEquipProprioPassagRepository.delete(idMov).getOrThrow()
                     movEquipProprioEquipSegRepository.delete(idMov).getOrThrow()
                     movEquipProprioRepository.deleteById(idMov).getOrThrow()
+                    deleteFotos(movProprio.fotoList)
                 }
             }
             val movVisitTercList = movEquipVisitTercRepository.listSent().getOrThrow()
@@ -45,6 +47,7 @@ class IDeleteMovSent @Inject constructor(
                     val idMov = movVisitTerc::idMovEquipVisitTerc.required()
                     movEquipVisitTercRepository.deleteById(idMov).getOrThrow()
                     movEquipVisitTercPassagRepository.delete(idMov).getOrThrow()
+                    deleteFotos(movVisitTerc.fotoList)
                 }
             }
             val movResidenciaList = movEquipResidenciaRepository.listSent().getOrThrow()
@@ -53,8 +56,20 @@ class IDeleteMovSent @Inject constructor(
                 if(dthr < dateToDelete()){
                     val idMov = movResidencia::idMovEquipResidencia.required()
                     movEquipResidenciaRepository.deleteById(idMov).getOrThrow()
+                    deleteFotos(movResidencia.fotoList)
                 }
             }
         }
+
+    private suspend fun deleteFotos(fotoList: List<String>){
+        fotoList.forEach { path ->
+            tryCatch("deletePhoto") {
+                val file = java.io.File(path)
+                if (file.exists()) {
+                    file.delete()
+                }
+            }
+        }
+    }
 
 }

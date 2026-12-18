@@ -8,9 +8,9 @@ import br.com.usinasantafe.pcp.domain.usecases.update.UpdateTableVisitante
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.CheckCpfVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.GetCpfVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.GetTitleCpfVisitTerc
-import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.TYPE_OCUPANTE_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.FLOW_APP_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.ID_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.TYPE_OCUPANTE_ARGS
 import br.com.usinasantafe.pcp.presenter.theme.clearTextField
 import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import br.com.usinasantafe.pcp.lib.Errors

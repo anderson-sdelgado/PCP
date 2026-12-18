@@ -8,14 +8,14 @@ import br.com.usinasantafe.pcp.utils.call
 import br.com.usinasantafe.pcp.utils.getClassAndMethod
 import javax.inject.Inject
 
-interface ListMovResidenciaSend {
+interface SendMovResidenciaList {
     suspend operator fun invoke(): EmptyResult
 }
 
-class IListMovResidenciaSend @Inject constructor(
+class ISendMovResidenciaList @Inject constructor(
     private val movEquipResidenciaRepository: MovEquipResidenciaRepository,
     private val configRepository: ConfigRepository,
-): ListMovResidenciaSend {
+): SendMovResidenciaList {
 
     override suspend fun invoke(): EmptyResult =
         call(getClassAndMethod()) {

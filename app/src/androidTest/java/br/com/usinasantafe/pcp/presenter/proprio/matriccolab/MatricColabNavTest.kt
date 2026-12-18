@@ -10,11 +10,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.navigation.compose.ComposeNavigator
 import androidx.navigation.testing.TestNavHostController
-import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.TYPE_OCUPANTE_ARGS
-import br.com.usinasantafe.pcp.presenter.NavigationGraph
-import br.com.usinasantafe.pcp.presenter.Screens.MATRIC_COLAB_SCREEN
+import br.com.usinasantafe.pcp.presenter.navigation.Args.FLOW_APP_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.ID_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.TYPE_OCUPANTE_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.NavigationGraph
+import br.com.usinasantafe.pcp.presenter.navigation.Screens.MATRIC_COLAB_SCREEN
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule

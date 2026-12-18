@@ -6,7 +6,7 @@ import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.CleanPassagVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.DeletePassagVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.ListPassagVisitTerc
-import br.com.usinasantafe.pcp.presenter.Args
+import br.com.usinasantafe.pcp.presenter.navigation.Args
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeOcupante
 import kotlinx.coroutines.ExperimentalCoroutinesApi

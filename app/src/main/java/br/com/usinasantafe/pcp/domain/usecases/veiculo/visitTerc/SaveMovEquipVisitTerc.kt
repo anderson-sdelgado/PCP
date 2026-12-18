@@ -8,6 +8,7 @@ import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.utils.EmptyResult
 import br.com.usinasantafe.pcp.utils.call
 import br.com.usinasantafe.pcp.utils.getClassAndMethod
+import br.com.usinasantafe.pcp.utils.required
 import javax.inject.Inject
 
 interface SaveMovEquipVisitTerc {
@@ -21,7 +22,6 @@ class ISaveMovEquipVisitTerc @Inject constructor(
     private val configRepository: ConfigRepository,
     private val movEquipVisitTercRepository: MovEquipVisitTercRepository,
     private val movEquipVisitTercPassagRepository: MovEquipVisitTercPassagRepository,
-    private val startProcessSendData: StartProcessSendData
 ) : SaveMovEquipVisitTerc {
 
     override suspend fun invoke(
@@ -29,19 +29,11 @@ class ISaveMovEquipVisitTerc @Inject constructor(
         id: Int
     ): EmptyResult =
         call(getClassAndMethod()) {
-            if (typeMov == TypeMovEquip.OUTPUT) {
-                movEquipVisitTercRepository.setOutside(id).getOrThrow()
-            }
+            if (typeMov == TypeMovEquip.OUTPUT) movEquipVisitTercRepository.setOutside(id).getOrThrow()
             val config = configRepository.getConfig().getOrThrow()
-            val idSave = movEquipVisitTercRepository.save(
-                config.matricVigia!!,
-                config.idLocal!!
-            ).getOrThrow()
+            val idSave = movEquipVisitTercRepository.save(config::matricVigia.required(), config::idLocal.required()).getOrThrow()
             movEquipVisitTercPassagRepository.save(idSave).getOrThrow()
-            if (typeMov == TypeMovEquip.OUTPUT) {
-                movEquipVisitTercRepository.setOutside(idSave).getOrThrow()
-            }
-            startProcessSendData()
+            if (typeMov == TypeMovEquip.OUTPUT) movEquipVisitTercRepository.setOutside(idSave).getOrThrow()
         }
 
 }

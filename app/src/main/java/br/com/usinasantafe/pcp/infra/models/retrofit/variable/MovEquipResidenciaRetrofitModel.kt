@@ -17,6 +17,7 @@ data class MovEquipResidenciaRetrofitModelOutput(
     val veiculoMovEquipResidencia: String,
     val placaMovEquipResidencia: String,
     val observMovEquipResidencia: String?,
+    val fotoList: List<String>? = emptyList()
 )
 
 data class MovEquipResidenciaRetrofitModelInput(
@@ -36,6 +37,7 @@ fun MovEquipResidencia.entityToRetrofitModelOutput(nroAparelho: Long): MovEquipR
             veiculoMovEquipResidencia = this::veiculoMovEquipResidencia.required(),
             placaMovEquipResidencia = this::placaMovEquipResidencia.required(),
             observMovEquipResidencia = this.observMovEquipResidencia,
+            fotoList = this.fotoList
         )
     }
 }

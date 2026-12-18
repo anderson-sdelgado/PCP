@@ -22,7 +22,7 @@ import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.CloseMovProprio
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.GetDetalheProprio
 import br.com.usinasantafe.pcp.external.room.dao.variable.MovEquipProprioDao
 import br.com.usinasantafe.pcp.infra.models.room.variable.MovEquipProprioRoomModel
-import br.com.usinasantafe.pcp.presenter.Args
+import br.com.usinasantafe.pcp.presenter.navigation.Args
 import br.com.usinasantafe.pcp.lib.StatusData
 import br.com.usinasantafe.pcp.lib.StatusSend
 import br.com.usinasantafe.pcp.lib.TypeMovEquip

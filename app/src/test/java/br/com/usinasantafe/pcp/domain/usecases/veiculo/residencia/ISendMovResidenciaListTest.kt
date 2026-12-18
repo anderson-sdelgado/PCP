@@ -21,7 +21,7 @@ class ISendMovResidenciaListTest {
 
     private val movEquipResidenciaRepository = mock<MovEquipResidenciaRepository>()
     private val configRepository = mock<ConfigRepository>()
-    private val usecase = IListMovResidenciaSend(
+    private val usecase = ISendMovResidenciaList(
         movEquipResidenciaRepository,
         configRepository
     )

@@ -20,6 +20,7 @@ data class MovEquipVisitTercRetrofitModelOutput(
     val destinoMovEquipVisitTerc: String?,
     val observMovEquipVisitTerc: String?,
     val movEquipVisitTercPassagList: List<MovEquipVisitTercPassagRetrofitModelOutput>?,
+    val fotoList: List<String>? = emptyList()
 )
 
 data class MovEquipVisitTercRetrofitModelInput(
@@ -41,7 +42,8 @@ fun MovEquipVisitTerc.entityToRetrofitModelOutput(nroAparelho: Long): MovEquipVi
             placaMovEquipVisitTerc = this::placaMovEquipVisitTerc.required(),
             destinoMovEquipVisitTerc = this.destinoMovEquipVisitTerc,
             observMovEquipVisitTerc = this.observMovEquipVisitTerc,
-            movEquipVisitTercPassagList = this.movEquipVisitTercPassagList?.map { it.entityToRetrofitModel() }
+            movEquipVisitTercPassagList = this.movEquipVisitTercPassagList?.map { it.entityToRetrofitModel() },
+            fotoList = this.fotoList
         )
     }
 }

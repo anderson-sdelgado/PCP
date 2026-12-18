@@ -7,9 +7,9 @@ import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.GetObservVisitT
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.SaveMovEquipVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.SetObservVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.StartOutputMovEquipVisitTerc
-import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.TYPE_MOV_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.FLOW_APP_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.ID_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.TYPE_MOV_ARGS
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -75,7 +75,7 @@ class ObservVisitTercViewModelTest {
             state.status.flagDialog
         )
         assertEquals(
-            "ObservVisitTercViewModel.recoverObserv -> GetObservVisitTerc -> java.lang.Exception",
+            "ObservVisitTercViewModel.recover -> GetObservVisitTerc -> java.lang.Exception",
             state.status.failure
         )
         assertEquals(

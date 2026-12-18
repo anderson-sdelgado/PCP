@@ -5,10 +5,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.GetNomeVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.SetIdVisitTerc
-import br.com.usinasantafe.pcp.presenter.Args.CPF_VISIT_TERC_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.TYPE_OCUPANTE_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.CPF_VISIT_TERC_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.FLOW_APP_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.ID_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.TYPE_OCUPANTE_ARGS
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeOcupante
 import br.com.usinasantafe.pcp.utils.UiStateWithStatus

@@ -7,6 +7,7 @@ import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.utils.EmptyResult
 import br.com.usinasantafe.pcp.utils.call
 import br.com.usinasantafe.pcp.utils.getClassAndMethod
+import br.com.usinasantafe.pcp.utils.required
 import javax.inject.Inject
 
 interface SaveMovEquipResidencia {
@@ -27,18 +28,10 @@ class ISaveMovEquipResidencia @Inject constructor(
         id: Int
     ): EmptyResult =
         call(getClassAndMethod()) {
-            if (typeMov == TypeMovEquip.OUTPUT) {
-                movEquipResidenciaRepository.setOutside(id).getOrThrow()
-            }
+            if (typeMov == TypeMovEquip.OUTPUT) movEquipResidenciaRepository.setOutside(id).getOrThrow()
             val config = configRepository.getConfig().getOrThrow()
-            val idSave = movEquipResidenciaRepository.save(
-                config.matricVigia!!,
-                config.idLocal!!
-            ).getOrThrow()
-            if (typeMov == TypeMovEquip.OUTPUT) {
-                movEquipResidenciaRepository.setOutside(idSave).getOrThrow()
-            }
-            startProcessSendData()
+            val idSave = movEquipResidenciaRepository.save(config::matricVigia.required(), config::idLocal.required()).getOrThrow()
+            if (typeMov == TypeMovEquip.OUTPUT) movEquipResidenciaRepository.setOutside(idSave).getOrThrow()
         }
 
 }

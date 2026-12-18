@@ -22,7 +22,7 @@ import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.ListEquipSeg
 import br.com.usinasantafe.pcp.external.room.dao.stable.EquipDao
 import br.com.usinasantafe.pcp.infra.datasource.sharepreferences.MovEquipProprioEquipSegSharedPreferencesDatasource
 import br.com.usinasantafe.pcp.infra.models.room.stable.EquipRoomModel
-import br.com.usinasantafe.pcp.presenter.Args
+import br.com.usinasantafe.pcp.presenter.navigation.Args
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeEquip
 import br.com.usinasantafe.pcp.utils.waitUntilTimeout

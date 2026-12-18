@@ -4,7 +4,6 @@ import br.com.usinasantafe.pcp.domain.entities.variable.Config
 import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercPassagRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipVisitTercRepository
-import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
@@ -18,12 +17,10 @@ class SaveMovEquipVisitTercImplTest {
     private val configRepository = mock<ConfigRepository>()
     private val movEquipVisitTercRepository = mock<MovEquipVisitTercRepository>()
     private val movEquipVisitTercPassagRepository = mock<MovEquipVisitTercPassagRepository>()
-    private val startProcessSendData = mock<StartProcessSendData>()
     private val usecase = ISaveMovEquipVisitTerc(
         configRepository,
         movEquipVisitTercRepository,
-        movEquipVisitTercPassagRepository,
-        startProcessSendData,
+        movEquipVisitTercPassagRepository
     )
 
     @Test

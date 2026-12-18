@@ -41,7 +41,7 @@ fun ObservProprioScreen(
     onNavDestino: () -> Unit,
     onNavNotaFiscal: () -> Unit,
     onNavDetalhe: () -> Unit,
-    onNavMovList: () -> Unit
+    onNavFoto: () -> Unit
 ) {
     PCPTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
@@ -64,7 +64,7 @@ fun ObservProprioScreen(
                 onNavDestino = onNavDestino,
                 onNavNotaFiscal = onNavNotaFiscal,
                 onNavDetalhe = onNavDetalhe,
-                onNavMovList = onNavMovList,
+                onNavFoto = onNavFoto,
                 modifier = Modifier.padding(innerPadding)
             )
         }
@@ -85,7 +85,7 @@ fun ObservProprioContent(
     onNavDestino: () -> Unit,
     onNavNotaFiscal: () -> Unit,
     onNavDetalhe: () -> Unit,
-    onNavMovList: () -> Unit,
+    onNavFoto: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -140,10 +140,7 @@ fun ObservProprioContent(
 
     LaunchedEffect(status.flagAccess) {
         if (status.flagAccess) {
-            when (flowApp) {
-                FlowApp.ADD -> onNavMovList()
-                FlowApp.CHANGE -> onNavDetalhe()
-            }
+            onNavFoto()
         }
     }
 
@@ -156,7 +153,6 @@ fun ObservProprioContent(
                         TypeMovEquip.OUTPUT -> onNavNotaFiscal()
                     }
                 }
-
                 FlowApp.CHANGE -> onNavDetalhe()
             }
         }
@@ -182,7 +178,7 @@ fun ObservProprioPagePreview() {
                 onNavDestino = {},
                 onNavNotaFiscal = {},
                 onNavDetalhe = {},
-                onNavMovList = {},
+                onNavFoto = {},
                 modifier = Modifier.padding(innerPadding)
             )
         }
@@ -207,7 +203,7 @@ fun ObservProprioPagePreviewWithFailure() {
                 onNavDestino = {},
                 onNavNotaFiscal = {},
                 onNavDetalhe = {},
-                onNavMovList = {},
+                onNavFoto = {},
                 modifier = Modifier.padding(innerPadding)
             )
         }

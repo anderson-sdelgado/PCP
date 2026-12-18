@@ -8,7 +8,7 @@ import br.com.usinasantafe.pcp.domain.usecases.update.UpdateTableVisitante
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.CheckCpfVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.GetCpfVisitTerc
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.visitTerc.GetTitleCpfVisitTerc
-import br.com.usinasantafe.pcp.presenter.Args
+import br.com.usinasantafe.pcp.presenter.navigation.Args
 import br.com.usinasantafe.pcp.lib.Errors
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeButton

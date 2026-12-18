@@ -4,7 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import br.com.usinasantafe.pcp.MainCoroutineRule
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.residencia.GetMotoristaResidencia
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.residencia.SetMotoristaResidencia
-import br.com.usinasantafe.pcp.presenter.Args
+import br.com.usinasantafe.pcp.presenter.navigation.Args
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.utils.resultFailure // Adicionado/Confirmado
 import kotlinx.coroutines.ExperimentalCoroutinesApi

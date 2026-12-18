@@ -4,12 +4,11 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.residencia.GetObservResidencia
-import br.com.usinasantafe.pcp.domain.usecases.veiculo.residencia.SaveMovEquipResidencia
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.residencia.SetObservResidencia
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.residencia.StartOutputMovEquipResidencia
-import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.TYPE_MOV_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.FLOW_APP_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.ID_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.TYPE_MOV_ARGS
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.utils.UiStateWithStatus
@@ -42,7 +41,6 @@ class ObservResidenciaViewModel @Inject constructor(
     private val setObservResidencia: SetObservResidencia,
     private val getObservResidencia: GetObservResidencia,
     private val startOutputMovEquipResidencia: StartOutputMovEquipResidencia,
-    private val saveMovEquipResidencia: SaveMovEquipResidencia
 ) : ViewModel() {
 
     private val typeMovArgs: Int = savedStateHandle[TYPE_MOV_ARGS]!!
@@ -82,7 +80,6 @@ class ObservResidenciaViewModel @Inject constructor(
             val check = (state.typeMov == TypeMovEquip.OUTPUT) &&  (state.flowApp == FlowApp.ADD)
             if(check) startOutputMovEquipResidencia(state.id).getOrThrow()
             setObservResidencia(state.text, state.flowApp, state.id).getOrThrow()
-            if(state.flowApp == FlowApp.ADD) saveMovEquipResidencia(state.typeMov, state.id).getOrThrow()
         }
             .onSuccessStateAccess(::updateState)
             .onFailureState(::updateState)

@@ -1,4 +1,4 @@
-package br.com.usinasantafe.pcp.presenter
+package br.com.usinasantafe.pcp.presenter.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -8,63 +8,63 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import br.com.usinasantafe.pcp.presenter.Args.CPF_VISIT_TERC_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.MATRIC_COLAB_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.TYPE_EQUIP_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.TYPE_MOV_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.TYPE_OCUPANTE_ARGS
-import br.com.usinasantafe.pcp.presenter.Routes.CHAVE_LIST_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.CONFIG_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.CONTROLE_CHAVE_EDIT_LIST_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.CONTROLE_CHAVE_EQUIP_EDIT_LIST_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.CONTROLE_CHAVE_EQUIP_LIST_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.CONTROLE_CHAVE_LIST_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.CPF_VISIT_TERC_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.DESTINO_PROPRIO_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.DESTINO_VISIT_TERC_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.DETALHE_CHAVE_EQUIP_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.DETALHE_CHAVE_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.DETALHE_MOV_PROPRIO_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.DETALHE_RESIDENCIA_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.DETALHE_VISIT_TERC_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.EQUIP_CHAVE_EQUIP_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.EQUIP_SEG_LIST_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.NRO_EQUIP_PROPRIO_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.PASSAG_COLAB_LIST_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.LOCAL_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.MATRIC_COLAB_CHAVE_EQUIP_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.MATRIC_COLAB_CHAVE_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.MATRIC_COLAB_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.MATRIC_VIGIA_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.MENU_APONT_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.MENU_INICIAL_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.MOTORISTA_RESIDENCIA_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.MOV_EQUIP_PROPRIO_LIST_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.MOV_EQUIP_RESIDENCIA_EDIT_LIST_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.MOV_EQUIP_RESIDENCIA_LIST_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.MOV_EQUIP_VISIT_TERC_EDIT_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.MOV_EQUIP_VISIT_TERC_LIST_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.NOME_COLAB_CHAVE_EQUIP_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.NOME_COLAB_CHAVE_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.NOME_COLAB_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.NOME_VIGIA_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.NOME_VISIT_TERC_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.NOTA_FISCAL_PROPRIO_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.OBSERV_CHAVE_EQUIP_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.OBSERV_CHAVE_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.OBSERV_PROPRIO_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.OBSERV_RESIDENCIA_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.OBSERV_VISIT_TERC_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.PASSAG_VISIT_TERC_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.PLACA_RESIDENCIA_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.PLACA_VISIT_TERC_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.SENHA_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.SPLASH_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.TIPO_VISIT_TERC_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.VEICULO_RESIDENCIA_ROUTE
-import br.com.usinasantafe.pcp.presenter.Routes.VEICULO_VISIT_TERC_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Args.CPF_VISIT_TERC_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.FLOW_APP_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.MATRIC_COLAB_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.ID_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.TYPE_EQUIP_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.TYPE_MOV_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.TYPE_OCUPANTE_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.CHAVE_LIST_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.CONFIG_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.CONTROLE_CHAVE_EDIT_LIST_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.CONTROLE_CHAVE_EQUIP_EDIT_LIST_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.CONTROLE_CHAVE_EQUIP_LIST_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.CONTROLE_CHAVE_LIST_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.CPF_VISIT_TERC_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.DESTINO_PROPRIO_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.DESTINO_VISIT_TERC_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.DETALHE_CHAVE_EQUIP_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.DETALHE_CHAVE_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.DETALHE_MOV_PROPRIO_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.DETALHE_RESIDENCIA_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.DETALHE_VISIT_TERC_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.EQUIP_CHAVE_EQUIP_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.EQUIP_SEG_LIST_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.NRO_EQUIP_PROPRIO_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.PASSAG_COLAB_LIST_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.LOCAL_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.MATRIC_COLAB_CHAVE_EQUIP_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.MATRIC_COLAB_CHAVE_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.MATRIC_COLAB_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.MATRIC_VIGIA_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.MENU_APONT_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.MENU_INICIAL_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.MOTORISTA_RESIDENCIA_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.MOV_EQUIP_PROPRIO_LIST_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.MOV_EQUIP_RESIDENCIA_EDIT_LIST_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.MOV_EQUIP_RESIDENCIA_LIST_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.MOV_EQUIP_VISIT_TERC_EDIT_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.MOV_EQUIP_VISIT_TERC_LIST_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.NOME_COLAB_CHAVE_EQUIP_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.NOME_COLAB_CHAVE_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.NOME_COLAB_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.NOME_VIGIA_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.NOME_VISIT_TERC_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.NOTA_FISCAL_PROPRIO_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.OBSERV_CHAVE_EQUIP_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.OBSERV_CHAVE_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.OBSERV_PROPRIO_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.OBSERV_RESIDENCIA_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.OBSERV_VISIT_TERC_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.PASSAG_VISIT_TERC_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.PLACA_RESIDENCIA_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.PLACA_VISIT_TERC_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.SENHA_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.SPLASH_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.TIPO_VISIT_TERC_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.VEICULO_RESIDENCIA_ROUTE
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.VEICULO_VISIT_TERC_ROUTE
 import br.com.usinasantafe.pcp.presenter.view.chave.chavelist.ChaveListScreen
 import br.com.usinasantafe.pcp.presenter.view.chave.controleeditlist.ControleChaveEditListScreen
 import br.com.usinasantafe.pcp.presenter.view.chave.controlelist.ControleChaveListScreen
@@ -116,10 +116,14 @@ import br.com.usinasantafe.pcp.presenter.view.veiculo.visitTerc.placa.PlacaVisit
 import br.com.usinasantafe.pcp.presenter.view.veiculo.visitTerc.tipo.TipoVisitTercScreen
 import br.com.usinasantafe.pcp.presenter.view.veiculo.visitTerc.veiculo.VeiculoVisitTercScreen
 import br.com.usinasantafe.pcp.lib.FlowApp
+import br.com.usinasantafe.pcp.lib.FlowVeiculo
 import br.com.usinasantafe.pcp.lib.TypeEquip
 import br.com.usinasantafe.pcp.lib.TypeMovEquip
 import br.com.usinasantafe.pcp.lib.TypeMovKey
 import br.com.usinasantafe.pcp.lib.TypeOcupante
+import br.com.usinasantafe.pcp.presenter.navigation.Args.FLOW_VEICULO_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Routes.FOTO_ROUTE
+import br.com.usinasantafe.pcp.presenter.view.veiculo.foto.FotoScreen
 
 @Composable
 fun NavigationGraph(
@@ -182,7 +186,7 @@ fun NavigationGraph(
         }
         composable(MENU_APONT_ROUTE) {
             MenuApontScreen(
-                onNavMovVeicProprio = { navActions.navigateToMovEquipProprioList() },
+                onNavMovVeicProprio = { navActions.navigationToMovEquipProprioList() },
                 onNavMovVeicVisitTerc = { navActions.navigationToMovEquipVisitTercList() },
                 onNavMovVeicResidencia = { navActions.navigationToMovEquipResidenciaList() },
                 onNavMovChave = { navActions.navigationToControleChaveList() },
@@ -236,13 +240,11 @@ fun NavigationGraph(
                 },
                 onNavDetalheMovProprio = {
                     navActions.navigationToDetalheProprio(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavNomeColab = {
-                    navActions.navigateToNomeColab(
+                    navActions.navigationToNomeColab(
                         flowApp = entry.arguments?.getInt(FLOW_APP_ARGS)!!,
                         typeOcupante = entry.arguments?.getInt(TYPE_OCUPANTE_ARGS)!!,
                         id = entry.arguments?.getInt(ID_ARGS)!!,
@@ -262,7 +264,7 @@ fun NavigationGraph(
         ) { entry ->
             NomeColabScreen(
                 onNavMatricColab = {
-                    navActions.navigateToMatricColab(
+                    navActions.navigationToMatricColab(
                         flowApp = entry.arguments?.getInt(FLOW_APP_ARGS)!!,
                         typeOcupante = entry.arguments?.getInt(TYPE_OCUPANTE_ARGS)!!,
                         id = entry.arguments?.getInt(ID_ARGS)!!
@@ -289,7 +291,7 @@ fun NavigationGraph(
             )
         ) { entry ->
             DetalheMovProprioScreen(
-                onNavMovProprioList = { navActions.navigateToMovEquipProprioList() },
+                onNavMovProprioList = { navActions.navigationToMovEquipProprioList() },
                 onNavNroEquip = {
                     navActions.navigationToNroEquip(
                         flowApp = FlowApp.CHANGE.ordinal,
@@ -305,7 +307,7 @@ fun NavigationGraph(
                     )
                 },
                 onNavMatricColab = {
-                    navActions.navigateToMatricColab(
+                    navActions.navigationToMatricColab(
                         flowApp = FlowApp.CHANGE.ordinal,
                         typeOcupante = TypeOcupante.MOTORISTA.ordinal,
                         id = entry.arguments?.getInt(ID_ARGS)!!
@@ -348,7 +350,7 @@ fun NavigationGraph(
         ) { entry ->
             PassagColabListScreen(
                 onNavMatricMotorista = {
-                    navActions.navigateToMatricColab(
+                    navActions.navigationToMatricColab(
                         flowApp = entry.arguments?.getInt(FLOW_APP_ARGS)!!,
                         typeOcupante = entry.arguments?.getInt(TYPE_OCUPANTE_ARGS)!!,
                         id = entry.arguments?.getInt(ID_ARGS)!!
@@ -356,13 +358,11 @@ fun NavigationGraph(
                 },
                 onNavDetalhe = {
                     navActions.navigationToDetalheProprio(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavMatricPassag = {
-                    navActions.navigateToMatricColab(
+                    navActions.navigationToMatricColab(
                         flowApp = entry.arguments?.getInt(FLOW_APP_ARGS)!!,
                         typeOcupante = TypeOcupante.PASSAGEIRO.ordinal,
                         id = entry.arguments?.getInt(ID_ARGS)!!
@@ -386,13 +386,11 @@ fun NavigationGraph(
         ) { entry ->
             NroEquipScreen(
                 onNavMovProprioList = {
-                    navActions.navigateToMovEquipProprioList()
+                    navActions.navigationToMovEquipProprioList()
                 },
                 onNavDetalheMovProprio = {
                     navActions.navigationToDetalheProprio(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavEquipSegList = {
@@ -415,9 +413,7 @@ fun NavigationGraph(
             EquipSegListScreen(
                 onNavDetalheMovProprio = {
                     navActions.navigationToDetalheProprio(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavNroEquip = {
@@ -428,7 +424,7 @@ fun NavigationGraph(
                     )
                 },
                 onNavMatricColab = {
-                    navActions.navigateToMatricColab(
+                    navActions.navigationToMatricColab(
                         flowApp = entry.arguments?.getInt(FLOW_APP_ARGS)!!,
                         typeOcupante = TypeOcupante.MOTORISTA.ordinal,
                         id = entry.arguments?.getInt(ID_ARGS)!!
@@ -453,9 +449,7 @@ fun NavigationGraph(
                 },
                 onNavDetalheMovProprio = {
                     navActions.navigationToDetalheProprio(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavNotaFiscal = {
@@ -494,9 +488,7 @@ fun NavigationGraph(
                 },
                 onNavDetalhe = {
                     navActions.navigationToDetalheProprio(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
             )
@@ -523,12 +515,17 @@ fun NavigationGraph(
                 },
                 onNavDetalhe = {
                     navActions.navigationToDetalheProprio(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
-                onNavMovList = { navActions.navigateToMovEquipProprioList() },
+                onNavFoto = {
+                    navActions.navigationToFoto(
+                        flowVeiculo = FlowVeiculo.PROPRIO.ordinal,
+                        flowApp = entry.arguments?.getInt(FLOW_APP_ARGS)!!,
+                        typeMov = 0,
+                        id = entry.arguments?.getInt(ID_ARGS)!!
+                    )
+                }
             )
         }
 
@@ -578,9 +575,7 @@ fun NavigationGraph(
                 },
                 onNavDetalhe = {
                     navActions.navigationToDetalheVisitTerc(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 }
             )
@@ -604,9 +599,7 @@ fun NavigationGraph(
                 },
                 onNavDetalhe = {
                     navActions.navigationToDetalheVisitTerc(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 }
             )
@@ -644,18 +637,14 @@ fun NavigationGraph(
                 },
                 onNavDetalhe = {
                     navActions.navigationToDetalheVisitTerc(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavNome = {
                     navActions.navigationToNomeVisitTerc(
                         flowApp = entry.arguments?.getInt(FLOW_APP_ARGS)!!,
                         typeOcupante = entry.arguments?.getInt(TYPE_OCUPANTE_ARGS)!!,
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!,
+                        id = entry.arguments?.getInt(ID_ARGS)!!,
                         cpfVisitTerc = it
                     )
                 },
@@ -663,9 +652,7 @@ fun NavigationGraph(
                     navActions.navigationToPassagVisitTerc(
                         flowApp = entry.arguments?.getInt(FLOW_APP_ARGS)!!,
                         typeOcupante = entry.arguments?.getInt(TYPE_OCUPANTE_ARGS)!!,
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!,
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 }
             )
@@ -684,25 +671,19 @@ fun NavigationGraph(
                     navActions.navigationToCpfVisitTerc(
                         flowApp = entry.arguments?.getInt(FLOW_APP_ARGS)!!,
                         typeOcupante = entry.arguments?.getInt(TYPE_OCUPANTE_ARGS)!!,
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!,
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavPassag = {
                     navActions.navigationToPassagVisitTerc(
                         flowApp = entry.arguments?.getInt(FLOW_APP_ARGS)!!,
                         typeOcupante = entry.arguments?.getInt(TYPE_OCUPANTE_ARGS)!!,
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!,
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavDetalhe = {
                     navActions.navigationToDetalheVisitTerc(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 }
             )
@@ -725,9 +706,7 @@ fun NavigationGraph(
                 },
                 onNavDetalhe = {
                     navActions.navigationToDetalheVisitTerc(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavCpfPassag = {
@@ -762,9 +741,7 @@ fun NavigationGraph(
                 },
                 onNavDetalhe = {
                     navActions.navigationToDetalheVisitTerc(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavObserv = {
@@ -791,16 +768,22 @@ fun NavigationGraph(
                         id = 0
                     )
                 },
-                onNavMovEquipList = {
+                onNavMovList = {
                     navActions.navigationToMovEquipVisitTercList()
                 },
                 onNavDetalhe = {
                     navActions.navigationToDetalheVisitTerc(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
+                onNavFoto = {
+                    navActions.navigationToFoto(
+                        flowVeiculo = FlowVeiculo.VISITANTE_TERCEIRO.ordinal,
+                        flowApp = entry.arguments?.getInt(FLOW_APP_ARGS)!!,
+                        typeMov = entry.arguments?.getInt(TYPE_MOV_ARGS)!!,
+                        id = entry.arguments?.getInt(ID_ARGS)!!
+                    )
+                }
             )
         }
         composable(
@@ -830,52 +813,40 @@ fun NavigationGraph(
                 onNavVeiculo = {
                     navActions.navigationToVeiculoVisitTerc(
                         flowApp = FlowApp.CHANGE.ordinal,
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavPlaca = {
                     navActions.navigationToPlacaVisitTerc(
                         flowApp = FlowApp.CHANGE.ordinal,
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavCpf = {
                     navActions.navigationToCpfVisitTerc(
                         flowApp = FlowApp.CHANGE.ordinal,
                         typeOcupante = TypeOcupante.MOTORISTA.ordinal,
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavPassagList = {
                     navActions.navigationToPassagVisitTerc(
                         flowApp = FlowApp.CHANGE.ordinal,
                         typeOcupante = TypeOcupante.PASSAGEIRO.ordinal,
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavDestino = {
                     navActions.navigationToDestinoVisitTerc(
                         flowApp = FlowApp.CHANGE.ordinal,
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavObserv = {
                     navActions.navigationToObservVisitTerc(
                         flowApp = FlowApp.CHANGE.ordinal,
                         typeMov = TypeMovEquip.OUTPUT.ordinal,
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
             )
@@ -923,17 +894,13 @@ fun NavigationGraph(
                 },
                 onNavDetalhe = {
                     navActions.navigationToDetalheResidencia(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavPlaca = {
                     navActions.navigationToPlacaResidencia(
                         flowApp = FlowApp.ADD.ordinal,
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
             )
@@ -954,9 +921,7 @@ fun NavigationGraph(
                 },
                 onNavDetalhe = {
                     navActions.navigationToDetalheResidencia(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavMotorista = {
@@ -978,16 +943,12 @@ fun NavigationGraph(
                 onNavPlaca = {
                     navActions.navigationToPlacaResidencia(
                         flowApp = FlowApp.ADD.ordinal,
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavDetalhe = {
                     navActions.navigationToDetalheResidencia(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavObserv = {
@@ -1014,16 +975,22 @@ fun NavigationGraph(
                         id = 0
                     )
                 },
-                onNavMovEquipList = {
+                onNavMovList = {
                     navActions.navigationToMovEquipResidenciaList()
                 },
                 onNavDetalhe = {
                     navActions.navigationToDetalheResidencia(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
+                onNavFoto = {
+                    navActions.navigationToFoto(
+                        flowVeiculo = FlowVeiculo.VISITANTE_TERCEIRO.ordinal,
+                        flowApp = entry.arguments?.getInt(FLOW_APP_ARGS)!!,
+                        typeMov = entry.arguments?.getInt(TYPE_MOV_ARGS)!!,
+                        id = entry.arguments?.getInt(ID_ARGS)!!
+                    )
+                }
             )
         }
         composable(
@@ -1053,36 +1020,84 @@ fun NavigationGraph(
                 onNavVeiculo = {
                     navActions.navigationToVeiculoResidencia(
                         flowApp = FlowApp.CHANGE.ordinal,
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavPlaca = {
                     navActions.navigationToPlacaResidencia(
                         flowApp = FlowApp.CHANGE.ordinal,
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavMotorista = {
                     navActions.navigationToMotoristaResidencia(
                         flowApp = FlowApp.CHANGE.ordinal,
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavObserv = {
                     navActions.navigationToObservResidencia(
                         flowApp = FlowApp.CHANGE.ordinal,
                         typeMov = TypeMovEquip.INPUT.ordinal,
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
+            )
+        }
+
+        ////////////////////////////////////////////////////////////////////
+
+        /////////////////////////// Foto //////////////////////////////////
+
+        composable(
+            FOTO_ROUTE,
+            arguments = listOf(
+                navArgument(FLOW_VEICULO_ARGS) { type = NavType.IntType },
+                navArgument(FLOW_APP_ARGS) { type = NavType.IntType },
+                navArgument(TYPE_MOV_ARGS) { type = NavType.IntType },
+                navArgument(ID_ARGS) { type = NavType.IntType }
+            )
+        ) { entry ->
+            val flowVeiculo = FlowVeiculo.entries[entry.arguments?.getInt(FLOW_VEICULO_ARGS)!!]
+            FotoScreen(
+                onNavObs = {
+                    when(flowVeiculo) {
+                        FlowVeiculo.PROPRIO -> {
+                            navActions.navigationToObservProprio(
+                                flowApp = entry.arguments?.getInt(FLOW_APP_ARGS)!!,
+                                id = entry.arguments?.getInt(ID_ARGS)!!
+                            )
+                        }
+                        FlowVeiculo.VISITANTE_TERCEIRO -> {
+                            navActions.navigationToObservVisitTerc(
+                                flowApp = entry.arguments?.getInt(FLOW_APP_ARGS)!!,
+                                typeMov =  entry.arguments?.getInt(TYPE_MOV_ARGS)!!,
+                                id = entry.arguments?.getInt(ID_ARGS)!!
+                            )
+                        }
+                        FlowVeiculo.RESIDENCIA -> {
+                            navActions.navigationToObservResidencia(
+                                flowApp = entry.arguments?.getInt(FLOW_APP_ARGS)!!,
+                                typeMov =  entry.arguments?.getInt(TYPE_MOV_ARGS)!!,
+                                id = entry.arguments?.getInt(ID_ARGS)!!
+                            )
+                        }
+                    }
+                },
+                onNavMovEquipList = {
+                    when(flowVeiculo) {
+                        FlowVeiculo.PROPRIO -> navActions.navigationToMovEquipProprioList()
+                        FlowVeiculo.VISITANTE_TERCEIRO -> navActions.navigationToMovEquipVisitTercList()
+                        FlowVeiculo.RESIDENCIA -> navActions.navigationToMovEquipResidenciaList()
+                    }
+                },
+                onNavDetalhe = {
+                    when(flowVeiculo) {
+                        FlowVeiculo.PROPRIO -> navActions.navigationToDetalheProprio(entry.arguments?.getInt(ID_ARGS)!!)
+                        FlowVeiculo.VISITANTE_TERCEIRO -> navActions.navigationToDetalheVisitTerc(entry.arguments?.getInt(ID_ARGS)!!)
+                        FlowVeiculo.RESIDENCIA -> navActions.navigationToDetalheResidencia(entry.arguments?.getInt(ID_ARGS)!!)
+                    }
+                }
             )
         }
 
@@ -1134,9 +1149,7 @@ fun NavigationGraph(
                 onNavMenuControleList = { navActions.navigationToControleChaveList() },
                 onNavDetalhe = {
                     navActions.navigationToDetalheChave(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 }
             )
@@ -1159,9 +1172,7 @@ fun NavigationGraph(
                 },
                 onNavDetalhe = {
                     navActions.navigationToDetalheChave(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavNomeColab = {
@@ -1190,9 +1201,7 @@ fun NavigationGraph(
             NomeColabChaveScreen(
                 onNavDetalhe = {
                     navActions.navigationToDetalheChave(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavMatricColab = {
@@ -1223,9 +1232,7 @@ fun NavigationGraph(
             ObservChaveScreen(
                 onNavDetalhe = {
                     navActions.navigationToDetalheChave(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavMatricColab = {
@@ -1264,18 +1271,14 @@ fun NavigationGraph(
                     navActions.navigationToMatriColabChave(
                         flowApp = FlowApp.CHANGE.ordinal,
                         typeMov = TypeMovKey.RECEIPT.ordinal,
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavObserv = {
                     navActions.navigationToObservChave(
                         flowApp = FlowApp.CHANGE.ordinal,
                         typeMov = TypeMovKey.RECEIPT.ordinal,
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 }
             )
@@ -1293,7 +1296,7 @@ fun NavigationGraph(
                     navActions.navigationToControleChaveEquipEditList()
                 },
                 onNavMatricColab = {
-                    navActions.navigationToMatriColabChaveEquip(
+                    navActions.navigationToMatricColabChaveEquip(
                         flowApp = FlowApp.ADD.ordinal,
                         typeMov = TypeMovKey.REMOVE.ordinal,
                         id = it
@@ -1320,7 +1323,7 @@ fun NavigationGraph(
         ) { entry ->
             NroEquipChaveEquipScreen(
                 onNavMatricColab = {
-                    navActions.navigationToMatriColabChaveEquip(
+                    navActions.navigationToMatricColabChaveEquip(
                         flowApp = FlowApp.ADD.ordinal,
                         typeMov = TypeMovKey.RECEIPT.ordinal,
                         id = 0
@@ -1329,9 +1332,7 @@ fun NavigationGraph(
                 onNavControleList = { navActions.navigationToControleChaveEquipList() },
                 onNavDetalhe = {
                     navActions.navigationToDetalheChaveEquip(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 }
             )
@@ -1354,9 +1355,7 @@ fun NavigationGraph(
                 },
                 onNavDetalhe = {
                     navActions.navigationToDetalheChaveEquip(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavNomeColab = {
@@ -1385,13 +1384,11 @@ fun NavigationGraph(
             NomeColabChaveEquipScreen(
                 onNavDetalhe = {
                     navActions.navigationToDetalheChaveEquip(
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavMatricColab = {
-                    navActions.navigationToMatriColabChaveEquip(
+                    navActions.navigationToMatricColabChaveEquip(
                         flowApp = entry.arguments?.getInt(FLOW_APP_ARGS)!!,
                         typeMov =  entry.arguments?.getInt(TYPE_MOV_ARGS)!!,
                         id = entry.arguments?.getInt(ID_ARGS)!!
@@ -1424,7 +1421,7 @@ fun NavigationGraph(
                     )
                 },
                 onNavMatricColab = {
-                    navActions.navigationToMatriColabChaveEquip(
+                    navActions.navigationToMatricColabChaveEquip(
                         flowApp = entry.arguments?.getInt(FLOW_APP_ARGS)!!,
                         typeMov =  entry.arguments?.getInt(TYPE_MOV_ARGS)!!,
                         id = entry.arguments?.getInt(ID_ARGS)!!
@@ -1456,27 +1453,24 @@ fun NavigationGraph(
             DetalheChaveEquipScreen(
                 onNavControleChaveEquipEditList = { navActions.navigationToControleChaveEquipEditList() },
                 onNavMatricColab = {
-                    navActions.navigationToMatriColabChaveEquip(
+                    navActions.navigationToMatricColabChaveEquip(
                         flowApp = FlowApp.CHANGE.ordinal,
                         typeMov = TypeMovKey.REMOVE.ordinal,
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 },
                 onNavObserv = {
                     navActions.navigationToObservChaveEquip(
                         flowApp = FlowApp.CHANGE.ordinal,
                         typeMov = TypeMovKey.REMOVE.ordinal,
-                        id = entry.arguments?.getInt(
-                            ID_ARGS
-                        )!!
+                        id = entry.arguments?.getInt(ID_ARGS)!!
                     )
                 }
             )
         }
 
         ////////////////////////////////////////////////////////////////////
+
 
     }
 }

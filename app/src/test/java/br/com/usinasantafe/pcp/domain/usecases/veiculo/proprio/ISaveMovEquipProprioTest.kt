@@ -5,7 +5,6 @@ import br.com.usinasantafe.pcp.domain.repositories.variable.ConfigRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioEquipSegRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioPassagRepository
 import br.com.usinasantafe.pcp.domain.repositories.variable.MovEquipProprioRepository
-import br.com.usinasantafe.pcp.domain.usecases.background.StartProcessSendData
 import br.com.usinasantafe.pcp.utils.resultFailure
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.*
@@ -20,13 +19,11 @@ class ISaveMovEquipProprioTest {
     private val movEquipProprioRepository = mock<MovEquipProprioRepository>()
     private val movEquipProprioPassagRepository = mock<MovEquipProprioPassagRepository>()
     private val movEquipProprioEquipSegRepository = mock<MovEquipProprioEquipSegRepository>()
-    private val startProcessSendData = mock<StartProcessSendData>()
     private val usecase = ISaveMovEquipProprio(
         configRepository,
         movEquipProprioRepository,
         movEquipProprioPassagRepository,
-        movEquipProprioEquipSegRepository,
-        startProcessSendData
+        movEquipProprioEquipSegRepository
     )
 
     @Test

@@ -7,9 +7,9 @@ import br.com.usinasantafe.pcp.domain.usecases.common.CheckNroEquip
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.GetNroEquipProprio
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.SetIdEquipProprio
 import br.com.usinasantafe.pcp.domain.usecases.update.UpdateTableEquip
-import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.TYPE_EQUIP_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.FLOW_APP_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.ID_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.TYPE_EQUIP_ARGS
 import br.com.usinasantafe.pcp.presenter.theme.addTextField
 import br.com.usinasantafe.pcp.presenter.theme.clearTextField
 import br.com.usinasantafe.pcp.lib.Errors

@@ -130,6 +130,7 @@ class IMovEquipResidenciaRoomDatasource @Inject constructor(
                 val list = fotoList.toMutableList()
                 list.add(url)
                 this.fotoList = list
+                this.statusSendMovEquipResidencia = StatusSend.SEND
             }
         }
 
@@ -139,6 +140,7 @@ class IMovEquipResidenciaRoomDatasource @Inject constructor(
                 val list = fotoList.toMutableList()
                 list.remove(url)
                 this.fotoList = list
+                this.statusSendMovEquipResidencia = StatusSend.SEND
             }
         }
 

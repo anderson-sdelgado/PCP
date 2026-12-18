@@ -7,9 +7,9 @@ import br.com.usinasantafe.pcp.domain.entities.stable.Equip
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.CleanEquipSeg
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.DeleteEquipSeg
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.ListEquipSeg
-import br.com.usinasantafe.pcp.presenter.Args.FLOW_APP_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.ID_ARGS
-import br.com.usinasantafe.pcp.presenter.Args.TYPE_EQUIP_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.FLOW_APP_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.ID_ARGS
+import br.com.usinasantafe.pcp.presenter.navigation.Args.TYPE_EQUIP_ARGS
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeEquip
 import br.com.usinasantafe.pcp.utils.UiStateWithStatus

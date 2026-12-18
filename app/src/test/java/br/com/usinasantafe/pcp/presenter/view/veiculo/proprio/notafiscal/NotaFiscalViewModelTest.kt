@@ -5,7 +5,7 @@ import br.com.usinasantafe.pcp.MainCoroutineRule
 import br.com.usinasantafe.pcp.utils.resultFailure
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.GetNotaFiscalProprio
 import br.com.usinasantafe.pcp.domain.usecases.veiculo.proprio.SetNotaFiscalProprio
-import br.com.usinasantafe.pcp.presenter.Args
+import br.com.usinasantafe.pcp.presenter.navigation.Args
 import br.com.usinasantafe.pcp.lib.FlowApp
 import br.com.usinasantafe.pcp.lib.TypeButton
 import kotlinx.coroutines.ExperimentalCoroutinesApi
